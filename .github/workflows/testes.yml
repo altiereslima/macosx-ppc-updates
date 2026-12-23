@@ -1,0 +1,48 @@
+# Testa o app num Mac (e num Windows) do GitHub a cada mudança.
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:  # botão "Run workflow" na aba Actions
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    env:
+      PYTHONUTF8: "1"
+      TESTES_REDE: "1"
+      EXIGIR_GUI: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Testes
+        run: python -m unittest discover -s tests -v
+
+      - name: Lançador do Mac (mostra qual Python ele escolhe)
+        if: runner.os == 'macOS'
+        run: ./Baixar_Updates_MacOSX.command --dry-run
+
+      # Sem os testes da janela: o Tk que a Apple inclui é antigo e pode derrubar o processo.
+      - name: Testes com o Python da Apple
+        if: runner.os == 'macOS'
+        run: >-
+          /usr/bin/python3 -m unittest discover -s tests -v
+          -k TestLancador -k TestCertificados -k TestCatalogo -k TestDownload -k TestCompartilhar

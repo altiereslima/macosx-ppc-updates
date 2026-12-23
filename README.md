@@ -68,6 +68,7 @@ python3 app/baixador_macosx_ppc.py --compartilhar               # serve a pasta 
 python scripts/verify_apple_links.py                            # reverifica links oficiais Apple achados fora dos YAMLs (internet)
 python scripts/verify_mirrors.py                                # reverifica os mirrors (internet) e grava catalog/mirrors_verificados.json
 python scripts/build_unified_catalog.py                         # regenera o catálogo unificado (requer PyYAML)
+python3 -m unittest discover -s tests -v                        # testes do app; o GitHub roda os mesmos num Mac e num Windows a cada push
 ```
 
 ### Catálogo unificado (`output/catalogo_unificado.json` / `.csv`)
