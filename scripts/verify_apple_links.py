@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Verifica links OFICIAIS da Apple encontrados fora dos YAMLs e grava
+catalog/links_oficiais_verificados.json.
+
+Uso típico: a URL original da Apple (download.info.apple.com, swcdn.apple.com,
+appldnld.apple.com) de um item que nos YAMLs ainda está sem link (PENDENTE_BUSCA /
+ARQUIVO_PRESERVACAO) foi achada numa fonte de referência (ex.: The Apple Wiki).
+Nenhuma URL é inventada: cada uma vem da tabela abaixo, copiada da fonte citada.
+
+Para cada link o script confere: item-alvo existe e não tem link Apple OK_200 nos
+YAMLs; HTTP 200 no HEAD; conteúdo não-HTML; servidor final ainda em apple.com;
+tamanho (Content-Length) igual ao do catálogo quando ele é conhecido. Não baixa o
+arquivo inteiro (só HEAD e dois trechos de 512 bytes).
+
+O build (scripts/build_unified_catalog.py) aplica estes links como fonte_url
+oficial; o valor anterior do YAML fica em fonte_url_original / status_link_original.
+
+Uso:
+  python scripts/verify_apple_links.py            # requer internet; grava o JSON
+  python scripts/verify_apple_links.py --check    # verifica e mostra, sem gravar
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+from urllib.parse import urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_unified_catalog as buc  # noqa: E402
+import verify_mirrors as vm  # noqa: E402
+
+SAIDA = buc.OFICIAIS_JSON
+APPLE_WIKI = "https://theapplewiki.com/wiki/Mac_Security_Updates"
+
+# (id do item, URL oficial Apple, página onde a URL foi encontrada)
+LINKS = [
+    ("10.1-sec-7-18-02-v10.1",
+     "https://download.info.apple.com/Mac_OS_X/061-0094.20020719.E4K9m/SecUpd7-18-02forv.10.1.dmg.bin",
+     APPLE_WIKI),
+    ("10.1-sec-7-18-02",
+     "https://download.info.apple.com/Mac_OS_X/061-0091.20020719.cfT6H/SecurityUpdate7-18-02.dmg.bin",
+     APPLE_WIKI),
+    ("10.1-sec-2002-08-02",
+     "https://download.info.apple.com/Mac_OS_X/061-0118.20020802.3WsCx/2z/SecurityUpd2002-08-02.dmg.bin",
+     APPLE_WIKI),
+    ("10.1-sec-2002-08-20",
+     "https://download.info.apple.com/Mac_OS_X/061-0145.20020820.xeWtg/2Z/SecurityUpd2002-08-20.dmg.bin",
+     APPLE_WIKI),
+    ("10.2-sec-2003-11-19",
+     "https://download.info.apple.com/Mac_OS_X/061-0934.20031119.vbg89/2Z/SecurityUpd2003-11-19Jag.dmg",
+     APPLE_WIKI),
+    ("10.2-sec-2004-05-03",
+     "https://download.info.apple.com/Mac_OS_X/061-1217.20040503.BmkY5/2Z/SecUpd2004-05-03Jag.dmg",
+     APPLE_WIKI),
+    ("10.2-kb-sec-2004-05-24jag",
+     "https://download.info.apple.com/Mac_OS_X/061-1279.20040521.MpyTg/2Z/SecUpd2004-05-24Jag.dmg",
+     APPLE_WIKI),
+    ("10.2-sec-2004-06-07",
+     "https://download.info.apple.com/Mac_OS_X/061-1291.20040607.SrtUF/2Z/SecUpd2004-06-07Jag.dmg",
+     APPLE_WIKI),
+    ("10.2-sec-2004-08-09",
+     "https://download.info.apple.com/Mac_OS_X/061-1353.20040809.jsc67/SecUpd2004-08-09Jag.dmg",
+     APPLE_WIKI),
+    ("10.2-sec-2004-12-02",
+     "https://download.info.apple.com/Mac_OS_X/061-1552.20041202.jGsU4/SecUpd2004-12-02Jag.dmg",
+     APPLE_WIKI),
+]
+
+
+def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="verifica e mostra, sem gravar")
+    args = ap.parse_args()
+
+    # Base SEM os links oficiais extras, para conferir o estado original dos YAMLs.
+    base = {r["id"]: r for r in buc.montar_base(aplicar_oficiais=False)["registros"]}
+    hoje = dt.date.today().isoformat()
+    links, recusados = [], []
+
+    def recusar(alvo, url, motivo):
+        recusados.append({"alvo_id": alvo, "url": url, "motivo": motivo})
+        print(f"  [RECUSADO] {alvo}: {motivo}")
+
+    print("== Links oficiais Apple fora dos YAMLs")
+    try:
+        for alvo, url, referencia in LINKS:
+            host = urlsplit(url).hostname
+            rec = base.get(alvo)
+            if not rec:
+                recusar(alvo, url, "item-alvo não existe no catálogo")
+                continue
+            if host not in buc.HOSTS_OFICIAIS:
+                recusar(alvo, url, f"host não é oficial Apple: {host}")
+                continue
+            if buc.tem_link_apple(rec):
+                recusar(alvo, url, "o item já tem link oficial Apple OK_200 no YAML")
+                continue
+            if rec["decisao"] == "EXCLUIR — SERVER":
+                recusar(alvo, url, "item marcado EXCLUIR — SERVER")
+                continue
+            info = vm.checar_http(url)
+            if info["http_status"] != 200:
+                recusar(alvo, url, f"HTTP {info['http_status']}")
+                continue
+            if "text/html" in info["content_type"] or info.get("inicio_html"):
+                recusar(alvo, url, "o servidor devolve HTML, não o arquivo")
+                continue
+            if vm.dominio_base(info["host_final"] or "") != "apple.com":
+                recusar(alvo, url, f"redireciona para fora da Apple ({info['host_final']})")
+                continue
+            tam = info["tamanho_http"]
+            if not tam:
+                recusar(alvo, url, "sem Content-Length")
+                continue
+            if rec["tamanho_bytes"] and rec["tamanho_bytes"] != tam:
+                recusar(alvo, url, f"tamanho {tam} difere do catálogo ({rec['tamanho_bytes']})")
+                continue
+            links.append({
+                "alvo_id": alvo, "url": url, "host": host, "arquivo": buc.url_basename(url),
+                "tipo_fonte": buc.TIPO_APPLE, "http_status": 200,
+                "content_type": info["content_type"], "host_final": info["host_final"],
+                "tamanho_bytes": tam, "aceita_range": info.get("aceita_range"),
+                "assinatura": info.get("assinatura"), "referencia": referencia,
+                "verificado_em": hoje,
+            })
+            print(f"  [OK] {alvo:<28} {buc.url_basename(url):<36} {tam:>11,} bytes  "
+                  f"range={'sim' if info.get('aceita_range') else 'não'}  {info.get('assinatura') or ''}")
+    except vm.ErroRede as e:
+        print(f"\nERRO DE REDE: {e}\nNada foi gravado (o arquivo anterior foi mantido).")
+        return 2
+
+    dados = {
+        "esquema": "1.0",
+        "gerado_por": "scripts/verify_apple_links.py",
+        "verificado_em": hoje,
+        "criterios": [
+            "Só URLs em host oficial Apple, copiadas da página de referência indicada.",
+            "Só para itens sem link Apple OK_200 nos YAMLs (os 49 originais nunca mudam).",
+            "HTTP 200 no HEAD, conteúdo não-HTML, servidor final em apple.com e tamanho "
+            "igual ao do catálogo quando conhecido.",
+            "Nenhum arquivo foi baixado por inteiro: só HEAD e dois trechos de 512 bytes.",
+        ],
+        "links": links,
+        "recusados": recusados,
+    }
+    print(f"\nResumo: {len(links)} links oficiais verificados, {len(recusados)} recusados.")
+    if args.check:
+        print("(--check) nada foi gravado.")
+        return 0
+    SAIDA.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+                     newline="\n")
+    print(f"Gravado {SAIDA.relative_to(buc.ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
