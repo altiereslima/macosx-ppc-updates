@@ -15,6 +15,7 @@ Uso:
   python3 app/baixador_macosx_ppc.py --dry-run    valida tudo sem abrir janela e sem baixar
   python3 app/baixador_macosx_ppc.py --dry-run --perfil rota --versoes 10.4,10.5 --detalhado
   python3 app/baixador_macosx_ppc.py --dry-run --sem-mirrors   só links oficiais da Apple
+  python3 app/baixador_macosx_ppc.py --compartilhar   serve a pasta baixada na rede local
 
 Perfis (--perfil): rota | principal | tudo (padrão do --dry-run: tudo)
 Categorias (--categorias): sistema, seguranca, java, aplicativos, drivers, ilife, impressoras
@@ -22,13 +23,17 @@ Categorias (--categorias): sistema, seguranca, java, aplicativos, drivers, ilife
 from __future__ import annotations
 
 import argparse
+import contextlib
 import csv
 import hashlib
+import html
 import ipaddress
 import json
 import os
+import re
 import shutil
 import socket
+import socketserver
 import ssl
 import subprocess
 import sys
@@ -36,12 +41,13 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 APP_DIR = Path(__file__).resolve().parent
 REPO_DIR = APP_DIR.parent
-VERSAO_APP = "1.1"
+VERSAO_APP = "1.2"
 TITULO = "Baixador de Updates Oficiais — Mac OS X 10.0 a 10.5 (PowerPC)"
 USER_AGENT = f"Mozilla/5.0 (compatible; BaixadorMacOSXPPC/{VERSAO_APP})"
 
@@ -828,6 +834,348 @@ class Trabalhador(threading.Thread):
 
 
 # ======================================================================================
+# Compartilhar na rede local (servidor HTTP simples para o Mac antigo baixar os arquivos)
+# ======================================================================================
+# Os navegadores da época não abrem mais sites HTTPS atuais. Aqui a página é HTML 4 puro, em
+# ASCII, sem CSS nem JavaScript, servida por HTTP comum e só para endereços da rede local.
+PORTAS_LOCAIS = (8000, 8080, 8081, 8888, 0)  # 0 = qualquer porta livre
+NOTA_DECISAO = {
+    "INSTALAR": "Instalar",
+    "CONDICIONAL": "Opcional (só se precisar)",
+    "PULAR — COMBO": "Pode pular: o Combo já inclui",
+    "PULAR — SUBSTITUÍDO": "Pode pular: existe um mais novo",
+    "HISTÓRICO": "Histórico",
+}
+
+
+def _versao_tupla(v) -> tuple[int, ...]:
+    return tuple(int(p) for p in str(v).split(".") if p.isdigit())
+
+
+def serve_na_versao(item: dict, versao: str) -> bool:
+    """O item vale para a versão? Usa a faixa compat_min–compat_max, não só a pasta."""
+    minimo = item.get("compat_min") or item["os_codigo"]
+    maximo = item.get("compat_max") or minimo
+    return _versao_tupla(minimo) <= _versao_tupla(versao) <= _versao_tupla(maximo)
+
+
+def arquivos_compartilhaveis(base: Path, itens: list[dict]) -> dict[str, dict]:
+    """{caminho relativo: item} dos arquivos do catálogo que já estão completos na pasta.
+
+    É a lista do que o servidor pode entregar: outros arquivos da pasta, downloads pela metade
+    (.part) e os .hash_divergente nunca aparecem.
+    """
+    achados = {}
+    for it in itens:
+        if not it["_fonte"]:
+            continue
+        try:
+            p = destino_do_item(base, it)
+            if not p.is_file():
+                continue
+            tam = p.stat().st_size
+        except (OSError, ValueError):
+            continue
+        if tam and tam == (it.get("tamanho_bytes") or tam):
+            achados[it["caminho_relativo"]] = it
+    return achados
+
+
+def _pagina(titulo: str, corpo: str) -> bytes:
+    texto = ('<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">\n<html><head>'
+             '<meta http-equiv="Content-Type" content="text/html; charset=us-ascii">'
+             f"<title>{html.escape(titulo)}</title></head>\n"
+             '<body bgcolor="#ffffff" text="#000000">\n'
+             f"<h1>{html.escape(titulo)}</h1>\n{corpo}\n</body></html>\n")
+    return texto.encode("ascii", "xmlcharrefreplace")
+
+
+def pagina_inicial(arquivos: dict[str, dict], tem_somas: bool) -> bytes:
+    linhas = []
+    for v, nome, _ in VERSOES:
+        da_versao = [it for it in arquivos.values() if serve_na_versao(it, v)]
+        if da_versao:
+            total = sum(it.get("tamanho_bytes") or 0 for it in da_versao)
+            linhas.append(f'<tr><td><a href="/{v}"><b>Mac OS X {html.escape(nome)}</b></a></td>'
+                          f"<td>{plural(len(da_versao), 'arquivo', 'arquivos')}</td>"
+                          f'<td align="right">{fmt_tam(total)}</td></tr>')
+    if linhas:
+        corpo = ("<p>Escolha a versão do Mac OS X instalada neste Mac:</p>\n"
+                 '<table border="1" cellpadding="6" cellspacing="0">\n'
+                 + "\n".join(linhas) + "\n</table>")
+        if tem_somas:
+            corpo += (f'\n<p><a href="/{NOME_CHECKSUMS}">{NOME_CHECKSUMS}</a> '
+                      "(para conferir os arquivos)</p>")
+    else:
+        corpo = ("<p>Ainda não há arquivos prontos nesta pasta. Baixe alguns no outro computador "
+                 "e recarregue esta página.</p>")
+    return _pagina("Updates do Mac OS X PowerPC", corpo)
+
+
+def pagina_versao(versao: str, arquivos: dict[str, dict]) -> bytes:
+    nome = next(n for v, n, _ in VERSOES if v == versao)
+    partes = ['<p><a href="/">Voltar às versões</a></p>',
+              "<p>A coluna Ordem é a posição na instalação limpa. Se faltar um número, esse item "
+              "não está nesta pasta.</p>"]
+
+    def ordem(it):
+        # A ordem do catálogo só vale para a versão em que o item foi catalogado.
+        return it.get("ordem_rota_limpa") if it["os_codigo"] == versao else None
+
+    for cat in TODAS_CATEGORIAS:
+        grupo = [(rel, it) for rel, it in arquivos.items()
+                 if it["categoria"] == cat and serve_na_versao(it, versao)]
+        if not grupo:
+            continue
+        grupo.sort(key=lambda g: (ordem(g[1]) is None, ordem(g[1]) or 0, g[0].lower()))
+        partes.append(f"<h2>{html.escape(cat)}</h2>\n"
+                      '<table border="1" cellpadding="4" cellspacing="0" width="100%">\n'
+                      "<tr><th>Ordem</th><th>Arquivo</th><th>Tamanho</th><th>Observação</th></tr>")
+        for rel, it in grupo:
+            n = ordem(it)
+            nota = NOTA_DECISAO.get(it["decisao"], it["decisao"])
+            pre = [str(p) for p in it.get("pre_requisitos") or []]
+            if pre:
+                nota += ". Precisa de: " + ", ".join(pre)
+            partes.append(
+                f'<tr><td align="center">{"&nbsp;" if n is None else f"{n:g}"}</td>'
+                f'<td><a href="/{html.escape(quote(rel))}">'
+                f'{html.escape(it.get("nome_oficial") or it["arquivo_destino"])}</a><br>'
+                f'<small>{html.escape(it["arquivo_destino"])}</small></td>'
+                f'<td align="right" nowrap>{fmt_tam(it.get("tamanho_bytes"))}</td>'
+                f"<td>{html.escape(nota)}</td></tr>")
+        partes.append("</table>")
+    return _pagina(f"Mac OS X {nome}", "\n".join(partes))
+
+
+class ManipuladorLocal(BaseHTTPRequestHandler):
+    server_version = f"BaixadorMacOSXPPC/{VERSAO_APP}"
+    sys_version = ""
+    timeout = 120  # segundos sem tráfego até soltar a conexão
+
+    def do_GET(self):
+        self._atender()
+
+    def do_HEAD(self):
+        self._atender()
+
+    def log_message(self, *args):  # o app tem registro próprio
+        pass
+
+    def _atender(self):
+        try:
+            caminho = unquote(urlsplit(self.path).path).strip("/")
+        except ValueError:
+            caminho = None
+        srv = self.server
+        base = srv.base
+        try:
+            self._avisar_visita()
+            arquivos = arquivos_compartilhaveis(base, srv.itens)
+            if caminho == "":
+                self._html(200, pagina_inicial(arquivos, (base / NOME_CHECKSUMS).is_file()))
+            elif caminho in {v for v, _, _ in VERSOES}:
+                self._html(200, pagina_versao(caminho, arquivos))
+            elif caminho in arquivos:
+                self._arquivo(destino_do_item(base, arquivos[caminho]))
+            elif caminho == NOME_CHECKSUMS and (base / NOME_CHECKSUMS).is_file():
+                self._arquivo(base / NOME_CHECKSUMS, "text/plain")
+            else:
+                self._html(404, _pagina("Página não encontrada",
+                                        '<p><a href="/">Voltar ao início</a></p>'))
+        except (OSError, ValueError) as e:
+            self.close_connection = True
+            srv.avisar(f"Rede local: conexão com {self.client_address[0]} interrompida ({e})")
+
+    def _avisar_visita(self):
+        ip = self.client_address[0]
+        if ip not in self.server.visitantes:
+            self.server.visitantes.add(ip)
+            self.server.avisar(f"Rede local: {ip} abriu a página")
+
+    def _html(self, codigo: int, corpo: bytes):
+        self.send_response(codigo)
+        self.send_header("Content-Type", "text/html; charset=us-ascii")
+        self.send_header("Content-Length", str(len(corpo)))
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(corpo)
+
+    def _inicio_pedido(self, tamanho: int, etag: str, modificado: str) -> tuple[int, int] | None:
+        """(início, fim) pedidos em Range para retomar um download, ou None (arquivo todo)."""
+        m = re.fullmatch(r"bytes=(\d+)-(\d*)", (self.headers.get("Range") or "").strip())
+        if not m or self.headers.get("If-Range", etag) not in (etag, modificado):
+            return None
+        ini = int(m[1])
+        fim = min(int(m[2]), tamanho - 1) if m[2] else tamanho - 1
+        return None if m[2] and int(m[2]) < ini else (ini, fim)
+
+    def _arquivo(self, path: Path, tipo: str | None = None):
+        if tipo is None:  # os mesmos tipos que os servidores da Apple informam
+            tipo = "application/x-tar" if path.suffix == ".tar" else "application/octet-stream"
+        with path.open("rb") as fh:
+            st = os.fstat(fh.fileno())
+            tam = st.st_size
+            etag = f'"{tam:x}-{st.st_mtime_ns:x}"'
+            modificado = self.date_time_string(int(st.st_mtime))
+            faixa = self._inicio_pedido(tam, etag, modificado)
+            if faixa and faixa[0] >= tam:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{tam}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            ini, fim = faixa or (0, tam - 1)
+            self.send_response(206 if faixa else 200)
+            self.send_header("Content-Type", tipo)
+            self.send_header("Content-Length", str(fim - ini + 1))
+            if faixa:
+                self.send_header("Content-Range", f"bytes {ini}-{fim}/{tam}")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Last-Modified", modificado)
+            self.send_header("ETag", etag)
+            self.end_headers()
+            if self.command == "HEAD":
+                return
+            ip = self.client_address[0]
+            self.server.avisar(f"Rede local: {ip} está baixando {path.name} ({fmt_tam(tam)})")
+            with self.server.transferindo():
+                fh.seek(ini)
+                falta = fim - ini + 1
+                while falta:
+                    if self.server.parando.is_set():
+                        raise OSError("compartilhamento encerrado")
+                    bloco = fh.read(min(TAM_BLOCO, falta))
+                    if not bloco:
+                        raise OSError("o arquivo mudou durante o envio")
+                    self.wfile.write(bloco)
+                    falta -= len(bloco)
+            self.server.avisar(f"Rede local: {ip} terminou {path.name}")
+
+
+class ServidorLocal(ThreadingHTTPServer):
+    daemon_threads = True
+    # No Windows, SO_REUSEADDR deixaria dois programas na mesma porta.
+    allow_reuse_address = os.name != "nt"
+
+    def __init__(self, base: Path, itens: list[dict], avisar=print, porta: int | None = None,
+                 endereco: str = ""):
+        self.base, self.itens, self.avisar = base, itens, avisar
+        self.visitantes: set[str] = set()
+        self.parando = threading.Event()
+        self.ativos = 0
+        self._trava = threading.Lock()
+        self._cafe = None
+        portas = PORTAS_LOCAIS if porta is None else (porta,)
+        for i, p in enumerate(portas):
+            try:
+                super().__init__((endereco, p), ManipuladorLocal)
+                break
+            except OSError:
+                if i == len(portas) - 1:
+                    raise
+
+    @property
+    def porta(self) -> int:
+        return self.server_address[1]
+
+    def server_bind(self):
+        if os.name == "nt":
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        # Pula o HTTPServer.server_bind: ele consulta o DNS e pode travar por vários segundos.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+    def verify_request(self, request, client_address):
+        """Só atende a rede local (inclui cabo direto entre os Macs, 169.254.x.x)."""
+        return ipaddress.ip_address(client_address[0]).is_private
+
+    def handle_error(self, request, client_address):
+        self.avisar(f"Rede local: conexão com {client_address[0]} interrompida")
+
+    @contextlib.contextmanager
+    def transferindo(self):
+        with self._trava:
+            self.ativos += 1
+        try:
+            yield
+        finally:
+            with self._trava:
+                self.ativos -= 1
+
+    def iniciar(self):
+        if sys.platform == "darwin" and shutil.which("caffeinate"):
+            try:  # o Mac não dorme enquanto compartilha
+                self._cafe = subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])
+            except OSError:
+                pass
+        threading.Thread(target=self.serve_forever, daemon=True).start()
+
+    def parar(self):
+        self.parando.set()
+        self.shutdown()
+        self.server_close()
+        if self._cafe:
+            self._cafe.terminate()
+
+
+def enderecos_locais() -> list[str]:
+    """IPv4 deste computador na rede local, começando pelo da rota principal."""
+    achados = []
+    # connect() em UDP não envia nada: só faz o sistema escolher a placa de rede de saída.
+    for alvo in ("192.0.2.1", "192.168.255.254", "10.255.255.254", "172.31.255.254",
+                 "169.254.255.254"):
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+                s.connect((alvo, 9))
+                achados.append(s.getsockname()[0])
+        except OSError:
+            continue
+    try:
+        achados += socket.gethostbyname_ex(socket.gethostname())[2]
+    except OSError:
+        pass
+    unicos = [ip for ip in dict.fromkeys(achados)
+              if ipaddress.ip_address(ip).is_private and not ip.startswith(("127.", "0."))]
+    # 169.254.x.x só interessa quando não há rede comum (cabo direto).
+    return [ip for ip in unicos if not ip.startswith("169.254.")] or unicos
+
+
+def executar_compartilhar(args) -> int:
+    """--compartilhar: serve a pasta de destino sem abrir a janela, até Ctrl+C."""
+    try:
+        _, itens = carregar_catalogo(localizar_catalogo(args.catalogo))
+    except ErroCatalogo as e:
+        print(f"ERRO: {e}")
+        return 2
+    base = Path(args.destino).expanduser() if args.destino else destino_padrao()
+    n = len(arquivos_compartilhaveis(base, itens))
+    if not n:
+        print(f"Nenhum arquivo pronto para compartilhar em {base}")
+        return 1
+    try:
+        srv = ServidorLocal(base, itens, lambda t: print(t, flush=True), args.porta)
+    except (OSError, OverflowError) as e:
+        print(f"ERRO: não consegui abrir a porta: {e}")
+        return 1
+    srv.iniciar()
+    print(f"Compartilhando {plural(n, 'arquivo', 'arquivos')} de {base}")
+    print("No Mac antigo, abra no navegador:")
+    for ip in enderecos_locais() or ["<IP deste computador>"]:
+        print(f"  http://{ip}:{srv.porta}/")
+    print("Ctrl+C encerra.", flush=True)
+    try:
+        while True:
+            time.sleep(1)
+    except KeyboardInterrupt:
+        print("\nEncerrado.")
+    finally:
+        srv.parar()
+    return 0
+
+
+# ======================================================================================
 # Modo --dry-run (sem janela e sem baixar nada)
 # ======================================================================================
 def _resolver_versoes(texto: str | None) -> list[str]:
@@ -1070,6 +1418,7 @@ class App:
         self.queue_mod = queue_mod
         self.trabalhador: Trabalhador | None = None
         self.controle: Controle | None = None
+        self.servidor: ServidorLocal | None = None
         self.selecao: list[dict] = []
         self._agendado = None
 
@@ -1254,8 +1603,10 @@ class App:
         self.pb_geral.grid(row=3, column=0, columnspan=2, sticky="we", pady=(2, 0))
 
         # Botões
-        f_bot = ttk.Frame(principal)
-        f_bot.grid(row=6, column=0, sticky="we", pady=(8, 0))
+        f_acoes = ttk.Frame(principal)
+        f_acoes.grid(row=6, column=0, sticky="we", pady=(8, 0))
+        f_bot = ttk.Frame(f_acoes)
+        f_bot.pack(fill="x")
         self.btn_iniciar = ttk.Button(f_bot, text="Iniciar Download", style="Primario.TButton",
                                       command=self.iniciar)
         self.btn_iniciar.pack(side="left")
@@ -1266,6 +1617,12 @@ class App:
         self.btn_cancelar.pack(side="left", padx=(8, 0))
         ttk.Button(f_bot, text="Abrir Pasta de Destino", command=self.abrir_destino).pack(
             side="right")
+        self.btn_compartilhar = ttk.Button(f_bot, text="Compartilhar na Rede",
+                                           command=self.alternar_compartilhamento)
+        self.btn_compartilhar.pack(side="right", padx=(0, 8))
+        # Só aparece enquanto o compartilhamento está ligado.
+        self.lbl_compartilhar = ttk.Label(f_acoes, font=self.fonte_negrito, foreground="#1565c0",
+                                          wraplength=1040, justify="left")
 
         n_dl = sum(1 for it in self.itens if it["_fonte"] == TIPO_APPLE)
         n_mi = sum(1 for it in self.itens if it["_fonte"] == TIPO_MIRROR)
@@ -1337,6 +1694,8 @@ class App:
         decisoes = ESCOPOS[self.var_escopo.get()][1]
         self.selecao = filtrar(self.itens, versoes, categorias, decisoes)
         base = self.destino()
+        if self.servidor:
+            self.servidor.base = base
         r = resumir(self.selecao, base)
         faltam = r["bytes"] - r["bytes_existentes"]
         origem = f"{r['arquivos_apple']} Apple oficial"
@@ -1495,7 +1854,56 @@ class App:
         except OSError as e:
             self.messagebox.showerror("Pasta de destino", str(e), parent=self.root)
 
+    def alternar_compartilhamento(self):
+        if self.servidor:
+            if self._confirmar_parar_envio():
+                self._parar_compartilhamento()
+            return
+        base = self.destino()
+        baixando = self.trabalhador and self.trabalhador.is_alive()
+        n = len(arquivos_compartilhaveis(base, self.itens))
+        if not n and not baixando:
+            self.messagebox.showinfo("Compartilhar na rede",
+                                     f"Ainda não há arquivos prontos em:\n{base}\n\nBaixe os "
+                                     "updates primeiro e depois compartilhe.", parent=self.root)
+            return
+        try:
+            self.servidor = ServidorLocal(base, self.itens, lambda t: self.fila.put(("log", t)))
+        except OSError as e:
+            self.messagebox.showerror("Compartilhar na rede",
+                                      f"Não consegui abrir uma porta de rede:\n{e}",
+                                      parent=self.root)
+            return
+        self.servidor.iniciar()
+        porta = self.servidor.porta
+        urls = [f"http://{ip}:{porta}/" for ip in enderecos_locais()]
+        if urls:
+            texto = ("Compartilhando. No Mac antigo, ligado à mesma rede, abra no navegador:  "
+                     + "  ou  ".join(urls))
+        else:
+            texto = ("Compartilhando, mas não achei o endereço deste computador. Veja o IP nas "
+                     f"preferências de Rede e abra no Mac antigo http://IP:{porta}/")
+        self.lbl_compartilhar.configure(text=texto)
+        self.lbl_compartilhar.pack(anchor="w", pady=(6, 0))
+        self.btn_compartilhar.configure(text="Parar Compartilhamento")
+        self.log(f"{texto} — {plural(n, 'arquivo pronto', 'arquivos prontos')}")
+
+    def _confirmar_parar_envio(self) -> bool:
+        return not (self.servidor and self.servidor.ativos) or self.messagebox.askyesno(
+            "Compartilhar na rede", "O Mac antigo ainda está baixando um arquivo. Parar mesmo "
+            "assim?", parent=self.root)
+
+    def _parar_compartilhamento(self):
+        if self.servidor:
+            self.servidor.parar()
+            self.servidor = None
+            self.lbl_compartilhar.pack_forget()
+            self.btn_compartilhar.configure(text="Compartilhar na Rede")
+            self.log("Compartilhamento encerrado")
+
     def ao_fechar(self):
+        if not self._confirmar_parar_envio():
+            return
         if self.trabalhador and self.trabalhador.is_alive():
             if not self.messagebox.askyesno(
                     "Sair", "Há um download em andamento. Deseja interromper e sair?\n\nO "
@@ -1505,6 +1913,7 @@ class App:
             self.controle.cancelar.set()
             self.controle.pausa.clear()
             self.trabalhador.join(timeout=5)
+        self._parar_compartilhamento()
         self.root.destroy()
 
     # ---------------------------------------------------------------- fila
@@ -1616,6 +2025,11 @@ def main(argv=None) -> int:
     grupo.add_argument("--sem-mirrors", dest="sem_mirrors", action="store_true",
                        help="usa somente links oficiais da Apple")
     ap.set_defaults(sem_mirrors=False)
+    ap.add_argument("--compartilhar", action="store_true",
+                    help="serve a pasta de destino na rede local para o Mac antigo, sem abrir "
+                         "janela (Ctrl+C encerra)")
+    ap.add_argument("--porta", type=int, help="porta do --compartilhar (padrão: 8000 ou a "
+                                              "próxima livre)")
     ap.add_argument("--detalhado", action="store_true", help="no --dry-run, lista cada arquivo")
     args = ap.parse_args(argv)
     for fluxo in (sys.stdout, sys.stderr):
@@ -1626,6 +2040,8 @@ def main(argv=None) -> int:
                 pass
     if args.dry_run:
         return executar_dry_run(args)
+    if args.compartilhar:
+        return executar_compartilhar(args)
     return executar_interface(args)
 
 

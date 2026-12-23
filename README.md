@@ -8,11 +8,12 @@ Repositório técnico para catalogar, auditar e documentar a **rota oficial de i
 
 O aplicativo `app/baixador_macosx_ppc.py` baixa os instaladores listados em `output/catalogo_unificado.json` e já organiza tudo em pastas em português. A fonte principal são os **servidores oficiais da Apple** (`download.info.apple.com`, `swcdn.apple.com`, `appldnld.apple.com`). Para os itens que a Apple já removeu, usa **mirrors diretos verificados** (Archive.org e sdfox7.com): um link oficial da Apple sempre tem prioridade e nunca é substituído. Usa só a biblioteca padrão do Python 3 (nada para instalar além do próprio Python).
 
-1. **Instale o Python 3 oficial** em <https://www.python.org/downloads/macos/> (o instalador já traz a interface gráfica). Depois abra `Aplicativos > Python 3.x` e dê dois cliques em **`Install Certificates.command`** (sem isso os links `https://` da Apple falham).
+1. **Instale o Python 3 oficial** em <https://www.python.org/downloads/macos/> (o instalador já traz a interface gráfica). O app usa os certificados do próprio macOS; só se ele acusar erro de certificado, abra `Aplicativos > Python 3.x` e dê dois cliques em **`Install Certificates.command`**.
 2. **Baixe este projeto** (no GitHub: `Code > Download ZIP`, depois descompacte; ou `git clone`).
 3. **Dê dois cliques em `Baixar_Updates_MacOSX.command`**, na pasta principal do projeto. Deixe a janela do Terminal aberta enquanto o app estiver em uso.
    - Se o macOS disser que o arquivo é de um *desenvolvedor não identificado*: clique com o botão direito nele, escolha **Abrir** e confirme em **Abrir**.
    - Se aparecer *sem permissão para executar*: abra o Terminal na pasta do projeto e rode `chmod +x Baixar_Updates_MacOSX.command` uma única vez.
+   - Se aparecer `env: bash\r: No such file or directory`: a cópia veio de um Windows com o fim de linha errado. Baixe o ZIP do GitHub de novo ou, no Terminal, na pasta do projeto, rode `perl -pi -e 's/\r$//' Baixar_Updates_MacOSX.command`.
 4. **Na janela do app:**
    1. Confira a **pasta de destino** (padrão: `~/Downloads/Mac_OS_X_PPC_Updates`) ou clique em **Escolher pasta…**.
    2. Clique num **perfil** de seleção rápida ou marque as versões e categorias que quiser:
@@ -29,7 +30,20 @@ O aplicativo `app/baixador_macosx_ppc.py` baixa os instaladores listados em `out
    4. **Pausar** e **Cancelar** guardam o arquivo pela metade (`.part`); ao clicar de novo em **Iniciar Download** ele continua de onde parou. Arquivos que já estão na pasta com o tamanho certo são pulados.
 5. **Ao terminar**, a pasta de destino terá `RELATORIO_DOWNLOADS.csv` (situação, fonte e hashes de cada arquivo) e `CHECKSUMS.sha256`. Quando o catálogo conhece o SHA-1 do arquivo (28 dos 35 mirrors e 3 itens da Apple), o app o confere depois de baixar; se não bater, o arquivo é separado com a extensão `.hash_divergente` e marcado como falha. Para conferir a integridade depois: `cd ~/Downloads/Mac_OS_X_PPC_Updates && shasum -a 256 -c CHECKSUMS.sha256`.
 
-Organização das pastas (só são criadas as subpastas que recebem arquivos):
+### Levar os arquivos para o Mac antigo pela rede
+
+Os navegadores do Mac OS X 10.0 a 10.5 quase não abrem mais sites HTTPS. O botão **Compartilhar na Rede** resolve isso: o computador moderno serve os arquivos já baixados numa página simples (HTTP, sem JavaScript).
+
+1. Ligue os dois computadores à mesma rede (Wi-Fi, roteador ou um cabo Ethernet direto entre eles).
+2. Clique em **Compartilhar na Rede**. Se o sistema perguntar se o Python pode receber conexões, permita.
+3. No Mac antigo, abra no navegador o endereço que o app mostra em azul (ex.: `http://192.168.0.10:8000/`) e escolha a versão do sistema. Se aparecer mais de um endereço, tente o primeiro e depois os outros.
+4. Ao terminar, clique em **Parar Compartilhamento** ou feche o app.
+
+O servidor só atende endereços de rede local, é somente leitura e só entrega arquivos do catálogo com o tamanho certo. Não há senha: qualquer aparelho da mesma rede consegue abrir a página enquanto ela estiver ligada.
+
+### Organização das pastas
+
+Só são criadas as subpastas que recebem arquivos:
 
 ```text
 Mac_OS_X_PPC_Updates/
@@ -50,6 +64,7 @@ python3 app/baixador_macosx_ppc.py --dry-run                    # valida tudo se
 python3 app/baixador_macosx_ppc.py --dry-run --perfil rota --detalhado
 python3 app/baixador_macosx_ppc.py --dry-run --versoes tiger,leopard --categorias sistema,seguranca
 python3 app/baixador_macosx_ppc.py --dry-run --sem-mirrors      # só links oficiais da Apple
+python3 app/baixador_macosx_ppc.py --compartilhar               # serve a pasta baixada na rede local, sem janela (--porta N, --destino PASTA)
 python scripts/verify_apple_links.py                            # reverifica links oficiais Apple achados fora dos YAMLs (internet)
 python scripts/verify_mirrors.py                                # reverifica os mirrors (internet) e grava catalog/mirrors_verificados.json
 python scripts/build_unified_catalog.py                         # regenera o catálogo unificado (requer PyYAML)

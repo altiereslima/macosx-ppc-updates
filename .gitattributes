@@ -1,0 +1,6 @@
+# O macOS não executa scripts com fim de linha do Windows (erro "env: bash\r: No such file").
+# Estes ficam sempre em LF, mesmo quando o repositório é baixado ou copiado de um Windows.
+*.command text eol=lf
+*.sh      text eol=lf
+*.py      text eol=lf
+*.bat     text eol=crlf
