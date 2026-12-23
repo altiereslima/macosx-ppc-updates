@@ -632,6 +632,102 @@ def sha256_arquivo(path: Path) -> str:
     return hashes_arquivo(path)[0]
 
 
+# Arquivos que o app grava na pasta e que nunca são instaladores.
+_NAO_SAO_INSTALADORES = {NOME_RELATORIO.lower(), NOME_CHECKSUMS.lower(), NOME_CACHE_SHA.lower()}
+
+
+def _arquivos_soltos(base: Path) -> dict[int, list[Path]]:
+    """{tamanho: [arquivos]} de tudo o que está na pasta, menos .part, .hash_divergente,
+    arquivos ocultos e os relatórios do app."""
+    por_tamanho: dict[int, list[Path]] = {}
+    for raiz, pastas, nomes in os.walk(base):
+        pastas[:] = [p for p in pastas if not p.startswith(".")]
+        for nome in nomes:
+            baixo = nome.lower()
+            if nome.startswith(".") or baixo in _NAO_SAO_INSTALADORES \
+                    or baixo.endswith((".part", ".hash_divergente", ".tmp")):
+                continue
+            p = Path(raiz) / nome
+            try:
+                if p.is_symlink() or not p.is_file():
+                    continue
+                por_tamanho.setdefault(p.stat().st_size, []).append(p)
+            except OSError:
+                continue
+    return por_tamanho
+
+
+def reaproveitar_arquivos(base: Path, itens: list[dict], relatorio: "Relatorio | None" = None,
+                          log=lambda msg: None, controle: "Controle | None" = None) -> int:
+    """Acha na pasta, com outro nome ou em outra subpasta, arquivos que já são de um item, e os
+    move para o caminho que o catálogo indica, em vez de baixar tudo de novo.
+
+    Acontece quando uma versão nova do catálogo muda a pasta ou o nome de um arquivo, ou quando
+    o usuário traz arquivos de outro lugar. Para não pegar o arquivo errado, só aceita:
+      * mesmo tamanho e mesmo SHA-1/SHA-256 do catálogo (quando o catálogo tem o hash); ou
+      * mesmo tamanho e mesmo nome de arquivo (o nome de destino ou o nome original da Apple).
+    Nunca apaga nada, nunca move um arquivo que já está no lugar certo de outro item e só age
+    quando o destino ainda não existe. Devolve quantos arquivos foram movidos.
+    """
+    pendentes = []
+    ocupados: set[Path] = set()
+    for it in itens:
+        if not it.get("_baixavel") or not it.get("tamanho_bytes"):
+            continue
+        try:
+            destino = destino_do_item(base, it)
+        except ValueError:
+            continue
+        if destino.is_file():
+            if destino.stat().st_size == it["tamanho_bytes"]:
+                ocupados.add(destino.resolve())
+            continue
+        pendentes.append((it, destino))
+    if not pendentes:
+        return 0
+    soltos = _arquivos_soltos(base)
+    movidos = 0
+    for it, destino in pendentes:
+        if controle is not None and controle.cancelar.is_set():
+            break
+        candidatos = [p for p in soltos.get(it["tamanho_bytes"], []) if p.resolve() not in ocupados]
+        if not candidatos:
+            continue
+        nomes = {(it.get(c) or "").lower() for c in ("arquivo_destino", "arquivo_esperado")} - {""}
+        nomes.add(destino.name.lower())
+        sha1, sha256 = (it.get("sha1") or "").lower(), (it.get("sha256") or "").lower()
+        achado = hashes = None
+        for p in candidatos:
+            if sha1 or sha256:
+                h256, h1 = hashes_arquivo(p)
+                if (sha256 and h256 == sha256) or (not sha256 and h1 == sha1):
+                    achado, hashes = p, (h256, h1)
+                    break
+            elif p.name.lower() in nomes:
+                achado = p
+                break
+        if achado is None:
+            continue
+        try:
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(achado, destino)
+        except OSError as e:
+            log(f"  não consegui mover {achado.relative_to(base).as_posix()}: {e}")
+            continue
+        soltos[it["tamanho_bytes"]].remove(achado)
+        ocupados.add(destino.resolve())
+        movidos += 1
+        if relatorio is not None and hashes:
+            st = destino.stat()
+            relatorio.cache[it["caminho_relativo"]] = {
+                "tamanho": st.st_size, "mtime_ns": st.st_mtime_ns,
+                "sha256": hashes[0], "sha1": hashes[1]}
+        prova = "hash conferido" if hashes else "mesmo nome e tamanho"
+        log(f"Reaproveitado ({prova}): {achado.relative_to(base).as_posix()} → "
+            f"{it['caminho_relativo']}")
+    return movidos
+
+
 # ======================================================================================
 # Relatório (RELATORIO_DOWNLOADS.csv, CHECKSUMS.sha256 e cache de hashes)
 # ======================================================================================
@@ -761,6 +857,14 @@ class Trabalhador(threading.Thread):
         total_bytes = sum(it.get("tamanho_bytes") or 0 for it in self.itens)
         concluidos = 0
         try:
+            try:
+                movidos = reaproveitar_arquivos(self.base, self.itens, relatorio, self._log,
+                                                self.controle)
+                if movidos:
+                    self._log(f"{plural(movidos, 'arquivo já baixado foi reaproveitado', 'arquivos já baixados foram reaproveitados')} "
+                              "em vez de baixar de novo.")
+            except OSError as e:  # nunca impede o download
+                self._log(f"Aviso: não consegui procurar arquivos já baixados: {e}")
             for n, item in enumerate(self.itens, 1):
                 if self.controle.cancelar.is_set():
                     resumo["cancelado"] = True

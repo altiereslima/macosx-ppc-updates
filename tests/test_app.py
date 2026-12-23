@@ -229,6 +229,78 @@ class TestDownload(PastaTemporaria):
                       (self.pasta / app.NOME_CHECKSUMS).read_text(encoding="utf-8"))
 
 
+class TestReaproveitar(PastaTemporaria):
+    """Arquivos já baixados que mudaram de pasta ou de nome não são baixados de novo."""
+
+    DADOS = b"instalador" * 5000
+
+    def item(self, rel, dados=DADOS, **extra):
+        it = {"id": rel, "os_nome": "10.3", "categoria": "Sistema", "decisao": "INSTALAR",
+              "nome_oficial": rel, "caminho_relativo": rel,
+              "arquivo_destino": rel.split("/")[-1], "tamanho_bytes": len(dados),
+              "url_download": "http://127.0.0.1:9/nao-deve-ser-usado", "_baixavel": True,
+              "_fonte": app.TIPO_APPLE}
+        it.update(extra)
+        return it
+
+    def gravar(self, rel, dados=DADOS):
+        p = self.pasta.joinpath(*rel.split("/"))
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(dados)
+        return p
+
+    def test_mesmo_nome_em_outra_pasta(self):
+        antigo = self.gravar("pasta_velha/Combo.dmg")
+        it = self.item("04_10.3_Panther/01_Sistema/Combo.dmg")
+        self.assertEqual(app.reaproveitar_arquivos(self.pasta, [it]), 1)
+        self.assertFalse(antigo.exists())
+        self.assertTrue(app.arquivo_ja_existe(self.pasta, it))
+
+    def test_outro_nome_so_com_hash_conferido(self):
+        antigo = self.gravar("renomeado.dmg")
+        sha1 = app.hashes_arquivo(antigo)[1]
+        sem_hash = self.item("a/SecUpd.dmg")
+        self.assertEqual(app.reaproveitar_arquivos(self.pasta, [sem_hash]), 0)
+        self.assertTrue(antigo.exists())
+        relatorio = app.Relatorio(self.pasta)
+        com_hash = self.item("a/SecUpd.dmg", sha1=sha1)
+        self.assertEqual(app.reaproveitar_arquivos(self.pasta, [com_hash], relatorio), 1)
+        self.assertTrue(app.arquivo_ja_existe(self.pasta, com_hash))
+        self.assertEqual(relatorio.cache["a/SecUpd.dmg"]["sha1"], sha1)
+
+    def test_nao_pega_o_arquivo_errado(self):
+        self.gravar("outro/Combo.dmg", self.DADOS + b"x")      # mesmo nome, outro tamanho
+        self.gravar("outro/Combo.dmg.part")                    # download pela metade
+        self.gravar("outro/Combo.dmg.hash_divergente")         # separado por hash errado
+        it = self.item("certo/Combo.dmg")
+        self.assertEqual(app.reaproveitar_arquivos(self.pasta, [it]), 0)
+        self.assertFalse(app.destino_do_item(self.pasta, it).exists())
+
+    def test_nao_tira_arquivo_do_lugar_certo_de_outro_item(self):
+        dono = self.gravar("x/Dono.dmg")
+        dono_it = self.item("x/Dono.dmg")
+        copia_it = self.item("y/Copia.dmg", sha1=app.hashes_arquivo(dono)[1])
+        self.assertEqual(app.reaproveitar_arquivos(self.pasta, [dono_it, copia_it]), 0)
+        self.assertTrue(dono.exists())
+
+    def test_nao_mexe_se_o_destino_ja_existe(self):
+        antigo = self.gravar("velho/Combo.dmg")
+        self.gravar("novo/Combo.dmg", b"incompleto")
+        self.assertEqual(app.reaproveitar_arquivos(self.pasta, [self.item("novo/Combo.dmg")]), 0)
+        self.assertTrue(antigo.exists())
+
+    def test_download_pula_o_reaproveitado(self):
+        self.gravar("pasta_velha/Combo.dmg")
+        it = self.item("novo/Combo.dmg")
+        fila = queue.Queue()
+        app.Trabalhador([it], self.pasta, fila, app.Controle()).run()
+        msgs = list(fila.queue)
+        resumo = [m for m in msgs if m[0] == "fim"][0][1]
+        self.assertEqual((resumo["existentes"], resumo["baixados"], resumo["falhas"]), (1, 0, 0),
+                         msgs)
+        self.assertTrue(any("Reaproveitado" in m[1] for m in msgs if m[0] == "log"))
+
+
 class PastaComArquivos(PastaTemporaria):
     """Pasta com 2 arquivos completos do catálogo e vários que não podem ser entregues."""
 
