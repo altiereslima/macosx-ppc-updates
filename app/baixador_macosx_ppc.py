@@ -374,19 +374,74 @@ class Controle:
             time.sleep(0.2)
 
 
+CHAVEIROS_MACOS = ("/System/Library/Keychains/SystemRootCertificates.keychain",
+                   "/Library/Keychains/System.keychain")
+
+
+def _pem_raizes_macos() -> str:
+    """Exporta, em PEM, os certificados confiáveis do próprio macOS (chaveiros do sistema).
+
+    O Python baixado do python.org não usa o chaveiro do Mac: até alguém rodar o
+    'Install Certificates.command', ele não confia em nenhuma autoridade e todo HTTPS falha.
+    Lendo as raízes com o /usr/bin/security o app funciona sem esse passo manual.
+    """
+    if sys.platform != "darwin" or not os.path.exists("/usr/bin/security"):
+        return ""
+    chaveiros = [c for c in CHAVEIROS_MACOS if os.path.exists(c)]
+    if not chaveiros:
+        return ""
+    try:
+        r = subprocess.run(["/usr/bin/security", "find-certificate", "-a", "-p", *chaveiros],
+                           capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return r.stdout if "BEGIN CERTIFICATE" in r.stdout else ""
+
+
+def _carregar_pem(ctx: ssl.SSLContext, pem: str) -> int:
+    """Carrega os certificados do PEM no contexto; devolve quantos entraram.
+
+    Se o lote inteiro for recusado (um certificado malformado derruba todos), carrega um a um
+    e ignora só os ruins.
+    """
+    marca_fim = "-----END CERTIFICATE-----"
+    blocos = [b[b.index("-----BEGIN CERTIFICATE-----"):] + marca_fim
+              for b in pem.split(marca_fim) if "-----BEGIN CERTIFICATE-----" in b]
+    try:
+        ctx.load_verify_locations(cadata="\n".join(blocos))
+        return len(blocos)
+    except (ssl.SSLError, ValueError):
+        pass
+    ok = 0
+    for b in blocos:
+        try:
+            ctx.load_verify_locations(cadata=b)
+            ok += 1
+        except (ssl.SSLError, ValueError):
+            continue
+    return ok
+
+
 def criar_contexto_ssl() -> ssl.SSLContext:
     try:  # opcional: usa o pacote certifi se ele existir (não é obrigatório)
         import certifi  # type: ignore
-        return ssl.create_default_context(cafile=certifi.where())
+        ctx = ssl.create_default_context(cafile=certifi.where())
     except Exception:
-        return ssl.create_default_context()
+        ctx = ssl.create_default_context()
+    # No Mac soma as raízes do sistema: a validação continua ligada, só passa a confiar
+    # nas mesmas autoridades que o Safari e o próprio macOS já confiam.
+    pem = _pem_raizes_macos()
+    if pem:
+        _carregar_pem(ctx, pem)
+    return ctx
 
 
 CONTEXTO_SSL = criar_contexto_ssl()
 MSG_CERTIFICADOS = (
-    "o Python não conseguiu validar o certificado HTTPS da Apple. No Mac, abra a pasta "
-    "Aplicativos > Python 3.x e dê dois cliques em 'Install Certificates.command'; depois "
-    "tente de novo.")
+    "o Python não conseguiu validar o certificado HTTPS da Apple, nem com os certificados do "
+    "sistema. Confira se a data e a hora do Mac estão certas. Se estiverem, abra a pasta "
+    "Aplicativos > Python 3.x, dê dois cliques em 'Install Certificates.command' e tente de "
+    "novo.")
 
 
 def parece_html(bloco: bytes) -> bool:
