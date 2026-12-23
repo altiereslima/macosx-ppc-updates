@@ -5,7 +5,7 @@
     "gerado_por": "scripts/build_unified_catalog.py",
     "fontes_sha256": {
       "catalog_yaml": {
-        "10.0_cheetah.yaml": "51e3d20df18c65ef1976388b9800da1bca637bef9d01624a6d4a804000224eec",
+        "10.0_cheetah.yaml": "9158b2f3c1a234609e853ea4a11d05463d093c7e1a743c8983f51ac02d7d818f",
         "10.1_puma.yaml": "6567414b72da57cfbfd8f46e303e795e51cab75eee581225b6b1713320c01ade",
         "10.2_jaguar.yaml": "da0e72719719b1fbe3780e1bad255699b31c800bfe2686e9ac5e9ebbacfc32fb",
         "10.3_panther.yaml": "750dce32af5fcb6c537dbbce44768e8f12b36f1ca5066742711d5faff8fc09f3",
@@ -114,13 +114,13 @@
       "sdfox7.com"
     ],
     "contagens": {
-      "registros": 350,
-      "download_direto": 278,
-      "bytes_download_direto": 12546040337,
+      "registros": 352,
+      "download_direto": 280,
+      "bytes_download_direto": 12562007953,
       "por_tipo_fonte": {
         "apple_oficial": {
-          "arquivos": 242,
-          "bytes": 11960755945
+          "arquivos": 244,
+          "bytes": 11976723561
         },
         "mirror_verificado": {
           "arquivos": 36,
@@ -128,49 +128,49 @@
         }
       },
       "por_origem": {
-        "yaml_core": 143,
+        "yaml_core": 145,
         "kb_willen_10_0_10_3": 11,
         "mirror_verificado": 3,
         "swcdn_verificado": 193
       },
       "por_status_link": {
         "PENDENTE_BUSCA": 100,
-        "OK_200": 242,
+        "OK_200": 244,
         "ARQUIVO_PRESERVACAO": 8
       },
       "por_decisao": {
         "INSTALAR": 50,
-        "PULAR — COMBO": 15,
+        "PULAR — COMBO": 16,
         "PULAR — SUBSTITUÍDO": 8,
-        "CONDICIONAL": 269,
+        "CONDICIONAL": 270,
         "HISTÓRICO": 4,
         "EXCLUIR — SERVER": 4
       },
       "por_categoria": {
-        "Sistema e Combos": 47,
+        "Sistema e Combos": 48,
         "Segurança": 54,
         "Java e Runtimes": 18,
         "Aplicativos": 44,
-        "Drivers e Firmwares": 21,
+        "Drivers e Firmwares": 22,
         "iLife / iWork / Pro Apps": 154,
         "Impressoras": 12
       },
       "download_direto_por_categoria": {
-        "Sistema e Combos": 25,
+        "Sistema e Combos": 26,
         "Segurança": 32,
         "Java e Runtimes": 12,
         "Aplicativos": 31,
-        "Drivers e Firmwares": 14,
+        "Drivers e Firmwares": 15,
         "iLife / iWork / Pro Apps": 153,
         "Impressoras": 11
       },
       "por_versao": {
         "10.0 Cheetah": {
-          "registros": 14,
-          "download_direto": 1,
-          "bytes_download_direto": 20295936,
-          "apple_oficial": 1,
-          "bytes_apple_oficial": 20295936,
+          "registros": 16,
+          "download_direto": 3,
+          "bytes_download_direto": 36263552,
+          "apple_oficial": 3,
+          "bytes_apple_oficial": 36263552,
           "mirror_verificado": 0,
           "bytes_mirror_verificado": 0,
           "sem_download_pendente_busca": 13,
@@ -236,12 +236,13 @@
     "validacao": {
       "erros": [],
       "avisos": [
-        "página de referência (não é download) repetida no YAML: https://support.apple.com/en-nz/104066 -> ['10.3-drv-airport-2005-001', '10.3-sec-2006-005']"
+        "página de referência (não é download) repetida no YAML: https://support.apple.com/en-nz/104066 -> ['10.3-drv-airport-2005-001', '10.3-sec-2006-005']",
+        "os YAMLs têm 51 links OK_200 (briefing: 49)"
       ],
       "checagens": {
         "urls_download_duplicadas": 0,
         "caminhos_destino_duplicados": 0,
-        "yaml_ok200_preservados": "49/49",
+        "yaml_ok200_preservados": "51/51",
         "swcdn_preservados": "228/228",
         "intel_only": 0,
         "server_com_download": 0,
@@ -249,7 +250,7 @@
         "security_update_july_2002": "PULAR — SUBSTITUÍDO",
         "mirrors_sobre_link_apple": 0,
         "downloads_host_nao_permitido": 0,
-        "downloads_apple_oficial": 242,
+        "downloads_apple_oficial": 244,
         "downloads_mirror_verificado": 36,
         "kb_itens_novos": 11
       }
@@ -934,6 +935,53 @@
       "notas": "Samba 2.0.9 e sudo exclusivos do Server; nunca usar em Client."
     },
     {
+      "id": "10.0-sys-update-10.0.3",
+      "os_codigo": "10.0",
+      "os_nome": "10.0 Cheetah",
+      "pasta_sistema": "01_10.0_Cheetah",
+      "pasta_categoria": "01_Sistema_e_Combos",
+      "categoria": "Sistema e Combos",
+      "categoria_original": "Sistema",
+      "nome_oficial": "Mac OS X 10.0.3 Update",
+      "arquivo_esperado": "Mac_OS_X_Update_10.0.3.dmg.bin",
+      "arquivo_destino": "Mac_OS_X_Update_10.0.3.dmg.bin",
+      "caminho_relativo": "01_10.0_Cheetah/01_Sistema_e_Combos/Mac_OS_X_Update_10.0.3.dmg.bin",
+      "versao": "4P13",
+      "arquitetura": "PPC",
+      "compat_min": "10.0",
+      "compat_max": "10.0",
+      "decisao": "PULAR — COMBO",
+      "ordem_rota_limpa": null,
+      "pre_requisitos": [
+        "Mac OS X 10.0"
+      ],
+      "substituido_por": "10.0-sys-combo-10.0.4",
+      "relacionado_a": null,
+      "fonte_url": "http://download.info.apple.com/Mac_OS_X/062-8077.20010509/1z/Mac_OS_X_Update_10.0.3.dmg.bin",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "http://download.info.apple.com/Mac_OS_X/062-8077.20010509/1z/Mac_OS_X_Update_10.0.3.dmg.bin",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 15687168,
+      "sha256": null,
+      "sha1": null,
+      "sha1_origem": null,
+      "apple_id": "062-8077",
+      "link_dist": null,
+      "mirror_colecao": null,
+      "mirror_verificado_em": null,
+      "mirror_notas": null,
+      "origem": "yaml_core",
+      "fontes_cruzadas": [
+        "yaml_core"
+      ],
+      "referencias_kb": [],
+      "status_auditoria": "CONFIRMADO_DOC",
+      "notas": "Update oficial Apple (KB075134, 09/05/2001, MacBinary .dmg.bin, 15.687.168 bytes). Consolidado pelo 10.0.4 Combined Update na rota limpa; preservado por link oficial HTTP 200 ainda ativo."
+    },
+    {
       "id": "10.0-sec-early",
       "os_codigo": "10.0",
       "os_nome": "10.0 Cheetah",
@@ -1081,6 +1129,53 @@
       ],
       "status_auditoria": "CONFIRMADO_DOC",
       "notas": "Pertence ao Classic / 10.1 (AppleScript incompatível com 10.0–10.0.4); não instalar na rota nativa."
+    },
+    {
+      "id": "10.0-fw-scsi-card-updater",
+      "os_codigo": "10.0",
+      "os_nome": "10.0 Cheetah",
+      "pasta_sistema": "01_10.0_Cheetah",
+      "pasta_categoria": "05_Drivers_e_Firmwares",
+      "categoria": "Drivers e Firmwares",
+      "categoria_original": "Firmware",
+      "nome_oficial": "Mac OS X 10.0: SCSI Card Updater",
+      "arquivo_esperado": "MacOS_X_SCSICard_Updater.smi.bin",
+      "arquivo_destino": "MacOS_X_SCSICard_Updater.smi.bin",
+      "caminho_relativo": "01_10.0_Cheetah/05_Drivers_e_Firmwares/MacOS_X_SCSICard_Updater.smi.bin",
+      "versao": "1.0",
+      "arquitetura": "PPC",
+      "compat_min": "10.0",
+      "compat_max": "10.0",
+      "decisao": "CONDICIONAL",
+      "ordem_rota_limpa": null,
+      "pre_requisitos": [
+        "Mac OS X 10.0"
+      ],
+      "substituido_por": null,
+      "relacionado_a": null,
+      "fonte_url": "http://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/English-North_American/Macintosh/System/Mac_OS_X/MacOS_X_SCSICard_Updater.smi.bin",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "http://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/English-North_American/Macintosh/System/Mac_OS_X/MacOS_X_SCSICard_Updater.smi.bin",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 280448,
+      "sha256": null,
+      "sha1": null,
+      "sha1_origem": null,
+      "apple_id": null,
+      "link_dist": null,
+      "mirror_colecao": null,
+      "mirror_verificado_em": null,
+      "mirror_notas": null,
+      "origem": "yaml_core",
+      "fontes_cruzadas": [
+        "yaml_core"
+      ],
+      "referencias_kb": [],
+      "status_auditoria": "CONFIRMADO_DOC",
+      "notas": "Atualizador oficial Apple (KB025176, MacBinary .smi.bin, 280.448 bytes) para Macs PowerPC com placa SCSI Apple no Mac OS X 10.0. Link oficial Apple HTTP 200 direto."
     },
     {
       "id": "10.0-kb-rt-j2se-1.3.0-nativo",

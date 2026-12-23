@@ -228,3 +228,39 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: Específico por modelo de impressora Epson.
+- id: 10.0-sys-update-10.0.3
+  os_version: 10.0 Cheetah
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.0.3 Update
+  arquivo_esperado: Mac_OS_X_Update_10.0.3.dmg.bin
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 15687168
+  build_ou_versao: 4P13
+  pre_requisitos:
+  - Mac OS X 10.0
+  substituido_por: 10.0-sys-combo-10.0.4
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: http://download.info.apple.com/Mac_OS_X/062-8077.20010509/1z/Mac_OS_X_Update_10.0.3.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Update oficial Apple (KB075134, 09/05/2001, MacBinary .dmg.bin, 15.687.168 bytes). Consolidado pelo 10.0.4 Combined Update na rota limpa; preservado por link oficial HTTP 200 ainda ativo.
+- id: 10.0-fw-scsi-card-updater
+  os_version: 10.0 Cheetah
+  categoria: Firmware
+  nome_oficial: 'Mac OS X 10.0: SCSI Card Updater'
+  arquivo_esperado: MacOS_X_SCSICard_Updater.smi.bin
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 280448
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.0
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/English-North_American/Macintosh/System/Mac_OS_X/MacOS_X_SCSICard_Updater.smi.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Atualizador oficial Apple (KB025176, MacBinary .smi.bin, 280.448 bytes) para Macs PowerPC com placa SCSI Apple no Mac OS X 10.0. Link oficial Apple HTTP 200 direto.
