@@ -4,15 +4,90 @@ Repositório técnico para catalogar, auditar e documentar a **rota oficial de i
 
 ---
 
+## Baixar os updates no Mac (passo a passo)
+
+O aplicativo `app/baixador_macosx_ppc.py` baixa os instaladores listados em `output/catalogo_unificado.json` e já organiza tudo em pastas em português. A fonte principal são os **servidores oficiais da Apple** (`download.info.apple.com`, `swcdn.apple.com`, `appldnld.apple.com`). Para os itens que a Apple já removeu, usa **mirrors diretos verificados** (Archive.org e sdfox7.com): um link oficial da Apple sempre tem prioridade e nunca é substituído. Usa só a biblioteca padrão do Python 3 (nada para instalar além do próprio Python).
+
+1. **Instale o Python 3 oficial** em <https://www.python.org/downloads/macos/> (o instalador já traz a interface gráfica). Depois abra `Aplicativos > Python 3.x` e dê dois cliques em **`Install Certificates.command`** (sem isso os links `https://` da Apple falham).
+2. **Baixe este projeto** (no GitHub: `Code > Download ZIP`, depois descompacte; ou `git clone`).
+3. **Dê dois cliques em `Baixar_Updates_MacOSX.command`**, na pasta principal do projeto. Deixe a janela do Terminal aberta enquanto o app estiver em uso.
+   - Se o macOS disser que o arquivo é de um *desenvolvedor não identificado*: clique com o botão direito nele, escolha **Abrir** e confirme em **Abrir**.
+   - Se aparecer *sem permissão para executar*: abra o Terminal na pasta do projeto e rode `chmod +x Baixar_Updates_MacOSX.command` uma única vez.
+4. **Na janela do app:**
+   1. Confira a **pasta de destino** (padrão: `~/Downloads/Mac_OS_X_PPC_Updates`) ou clique em **Escolher pasta…**.
+   2. Clique num **perfil** de seleção rápida ou marque as versões e categorias que quiser:
+
+      | Perfil | O que baixa | Arquivos (Apple + mirrors) | Tamanho |
+      | :--- | :--- | ---: | ---: |
+      | Só Rota Limpa Obrigatória (INSTALAR) | Combos finais e Security Updates obrigatórios | 32 (13 + 19) | 2,03 GB |
+      | Sistema + Segurança + Apps Principais | Sistema, segurança, Java e aplicativos (INSTALAR + CONDICIONAL) | 91 (61 + 30) | 4,98 GB |
+      | Tudo Disponível (Todos os OK_200) | Todo o acervo com download direto, inclusive itens PULAR e HISTÓRICO | 278 (242 + 36) | 12,55 GB |
+
+      A caixa **Incluir mirrors diretos verificados (Archive.org / sdfox7) para itens removidos pela Apple** vem marcada. Desmarcada, o app usa só os links oficiais da Apple (242 arquivos, 11,96 GB). A coluna **Fonte** da lista mostra de onde cada arquivo vem.
+
+   3. Confira o **resumo** (arquivos disponíveis, tamanho total e quantos itens ainda estão sem link `PENDENTE_BUSCA`) e clique em **Iniciar Download**.
+   4. **Pausar** e **Cancelar** guardam o arquivo pela metade (`.part`); ao clicar de novo em **Iniciar Download** ele continua de onde parou. Arquivos que já estão na pasta com o tamanho certo são pulados.
+5. **Ao terminar**, a pasta de destino terá `RELATORIO_DOWNLOADS.csv` (situação, fonte e hashes de cada arquivo) e `CHECKSUMS.sha256`. Quando o catálogo conhece o SHA-1 do arquivo (28 dos 36 mirrors e alguns itens da Apple), o app o confere depois de baixar; se não bater, o arquivo é separado com a extensão `.hash_divergente` e marcado como falha. Para conferir a integridade depois: `cd ~/Downloads/Mac_OS_X_PPC_Updates && shasum -a 256 -c CHECKSUMS.sha256`.
+
+Organização das pastas (só são criadas as subpastas que recebem arquivos):
+
+```text
+Mac_OS_X_PPC_Updates/
+├── 01_10.0_Cheetah/ … 06_10.5_Leopard/
+│   ├── 01_Sistema_e_Combos/     02_Seguranca/            03_Java_e_Runtimes/
+│   ├── 04_Aplicativos/          05_Drivers_e_Firmwares/  06_iLife_iWork_ProApps/
+│   └── 07_Impressoras/
+├── RELATORIO_DOWNLOADS.csv
+└── CHECKSUMS.sha256
+```
+
+Cada pacote vai para a pasta da **primeira versão** do Mac OS X compatível (a faixa completa está em `compat_min`/`compat_max` no catálogo). O arquivo é salvo com o nome servido pela Apple (ex.: `.dmg.bin`, `.tar`, `.pkg`).
+
+**Linha de comando (opcional):**
+
+```bash
+python3 app/baixador_macosx_ppc.py --dry-run                    # valida tudo sem abrir janela e sem baixar
+python3 app/baixador_macosx_ppc.py --dry-run --perfil rota --detalhado
+python3 app/baixador_macosx_ppc.py --dry-run --versoes tiger,leopard --categorias sistema,seguranca
+python3 app/baixador_macosx_ppc.py --dry-run --sem-mirrors      # só links oficiais da Apple
+python scripts/verify_mirrors.py                                # reverifica os mirrors (internet) e grava catalog/mirrors_verificados.json
+python scripts/build_unified_catalog.py                         # regenera o catálogo unificado (requer PyYAML)
+```
+
+### Catálogo unificado (`output/catalogo_unificado.json` / `.csv`)
+
+Gerado por `scripts/build_unified_catalog.py` a partir das fontes, sem alterá-las: os 6 `catalog/*.yaml` (prioridade máxima), os extras verificados de `output/catalogo_swcdn_ppc_10.1_a_10.5_verificado.csv`, os itens documentais que faltavam em `docs/referencias_willen/.../BASE-DE-DADOS.json` e os mirrors de `catalog/mirrors_verificados.json`. O script recusa gravar se algum link `OK_200` se perder, se houver URL de download duplicada, se um mirror cair num item que já tem link oficial da Apple ou se entrar pacote Server, Intel-only ou pós-10.5.
+
+Cada registro informa `tipo_fonte`: `apple_oficial` ou `mirror_verificado`. O campo `fonte_url` continua exatamente como veio da fonte, e o link usado para baixar fica em `url_download`.
+
+`catalog/mirrors_verificados.json` é gerado por `scripts/verify_mirrors.py`, que só aceita o mirror se:
+- responder HTTP 200 sem devolver HTML;
+- tiver o mesmo tamanho dos metadados do Archive.org, do tamanho informado e do catálogo;
+- tiver o mesmo SHA-1 documentado nos YAMLs, quando houver.
+
+Nenhum arquivo é baixado por inteiro nessa verificação. Nesta rodada foram 36 mirrors aprovados e 1 recusado: o `JavaPantherUpdate.dmg` tem SHA-1 e tamanho diferentes do `Java 1.4.2 Update 2` documentado.
+
+| Origem | Registros | Download Apple oficial | Download por mirror |
+| :--- | ---: | ---: | ---: |
+| `yaml_core` (catálogos YAML) | 143 | 49 | 32 |
+| `swcdn_verificado` (extras SWCDN, sem repetir os 35 já nos YAMLs) | 193 | 193 | 0 |
+| `kb_willen_10_0_10_3` (itens documentais faltantes) | 11 | 0 | 1 |
+| `mirror_verificado` (itens que só existem no mirror) | 3 | 0 | 3 |
+| **Total** | **350** | **242 (11,96 GB)** | **36 (585 MB)** |
+
+---
+
 ## Estrutura do Projeto
 
 ```text
 E:\MAC\
+├── app\               # Aplicativo baixador com interface gráfica (baixador_macosx_ppc.py)
 ├── docs\              # Guias de rota limpa em Markdown (10.0_Cheetah.md a 10.5_Leopard.md)
-├── catalog\           # Base estruturada em YAML por versão (fonte da verdade da planilha)
-├── scripts\           # Scripts Python de auditoria local (.dmg/.pkg/.bom) e geração do Excel
+├── catalog\           # YAML por versão (fonte da verdade) + mirrors_verificados.json
+├── scripts\           # Scripts Python: auditoria local, Excel e build_unified_catalog.py
 ├── inventory\         # Relatórios JSON gerados pelo scanner local (hashes SHA-256 e metadados)
-├── output\            # Planilha Master gerada (Planilha_Master_Mac_OS_X_10.0_a_10.5.xlsx)
+├── output\            # Planilha Master, CSV SWCDN verificado e catalogo_unificado.json/.csv
+├── Baixar_Updates_MacOSX.command  # Lançador de duplo-clique do baixador no macOS
 ├── raw_downloads\     # Acervo local de instaladores originais (ignorado pelo Git — somente leitura)
 └── work\              # Área temporária de extração durante auditorias (ignorado pelo Git)
 ```

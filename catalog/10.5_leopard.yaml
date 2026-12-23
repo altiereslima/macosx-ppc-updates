@@ -41,18 +41,19 @@
   arquivo_esperado: MacOSXUpdCombo10.5.8.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 805319908
   build_ou_versao: 9L31a
   pre_requisitos:
   - Mac OS X 10.5 Client
   substituido_por: null
   decisao: INSTALAR
   ordem_rota_limpa: 2
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/33/32/041-98113-A_TI33BOXTMO/dqoewhlu9sd8s38j8who477umcenckft3q/MacOSXUpdCombo10.5.8.pkg
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Revisão 9L31a (13/08/2009; build inicial 9L30 de 05/08/2009); Darwin 9.8;
-    inclui Safari 4.0.2.
+    inclui Safari 4.0.2. Link oficial Apple HTTP 200 direto (swcdn.apple.com, .pkg,
+    805.319.908 bytes).
 - id: 10.5-sec-2009-005-a-2011-003
   os_version: 10.5 Leopard
   categoria: Security Update
@@ -78,17 +79,18 @@
   arquivo_esperado: SecUpd2011-004Leo.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 258977784
   build_ou_versao: 2011-004
   pre_requisitos:
   - Mac OS X 10.5.8 Client
   substituido_por: null
   decisao: INSTALAR
   ordem_rota_limpa: 3
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/40/13/041-87980-A_VHBMRI159B/agx0eli99or4hgi2jd4tjwhkzaf9wur62y/SecUpd2011-004.pkg
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Último Security Update geral oficial do Leopard PPC (23/06/2011); cumulativo.
+    Link oficial Apple HTTP 200 direto (swcdn.apple.com, .pkg, 258.977.784 bytes).
 - id: 10.5-sec-2012-003
   os_version: 10.5 Leopard
   categoria: Security Update
@@ -96,18 +98,19 @@
   arquivo_esperado: LeopardSecUpd2012-003.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 878862
   build_ou_versao: 2012-003
   pre_requisitos:
   - Mac OS X 10.5.8
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 4
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/37/18/041-87915-A_1DCV64D7EF/xuws4wouhi06pyw04ehz8v1wx6fc0ls7j9/SecUpd2012-003.pkg
+  status_link: OK_200
   status_auditoria: PENDENTE
   notas: Apenas desativa plug-in Flash antigo (14/05/2012); relatos de incompatibilidade/foco
-    em Intel — validar no pacote real.
+    em Intel — validar no pacote real. Link oficial Apple HTTP 200 direto (swcdn.apple.com,
+    .pkg, 878.862 bytes).
 - id: 10.5-app-qt-7.7
   os_version: 10.5 Leopard
   categoria: Aplicativo
@@ -115,17 +118,18 @@
   arquivo_esperado: QuickTime7.7Leopard.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 72195463
   build_ou_versao: '7.7'
   pre_requisitos:
   - Mac OS X 10.5.8
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 5
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://appldnld.apple.com/QuickTime/041-0741.20110803.fEi4R/QuickTime770Leopard.dmg
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: Última versão oficial do QuickTime para 10.5.8.
+  notas: Última versão oficial do QuickTime para 10.5.8. Link oficial Apple HTTP 200
+    direto (appldnld.apple.com, QuickTime770Leopard.dmg, 72.195.463 bytes).
 - id: 10.5-app-safari-5.0.6
   os_version: 10.5 Leopard
   categoria: Aplicativo
@@ -133,17 +137,18 @@
   arquivo_esperado: Safari5.0.6Leopard.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 55106891
   build_ou_versao: 5.0.6
   pre_requisitos:
   - Mac OS X 10.5.8
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 6
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/06/14/041-85126-A_LQFD9HSQU4/glkxuf5aewcdrfw2xj44np9xp7upuarutb/Safari5.0.6Leopard.pkg
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: Último Safari oficial para 10.5.8 (20/07/2011).
+  notas: Último Safari oficial para 10.5.8 (20/07/2011). Link oficial Apple HTTP 200
+    direto (swcdn.apple.com, .pkg, 55.106.891 bytes).
 - id: 10.5-rt-java-u10
   os_version: 10.5 Leopard
   categoria: Runtime
@@ -151,18 +156,19 @@
   arquivo_esperado: JavaForMacOSX10.5Update10.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 126389229
   build_ou_versao: Update 10
   pre_requisitos:
   - Mac OS X 10.5.8
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 7
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/53/38/041-85057-A_3GW9PC09JW/pv86xntmxno6sqpfg22l8jjot6ija2x7gr/JavaForMacOSX10.5Update10.pkg
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: 'Atualiza J2SE 5.0 para 1.5.0_30 em PPC (Java SE 6 1.6.0_26 é exclusivo Intel
-    64-bit). Ref: KB DL1359.'
+    64-bit). Ref: KB DL1359. Link oficial Apple HTTP 200 direto (swcdn.apple.com,
+    .pkg, 126.389.229 bytes).'
 - id: 10.5-app-itunes-10.6.3
   os_version: 10.5 Leopard
   categoria: Aplicativo
@@ -170,17 +176,19 @@
   arquivo_esperado: iTunes10.6.3.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 127831546
   build_ou_versao: 10.6.3
   pre_requisitos:
   - Mac OS X 10.5.8
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 8
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/10/06/041-88055-A_0XDTF2FW5A/wxhqcpxiq7z3v1fabxbvrvvtq2pbbqkude/iTunesX.pkg
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: Última versão oficial do iTunes para 10.5.8 PowerPC (11/06/2012).
+  notas: Última versão oficial do iTunes para 10.5.8 PowerPC (11/06/2012). Link oficial
+    Apple HTTP 200 direto (swcdn.apple.com, iTunes 10.6.3 iTunesX.pkg, 127.831.546
+    bytes).
 - id: 10.5-drv-airport-5.6.1
   os_version: 10.5 Leopard
   categoria: Driver
@@ -188,17 +196,18 @@
   arquivo_esperado: AirPortUtility5.6.1.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 10151209
   build_ou_versao: 5.6.1
   pre_requisitos:
   - Mac OS X 10.5.7+
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 9
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/30/14/041-84850-A_JMXR0OFDCV/touza9d6zsrqzky1182jmeb2b7l617w9ty/AirPortUtility.pkg
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: Último AirPort Utility compatível com Leopard.
+  notas: Último AirPort Utility compatível com Leopard. Link oficial Apple HTTP 200
+    direto (swcdn.apple.com, AirPort Utility 5.6.1 .pkg, 10.151.209 bytes).
 - id: 10.5-sys-10.5.9-unofficial
   os_version: 10.5 Leopard
   categoria: Sistema
@@ -233,3 +242,136 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: Exclusivo Server; nunca incluir na rota Client.
+- id: 10.5-app-migration-1.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: DVD or CD Sharing / Migration Update 1.1 (Leopard)
+  arquivo_esperado: MigrationDVDCDSharingLeopard.pkg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 11633091
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.5.x
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/07/61/041-85091-A_HIS9XAAY4Z/m36j8au6idig3ju3s79rfjnchzt4aayul2/MigrationDVDCDSharingLeopard.pkg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Habilita compartilhamento remoto de DVD/CD e migração no Leopard. Link oficial
+    Apple HTTP 200 direto (swcdn.apple.com. 11.633.091 bytes).
+- id: 10.5-app-migration-assistant-1.0
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Leopard Migration Assistant Update 1.0
+  arquivo_esperado: LeopardMigrationAssistant.pkg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 4614202
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/16/18/041-87961-A_AVVZMGYKLX/ayy0qlne3d9lujmf4ahqj2pr1c9jzziqoj/LeopardMigrationAssistant.pkg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Atualização oficial do Assistente de Migração para Leopard. Link oficial
+    Apple HTTP 200 direto (swcdn.apple.com. 4.614.202 bytes).
+- id: 10.5-sys-raw-camera-2.7
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Digital Camera RAW Compatibility Update 2.7
+  arquivo_esperado: RAWCameraUpdate.tar
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 7280640
+  build_ou_versao: '2.7'
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/57/46/061-7415/PX3rPH4M5WqP56KzVrQdLdzYMpbZNdMnCN/RAWCameraUpdate.tar
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Compatibilidade oficial com câmeras RAW no Leopard. Link oficial Apple HTTP
+    200 direto (swcdn.apple.com. 7.280.640 bytes).
+- id: 10.5-sec-flashback-1.0
+  os_version: 10.5 Leopard
+  categoria: Segurança
+  nome_oficial: Flashback Malware Removal Tool 1.0
+  arquivo_esperado: FlashbackRemovalUpdate.pkg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1001303
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/44/54/041-87912-A_RIG43N4AOC/6uzsr6wpongii6jn5pjzpiv2eib7vi6oyr/FlashbackRemovalUpdate.pkg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Ferramenta oficial da Apple de remoção de malware Flashback. Link oficial
+    Apple HTTP 200 direto (swcdn.apple.com. 1.001.303 bytes).
+- id: 10.5-drv-alkybd-2.0
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: Aluminum Keyboard Software Update 2.0
+  arquivo_esperado: AlKybdSoftwareUpdate.pkg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 11332239
+  build_ou_versao: '2.0'
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/25/51/041-85086-A_0O8GEX5RKH/c20e4b3bz7iq0rp0rgdreyuy4rr1yzpix8/AlKybdSoftwareUpdate.pkg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Suporte oficial para teclados Apple Aluminum no Leopard. Link oficial Apple
+    HTTP 200 direto (swcdn.apple.com. 11.332.239 bytes).
+- id: 10.5-fw-bluetooth-2.0.1
+  os_version: 10.5 Leopard
+  categoria: Firmware
+  nome_oficial: Bluetooth Firmware Update 2.0.1
+  arquivo_esperado: BluetoothFirmwareUpdate2.0.1.pkg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1671448
+  build_ou_versao: 2.0.1
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/35/36/041-85074-A_MOUDL4NHT5/x3thzouodq1tckv99fa2albrqjf0k2ns4y/BluetoothFirmwareUpdate2.0.1.pkg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Firmware oficial Bluetooth para Macs compatíveis no Leopard. Link oficial
+    Apple HTTP 200 direto (swcdn.apple.com. 1.671.448 bytes).
+- id: 10.5-drv-wireless-mouse-1.0
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: Wireless Mouse Software Update 1.0
+  arquivo_esperado: WirelessMouseSoftware.pkg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 37844559
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/12/31/041-85087-A_RG7AE7E9M7/zgdai3d1bte8i0yvhf0392ltx0t875idaw/WirelessMouseSoftware.pkg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Driver oficial para Apple Magic Mouse / Wireless Mouse no Leopard. Link oficial
+    Apple HTTP 200 direto (swcdn.apple.com. 37.844.559 bytes).

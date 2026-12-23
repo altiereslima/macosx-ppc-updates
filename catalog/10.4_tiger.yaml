@@ -58,18 +58,19 @@
   arquivo_esperado: MacOSXUpdCombo10.4.11PPC.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 189552989
   build_ou_versao: 8S165
   pre_requisitos:
   - Mac OS X 10.4 Client PPC
   substituido_por: null
   decisao: INSTALAR
   ordem_rota_limpa: 3
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3461.20071114.8Uy45/MacOSXUpdCombo10.4.11PPC.dmg
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: 'Build final PPC 8S165 (Darwin 8.11); inclui Safari 3. Nunca usar variante
-    Intel (8S2167). Ref: Apple Support KB DL170.'
+    Intel (8S2167). Ref: Apple Support KB DL170. Link oficial Apple HTTP 200 direto
+    (download.info.apple.com, 189.552.989 bytes).'
 - id: 10.4-sec-2007-009-a-2009-004
   os_version: 10.4 Tiger
   categoria: Security Update
@@ -95,18 +96,19 @@
   arquivo_esperado: SecUpd2009-005PPC.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 83650560
   build_ou_versao: 2009-005
   pre_requisitos:
   - Mac OS X 10.4.11 Client PPC
   substituido_por: null
   decisao: INSTALAR
   ordem_rota_limpa: 4
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/35/23/zz061-7099/WBngStTWccChjnKtWH75V3NLHMx7XSB5cx/SecUpd2009-005PPC.tar
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: 'Último Security Update oficial do Tiger (10/09/2009); cumulativo. Ref: Apple
-    Support KB DL931.'
+    Support KB DL931. Link oficial Apple HTTP 200 direto (swcdn.apple.com, .tar com
+    .pkg interno, 83.650.560 bytes).'
 - id: 10.4-app-qt-7.6.4
   os_version: 10.4 Tiger
   categoria: Aplicativo
@@ -114,17 +116,19 @@
   arquivo_esperado: QuickTime764_Tiger.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 52572160
   build_ou_versao: 7.6.4
   pre_requisitos:
   - Mac OS X 10.4.11
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 5
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/21/36/061-6741/PkfyCN3R3Ph8hHBvyPFqX3St7mJ8h536ph/QuickTime764_Tiger.tar
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Último QuickTime oficial para Tiger PPC. Ref: Apple Support KB DL838.'
+  notas: 'Último QuickTime oficial para Tiger PPC. Ref: Apple Support KB DL838. Link
+    oficial Apple HTTP 200 direto (swcdn.apple.com, .tar com .pkg interno, 52.572.160
+    bytes).'
 - id: 10.4-app-safari-4.1.3
   os_version: 10.4 Tiger
   categoria: Aplicativo
@@ -132,7 +136,7 @@
   arquivo_esperado: Safari4.1.3Tiger.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 33402880
   build_ou_versao: 4.1.3
   pre_requisitos:
   - Mac OS X 10.4.11
@@ -140,10 +144,11 @@
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 6
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/46/51/061-9486/GgtvXszGwSq4FYHjW7LbQjFwnxZ4tHB8y5/Safari4.1.3Tiger.tar
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Último Safari oficial para Tiger. Ref: Apple Support KB DL1069.'
+  notas: 'Último Safari oficial para Tiger. Ref: Apple Support KB DL1069. Link oficial
+    Apple HTTP 200 direto (swcdn.apple.com, .tar com .pkg interno, 33.402.880 bytes).'
 - id: 10.4-rt-java-r5
   os_version: 10.4 Tiger
   categoria: Runtime
@@ -151,18 +156,19 @@
   arquivo_esperado: JavaForMacOSX104Release5.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 85125120
   build_ou_versao: Release 5
   pre_requisitos:
   - Mac OS X 10.4.8+
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 7
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/13/10/061-2828/rhxTG6vG9ZNgc3Bnc4nWJTyZ38q8YzgPgd/JavaForMacOSX10.4Release5.tar
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: 'Início da cadeia incremental Java no 10.4.11 (instalar Release 5 → 6 → 7
-    → 8 → 9). Ref: KB DL281.'
+    → 8 → 9). Ref: KB DL281. Link oficial Apple HTTP 200 direto (swcdn.apple.com,
+    .tar com .pkg interno, 85.125.120 bytes).'
 - id: 10.4-rt-java-r6
   os_version: 10.4 Tiger
   categoria: Runtime
@@ -170,17 +176,18 @@
   arquivo_esperado: JavaForMacOSX104Release6.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 84572160
   build_ou_versao: Release 6
   pre_requisitos:
   - Java 10.4 Release 5
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 8
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/46/14/061-4072/HF4h43Pg5Z3NXyhgfYZkQZrb3yw77SpPgr/JavaForMacOSX10.4Release6.tar
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Etapa incremental obrigatória antes do Release 7. Ref: KB DL152.'
+  notas: 'Etapa incremental obrigatória antes do Release 7. Ref: KB DL152. Link oficial
+    Apple HTTP 200 direto (swcdn.apple.com, .tar com .pkg interno, 84.572.160 bytes).'
 - id: 10.4-rt-java-r7
   os_version: 10.4 Tiger
   categoria: Runtime
@@ -188,17 +195,18 @@
   arquivo_esperado: JavaForMacOSX104Release7.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 84561920
   build_ou_versao: Release 7
   pre_requisitos:
   - Java 10.4 Release 6
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 9
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/14/31/061-4471/hqHbzHLQ9cN25y6cx9CsXYqHXnB5cKSL8j/JavaForMacOSX10.4Release7.tar
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Etapa incremental obrigatória antes do Release 8. Ref: KB DL699.'
+  notas: 'Etapa incremental obrigatória antes do Release 8. Ref: KB DL699. Link oficial
+    Apple HTTP 200 direto (swcdn.apple.com, .tar com .pkg interno, 84.561.920 bytes).'
 - id: 10.4-rt-java-r8
   os_version: 10.4 Tiger
   categoria: Runtime
@@ -206,17 +214,18 @@
   arquivo_esperado: JavaForMacOSX104Release8.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 2355200
   build_ou_versao: Release 8
   pre_requisitos:
   - Java 10.4 Release 7
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 10
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/57/23/061-5907/HyzvXPKt4mRh4gd3N4TngbbJSmmDHCYXBX/JavaForMacOSX10.4Release8.tar
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Pré-requisito oficial do Release 9. Ref: KB DL776.'
+  notas: 'Pré-requisito oficial do Release 9. Ref: KB DL776. Link oficial Apple HTTP
+    200 direto (swcdn.apple.com, .tar com .pkg interno, 2.355.200 bytes).'
 - id: 10.4-rt-java-r9
   os_version: 10.4 Tiger
   categoria: Runtime
@@ -224,7 +233,7 @@
   arquivo_esperado: JavaForMacOSX104Release9.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 85032960
   build_ou_versao: Release 9
   pre_requisitos:
   - Mac OS X 10.4.11
@@ -232,11 +241,12 @@
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 11
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/37/29/061-6615/Nqfgpx7f9T3Gs26LhBkcvHPNfNzcxKHK9w/JavaForMacOSX10.4Release9.tar
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: 'Final oficial do Tiger (15/06/2009): J2SE 5.0 1.5.0_19 e 1.4.2_21. Ref:
-    KB DL847 / Apple HT 104137.'
+    KB DL847 / Apple HT 104137. Link oficial Apple HTTP 200 direto (swcdn.apple.com,
+    .tar com .pkg interno, 85.032.960 bytes).'
 - id: 10.4-app-itunes-9.2.1
   os_version: 10.4 Tiger
   categoria: Aplicativo
@@ -244,7 +254,7 @@
   arquivo_esperado: iTunes9.2.1.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 106754220
   build_ou_versao: 9.2.1 / 9.1.1
   pre_requisitos:
   - Mac OS X 10.4.11
@@ -252,10 +262,11 @@
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 12
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://appldnld.apple.com/iTunes9/061-8725.20100722.Bhnyt/iTunes9.2.1.dmg
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Último iTunes oficial no Tiger: 9.2.1 em G4/G5, 9.1.1 em G3.'
+  notas: 'Último iTunes oficial no Tiger: 9.2.1 em G4/G5, 9.1.1 em G3. Link oficial
+    Apple HTTP 200 direto (appldnld.apple.com, iTunes9.2.1.dmg, 106.754.220 bytes).'
 - id: 10.4-drv-airport-5.4.2
   os_version: 10.4 Tiger
   categoria: Driver
@@ -281,17 +292,18 @@
   arquivo_esperado: MigrationDVDCDSharing1.1.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 7239680
   build_ou_versao: '1.1'
   pre_requisitos:
   - Mac OS X 10.4.11
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 14
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: http://swcdn.apple.com/content/downloads/57/10/061-5622/XSm9KpfF4LM832hXpwGyBFzH5dks5NDcry/MigrationDVDCDSharingTiger.tar
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: Suporte a compartilhamento de drive óptico e migração.
+  notas: Suporte a compartilhamento de drive óptico e migração. Link oficial Apple
+    HTTP 200 direto (swcdn.apple.com, .tar com .pkg interno, 7.239.680 bytes).
 - id: 10.4-srv-intel
   os_version: 10.4 Tiger
   categoria: Sistema
@@ -309,3 +321,136 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: Excluir pacotes Server ou Intel da rota Client PowerPC.
+- id: 10.4-sys-x11-1.1.3
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: X11 Update 2006 (1.1.3)
+  arquivo_esperado: X11Update2006.tar
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 53483520
+  build_ou_versao: 1.1.3
+  pre_requisitos:
+  - Mac OS X 10.4.8+ com X11 instalado
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/35/54/061-2900/Mcx8QYtWqgBfBKXYQsJYxzKJP66893vWdr/X11Update2006.tar
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Atualização oficial do ambiente X11 no Tiger. Link oficial Apple HTTP 200
+    direto (swcdn.apple.com. 53.483.520 bytes).
+- id: 10.4-app-dvdplayer-4.6.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: DVD Player Update 4.6.1
+  arquivo_esperado: DVDPlayerUpdate_2005_06.tar
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1853440
+  build_ou_versao: 4.6.1
+  pre_requisitos:
+  - Mac OS X 10.4.x
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/37/61/061-1955/KzSmhbZVNsKmMbm55VHjxGYV4j2KCVsVTL/DVDPlayerUpdate_2005_06.tar
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Atualização oficial do Apple DVD Player para Tiger PPC. Link oficial Apple
+    HTTP 200 direto (swcdn.apple.com. 1.853.440 bytes).
+- id: 10.4-app-voiceover-1.4
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: VoiceOver 1.4 (PowerPC)
+  arquivo_esperado: VoiceOverMacPPC.tar
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 32686080
+  build_ou_versao: '1.4'
+  pre_requisitos:
+  - Mac OS X 10.4.x PPC
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/36/46/041-1242/jrxbg6KnzYJsWPSxjR7FrKwj4cPSrRTYHQ/VoiceOverMacPPC.tar
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Atualização oficial do VoiceOver para Macs PowerPC. Link oficial Apple HTTP
+    200 direto (swcdn.apple.com. 32.686.080 bytes).
+- id: 10.4-sys-voices-1.0.1
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X Voices Update 1.0.1
+  arquivo_esperado: Voices_101.tar
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1044480
+  build_ou_versao: 1.0.1
+  pre_requisitos:
+  - Mac OS X 10.4.x
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/61/52/061-3843/7vxKNqTLKvPxv7jRfKQQ6p7WWBTCwr53m2/Voices_101.tar
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Atualização de vozes do sistema no Tiger. Link oficial Apple HTTP 200 direto
+    (swcdn.apple.com. 1.044.480 bytes).
+- id: 10.4-fw-superdrive-2.1
+  os_version: 10.4 Tiger
+  categoria: Firmware
+  nome_oficial: SuperDrive Firmware Update 2.1
+  arquivo_esperado: SuperDriveFWUpdate.tar
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 7956480
+  build_ou_versao: '2.1'
+  pre_requisitos:
+  - Mac OS X 10.4.x PPC
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/57/50/061-2557/sXgwFqLRV4b5ppC4WGST6CmWrjPTLJpCqT/SuperDriveFWUpdate.tar
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Firmware oficial para unidades ópticas SuperDrive em Macs PPC. Link oficial
+    Apple HTTP 200 direto (swcdn.apple.com. 7.956.480 bytes).
+- id: 10.4-fw-imac-sleeplight-1.0
+  os_version: 10.4 Tiger
+  categoria: Firmware
+  nome_oficial: iMac G5 Sleep Light Update 1.0
+  arquivo_esperado: iMacSleepLightUpdateTiger.tar
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 880640
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.4.x (iMac G5)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/28/13/061-1861/976Mmmn62JQpjFbx4SNvVyZmhdvyjY3sg8/iMacSleepLightUpdateTiger.tar
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Correção oficial do LED de repouso no iMac G5. Link oficial Apple HTTP 200
+    direto (swcdn.apple.com. 880.640 bytes).
+- id: 10.4-fw-pmg5-10.4
+  os_version: 10.4 Tiger
+  categoria: Firmware
+  nome_oficial: Power Mac G5 Firmware Update (10.4)
+  arquivo_esperado: PMG5FirmwareUpdate10.4.tar
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 798720
+  build_ou_versao: '10.4'
+  pre_requisitos:
+  - Mac OS X 10.4.x (Power Mac G5)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://swcdn.apple.com/content/downloads/30/44/061-2377/kvNpKSdmNkShf9S7xSJ37KKxSKvPzRFjLc/PMG5FirmwareUpdate10.4.tar
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Atualização oficial de firmware para Power Mac G5 no Tiger. Link oficial
+    Apple HTTP 200 direto (swcdn.apple.com. 798.720 bytes).

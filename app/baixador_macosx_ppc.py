@@ -1,0 +1,1578 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Baixador de Updates Oficiais — Mac OS X 10.0 a 10.5 (PowerPC / Universal).
+
+Baixa direto dos servidores da Apple (download.info.apple.com, swcdn.apple.com e
+appldnld.apple.com) os instaladores listados em output/catalogo_unificado.json e
+organiza tudo em pastas em português, por versão do Mac OS X e por categoria.
+Para itens que a Apple já removeu, pode usar mirrors diretos verificados
+(archive.org e sdfox7.com); um link oficial Apple sempre tem prioridade.
+
+Só usa a biblioteca padrão do Python 3 (tkinter/ttk, urllib, threading, hashlib...).
+
+Uso:
+  python3 app/baixador_macosx_ppc.py              abre a janela
+  python3 app/baixador_macosx_ppc.py --dry-run    valida tudo sem abrir janela e sem baixar
+  python3 app/baixador_macosx_ppc.py --dry-run --perfil rota --versoes 10.4,10.5 --detalhado
+  python3 app/baixador_macosx_ppc.py --dry-run --sem-mirrors   só links oficiais da Apple
+
+Perfis (--perfil): rota | principal | tudo (padrão do --dry-run: tudo)
+Categorias (--categorias): sistema, seguranca, java, aplicativos, drivers, ilife, impressoras
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import ipaddress
+import json
+import os
+import shutil
+import socket
+import ssl
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from urllib.parse import urlsplit
+
+APP_DIR = Path(__file__).resolve().parent
+REPO_DIR = APP_DIR.parent
+VERSAO_APP = "1.1"
+TITULO = "Baixador de Updates Oficiais — Mac OS X 10.0 a 10.5 (PowerPC)"
+USER_AGENT = f"Mozilla/5.0 (compatible; BaixadorMacOSXPPC/{VERSAO_APP})"
+
+HOSTS_OFICIAIS = ("download.info.apple.com", "swcdn.apple.com", "appldnld.apple.com")
+HOSTS_MIRROR = ("archive.org", "sdfox7.com")  # mirrors diretos verificados
+TIPO_APPLE = "apple_oficial"
+TIPO_MIRROR = "mirror_verificado"
+NOME_FONTE = {"archive.org": "Archive.org", "sdfox7.com": "sdfox7"}
+
+VERSOES = [
+    ("10.0", "10.0 Cheetah", "cheetah"),
+    ("10.1", "10.1 Puma", "puma"),
+    ("10.2", "10.2 Jaguar", "jaguar"),
+    ("10.3", "10.3 Panther", "panther"),
+    ("10.4", "10.4 Tiger", "tiger"),
+    ("10.5", "10.5 Leopard", "leopard"),
+]
+
+# (rótulo exibido = valor do campo "categoria" no catálogo, apelido de linha de comando)
+CATEGORIAS = [
+    ("Sistema e Combos", "sistema"),
+    ("Segurança", "seguranca"),
+    ("Java e Runtimes", "java"),
+    ("Aplicativos", "aplicativos"),
+    ("Drivers e Firmwares", "drivers"),
+    ("iLife / iWork / Pro Apps", "ilife"),
+    ("Impressoras", "impressoras"),
+]
+TODAS_CATEGORIAS = [c for c, _ in CATEGORIAS]
+
+ESCOPOS = {
+    "rota": ("Só a rota limpa obrigatória (INSTALAR)", {"INSTALAR"}),
+    "opcionais": ("Rota limpa + opcionais (INSTALAR e CONDICIONAL)", {"INSTALAR", "CONDICIONAL"}),
+    "acervo": ("Acervo completo (inclui também itens PULAR e HISTÓRICO)",
+               {"INSTALAR", "CONDICIONAL", "PULAR — COMBO", "PULAR — SUBSTITUÍDO", "HISTÓRICO"}),
+}
+# "EXCLUIR — SERVER" nunca é baixado, em nenhum escopo.
+
+PERFIS = {
+    "rota": {
+        "rotulo": "Só Rota Limpa Obrigatória (INSTALAR)",
+        "categorias": TODAS_CATEGORIAS,
+        "escopo": "rota",
+    },
+    "principal": {
+        "rotulo": "Sistema + Segurança + Apps Principais",
+        "categorias": ["Sistema e Combos", "Segurança", "Java e Runtimes", "Aplicativos"],
+        "escopo": "opcionais",
+    },
+    "tudo": {
+        "rotulo": "Tudo Disponível (Todos os OK_200)",
+        "categorias": TODAS_CATEGORIAS,
+        "escopo": "acervo",
+    },
+}
+
+NOME_RELATORIO = "RELATORIO_DOWNLOADS.csv"
+NOME_CHECKSUMS = "CHECKSUMS.sha256"
+NOME_CACHE_SHA = ".sha256_cache.json"
+CAMPOS_RELATORIO = [
+    "data_hora", "id", "os_nome", "categoria", "decisao", "nome_oficial", "caminho_relativo",
+    "tamanho_esperado", "tamanho_obtido", "sha256", "sha1", "sha1_conferido", "situacao",
+    "mensagem", "tipo_fonte", "url_download",
+]
+
+TAM_BLOCO = 256 * 1024
+TIMEOUT_REDE = 60
+TENTATIVAS = 5
+
+
+# ======================================================================================
+# Formatação
+# ======================================================================================
+def fmt_tam(n) -> str:
+    if n is None:
+        return "?"
+    n = float(n)
+    if n >= 1e9:
+        return f"{n / 1e9:.2f} GB".replace(".", ",")
+    if n >= 1e6:
+        return f"{n / 1e6:.1f} MB".replace(".", ",")
+    if n >= 1e3:
+        return f"{n / 1e3:.0f} KB"
+    return f"{int(n)} bytes"
+
+
+def fmt_num(n) -> str:
+    """1234567 -> '1.234.567'."""
+    return f"{int(n):,}".replace(",", ".")
+
+
+def fmt_tempo(seg: float) -> str:
+    seg = int(max(0, seg))
+    h, resto = divmod(seg, 3600)
+    m, s = divmod(resto, 60)
+    return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
+
+
+def plural(n: int, singular: str, plural_: str) -> str:
+    return f"{n} {singular if n == 1 else plural_}"
+
+
+# ======================================================================================
+# Catálogo
+# ======================================================================================
+class ErroCatalogo(Exception):
+    pass
+
+
+def localizar_catalogo(caminho: str | None = None) -> Path:
+    candidatos = [Path(caminho).expanduser()] if caminho else [
+        REPO_DIR / "output" / "catalogo_unificado.json",
+        APP_DIR / "catalogo_unificado.json",
+    ]
+    for c in candidatos:
+        if c.is_file():
+            return c
+    raise ErroCatalogo(
+        "Catálogo não encontrado. Procurei em:\n  " + "\n  ".join(str(c) for c in candidatos)
+        + "\nGere-o com: python3 scripts/build_unified_catalog.py")
+
+
+def _caminho_relativo_seguro(item: dict) -> bool:
+    """O destino tem de ser <pasta_sistema>/<pasta_categoria>/<arquivo>, sem '..' nem barras."""
+    rel = item.get("caminho_relativo") or ""
+    partes = rel.split("/")
+    if len(partes) != 3 or partes != [item.get("pasta_sistema"), item.get("pasta_categoria"),
+                                       item.get("arquivo_destino")]:
+        return False
+    for p in partes:
+        if not p or p in (".", "..") or p.startswith(".") or "\\" in p or ":" in p:
+            return False
+    return True
+
+
+def _host(url: str) -> str | None:
+    try:
+        return urlsplit(url).hostname
+    except ValueError:
+        return None
+
+
+def host_de_mirror(host: str | None) -> bool:
+    return bool(host) and any(host == h or host.endswith("." + h) for h in HOSTS_MIRROR)
+
+
+def tem_link_apple(item: dict) -> bool:
+    return bool(item.get("status_link") == "OK_200"
+                and _host(item.get("fonte_url") or "") in HOSTS_OFICIAIS)
+
+
+def fonte_do_item(item: dict) -> str | None:
+    """Defesa em profundidade: devolve 'apple_oficial', 'mirror_verificado' ou None.
+
+    Apple: OK_200 em host oficial e url_download == fonte_url. Mirror: host verificado
+    (archive.org / sdfox7.com) e só se o item NÃO tiver link oficial Apple. Server nunca.
+    """
+    if item.get("decisao") == "EXCLUIR — SERVER" or not _caminho_relativo_seguro(item):
+        return None
+    # Catálogos antigos (sem url_download) só tinham links oficiais Apple.
+    url = item.get("url_download") or (item.get("fonte_url") if item.get("download_direto") else "")
+    tipo = item.get("tipo_fonte") or (TIPO_APPLE if url else None)
+    if not url or not url.startswith(("http://", "https://")):
+        return None
+    host = _host(url)
+    if tipo == TIPO_APPLE and tem_link_apple(item) and url == item.get("fonte_url") \
+            and host in HOSTS_OFICIAIS:
+        return TIPO_APPLE
+    if tipo == TIPO_MIRROR and host_de_mirror(host) and not tem_link_apple(item):
+        return TIPO_MIRROR
+    return None
+
+
+def item_baixavel(item: dict, incluir_mirrors: bool = True) -> bool:
+    fonte = fonte_do_item(item)
+    return fonte == TIPO_APPLE or (fonte == TIPO_MIRROR and incluir_mirrors)
+
+
+def definir_mirrors(itens: list[dict], incluir: bool) -> None:
+    """Liga/desliga o uso de mirrors verificados em todos os itens."""
+    for it in itens:
+        it["_baixavel"] = it["_fonte"] == TIPO_APPLE or (it["_fonte"] == TIPO_MIRROR and incluir)
+
+
+def url_do_item(item: dict) -> str:
+    return item.get("url_download") or item["fonte_url"]
+
+
+def rotulo_fonte(item: dict) -> str:
+    if item.get("_fonte") == TIPO_APPLE:
+        return "Apple"
+    if item.get("_fonte") == TIPO_MIRROR:
+        host = _host(url_do_item(item)) or ""
+        base = ".".join(host.split(".")[-2:])
+        return NOME_FONTE.get(base, base)
+    return "—"
+
+
+def carregar_catalogo(path: Path) -> tuple[dict, list[dict]]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise ErroCatalogo(f"Não consegui ler o catálogo {path}: {e}")
+    itens = data.get("itens") if isinstance(data, dict) else data
+    meta = data.get("meta", {}) if isinstance(data, dict) else {}
+    if not isinstance(itens, list) or not itens:
+        raise ErroCatalogo(f"O catálogo {path} não tem itens.")
+    obrigatorios = ("id", "os_codigo", "os_nome", "categoria", "decisao", "status_link")
+    for it in itens:
+        faltando = [c for c in obrigatorios if not it.get(c)]
+        if faltando:
+            raise ErroCatalogo(f"Item inválido no catálogo ({it.get('id')}): faltam {faltando}")
+        it["_fonte"] = fonte_do_item(it)
+        it["_baixavel"] = it["_fonte"] is not None
+    return meta, itens
+
+
+def filtrar(itens: list[dict], versoes, categorias, decisoes) -> list[dict]:
+    versoes, categorias, decisoes = set(versoes), set(categorias), set(decisoes)
+    return [it for it in itens
+            if it["os_codigo"] in versoes and it["categoria"] in categorias
+            and it["decisao"] in decisoes]
+
+
+def destino_do_item(base: Path, item: dict) -> Path:
+    alvo = base.joinpath(*item["caminho_relativo"].split("/"))
+    base_r = base.resolve()
+    alvo_r = alvo.resolve()
+    if base_r not in alvo_r.parents:
+        raise ValueError(f"caminho de destino fora da pasta escolhida: {alvo}")
+    return alvo
+
+
+def arquivo_ja_existe(base: Path, item: dict) -> bool:
+    if not item["_baixavel"]:
+        return False
+    try:
+        p = destino_do_item(base, item)
+        if not p.is_file():
+            return False
+        esperado = item.get("tamanho_bytes")
+        return p.stat().st_size == esperado if esperado else p.stat().st_size > 0
+    except (OSError, ValueError):
+        return False
+
+
+def resumir(selecao: list[dict], base: Path | None) -> dict:
+    baixaveis = [it for it in selecao if it["_baixavel"]]
+    existentes = [it for it in baixaveis if base and arquivo_ja_existe(base, it)]
+    apple = [it for it in baixaveis if it["_fonte"] == TIPO_APPLE]
+    mirror = [it for it in baixaveis if it["_fonte"] == TIPO_MIRROR]
+    sem = [it for it in selecao if not it["_baixavel"]]
+    return {
+        "itens": len(selecao),
+        "arquivos": len(baixaveis),
+        "bytes": sum(it.get("tamanho_bytes") or 0 for it in baixaveis),
+        "arquivos_apple": len(apple),
+        "bytes_apple": sum(it.get("tamanho_bytes") or 0 for it in apple),
+        "arquivos_mirror": len(mirror),
+        "bytes_mirror": sum(it.get("tamanho_bytes") or 0 for it in mirror),
+        "pendentes": sum(1 for it in sem if it["status_link"] == "PENDENTE_BUSCA"),
+        "preservacao": sum(1 for it in sem if it["status_link"] == "ARQUIVO_PRESERVACAO"),
+        "existentes": len(existentes),
+        "bytes_existentes": sum(it.get("tamanho_bytes") or 0 for it in existentes),
+    }
+
+
+def destino_padrao() -> Path:
+    if sys.platform == "darwin":
+        return Path.home() / "Downloads" / "Mac_OS_X_PPC_Updates"
+    raw = REPO_DIR / "raw_downloads"
+    if raw.is_dir():
+        return raw / "organizado"
+    return Path.home() / "Downloads" / "Mac_OS_X_PPC_Updates"
+
+
+def espaco_livre(caminho: Path) -> int | None:
+    p = caminho
+    while not p.exists() and p.parent != p:
+        p = p.parent
+    try:
+        return shutil.disk_usage(str(p)).free
+    except OSError:
+        return None
+
+
+# ======================================================================================
+# Download seguro (retomada via Range, anti-HTML, verificação de tamanho, SHA-256)
+# ======================================================================================
+class Cancelado(Exception):
+    pass
+
+
+class Pausado(Exception):
+    pass
+
+
+class ErroDownload(Exception):
+    """Falha definitiva de um arquivo (não adianta tentar de novo)."""
+
+
+class ErroTemporario(Exception):
+    """Falha de rede/servidor que vale tentar de novo (retomando do ponto parado)."""
+
+
+class Controle:
+    def __init__(self):
+        self.cancelar = threading.Event()
+        self.pausa = threading.Event()
+
+    def checar(self):
+        if self.cancelar.is_set():
+            raise Cancelado()
+        if self.pausa.is_set():
+            raise Pausado()
+
+    def esperar_retomar(self):
+        while self.pausa.is_set():
+            if self.cancelar.is_set():
+                raise Cancelado()
+            time.sleep(0.2)
+        if self.cancelar.is_set():
+            raise Cancelado()
+
+    def dormir(self, seg: float):
+        fim = time.monotonic() + seg
+        while time.monotonic() < fim:
+            if self.cancelar.is_set():
+                raise Cancelado()
+            time.sleep(0.2)
+
+
+def criar_contexto_ssl() -> ssl.SSLContext:
+    try:  # opcional: usa o pacote certifi se ele existir (não é obrigatório)
+        import certifi  # type: ignore
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return ssl.create_default_context()
+
+
+CONTEXTO_SSL = criar_contexto_ssl()
+MSG_CERTIFICADOS = (
+    "o Python não conseguiu validar o certificado HTTPS da Apple. No Mac, abra a pasta "
+    "Aplicativos > Python 3.x e dê dois cliques em 'Install Certificates.command'; depois "
+    "tente de novo.")
+
+
+def parece_html(bloco: bytes) -> bool:
+    inicio = bloco[:512].lstrip().lower()
+    return inicio.startswith((b"<!doctype html", b"<html", b"<head", b"<?xml version"))\
+        and b"<html" in bloco[:4096].lower()
+
+
+def dominio_base(host: str | None) -> str:
+    """'ia801903.us.archive.org' -> 'archive.org'; IPs são comparados por inteiro."""
+    host = (host or "").lower()
+    try:
+        ipaddress.ip_address(host)
+        return host
+    except ValueError:
+        return ".".join(host.split(".")[-2:])
+
+
+def _parte(destino: Path) -> Path:
+    return destino.with_name(destino.name + ".part")
+
+
+def _tamanho_total_resposta(resp, inicio: int, status: int) -> int | None:
+    if status == 206:
+        cr = resp.headers.get("Content-Range") or ""  # "bytes 100-999/1000"
+        if "/" in cr:
+            total = cr.rsplit("/", 1)[1].strip()
+            if total.isdigit():
+                return int(total)
+    clen = resp.headers.get("Content-Length")
+    if clen and clen.isdigit():
+        return int(clen) + (inicio if status == 206 else 0)
+    return None
+
+
+def _inicio_content_range(resp) -> int | None:
+    cr = (resp.headers.get("Content-Range") or "").strip()
+    if cr.lower().startswith("bytes ") and "-" in cr:
+        ini = cr[6:].split("-", 1)[0].strip()
+        if ini.isdigit():
+            return int(ini)
+    return None
+
+
+def _uma_tentativa(url: str, destino: Path, esperado: int | None, controle: Controle,
+                   progresso) -> str:
+    parte = _parte(destino)
+    inicio = parte.stat().st_size if parte.exists() else 0
+    if esperado and inicio > esperado:
+        parte.unlink()
+        inicio = 0
+    if esperado and inicio == esperado:
+        os.replace(parte, destino)
+        return "BAIXADO"
+
+    cabecalhos = {"User-Agent": USER_AGENT, "Accept": "*/*", "Accept-Encoding": "identity"}
+    if inicio:
+        cabecalhos["Range"] = f"bytes={inicio}-"
+    req = urllib.request.Request(url, headers=cabecalhos)
+    try:
+        resp = urllib.request.urlopen(req, timeout=TIMEOUT_REDE, context=CONTEXTO_SSL)
+    except urllib.error.HTTPError as e:
+        if e.code == 416 and inicio:
+            if esperado is None or inicio == esperado:
+                os.replace(parte, destino)
+                return "BAIXADO"
+            parte.unlink()
+            raise ErroTemporario("o servidor recusou a retomada (HTTP 416); recomeçando do zero")
+        if e.code in (401, 403, 404, 410):
+            raise ErroDownload(f"HTTP {e.code} {e.reason} — o link não está mais disponível")
+        raise ErroTemporario(f"HTTP {e.code} {e.reason}")
+    except urllib.error.URLError as e:
+        if isinstance(getattr(e, "reason", None), ssl.SSLCertVerificationError):
+            raise ErroDownload(MSG_CERTIFICADOS)
+        raise ErroTemporario(f"erro de rede: {getattr(e, 'reason', e)}")
+
+    with resp:
+        final = resp.geturl()
+        if dominio_base(_host(final)) != dominio_base(_host(url)):
+            raise ErroDownload(f"recusado: o link redirecionou para outro domínio ({_host(final)})")
+        tipo = (resp.headers.get("Content-Type") or "").lower()
+        if "text/html" in tipo:
+            raise ErroDownload(f"recusado: o servidor devolveu uma página HTML ({tipo}) em vez "
+                               "do arquivo")
+        status = getattr(resp, "status", None) or resp.getcode()
+        if inicio and status == 206:
+            if _inicio_content_range(resp) not in (None, inicio):
+                parte.unlink()
+                raise ErroTemporario("o servidor retomou do ponto errado; recomeçando do zero")
+            modo, baixado = "ab", inicio
+        else:
+            modo, baixado = "wb", 0  # servidor ignorou o Range: recomeça do zero
+        total = _tamanho_total_resposta(resp, inicio, status)
+        if esperado and total and total != esperado:
+            raise ErroDownload(f"o servidor anunciou {fmt_num(total)} bytes, mas o catálogo "
+                               f"espera {fmt_num(esperado)} bytes (arquivo diferente) — recusado")
+        alvo_total = esperado or total
+
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        primeiro = True
+        ultimo_aviso = 0.0
+        t0, b0 = time.monotonic(), baixado
+        with parte.open(modo) as saida:
+            while True:
+                controle.checar()
+                try:
+                    bloco = resp.read(TAM_BLOCO)
+                except (socket.timeout, OSError) as e:
+                    raise ErroTemporario(f"conexão interrompida: {e}")
+                if not bloco:
+                    break
+                if primeiro and baixado == 0 and parece_html(bloco):
+                    saida.close()
+                    parte.unlink()
+                    raise ErroDownload("recusado: o conteúdo recebido é uma página HTML")
+                primeiro = False
+                saida.write(bloco)
+                baixado += len(bloco)
+                agora = time.monotonic()
+                if agora - ultimo_aviso >= 0.25:
+                    ultimo_aviso = agora
+                    vel = (baixado - b0) / max(agora - t0, 0.001)
+                    progresso(baixado, alvo_total, vel)
+
+    final = parte.stat().st_size
+    progresso(final, alvo_total, 0.0)
+    if alvo_total and final < alvo_total:
+        raise ErroTemporario(f"conexão encerrada antes do fim ({fmt_tam(final)} de "
+                             f"{fmt_tam(alvo_total)})")
+    if esperado and final != esperado:
+        parte.unlink()
+        raise ErroDownload(f"tamanho final {fmt_num(final)} bytes difere do esperado "
+                           f"{fmt_num(esperado)} bytes")
+    os.replace(parte, destino)
+    return "BAIXADO"
+
+
+def baixar_arquivo(url: str, destino: Path, esperado: int | None, controle: Controle,
+                   progresso=lambda *a: None, log=lambda msg: None) -> str:
+    """Baixa url -> destino com retomada. Retorna 'BAIXADO' ou 'JA_EXISTIA'."""
+    if destino.is_file():
+        tam = destino.stat().st_size
+        if (esperado and tam == esperado) or (not esperado and tam > 0):
+            return "JA_EXISTIA"
+        parte = _parte(destino)
+        if esperado and tam < esperado and not parte.exists():
+            log(f"  arquivo incompleto na pasta ({fmt_tam(tam)}); continuando de onde parou")
+            os.replace(destino, parte)
+        else:
+            log(f"  arquivo na pasta com tamanho diferente ({tam} bytes); baixando de novo")
+
+    falhas = 0
+    while True:
+        try:
+            controle.checar()
+            return _uma_tentativa(url, destino, esperado, controle, progresso)
+        except Pausado:
+            log("  pausado — o arquivo parcial (.part) foi mantido")
+            controle.esperar_retomar()
+            log("  retomando")
+        except ErroTemporario as e:
+            falhas += 1
+            if falhas >= TENTATIVAS:
+                raise ErroDownload(f"{e} (desisti após {TENTATIVAS} tentativas; o .part foi "
+                                   "mantido e será retomado na próxima vez)")
+            espera = min(30, 2 ** falhas)
+            log(f"  {e} — nova tentativa em {espera}s ({falhas}/{TENTATIVAS - 1})")
+            controle.dormir(espera)
+
+
+def hashes_arquivo(path: Path) -> tuple[str, str]:
+    """(SHA-256, SHA-1) numa única leitura do arquivo."""
+    h256, h1 = hashlib.sha256(), hashlib.sha1()
+    with path.open("rb") as fh:
+        for bloco in iter(lambda: fh.read(1 << 20), b""):
+            h256.update(bloco)
+            h1.update(bloco)
+    return h256.hexdigest(), h1.hexdigest()
+
+
+def sha256_arquivo(path: Path) -> str:
+    return hashes_arquivo(path)[0]
+
+
+# ======================================================================================
+# Relatório (RELATORIO_DOWNLOADS.csv, CHECKSUMS.sha256 e cache de hashes)
+# ======================================================================================
+def _gravar_atomico(path: Path, texto: str, encoding: str = "utf-8"):
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("w", encoding=encoding, newline="") as fh:
+        fh.write(texto)
+    os.replace(tmp, path)
+
+
+class Relatorio:
+    def __init__(self, base: Path):
+        self.base = base
+        self.linhas: dict[str, dict] = {}
+        self.cache: dict[str, dict] = {}
+        rel = base / NOME_RELATORIO
+        if rel.is_file():
+            try:
+                with rel.open("r", encoding="utf-8-sig", newline="") as fh:
+                    for linha in csv.DictReader(fh, delimiter=";"):
+                        if linha.get("id"):
+                            self.linhas[linha["id"]] = linha
+            except (OSError, csv.Error):
+                pass
+        cache = base / NOME_CACHE_SHA
+        if cache.is_file():
+            try:
+                self.cache = json.loads(cache.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                self.cache = {}
+
+    def hashes(self, item: dict, path: Path) -> tuple[str, str]:
+        """(SHA-256, SHA-1), reaproveitando o cache se o arquivo não mudou."""
+        st = path.stat()
+        chave = item["caminho_relativo"]
+        c = self.cache.get(chave)
+        if c and c.get("tamanho") == st.st_size and c.get("mtime_ns") == st.st_mtime_ns \
+                and c.get("sha1"):
+            return c["sha256"], c["sha1"]
+        h256, h1 = hashes_arquivo(path)  # não interrompível: o arquivo já está completo
+        self.cache[chave] = {"tamanho": st.st_size, "mtime_ns": st.st_mtime_ns,
+                             "sha256": h256, "sha1": h1}
+        return h256, h1
+
+    def esquecer(self, item: dict):
+        self.cache.pop(item.get("caminho_relativo") or "", None)
+
+    def registrar(self, item: dict, situacao: str, mensagem: str = "",
+                  sha: str = "", tamanho_obtido=None, sha1: str = "", sha1_conferido: str = ""):
+        self.linhas[item["id"]] = {
+            "data_hora": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "id": item["id"],
+            "os_nome": item["os_nome"],
+            "categoria": item["categoria"],
+            "decisao": item["decisao"],
+            "nome_oficial": item.get("nome_oficial") or "",
+            "caminho_relativo": item.get("caminho_relativo") or "",
+            "tamanho_esperado": item.get("tamanho_bytes") or "",
+            "tamanho_obtido": "" if tamanho_obtido is None else tamanho_obtido,
+            "sha256": sha,
+            "sha1": sha1,
+            "sha1_conferido": sha1_conferido,
+            "situacao": situacao,
+            "mensagem": mensagem,
+            "tipo_fonte": item.get("_fonte") or "",
+            "url_download": url_do_item(item) if item.get("_fonte") else "",
+        }
+
+    def salvar(self):
+        self.base.mkdir(parents=True, exist_ok=True)
+        linhas = sorted(self.linhas.values(), key=lambda l: (l.get("caminho_relativo") or "", l["id"]))
+        import io
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=CAMPOS_RELATORIO, delimiter=";",
+                           lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        for l in linhas:
+            w.writerow(l)
+        _gravar_atomico(self.base / NOME_RELATORIO, "\ufeff" + buf.getvalue())
+
+        somas = []
+        for l in linhas:
+            rel = l.get("caminho_relativo") or ""
+            if l.get("sha256") and l.get("situacao") in ("BAIXADO", "JA_EXISTIA") and rel \
+                    and (self.base / rel).is_file():
+                somas.append(f"{l['sha256']}  {rel}\n")
+        _gravar_atomico(self.base / NOME_CHECKSUMS, "".join(somas))
+        _gravar_atomico(self.base / NOME_CACHE_SHA, json.dumps(self.cache, indent=1))
+
+
+# ======================================================================================
+# Trabalhador (thread de download; conversa com a janela por uma fila)
+# ======================================================================================
+class Trabalhador(threading.Thread):
+    def __init__(self, itens: list[dict], base: Path, fila, controle: Controle):
+        super().__init__(daemon=True)
+        self.itens = [it for it in itens if it["_baixavel"]]
+        self.base = base
+        self.fila = fila
+        self.controle = controle
+
+    def _msg(self, *args):
+        self.fila.put(args)
+
+    def _log(self, texto: str):
+        self._msg("log", texto)
+
+    def run(self):
+        resumo = {"baixados": 0, "existentes": 0, "falhas": 0, "cancelado": False,
+                  "bytes_baixados": 0}
+        cafe = None
+        try:
+            self.base.mkdir(parents=True, exist_ok=True)
+            relatorio = Relatorio(self.base)
+        except OSError as e:
+            self._log(f"ERRO: não consegui usar a pasta de destino: {e}")
+            resumo["falhas"] = len(self.itens)
+            self._msg("fim", resumo)
+            return
+        if sys.platform == "darwin" and shutil.which("caffeinate"):
+            try:
+                cafe = subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])
+                self._log("O Mac não vai entrar em repouso enquanto o download estiver ativo.")
+            except OSError:
+                cafe = None
+
+        total_bytes = sum(it.get("tamanho_bytes") or 0 for it in self.itens)
+        concluidos = 0
+        try:
+            for n, item in enumerate(self.itens, 1):
+                if self.controle.cancelar.is_set():
+                    resumo["cancelado"] = True
+                    break
+                esperado = item.get("tamanho_bytes")
+                self._msg("item_inicio", item["id"], n, len(self.itens), concluidos, total_bytes)
+                self._log(f"[{n}/{len(self.itens)}] {item['os_nome']} • {item['categoria']} • "
+                          f"{item['arquivo_destino']} ({fmt_tam(esperado)}) — fonte: "
+                          f"{rotulo_fonte(item)}")
+                try:
+                    destino = destino_do_item(self.base, item)
+
+                    def progresso(feito, alvo, vel, _id=item["id"], _base=concluidos):
+                        self._msg("progresso", _id, feito, alvo, vel, _base, total_bytes)
+
+                    livre = espaco_livre(destino.parent)
+                    parte = _parte(destino)
+                    ja = parte.stat().st_size if parte.exists() else 0
+                    if esperado and livre is not None and not destino.is_file() \
+                            and livre < (esperado - ja) + 50_000_000:
+                        raise ErroDownload(f"espaço livre insuficiente ({fmt_tam(livre)} livres)")
+                    situacao = baixar_arquivo(url_do_item(item), destino, esperado,
+                                              self.controle, progresso, self._log)
+                    self._msg("item_hash", item["id"])
+                    sha, sha1 = relatorio.hashes(item, destino)
+                    tam = destino.stat().st_size
+                    divergente = None
+                    if item.get("sha256") and item["sha256"].lower() != sha:
+                        divergente = f"SHA-256 {sha} difere do catálogo ({item['sha256']})"
+                    elif item.get("sha1") and item["sha1"].lower() != sha1:
+                        divergente = f"SHA-1 {sha1} difere do esperado ({item['sha1']})"
+                    if divergente:
+                        # Não apaga nada: separa o arquivo para não ser confundido com um válido.
+                        separado = destino.with_name(destino.name + ".hash_divergente")
+                        os.replace(destino, separado)
+                        relatorio.esquecer(item)
+                        raise ErroDownload(f"{divergente}; arquivo guardado como {separado.name}")
+                    conferido = "SIM" if item.get("sha1") else "sem referência"
+                    relatorio.registrar(item, situacao, "", sha, tam, sha1, conferido)
+                    if situacao == "JA_EXISTIA":
+                        resumo["existentes"] += 1
+                        self._log("  já estava na pasta com o tamanho certo — pulado")
+                    else:
+                        resumo["baixados"] += 1
+                        resumo["bytes_baixados"] += tam
+                        self._log(f"  OK — SHA-256 {sha}"
+                                  + (" — SHA-1 conferido" if item.get("sha1") else ""))
+                    self._msg("item_fim", item["id"], situacao, "")
+                except Cancelado:
+                    resumo["cancelado"] = True
+                    relatorio.registrar(item, "INCOMPLETO", "cancelado pelo usuário; o .part "
+                                        "foi mantido para retomar depois")
+                    self._msg("item_fim", item["id"], "CANCELADO", "")
+                    self._log("  cancelado — o arquivo parcial (.part) foi mantido")
+                    break
+                except (ErroDownload, OSError, ValueError) as e:
+                    resumo["falhas"] += 1
+                    relatorio.registrar(item, "FALHOU", str(e))
+                    self._msg("item_fim", item["id"], "FALHOU", str(e))
+                    self._log(f"  FALHOU: {e}")
+                finally:
+                    try:
+                        relatorio.salvar()
+                    except OSError as e:
+                        self._log(f"  aviso: não consegui gravar o relatório: {e}")
+                concluidos += esperado or 0
+        finally:
+            if cafe:
+                cafe.terminate()
+            self._msg("fim", resumo)
+
+
+# ======================================================================================
+# Modo --dry-run (sem janela e sem baixar nada)
+# ======================================================================================
+def _resolver_versoes(texto: str | None) -> list[str]:
+    if not texto:
+        return [v for v, _, _ in VERSOES]
+    saida = []
+    for parte in texto.replace(";", ",").split(","):
+        p = parte.strip().lower()
+        if not p:
+            continue
+        achou = [v for v, nome, apelido in VERSOES if p in (v, apelido, nome.lower())]
+        if not achou:
+            raise SystemExit(f"versão desconhecida: {parte!r} (use 10.0..10.5 ou cheetah..leopard)")
+        saida.extend(achou)
+    return saida
+
+
+def _resolver_categorias(texto: str | None, padrao: list[str]) -> list[str]:
+    if not texto:
+        return list(padrao)
+    saida = []
+    for parte in texto.replace(";", ",").split(","):
+        p = parte.strip().lower()
+        if not p:
+            continue
+        achou = [c for i, (c, apelido) in enumerate(CATEGORIAS, 1)
+                 if p in (apelido, c.lower(), str(i))]
+        if not achou:
+            apelidos = ", ".join(a for _, a in CATEGORIAS)
+            raise SystemExit(f"categoria desconhecida: {parte!r} (use: {apelidos})")
+        saida.extend(achou)
+    return saida
+
+
+def _tabela_versoes(selecao: list[dict]) -> list[str]:
+    linhas = [f"  {'versão':<14} {'Apple oficial':>24}  {'mirror verificado':>24}  "
+              f"{'total':>24}  {'sem link':>8}"]
+    tot = {"a": 0, "ba": 0, "m": 0, "bm": 0, "s": 0}
+    for v, nome, _ in VERSOES:
+        rs = [it for it in selecao if it["os_codigo"] == v]
+        a = [it for it in rs if it["_baixavel"] and it["_fonte"] == TIPO_APPLE]
+        m = [it for it in rs if it["_baixavel"] and it["_fonte"] == TIPO_MIRROR]
+        ba = sum(it.get("tamanho_bytes") or 0 for it in a)
+        bm = sum(it.get("tamanho_bytes") or 0 for it in m)
+        sem = sum(1 for it in rs if not it["_baixavel"])
+        for k, val in (("a", len(a)), ("ba", ba), ("m", len(m)), ("bm", bm), ("s", sem)):
+            tot[k] += val
+        linhas.append(f"  {nome:<14} {len(a):>4} arq. {fmt_tam(ba) if ba else '—':>13}  "
+                      f"{len(m):>4} arq. {fmt_tam(bm) if bm else '—':>13}  {len(a) + len(m):>4} arq. "
+                      f"{fmt_tam(ba + bm) if ba + bm else '—':>13}  {sem:>8}")
+    def _t(n):
+        return fmt_tam(n) if n else "—"
+    linhas.append(f"  {'TOTAL':<14} {tot['a']:>4} arq. {_t(tot['ba']):>13}  {tot['m']:>4} arq. "
+                  f"{_t(tot['bm']):>13}  {tot['a'] + tot['m']:>4} arq. "
+                  f"{_t(tot['ba'] + tot['bm']):>13}  {tot['s']:>8}")
+    return linhas
+
+
+def executar_dry_run(args) -> int:
+    try:
+        cat_path = localizar_catalogo(args.catalogo)
+        meta, itens = carregar_catalogo(cat_path)
+    except ErroCatalogo as e:
+        print(f"ERRO: {e}")
+        return 2
+    incluir = not args.sem_mirrors
+    definir_mirrors(itens, incluir)
+    base = Path(args.destino).expanduser() if args.destino else destino_padrao()
+    perfil = PERFIS[args.perfil]
+    versoes = _resolver_versoes(args.versoes)
+    categorias = _resolver_categorias(args.categorias, perfil["categorias"])
+    decisoes = ESCOPOS[perfil["escopo"]][1]
+
+    try:
+        rel_cat = cat_path.relative_to(REPO_DIR)
+    except ValueError:
+        rel_cat = cat_path
+    n_apple = sum(1 for it in itens if it["_fonte"] == TIPO_APPLE)
+    n_mirror = sum(1 for it in itens if it["_fonte"] == TIPO_MIRROR)
+    print("== Baixador Mac OS X PPC — modo --dry-run (nada será baixado nem criado) ==")
+    print(f"Catálogo: {rel_cat} ({len(itens)} itens; {n_apple} links oficiais Apple + "
+          f"{n_mirror} mirrors verificados)")
+    print("Mirrors verificados (Archive.org / sdfox7): "
+          + ("INCLUÍDOS (padrão)" if incluir else "NÃO incluídos (--sem-mirrors)"))
+    print(f"Destino:  {base}" + ("" if base.exists() else "  (ainda não existe; não será criado)"))
+    print()
+    print("Perfis de seleção rápida (todas as versões):")
+    for chave, p in PERFIS.items():
+        sel = filtrar(itens, [v for v, _, _ in VERSOES], p["categorias"], ESCOPOS[p["escopo"]][1])
+        r = resumir(sel, base)
+        print(f"  --perfil {chave:<10} {p['rotulo']:<40} {r['arquivos']:>4} arquivos "
+              f"({r['arquivos_apple']} Apple + {r['arquivos_mirror']} mirrors)  "
+              f"{fmt_tam(r['bytes']):>10}  sem link: {r['pendentes']:>3}  "
+              f"só preservação: {r['preservacao']}")
+    print()
+
+    selecao = filtrar(itens, versoes, categorias, decisoes)
+    baixaveis = [it for it in selecao if it["_baixavel"]]
+    r = resumir(selecao, base)
+    print(f"Seleção: perfil '{perfil['rotulo']}' | versões: {', '.join(versoes)} | "
+          f"categorias: {len(categorias)} de {len(CATEGORIAS)} | decisões: "
+          f"{', '.join(sorted(decisoes))}")
+    print("\nPor versão (seleção atual):")
+    for linha in _tabela_versoes(selecao):
+        print(linha)
+
+    pastas: dict[str, list] = {}
+    for it in baixaveis:
+        pastas.setdefault(f"{it['pasta_sistema']}/{it['pasta_categoria']}", []).append(it)
+    print(f"\nPastas que receberiam arquivos ({len(pastas)}):")
+    for pasta in sorted(pastas):
+        lista = pastas[pasta]
+        n_m = sum(1 for i in lista if i["_fonte"] == TIPO_MIRROR)
+        print(f"  {pasta + '/':<46} {plural(len(lista), 'arquivo', 'arquivos'):>13}  "
+              f"{fmt_tam(sum(i.get('tamanho_bytes') or 0 for i in lista)):>10}"
+              + (f"  ({n_m} de mirror)" if n_m else ""))
+
+    if args.detalhado:
+        print(f"\nArquivos ({len(baixaveis)}):")
+        for it in baixaveis:
+            marca = "JÁ NA PASTA" if arquivo_ja_existe(base, it) else "BAIXAR"
+            sha1 = " SHA-1 conferido" if it.get("sha1") else ""
+            print(f"  [{marca:<11}] [{rotulo_fonte(it):<11}] {it['caminho_relativo']}  "
+                  f"({fmt_tam(it.get('tamanho_bytes'))}){sha1} <= {url_do_item(it)}")
+        sem = [it for it in selecao if not it["_baixavel"]]
+        print(f"\nItens da seleção sem download direto ({len(sem)}):")
+        for it in sem:
+            print(f"  [{it['status_link']:<19}] {it['os_nome']:<13} {it['decisao']:<20} "
+                  f"{it.get('nome_oficial')}")
+
+    # Validação de segurança e consistência
+    urls = [url_do_item(it) for it in baixaveis]
+    caminhos = [it["caminho_relativo"].lower() for it in baixaveis]
+    todos_dl = [it for it in itens if it.get("download_direto")]
+    problemas = {
+        "URLs duplicadas": len(urls) - len(set(urls)),
+        "caminhos de destino duplicados": len(caminhos) - len(set(caminhos)),
+        "links do catálogo recusados pelo app": sum(1 for it in todos_dl if not it["_fonte"]),
+        "mirror em item com link oficial Apple": sum(
+            1 for it in itens if it.get("tipo_fonte") == TIPO_MIRROR and tem_link_apple(it)),
+        "Server/Intel com download": sum(
+            1 for it in baixaveis
+            if any(k in (it["caminho_relativo"] + " " + (it.get("nome_oficial") or "")).lower()
+                   for k in ("srvr", "server", "xserve", "intel"))),
+        "pós-10.5": sum(1 for it in itens if it["os_codigo"] not in {v for v, _, _ in VERSOES}),
+        "itens sem tamanho conhecido": sum(1 for it in baixaveis if not it.get("tamanho_bytes")),
+    }
+    print("\nValidação: " + " | ".join(f"{k}: {v}" for k, v in problemas.items()))
+    mirrors_sel = [it for it in baixaveis if it["_fonte"] == TIPO_MIRROR]
+    if mirrors_sel:
+        com_sha1 = sum(1 for it in mirrors_sel if it.get("sha1"))
+        print(f"Mirrors da seleção: {len(mirrors_sel)} ({com_sha1} com SHA-1 conferido após "
+              f"baixar; {len(mirrors_sel) - com_sha1} só com conferência de tamanho)")
+    print(f"\nResumo: {plural(r['arquivos'], 'arquivo', 'arquivos')} para baixar "
+          f"({r['arquivos_apple']} Apple oficial + {r['arquivos_mirror']} mirror verificado) • "
+          f"{fmt_tam(r['bytes'])} • {r['pendentes']} itens da seleção sem link (PENDENTE_BUSCA) • "
+          f"{r['preservacao']} só em acervo de preservação • {r['existentes']} já na pasta")
+    livre = espaco_livre(base)
+    if livre is not None:
+        print(f"Espaço livre no disco de destino: {fmt_tam(livre)}")
+    ok = all(v == 0 for v in problemas.values())
+    print("\nDRY-RUN OK" if ok else "\nDRY-RUN COM PROBLEMAS")
+    return 0 if ok else 1
+
+
+# ======================================================================================
+# Interface gráfica (tkinter / ttk)
+# ======================================================================================
+def abrir_pasta(caminho: Path):
+    if sys.platform == "darwin":
+        subprocess.Popen(["open", str(caminho)])
+    elif os.name == "nt":
+        os.startfile(str(caminho))  # type: ignore[attr-defined]
+    else:
+        subprocess.Popen(["xdg-open", str(caminho)])
+
+
+def executar_interface(args) -> int:
+    try:
+        import queue
+        import tkinter as tk
+        from tkinter import filedialog, messagebox, ttk
+        from tkinter import font as tkfont
+        from tkinter.scrolledtext import ScrolledText
+    except ImportError:
+        msg = ("Este Python não tem o tkinter (interface gráfica).\n"
+               "No Mac, instale o Python 3 oficial em https://www.python.org/downloads/macos/ "
+               "e abra o baixador de novo.")
+        print(msg)
+        if sys.platform == "darwin":
+            subprocess.call(["osascript", "-e",
+                             f'display alert "Python sem interface gráfica" message "{msg}"'])
+        return 3
+
+    if os.name == "nt":
+        try:
+            import ctypes
+            ctypes.windll.shcore.SetProcessDpiAwareness(1)
+        except Exception:
+            pass
+
+    root = tk.Tk()
+    root.withdraw()
+    try:
+        cat_path = localizar_catalogo(args.catalogo)
+        meta, itens = carregar_catalogo(cat_path)
+    except ErroCatalogo as e:
+        messagebox.showerror("Catálogo não encontrado", str(e))
+        root.destroy()
+        return 2
+
+    app = App(root, tk, ttk, filedialog, messagebox, tkfont, ScrolledText, queue,
+              cat_path, meta, itens,
+              Path(args.destino).expanduser() if args.destino else destino_padrao())
+    if args.sem_mirrors:
+        app.var_mirrors.set(False)
+        app.alternar_mirrors()
+    root.deiconify()
+    root.lift()
+    try:
+        root.attributes("-topmost", True)
+        root.after(600, lambda: root.attributes("-topmost", False))
+    except tk.TclError:
+        pass
+    root.focus_force()
+    root.mainloop()
+    return 0
+
+
+class App:
+    def __init__(self, root, tk, ttk, filedialog, messagebox, tkfont, ScrolledText, queue_mod,
+                 cat_path: Path, meta: dict, itens: list[dict], destino: Path):
+        self.root, self.tk, self.ttk = root, tk, ttk
+        self.filedialog, self.messagebox = filedialog, messagebox
+        self.ScrolledText = ScrolledText
+        self.itens = itens
+        self.meta = meta
+        self.cat_path = cat_path
+        self.fila = queue_mod.Queue()
+        self.queue_mod = queue_mod
+        self.trabalhador: Trabalhador | None = None
+        self.controle: Controle | None = None
+        self.selecao: list[dict] = []
+        self._agendado = None
+
+        root.title(TITULO)
+        larg = min(1120, root.winfo_screenwidth() - 60)
+        alt = min(900, root.winfo_screenheight() - 110)
+        root.geometry(f"{larg}x{alt}+30+30")
+        root.minsize(min(940, larg), min(700, alt))
+        root.protocol("WM_DELETE_WINDOW", self.ao_fechar)
+
+        estilo = ttk.Style(root)
+        self._corrigir_cores_treeview(estilo)
+        base_font = tkfont.nametofont("TkDefaultFont")
+        self.fonte_titulo = base_font.copy()
+        self.fonte_titulo.configure(size=base_font.cget("size") + 5, weight="bold")
+        self.fonte_negrito = base_font.copy()
+        self.fonte_negrito.configure(weight="bold")
+        estilo.configure("Primario.TButton", font=self.fonte_negrito)
+
+        self.var_destino = tk.StringVar(value=str(destino))
+        self.var_versoes = {v: tk.BooleanVar(value=True) for v, _, _ in VERSOES}
+        self.var_categorias = {c: tk.BooleanVar(value=True) for c in TODAS_CATEGORIAS}
+        self.var_escopo = tk.StringVar(value="rota")
+        self.var_mirrors = tk.BooleanVar(value=True)
+        self.var_resumo = tk.StringVar()
+        self.var_espaco = tk.StringVar()
+        self.var_atual = tk.StringVar(value="Arquivo atual: —")
+        self.var_atual_det = tk.StringVar(value="")
+        self.var_geral = tk.StringVar(value="Progresso geral: —")
+        self.var_detalhe = tk.StringVar(value="Clique em um item da lista para ver os detalhes.")
+        self.var_rodape = tk.StringVar()
+
+        self._montar()
+        self.aplicar_perfil("rota")
+        self.root.after(120, self._processar_fila)
+
+    # ---------------------------------------------------------------- layout
+    def _montar(self):
+        tk, ttk = self.tk, self.ttk
+        principal = ttk.Frame(self.root, padding=(14, 10, 14, 8))
+        principal.pack(fill="both", expand=True)
+        principal.columnconfigure(0, weight=1)
+
+        ttk.Label(principal, text=TITULO, font=self.fonte_titulo).grid(row=0, column=0, sticky="w")
+        ttk.Label(principal, text=(
+            "Instaladores oficiais da Apple (e, para itens que a Apple removeu, mirrors diretos "
+            "verificados), organizados em pastas por versão e categoria. "
+            "1) Escolha a pasta  2) Escolha um perfil ou marque as opções  3) Clique em "
+            "Iniciar Download (dá para pausar e continuar depois)."),
+            wraplength=1060, justify="left").grid(row=1, column=0, sticky="we", pady=(2, 6))
+
+        # 1. Pasta de destino
+        f_dest = ttk.LabelFrame(principal, text=" 1. Pasta de destino ", padding=8)
+        f_dest.grid(row=2, column=0, sticky="we")
+        f_dest.columnconfigure(0, weight=1)
+        self.ent_destino = ttk.Entry(f_dest, textvariable=self.var_destino)
+        self.ent_destino.grid(row=0, column=0, sticky="we", padx=(0, 8))
+        self.ent_destino.bind("<FocusOut>", lambda e: self.agendar_resumo())
+        self.ent_destino.bind("<Return>", lambda e: self.agendar_resumo())
+        self.btn_escolher = ttk.Button(f_dest, text="Escolher pasta…", command=self.escolher_pasta)
+        self.btn_escolher.grid(row=0, column=1)
+        ttk.Label(f_dest, textvariable=self.var_espaco).grid(row=1, column=0, columnspan=2,
+                                                            sticky="w", pady=(4, 0))
+
+        # 2. Perfis
+        f_perf = ttk.LabelFrame(principal, text=" 2. Seleção rápida (1 clique) ", padding=8)
+        f_perf.grid(row=3, column=0, sticky="we", pady=(8, 0))
+        self.botoes_perfil = []
+        for i, (chave, p) in enumerate(PERFIS.items()):
+            b = ttk.Button(f_perf, text=p["rotulo"], command=lambda c=chave: self.aplicar_perfil(c))
+            b.grid(row=0, column=i, padx=(0 if i == 0 else 8, 0), sticky="we")
+            f_perf.columnconfigure(i, weight=1)
+            self.botoes_perfil.append(b)
+
+        # 3/4/5. Versões, categorias, decisões
+        f_opc = ttk.Frame(principal)
+        f_opc.grid(row=4, column=0, sticky="we", pady=(8, 0))
+        for i in range(3):
+            f_opc.columnconfigure(i, weight=1)
+        self.controles_selecao = []
+
+        f_ver = ttk.LabelFrame(f_opc, text=" 3. Versões do Mac OS X ", padding=8)
+        f_ver.grid(row=0, column=0, sticky="nswe", padx=(0, 8))
+        for i, (v, nome, _) in enumerate(VERSOES):
+            cb = ttk.Checkbutton(f_ver, text=nome, variable=self.var_versoes[v],
+                                 command=self.agendar_resumo)
+            cb.grid(row=i % 3, column=i // 3, sticky="w", padx=(0, 16), pady=1)
+            self.controles_selecao.append(cb)
+        f_vb = ttk.Frame(f_ver)
+        f_vb.grid(row=3, column=0, columnspan=2, sticky="w", pady=(6, 0))
+        for txt, val in (("Todas", True), ("Nenhuma", False)):
+            b = ttk.Button(f_vb, text=txt, width=9,
+                           command=lambda x=val: self._marcar(self.var_versoes, x))
+            b.pack(side="left", padx=(0, 6))
+            self.controles_selecao.append(b)
+
+        f_cat = ttk.LabelFrame(f_opc, text=" 4. Categorias ", padding=8)
+        f_cat.grid(row=0, column=1, sticky="nswe", padx=(0, 8))
+        for i, c in enumerate(TODAS_CATEGORIAS):
+            cb = ttk.Checkbutton(f_cat, text=c, variable=self.var_categorias[c],
+                                 command=self.agendar_resumo)
+            cb.grid(row=i % 4, column=i // 4, sticky="w", padx=(0, 16), pady=1)
+            self.controles_selecao.append(cb)
+        f_cb = ttk.Frame(f_cat)
+        f_cb.grid(row=4, column=0, columnspan=2, sticky="w", pady=(6, 0))
+        for txt, val in (("Todas", True), ("Nenhuma", False)):
+            b = ttk.Button(f_cb, text=txt, width=9,
+                           command=lambda x=val: self._marcar(self.var_categorias, x))
+            b.pack(side="left", padx=(0, 6))
+            self.controles_selecao.append(b)
+
+        f_esc = ttk.LabelFrame(f_opc, text=" 5. Quais itens incluir ", padding=8)
+        f_esc.grid(row=0, column=2, sticky="nswe")
+        for i, (chave, (rotulo, _)) in enumerate(ESCOPOS.items()):
+            rb = ttk.Radiobutton(f_esc, text=rotulo, value=chave, variable=self.var_escopo,
+                                 command=self.agendar_resumo)
+            rb.grid(row=i, column=0, sticky="w", pady=1)
+            self.controles_selecao.append(rb)
+        cb_m = ttk.Checkbutton(
+            f_esc, variable=self.var_mirrors, command=self.alternar_mirrors,
+            text="Incluir mirrors diretos verificados (Archive.org / sdfox7)\n"
+                 "para itens removidos pela Apple")
+        cb_m.grid(row=3, column=0, sticky="w", pady=(6, 0))
+        self.controles_selecao.append(cb_m)
+        ttk.Label(f_esc, text="Link oficial da Apple sempre tem prioridade. Server nunca.",
+                  foreground="gray").grid(row=4, column=0, sticky="w", pady=(4, 0))
+
+        # Resumo
+        f_res = ttk.LabelFrame(principal, text=" Resumo da seleção ", padding=8)
+        f_res.grid(row=5, column=0, sticky="we", pady=(8, 0))
+        ttk.Label(f_res, textvariable=self.var_resumo, font=self.fonte_negrito,
+                  wraplength=1040, justify="left").pack(anchor="w")
+
+        # Abas: lista de itens da seleção | registro
+        self.abas = ttk.Notebook(principal)
+        self.abas.grid(row=8, column=0, sticky="nswe", pady=(8, 0))
+        principal.rowconfigure(8, weight=1, minsize=110)
+        f_lista = ttk.Frame(self.abas, padding=(4, 4, 4, 2))
+        f_log = ttk.Frame(self.abas, padding=4)
+        self.abas.add(f_lista, text="Itens da seleção")
+        self.abas.add(f_log, text="Registro")
+        f_lista.columnconfigure(0, weight=1)
+        f_lista.rowconfigure(0, weight=1)
+        colunas = (("versao", "Versão", 105), ("categoria", "Categoria", 150),
+                   ("pacote", "Pacote", 300), ("decisao", "Decisão", 140),
+                   ("fonte", "Fonte", 90), ("tamanho", "Tamanho", 85),
+                   ("situacao", "Situação", 220))
+        self.tree = ttk.Treeview(f_lista, columns=[c for c, _, _ in colunas], show="headings",
+                                 height=6, selectmode="browse")
+        for c, titulo, larg in colunas:
+            self.tree.heading(c, text=titulo)
+            self.tree.column(c, width=larg, anchor="e" if c == "tamanho" else "w",
+                             stretch=c in ("pacote", "situacao"))
+        barra = ttk.Scrollbar(f_lista, orient="vertical", command=self.tree.yview)
+        self.tree.configure(yscrollcommand=barra.set)
+        self.tree.grid(row=0, column=0, sticky="nswe")
+        barra.grid(row=0, column=1, sticky="ns")
+        self.tree.tag_configure("pendente", foreground="gray50")
+        self.tree.tag_configure("ok", foreground="#1a7f37")
+        self.tree.tag_configure("falha", foreground="#c62828")
+        self.tree.tag_configure("ativo", foreground="#1565c0")
+        self.tree.bind("<<TreeviewSelect>>", self._mostrar_detalhe)
+        ttk.Label(f_lista, textvariable=self.var_detalhe, wraplength=1040, justify="left",
+                  foreground="gray30").grid(row=1, column=0, columnspan=2, sticky="we", pady=(4, 0))
+
+        self.txt_log = self.ScrolledText(f_log, height=6, wrap="word", state="disabled",
+                                         relief="flat", borderwidth=0)
+        self.txt_log.pack(fill="both", expand=True)
+
+        # Progresso (compacto)
+        f_prog = ttk.LabelFrame(principal, text=" Progresso ", padding=(8, 4, 8, 6))
+        f_prog.grid(row=7, column=0, sticky="we", pady=(6, 0))
+        f_prog.columnconfigure(0, weight=1)
+        ttk.Label(f_prog, textvariable=self.var_atual).grid(row=0, column=0, sticky="w")
+        ttk.Label(f_prog, textvariable=self.var_atual_det, foreground="gray30").grid(
+            row=0, column=1, sticky="e")
+        self.pb_atual = ttk.Progressbar(f_prog, mode="determinate", maximum=1000)
+        self.pb_atual.grid(row=1, column=0, columnspan=2, sticky="we", pady=(2, 4))
+        ttk.Label(f_prog, textvariable=self.var_geral).grid(row=2, column=0, columnspan=2,
+                                                           sticky="w")
+        self.pb_geral = ttk.Progressbar(f_prog, mode="determinate", maximum=1000)
+        self.pb_geral.grid(row=3, column=0, columnspan=2, sticky="we", pady=(2, 0))
+
+        # Botões
+        f_bot = ttk.Frame(principal)
+        f_bot.grid(row=6, column=0, sticky="we", pady=(8, 0))
+        self.btn_iniciar = ttk.Button(f_bot, text="Iniciar Download", style="Primario.TButton",
+                                      command=self.iniciar)
+        self.btn_iniciar.pack(side="left")
+        self.btn_pausar = ttk.Button(f_bot, text="Pausar", command=self.pausar, state="disabled")
+        self.btn_pausar.pack(side="left", padx=(8, 0))
+        self.btn_cancelar = ttk.Button(f_bot, text="Cancelar", command=self.cancelar,
+                                       state="disabled")
+        self.btn_cancelar.pack(side="left", padx=(8, 0))
+        ttk.Button(f_bot, text="Abrir Pasta de Destino", command=self.abrir_destino).pack(
+            side="right")
+
+        n_dl = sum(1 for it in self.itens if it["_fonte"] == TIPO_APPLE)
+        n_mi = sum(1 for it in self.itens if it["_fonte"] == TIPO_MIRROR)
+        try:
+            rel = self.cat_path.relative_to(REPO_DIR)
+        except ValueError:
+            rel = self.cat_path
+        self.var_rodape.set(f"Catálogo: {rel} — {len(self.itens)} itens, {n_dl} links oficiais "
+                            f"Apple + {n_mi} mirrors verificados • versão do app {VERSAO_APP}")
+        ttk.Label(principal, textvariable=self.var_rodape, foreground="gray40").grid(
+            row=9, column=0, sticky="w", pady=(6, 0))
+
+    @staticmethod
+    def _corrigir_cores_treeview(estilo):
+        # Contorna um bug do Tk 8.6.9 em que as cores por "tag" do Treeview são ignoradas.
+        def mapa(opcao):
+            return [e for e in estilo.map("Treeview", query_opt=opcao)
+                    if e[:2] != ("!disabled", "!selected")]
+        try:
+            estilo.map("Treeview", foreground=mapa("foreground"), background=mapa("background"))
+        except Exception:
+            pass
+
+    # ---------------------------------------------------------------- seleção
+    def _marcar(self, variaveis: dict, valor: bool):
+        for v in variaveis.values():
+            v.set(valor)
+        self.agendar_resumo()
+
+    def aplicar_perfil(self, chave: str):
+        p = PERFIS[chave]
+        for v in self.var_versoes.values():
+            v.set(True)
+        for c, var in self.var_categorias.items():
+            var.set(c in p["categorias"])
+        self.var_escopo.set(p["escopo"])
+        self.atualizar_resumo()
+        self.log(f"Perfil aplicado: {p['rotulo']}")
+
+    def alternar_mirrors(self):
+        incluir = self.var_mirrors.get()
+        definir_mirrors(self.itens, incluir)
+        self.atualizar_resumo()
+        self.log("Mirrors verificados " + ("incluídos" if incluir else "desligados: só links "
+                                           "oficiais da Apple"))
+
+    def escolher_pasta(self):
+        inicial = Path(self.var_destino.get()).expanduser()
+        while not inicial.exists() and inicial.parent != inicial:
+            inicial = inicial.parent
+        pasta = self.filedialog.askdirectory(parent=self.root, initialdir=str(inicial),
+                                             title="Escolha a pasta onde salvar os updates")
+        if pasta:
+            self.var_destino.set(str(Path(pasta)))
+            self.atualizar_resumo()
+
+    def destino(self) -> Path:
+        return Path(self.var_destino.get().strip() or str(destino_padrao())).expanduser()
+
+    def agendar_resumo(self):
+        if self._agendado:
+            self.root.after_cancel(self._agendado)
+        self._agendado = self.root.after(60, self.atualizar_resumo)
+
+    def atualizar_resumo(self):
+        self._agendado = None
+        versoes = [v for v, var in self.var_versoes.items() if var.get()]
+        categorias = [c for c, var in self.var_categorias.items() if var.get()]
+        decisoes = ESCOPOS[self.var_escopo.get()][1]
+        self.selecao = filtrar(self.itens, versoes, categorias, decisoes)
+        base = self.destino()
+        r = resumir(self.selecao, base)
+        faltam = r["bytes"] - r["bytes_existentes"]
+        origem = f"{r['arquivos_apple']} Apple oficial"
+        if self.var_mirrors.get():
+            origem += f" + {r['arquivos_mirror']} de mirrors verificados"
+        partes = [
+            f"{plural(r['arquivos'], 'arquivo disponível', 'arquivos disponíveis')} para baixar "
+            f"({origem}) • tamanho total estimado {fmt_tam(r['bytes'])}",
+            f"{r['pendentes']} {'item' if r['pendentes'] == 1 else 'itens'} da seleção ainda sem "
+            f"link (PENDENTE_BUSCA)",
+        ]
+        if r["preservacao"]:
+            partes.append(f"{r['preservacao']} só em acervo de preservação (baixar à mão)")
+        if r["existentes"]:
+            partes.append(f"{r['existentes']} já na pasta ({fmt_tam(r['bytes_existentes'])}); "
+                          f"faltam {fmt_tam(faltam)}")
+        self.var_resumo.set("   •   ".join(partes[:2]) + ("\n" + "   •   ".join(partes[2:])
+                                                         if len(partes) > 2 else ""))
+        livre = espaco_livre(base)
+        aviso = ""
+        if livre is not None and faltam > livre:
+            aviso = "   ⚠ espaço livre insuficiente para toda a seleção"
+        self.var_espaco.set(("Espaço livre neste disco: " + fmt_tam(livre)) if livre is not None
+                            else "Espaço livre: desconhecido")
+        if aviso:
+            self.var_espaco.set(self.var_espaco.get() + aviso)
+        self._preencher_lista(base)
+
+    def _situacao_inicial(self, it: dict, base: Path) -> tuple[str, str]:
+        if it["_baixavel"]:
+            if arquivo_ja_existe(base, it):
+                return "Já está na pasta", "ok"
+            return "Pronto para baixar", ""
+        if it["status_link"] == "ARQUIVO_PRESERVACAO":
+            return "Só em acervo de preservação (manual)", "pendente"
+        if it["status_link"] == "PENDENTE_BUSCA":
+            return "Sem link — pendente de busca", "pendente"
+        return "Não baixável", "pendente"
+
+    def _preencher_lista(self, base: Path):
+        self.abas.tab(0, text=f"Itens da seleção ({len(self.selecao)})")
+        self.tree.delete(*self.tree.get_children())
+        for it in self.selecao:
+            situacao, tag = self._situacao_inicial(it, base)
+            tam = fmt_tam(it.get("tamanho_bytes")) if it.get("tamanho_bytes") else ""
+            fonte = rotulo_fonte(it) if it["_baixavel"] else "—"
+            self.tree.insert("", "end", iid=it["id"], tags=(tag,) if tag else (), values=(
+                it["os_nome"], it["categoria"], it.get("nome_oficial") or it["id"],
+                it["decisao"], fonte, tam, situacao))
+
+    def _mostrar_detalhe(self, _evento=None):
+        sel = self.tree.selection()
+        if not sel:
+            return
+        it = next((i for i in self.selecao if i["id"] == sel[0]), None)
+        if not it:
+            return
+        partes = [f"{it['id']}"]
+        if it.get("caminho_relativo"):
+            partes.append(f"Salvar em: {it['caminho_relativo']}")
+        if it["_baixavel"]:
+            partes.append(f"Fonte: {rotulo_fonte(it)} — {url_do_item(it)}")
+            if it.get("sha1"):
+                partes.append(f"SHA-1 esperado: {it['sha1']}")
+            if it["_fonte"] == TIPO_MIRROR and it.get("mirror_notas"):
+                partes.append(f"Mirror: {it['mirror_notas']}")
+        elif it.get("fonte_url"):
+            partes.append(f"Referência: {it['fonte_url']}")
+        if it.get("notas"):
+            partes.append(f"Notas: {it['notas']}")
+        self.var_detalhe.set("  |  ".join(partes))
+
+    # ---------------------------------------------------------------- ações
+    def log(self, texto: str):
+        self.txt_log.configure(state="normal")
+        self.txt_log.insert("end", time.strftime("%H:%M:%S  ") + texto + "\n")
+        self.txt_log.see("end")
+        self.txt_log.configure(state="disabled")
+
+    def _travar_selecao(self, travar: bool):
+        estado = "disabled" if travar else "normal"
+        for w in self.controles_selecao + self.botoes_perfil + [self.btn_escolher, self.ent_destino]:
+            try:
+                w.configure(state=estado)
+            except self.tk.TclError:
+                pass
+        self.btn_iniciar.configure(state=estado)
+        self.btn_pausar.configure(state="normal" if travar else "disabled", text="Pausar")
+        self.btn_cancelar.configure(state="normal" if travar else "disabled")
+
+    def iniciar(self):
+        if self.trabalhador and self.trabalhador.is_alive():
+            return
+        self.atualizar_resumo()
+        base = self.destino()
+        baixaveis = [it for it in self.selecao if it["_baixavel"]]
+        if not baixaveis:
+            self.messagebox.showinfo("Nada para baixar",
+                                     "A seleção atual não tem nenhum arquivo com link oficial "
+                                     "disponível (OK_200).", parent=self.root)
+            return
+        r = resumir(self.selecao, base)
+        faltam = r["bytes"] - r["bytes_existentes"]
+        livre = espaco_livre(base)
+        texto = (f"Serão processados {plural(len(baixaveis), 'arquivo', 'arquivos')} "
+                 f"({fmt_tam(r['bytes'])} no total; faltam {fmt_tam(faltam)}).\n\n"
+                 f"Destino:\n{base}\n\nContinuar?")
+        if livre is not None and faltam > livre:
+            texto = (f"ATENÇÃO: espaço livre insuficiente ({fmt_tam(livre)} livres, "
+                     f"{fmt_tam(faltam)} necessários).\n\n") + texto
+        if not self.messagebox.askyesno("Iniciar download", texto, parent=self.root):
+            return
+        try:
+            base.mkdir(parents=True, exist_ok=True)
+        except OSError as e:
+            self.messagebox.showerror("Pasta de destino", f"Não consegui criar a pasta:\n{e}",
+                                      parent=self.root)
+            return
+        self.controle = Controle()
+        self.trabalhador = Trabalhador(self.selecao, base, self.fila, self.controle)
+        self._travar_selecao(True)
+        self.log(f"Início: {plural(len(baixaveis), 'arquivo', 'arquivos')} → {base}")
+        self.trabalhador.start()
+
+    def pausar(self):
+        if not self.controle:
+            return
+        if self.controle.pausa.is_set():
+            self.controle.pausa.clear()
+            self.btn_pausar.configure(text="Pausar")
+            self.log("Continuando…")
+        else:
+            self.controle.pausa.set()
+            self.btn_pausar.configure(text="Continuar")
+            self.log("Pausando… (o arquivo parcial será mantido)")
+
+    def cancelar(self):
+        if self.controle and self.trabalhador and self.trabalhador.is_alive():
+            if self.messagebox.askyesno(
+                    "Cancelar", "Interromper os downloads agora?\n\nO arquivo que estiver pela "
+                    "metade fica guardado (.part) e continua de onde parou na próxima vez.",
+                    parent=self.root):
+                self.controle.cancelar.set()
+                self.controle.pausa.clear()
+                self.log("Cancelando…")
+
+    def abrir_destino(self):
+        base = self.destino()
+        if not base.exists():
+            self.messagebox.showinfo("Pasta de destino",
+                                     f"A pasta ainda não existe:\n{base}\n\nEla será criada "
+                                     "quando o primeiro arquivo for baixado.", parent=self.root)
+            return
+        try:
+            abrir_pasta(base)
+        except OSError as e:
+            self.messagebox.showerror("Pasta de destino", str(e), parent=self.root)
+
+    def ao_fechar(self):
+        if self.trabalhador and self.trabalhador.is_alive():
+            if not self.messagebox.askyesno(
+                    "Sair", "Há um download em andamento. Deseja interromper e sair?\n\nO "
+                    "arquivo parcial (.part) fica guardado e será retomado na próxima vez.",
+                    parent=self.root):
+                return
+            self.controle.cancelar.set()
+            self.controle.pausa.clear()
+            self.trabalhador.join(timeout=5)
+        self.root.destroy()
+
+    # ---------------------------------------------------------------- fila
+    def _definir_situacao(self, item_id: str, texto: str, tag: str = ""):
+        if self.tree.exists(item_id):
+            self.tree.set(item_id, "situacao", texto)
+            self.tree.item(item_id, tags=(tag,) if tag else ())
+
+    def _processar_fila(self):
+        try:
+            for _ in range(200):
+                msg = self.fila.get_nowait()
+                self._tratar(msg)
+        except self.queue_mod.Empty:
+            pass
+        self.root.after(120, self._processar_fila)
+
+    def _tratar(self, msg):
+        tipo = msg[0]
+        if tipo == "log":
+            self.log(msg[1])
+        elif tipo == "item_inicio":
+            _, item_id, n, total, concluidos, total_bytes = msg
+            it = next((i for i in self.itens if i["id"] == item_id), {})
+            self.var_atual.set(f"Arquivo atual ({n} de {total}): {it.get('arquivo_destino')}")
+            self.var_atual_det.set("conectando…")
+            self.pb_atual.configure(value=0)
+            self._atualizar_geral(n, total, concluidos, total_bytes)
+            self._definir_situacao(item_id, "Baixando…", "ativo")
+            if self.tree.exists(item_id):
+                self.tree.see(item_id)
+            self._n_atual, self._total_atual = n, total
+        elif tipo == "progresso":
+            _, item_id, feito, alvo, vel, base_bytes, total_bytes = msg
+            if alvo:
+                self.pb_atual.configure(value=min(1000, feito * 1000 // max(alvo, 1)))
+                det = f"{fmt_tam(feito)} de {fmt_tam(alvo)} ({feito * 100 / alvo:.0f}%)"
+                if vel > 0:
+                    det += f" — {fmt_tam(vel)}/s — faltam ~{fmt_tempo((alvo - feito) / vel)}"
+            else:
+                det = f"{fmt_tam(feito)}"
+            self.var_atual_det.set(det)
+            self._atualizar_geral(getattr(self, "_n_atual", 0), getattr(self, "_total_atual", 0),
+                                  base_bytes + feito, total_bytes)
+        elif tipo == "item_hash":
+            self.var_atual_det.set("calculando SHA-256…")
+        elif tipo == "item_fim":
+            _, item_id, situacao, erro = msg
+            mapa = {"BAIXADO": ("Baixado ✓", "ok"), "JA_EXISTIA": ("Já estava na pasta ✓", "ok"),
+                    "FALHOU": ("Falhou ✗ — " + erro[:80], "falha"),
+                    "CANCELADO": ("Interrompido (retoma depois)", "falha")}
+            texto, tag = mapa.get(situacao, (situacao, ""))
+            self._definir_situacao(item_id, texto, tag)
+        elif tipo == "fim":
+            resumo = msg[1]
+            self._travar_selecao(False)
+            self.pb_atual.configure(value=0)
+            self.var_atual.set("Arquivo atual: —")
+            self.var_atual_det.set("")
+            titulo = "Download interrompido" if resumo["cancelado"] else "Download concluído"
+            texto = (f"Baixados agora: {resumo['baixados']} ({fmt_tam(resumo['bytes_baixados'])})\n"
+                     f"Já estavam na pasta: {resumo['existentes']}\n"
+                     f"Falhas: {resumo['falhas']}\n\n"
+                     f"Relatório e somas SHA-256 gravados em:\n{self.destino()}\n"
+                     f"({NOME_RELATORIO} e {NOME_CHECKSUMS})")
+            if resumo["falhas"]:
+                texto += "\n\nPara tentar de novo os que falharam, clique em Iniciar Download."
+            self.log(titulo + " — " + texto.replace("\n", " "))
+            self.atualizar_resumo_sem_lista()
+            self.messagebox.showinfo(titulo, texto, parent=self.root)
+
+    def atualizar_resumo_sem_lista(self):
+        # Recalcula o resumo mantendo as situações finais visíveis na lista.
+        situacoes = {iid: (self.tree.set(iid, "situacao"), self.tree.item(iid, "tags"))
+                     for iid in self.tree.get_children()}
+        self.atualizar_resumo()
+        for iid, (texto, tags) in situacoes.items():
+            if self.tree.exists(iid) and texto.startswith(("Baixado", "Falhou", "Interrompido")):
+                self.tree.set(iid, "situacao", texto)
+                self.tree.item(iid, tags=tags)
+
+    def _atualizar_geral(self, n, total, feito_bytes, total_bytes):
+        if total_bytes:
+            self.pb_geral.configure(value=min(1000, feito_bytes * 1000 // total_bytes))
+            self.var_geral.set(f"Progresso geral: arquivo {n} de {total} — {fmt_tam(feito_bytes)} "
+                               f"de {fmt_tam(total_bytes)} ({feito_bytes * 100 / total_bytes:.0f}%)")
+        else:
+            self.var_geral.set(f"Progresso geral: arquivo {n} de {total}")
+
+
+# ======================================================================================
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(
+        description="Baixador de updates oficiais do Mac OS X 10.0–10.5 (PowerPC).",
+        epilog="Sem --dry-run, abre a janela do aplicativo.")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="valida catálogo, pastas e tamanhos sem abrir janela e sem baixar")
+    ap.add_argument("--perfil", choices=list(PERFIS), default="tudo",
+                    help="perfil usado no --dry-run (padrão: tudo)")
+    ap.add_argument("--versoes", help="ex.: 10.4,10.5 ou tiger,leopard (padrão: todas)")
+    ap.add_argument("--categorias", help="ex.: sistema,seguranca (padrão: as do perfil)")
+    ap.add_argument("--destino", help="pasta de destino (padrão: ~/Downloads/Mac_OS_X_PPC_Updates "
+                                      "no Mac; raw_downloads/organizado no repositório)")
+    ap.add_argument("--catalogo", help="caminho alternativo do catalogo_unificado.json")
+    grupo = ap.add_mutually_exclusive_group()
+    grupo.add_argument("--incluir-mirrors", dest="sem_mirrors", action="store_false",
+                       help="usa mirrors diretos verificados (Archive.org / sdfox7) para itens "
+                            "removidos pela Apple (padrão)")
+    grupo.add_argument("--sem-mirrors", dest="sem_mirrors", action="store_true",
+                       help="usa somente links oficiais da Apple")
+    ap.set_defaults(sem_mirrors=False)
+    ap.add_argument("--detalhado", action="store_true", help="no --dry-run, lista cada arquivo")
+    args = ap.parse_args(argv)
+    for fluxo in (sys.stdout, sys.stderr):
+        if hasattr(fluxo, "reconfigure"):
+            try:
+                fluxo.reconfigure(encoding="utf-8", errors="replace")
+            except (ValueError, OSError):
+                pass
+    if args.dry_run:
+        return executar_dry_run(args)
+    return executar_interface(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

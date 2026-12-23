@@ -58,7 +58,7 @@
   arquivo_esperado: MacOSXUpdateCombo10.1.5.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 47292032
   build_ou_versao: 5S60
   pre_requisitos:
   - Mac OS X 10.1
@@ -66,10 +66,10 @@
   substituido_por: null
   decisao: INSTALAR
   ordem_rota_limpa: 3
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0076.20020715/2z/MacOSXUpdateCombo10.1.5.dmg.bin
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: Darwin 5.5; substitui 10.1.1–10.1.4 e Security Update April 2002.
+  notas: Darwin 5.5; substitui 10.1.1–10.1.4 e Security Update April 2002. Link oficial Apple HTTP 200 direto (download.info.apple.com, MacBinary .dmg.bin, 47.292.032 bytes).
 - id: 10.1-sec-7-18-02
   os_version: 10.1 Puma
   categoria: Security Update

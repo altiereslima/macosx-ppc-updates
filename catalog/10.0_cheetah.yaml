@@ -14,8 +14,7 @@
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Mídia base Client PPC; Java nativo J2SE 1.3.0. Preservação: Macintosh Garden
-    / Internet Archive.'
+  notas: 'Mídia base Client PPC; Java nativo J2SE 1.3.0. Preservação: Macintosh Garden / Internet Archive.'
 - id: 10.0-sys-10.0.1-10.0.3
   os_version: 10.0 Cheetah
   categoria: Sistema
@@ -59,17 +58,17 @@
   arquivo_esperado: MacOSXUpdateCombo10.0.4.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 20295936
   build_ou_versao: 4Q12
   pre_requisitos:
   - Mac OS X 10.0 Client
   substituido_por: null
   decisao: INSTALAR
   ordem_rota_limpa: 2
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-8263.20010621/1z/Mac_OS_X_10.0.4_UpdateCom.dmg.bin
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: Atualiza 10.0.0–10.0.3 para build final geral 4Q12.
+  notas: Atualiza 10.0.0–10.0.3 para build final geral 4Q12. Link oficial Apple HTTP 200 direto (download.info.apple.com, MacBinary .dmg.bin, 20.295.936 bytes).
 - id: 10.0-sys-oem-quicksilver
   os_version: 10.0 Cheetah
   categoria: Sistema
@@ -192,8 +191,7 @@
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: Pertence ao Classic / 10.1 (AppleScript incompatível com 10.0–10.0.4); não
-    instalar na rota nativa.
+  notas: Pertence ao Classic / 10.1 (AppleScript incompatível com 10.0–10.0.4); não instalar na rota nativa.
 - id: 10.0-app-itunes-1.1.1
   os_version: 10.0 Cheetah
   categoria: Aplicativo

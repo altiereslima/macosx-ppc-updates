@@ -1,0 +1,20 @@
+# Índice rápido
+
+- [10.0 Cheetah](10.0-Cheetah.md)
+- [10.1 Puma](10.1-Puma.md)
+- [10.2 Jaguar](10.2-Jaguar.md)
+- [10.3 Panther](10.3-Panther.md)
+- [Master unificada — todos os documentos em um Markdown](MASTER-UNIFICADA.md)
+- [Histórico de decisões](HISTORICO-DECISOES.md)
+- [Fontes e método](FONTES-E-METODO.md)
+- [Preservação e backups](PRESERVACAO.md)
+- [Modelo de manifesto de instaladores](MODELO-MANIFESTO-INSTALADORES.csv)
+- [Modelo de registro de atualização](MODELO-REGISTRO-UPDATE.md)
+- [Verificador macOS/Linux](VERIFICAR-INTEGRIDADE.sh)
+- [Verificador Windows PowerShell](VERIFICAR-INTEGRIDADE.ps1)
+- [Changelog](CHANGELOG.md)
+- [Inventário CSV](INVENTARIO-GERAL.csv)
+- [Base JSON](BASE-DE-DADOS.json)
+- Banco SQLite: `knowledge_base.sqlite`
+- [Rotas de instalação em CSV](ROTAS-INSTALACAO.csv)
+- [Consultas úteis para SQLite](CONSULTAS-UTEIS.sql)

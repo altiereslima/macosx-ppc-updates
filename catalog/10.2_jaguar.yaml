@@ -58,18 +58,17 @@
   arquivo_esperado: MacOSXUpdateCombo10.2.8.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: null
+  tamanho_bytes: 101800834
   build_ou_versao: 6R73 / 6S90
   pre_requisitos:
   - Mac OS X 10.2 Client
   substituido_por: null
   decisao: INSTALAR
   ordem_rota_limpa: 2
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0807.20031003.AbT8b/2Z/MacOSXUpdateCombo10.2.8.dmg
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: Build final Client PPC 6R73 (G3/G4) ou 6S90 (Power Mac G5). 6R65 pertence
-    ao 10.2.7.
+  notas: Build final Client PPC 6R73 (G3/G4) ou 6S90 (Power Mac G5). 6R65 pertence ao 10.2.7. Link oficial Apple HTTP 200 direto (download.info.apple.com, 101.800.834 bytes).
 - id: 10.2-sec-2003-11-19
   os_version: 10.2 Jaguar
   categoria: Security Update
