@@ -18,8 +18,11 @@
       "kb_willen_json": {
         "BASE-DE-DADOS.json": "ff6ec6c618ca41b799753f3906ed9e6b94ac8582497b4de1e2c4e4469feb45b1"
       },
+      "links_oficiais_json": {
+        "links_oficiais_verificados.json": "01134dc54e34f39a1a5d2f69f4619fffe8509f1b025ac7f364e05eac6d0aa67a"
+      },
       "mirrors_json": {
-        "mirrors_verificados.json": "f884d1c3b85811157bf1281ce5e128c1370fa4c6bb4d1bb07c5d81cd330615c8"
+        "mirrors_verificados.json": "a9111d90f60ecdbfcaff6a232757970c42f2e897ed177eb35f9026188c191850"
       }
     },
     "regras": [
@@ -30,7 +33,7 @@
       "arquivo_destino = nome servido pela Apple (fim da URL); se repetido na mesma pasta, recebe o ID Apple como prefixo.",
       "arquitetura 'PPC' em itens só do YAML/base do Willen = escopo Client PowerPC do catálogo; 'Universal' vem do CSV SWCDN.",
       "tipo_fonte 'apple_oficial' = OK_200 em host oficial Apple (prioridade absoluta); 'mirror_verificado' = Archive.org/sdfox7 verificado (HTTP 200 + tamanho), usado apenas em itens sem link oficial Apple.",
-      "fonte_url fica verbatim da fonte; url_download é o link efetivo de download.",
+      "fonte_url vem verbatim da fonte. Quando o YAML não tinha link Apple OK_200 e o link oficial foi achado e verificado (catalog/links_oficiais_verificados.json), fonte_url recebe esse link e o valor anterior fica em fonte_url_original / status_link_original. url_download é o link efetivo de download.",
       "sha1 vem das notas do YAML ou dos metadados do Archive.org (conferido contra o YAML quando os dois existem); o app confere o SHA-1 após baixar.",
       "download_direto = existe url_download e a decisão é diferente de EXCLUIR — SERVER."
     ],
@@ -115,16 +118,16 @@
     ],
     "contagens": {
       "registros": 352,
-      "download_direto": 280,
-      "bytes_download_direto": 12562007953,
+      "download_direto": 289,
+      "bytes_download_direto": 12607288425,
       "por_tipo_fonte": {
         "apple_oficial": {
-          "arquivos": 244,
-          "bytes": 11976723561
+          "arquivos": 254,
+          "bytes": 12022905968
         },
         "mirror_verificado": {
-          "arquivos": 36,
-          "bytes": 585284392
+          "arquivos": 35,
+          "bytes": 584382457
         }
       },
       "por_origem": {
@@ -134,8 +137,8 @@
         "swcdn_verificado": 193
       },
       "por_status_link": {
-        "PENDENTE_BUSCA": 100,
-        "OK_200": 244,
+        "PENDENTE_BUSCA": 90,
+        "OK_200": 254,
         "ARQUIVO_PRESERVACAO": 8
       },
       "por_decisao": {
@@ -157,7 +160,7 @@
       },
       "download_direto_por_categoria": {
         "Sistema e Combos": 26,
-        "Segurança": 32,
+        "Segurança": 41,
         "Java e Runtimes": 12,
         "Aplicativos": 31,
         "Drivers e Firmwares": 15,
@@ -178,24 +181,24 @@
         },
         "10.1 Puma": {
           "registros": 19,
-          "download_direto": 6,
-          "bytes_download_direto": 94221146,
-          "apple_oficial": 2,
-          "bytes_apple_oficial": 62713472,
-          "mirror_verificado": 4,
-          "bytes_mirror_verificado": 31507674,
-          "sem_download_pendente_busca": 13,
+          "download_direto": 9,
+          "bytes_download_direto": 104026283,
+          "apple_oficial": 6,
+          "bytes_apple_oficial": 73420544,
+          "mirror_verificado": 3,
+          "bytes_mirror_verificado": 30605739,
+          "sem_download_pendente_busca": 10,
           "sem_download_arquivo_preservacao": 0
         },
         "10.2 Jaguar": {
           "registros": 36,
-          "download_direto": 19,
-          "bytes_download_direto": 364710691,
-          "apple_oficial": 9,
-          "bytes_apple_oficial": 279874434,
+          "download_direto": 25,
+          "bytes_download_direto": 400186026,
+          "apple_oficial": 15,
+          "bytes_apple_oficial": 315349769,
           "mirror_verificado": 10,
           "bytes_mirror_verificado": 84836257,
-          "sem_download_pendente_busca": 17,
+          "sem_download_pendente_busca": 11,
           "sem_download_arquivo_preservacao": 0
         },
         "10.3 Panther": {
@@ -243,6 +246,8 @@
         "urls_download_duplicadas": 0,
         "caminhos_destino_duplicados": 0,
         "yaml_ok200_preservados": "51/51",
+        "links_oficiais_sobre_ok200_yaml": 0,
+        "links_oficiais_adicionados": 10,
         "swcdn_preservados": "228/228",
         "intel_only": 0,
         "server_com_download": 0,
@@ -250,8 +255,8 @@
         "security_update_july_2002": "PULAR — SUBSTITUÍDO",
         "mirrors_sobre_link_apple": 0,
         "downloads_host_nao_permitido": 0,
-        "downloads_apple_oficial": 244,
-        "downloads_mirror_verificado": 36,
+        "downloads_apple_oficial": 254,
+        "downloads_mirror_verificado": 35,
         "kb_itens_novos": 11
       }
     },
@@ -409,11 +414,70 @@
       "extras_adicionados": 193,
       "duplicados_ignorados": []
     },
+    "links_oficiais_extras": {
+      "arquivo": "catalog/links_oficiais_verificados.json",
+      "verificado_em": "2026-12-23",
+      "entradas": 10,
+      "aplicados": [
+        {
+          "id": "10.1-sec-7-18-02-v10.1",
+          "arquivo": "SecUpd7-18-02forv.10.1.dmg.bin",
+          "tamanho_bytes": 2400768
+        },
+        {
+          "id": "10.1-sec-7-18-02",
+          "arquivo": "SecurityUpdate7-18-02.dmg.bin",
+          "tamanho_bytes": 902144
+        },
+        {
+          "id": "10.1-sec-2002-08-02",
+          "arquivo": "SecurityUpd2002-08-02.dmg.bin",
+          "tamanho_bytes": 5048960
+        },
+        {
+          "id": "10.1-sec-2002-08-20",
+          "arquivo": "SecurityUpd2002-08-20.dmg.bin",
+          "tamanho_bytes": 2355200
+        },
+        {
+          "id": "10.2-sec-2003-11-19",
+          "arquivo": "SecurityUpd2003-11-19Jag.dmg",
+          "tamanho_bytes": 4423365
+        },
+        {
+          "id": "10.2-sec-2004-05-03",
+          "arquivo": "SecUpd2004-05-03Jag.dmg",
+          "tamanho_bytes": 9788332
+        },
+        {
+          "id": "10.2-kb-sec-2004-05-24jag",
+          "arquivo": "SecUpd2004-05-24Jag.dmg",
+          "tamanho_bytes": 342772
+        },
+        {
+          "id": "10.2-sec-2004-06-07",
+          "arquivo": "SecUpd2004-06-07Jag.dmg",
+          "tamanho_bytes": 556225
+        },
+        {
+          "id": "10.2-sec-2004-08-09",
+          "arquivo": "SecUpd2004-08-09Jag.dmg",
+          "tamanho_bytes": 3941691
+        },
+        {
+          "id": "10.2-sec-2004-12-02",
+          "arquivo": "SecUpd2004-12-02Jag.dmg",
+          "tamanho_bytes": 16422950
+        }
+      ],
+      "recusados_no_build": [],
+      "recusados_na_verificacao": []
+    },
     "mirrors": {
       "arquivo": "catalog/mirrors_verificados.json",
       "verificado_em": "2026-12-23",
-      "entradas": 36,
-      "usados": 36,
+      "entradas": 35,
+      "usados": 35,
       "itens_novos": [
         {
           "id": "10.2-mirror-drv-ethernet-10.2.8",
@@ -438,6 +502,12 @@
           "alvo_id": "10.3-rt-java-1.4.2-u2",
           "url": "https://archive.org/download/osx-panther-updates/JavaPantherUpdate.dmg",
           "motivo": "SHA-1 do mirror (897678bb85df18b7e7feec8c2aac1aef88bad90c) difere do documentado (3f76c635936247d629814e020ae2a9c7ab7ca594, notas do YAML); tamanho do mirror 42987320 bytes"
+        },
+        {
+          "arquivo": "SecurityUpdate7-18-02.dmg.bin.dmg",
+          "alvo_id": "10.1-sec-7-18-02",
+          "url": "http://sdfox7.com/macppc/10.1.5/SecurityUpdate7-18-02.dmg.bin.dmg",
+          "motivo": "o item já tem link oficial Apple OK_200"
         }
       ]
     }
@@ -480,6 +550,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -530,6 +604,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -580,6 +658,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -630,6 +712,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -680,6 +766,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -730,6 +820,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -780,6 +874,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -832,6 +930,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -877,6 +979,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -926,6 +1032,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -973,6 +1083,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -1020,6 +1134,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -1071,6 +1189,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -1119,6 +1241,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -1169,6 +1295,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -1216,6 +1346,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
         "kb_willen_10_0_10_3"
@@ -1263,6 +1397,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -1284,8 +1422,8 @@
       "categoria_original": "Security Update",
       "nome_oficial": "Security Update 7-18-02 for v10.1",
       "arquivo_esperado": "SecUpd7-18-02v10.1.dmg",
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "SecUpd7-18-02forv.10.1.dmg.bin",
+      "caminho_relativo": "02_10.1_Puma/02_Seguranca/SecUpd7-18-02forv.10.1.dmg.bin",
       "versao": "7-18-02 (v10.1)",
       "arquitetura": "PPC",
       "compat_min": "10.1",
@@ -1297,26 +1435,31 @@
       ],
       "substituido_por": null,
       "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-0094.20020719.E4K9m/SecUpd7-18-02forv.10.1.dmg.bin",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-0094.20020719.E4K9m/SecUpd7-18-02forv.10.1.dmg.bin",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 2400768,
       "sha256": null,
       "sha1": null,
       "sha1_origem": null,
-      "apple_id": null,
+      "apple_id": "061-0094",
       "link_dist": null,
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
+      "link_oficial_verificado_em": "2026-12-23",
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
-        "kb_willen_10_0_10_3"
+        "kb_willen_10_0_10_3",
+        "apple_oficial_verificado"
       ],
       "referencias_kb": [
         "Security Update 7-18-02 for v10.1 [10.1 original] — KB: INSTALAR ANTES DO COMBO"
@@ -1364,6 +1507,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -1385,8 +1532,8 @@
       "categoria_original": "Security Update",
       "nome_oficial": "Security Update 7-18-02 (10.1.1–10.1.5)",
       "arquivo_esperado": "SecUpd7-18-02.dmg",
-      "arquivo_destino": "SecurityUpdate7-18-02.dmg.bin.dmg",
-      "caminho_relativo": "02_10.1_Puma/02_Seguranca/SecurityUpdate7-18-02.dmg.bin.dmg",
+      "arquivo_destino": "SecurityUpdate7-18-02.dmg.bin",
+      "caminho_relativo": "02_10.1_Puma/02_Seguranca/SecurityUpdate7-18-02.dmg.bin",
       "versao": "7-18-02",
       "arquitetura": "PPC",
       "compat_min": "10.1",
@@ -1398,27 +1545,31 @@
       ],
       "substituido_por": null,
       "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": "mirror_verificado",
-      "url_download": "http://sdfox7.com/macppc/10.1.5/SecurityUpdate7-18-02.dmg.bin.dmg",
-      "host_download": "sdfox7.com",
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-0091.20020719.cfT6H/SecurityUpdate7-18-02.dmg.bin",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-0091.20020719.cfT6H/SecurityUpdate7-18-02.dmg.bin",
+      "host_download": "download.info.apple.com",
       "download_direto": true,
-      "tamanho_bytes": 901935,
+      "tamanho_bytes": 902144,
       "sha256": null,
       "sha1": null,
       "sha1_origem": null,
-      "apple_id": null,
+      "apple_id": "061-0091",
       "link_dist": null,
-      "mirror_colecao": "macppc/10.1.5",
-      "mirror_verificado_em": "2026-12-23",
-      "mirror_notas": "Variante inferida pela pasta 10.1.5/ do mirror (a genérica, pós-Combo, e não a 'for v10.1'); conferir o nome e o receipt dentro do pacote.",
+      "mirror_colecao": null,
+      "mirror_verificado_em": null,
+      "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
+      "link_oficial_verificado_em": "2026-12-23",
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
         "kb_willen_10_0_10_3",
-        "mirror_verificado"
+        "apple_oficial_verificado"
       ],
       "referencias_kb": [
         "Security Update 7-18-02 (genérico) [10.1.1–10.1.5] — KB: INSTALAR APÓS O COMBO — VERIFICAR RECEIPT EXATO"
@@ -1436,8 +1587,8 @@
       "categoria_original": "Security Update",
       "nome_oficial": "Security Update 2002-08-02",
       "arquivo_esperado": "SecUpd2002-08-02.dmg",
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "SecurityUpd2002-08-02.dmg.bin",
+      "caminho_relativo": "02_10.1_Puma/02_Seguranca/SecurityUpd2002-08-02.dmg.bin",
       "versao": "2002-08-02",
       "arquitetura": "PPC",
       "compat_min": "10.1",
@@ -1449,26 +1600,31 @@
       ],
       "substituido_por": null,
       "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-0118.20020802.3WsCx/2z/SecurityUpd2002-08-02.dmg.bin",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-0118.20020802.3WsCx/2z/SecurityUpd2002-08-02.dmg.bin",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 5048960,
       "sha256": null,
       "sha1": null,
       "sha1_origem": null,
-      "apple_id": null,
+      "apple_id": "061-0118",
       "link_dist": null,
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
+      "link_oficial_verificado_em": "2026-12-23",
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
-        "kb_willen_10_0_10_3"
+        "kb_willen_10_0_10_3",
+        "apple_oficial_verificado"
       ],
       "referencias_kb": [
         "Security Update 2002-08-02 [10.1.5] — KB: INSTALAR"
@@ -1486,8 +1642,8 @@
       "categoria_original": "Security Update",
       "nome_oficial": "Security Update 2002-08-20",
       "arquivo_esperado": "SecUpd2002-08-20.dmg",
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "SecurityUpd2002-08-20.dmg.bin",
+      "caminho_relativo": "02_10.1_Puma/02_Seguranca/SecurityUpd2002-08-20.dmg.bin",
       "versao": "2002-08-20",
       "arquitetura": "PPC",
       "compat_min": "10.1",
@@ -1499,26 +1655,31 @@
       ],
       "substituido_por": null,
       "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-0145.20020820.xeWtg/2Z/SecurityUpd2002-08-20.dmg.bin",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-0145.20020820.xeWtg/2Z/SecurityUpd2002-08-20.dmg.bin",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 2355200,
       "sha256": null,
       "sha1": null,
       "sha1_origem": null,
-      "apple_id": null,
+      "apple_id": "061-0145",
       "link_dist": null,
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
+      "link_oficial_verificado_em": "2026-12-23",
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
-        "kb_willen_10_0_10_3"
+        "kb_willen_10_0_10_3",
+        "apple_oficial_verificado"
       ],
       "referencias_kb": [
         "Security Update 2002-08-20 [10.1.5] — KB: INSTALAR"
@@ -1566,6 +1727,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -1616,6 +1781,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -1667,6 +1836,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -1718,6 +1891,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -1768,6 +1945,10 @@
       "mirror_colecao": "macppc/10.1",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -1819,6 +2000,10 @@
       "mirror_colecao": "macppc/10.1.5",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -1871,6 +2056,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -1924,6 +2113,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -1974,6 +2167,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -2027,6 +2224,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -2077,6 +2278,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
         "kb_willen_10_0_10_3"
@@ -2124,6 +2329,10 @@
       "mirror_colecao": "macppc/10.1.5",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "mirror_verificado",
       "fontes_cruzadas": [
         "mirror_verificado"
@@ -2169,6 +2378,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -2214,6 +2427,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -2265,6 +2482,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -2287,8 +2508,8 @@
       "categoria_original": "Security Update",
       "nome_oficial": "Security Update 2003-11-19 (Jaguar)",
       "arquivo_esperado": "SecUpd2003-11-19Jag.dmg",
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "SecurityUpd2003-11-19Jag.dmg",
+      "caminho_relativo": "03_10.2_Jaguar/02_Seguranca/SecurityUpd2003-11-19Jag.dmg",
       "versao": "2003-11-19",
       "arquitetura": "PPC",
       "compat_min": "10.2",
@@ -2300,26 +2521,31 @@
       ],
       "substituido_por": null,
       "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-0934.20031119.vbg89/2Z/SecurityUpd2003-11-19Jag.dmg",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-0934.20031119.vbg89/2Z/SecurityUpd2003-11-19Jag.dmg",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 4423365,
       "sha256": null,
       "sha1": null,
       "sha1_origem": null,
-      "apple_id": null,
+      "apple_id": "061-0934",
       "link_dist": null,
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
+      "link_oficial_verificado_em": "2026-12-23",
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
-        "kb_willen_10_0_10_3"
+        "kb_willen_10_0_10_3",
+        "apple_oficial_verificado"
       ],
       "referencias_kb": [
         "Security Update 2003-11-19 [10.2.8 Client] — KB: INSTALAR"
@@ -2367,6 +2593,10 @@
       "mirror_colecao": "osx-jaguar-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -2418,6 +2648,10 @@
       "mirror_colecao": "osx-jaguar-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -2440,8 +2674,8 @@
       "categoria_original": "Security Update",
       "nome_oficial": "Security Update 2004-05-03 (Jaguar)",
       "arquivo_esperado": "SecUpd2004-05-03Jag.dmg",
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "SecUpd2004-05-03Jag.dmg",
+      "caminho_relativo": "03_10.2_Jaguar/02_Seguranca/SecUpd2004-05-03Jag.dmg",
       "versao": "2004-05-03",
       "arquitetura": "PPC",
       "compat_min": "10.2",
@@ -2453,26 +2687,31 @@
       ],
       "substituido_por": null,
       "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-1217.20040503.BmkY5/2Z/SecUpd2004-05-03Jag.dmg",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-1217.20040503.BmkY5/2Z/SecUpd2004-05-03Jag.dmg",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 9788332,
       "sha256": null,
       "sha1": null,
       "sha1_origem": null,
-      "apple_id": null,
+      "apple_id": "061-1217",
       "link_dist": null,
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
+      "link_oficial_verificado_em": "2026-12-23",
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
-        "kb_willen_10_0_10_3"
+        "kb_willen_10_0_10_3",
+        "apple_oficial_verificado"
       ],
       "referencias_kb": [
         "Security Update 2004-05-03 [10.2.8 Client] — KB: INSTALAR"
@@ -2490,8 +2729,8 @@
       "categoria_original": "Security Update",
       "nome_oficial": "Security Update 2004-05-24Jag",
       "arquivo_esperado": "SecUpd2004-05-24Jag.dmg",
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "SecUpd2004-05-24Jag.dmg",
+      "caminho_relativo": "03_10.2_Jaguar/02_Seguranca/SecUpd2004-05-24Jag.dmg",
       "versao": "10.2.8 Client",
       "arquitetura": "PPC",
       "compat_min": "10.2",
@@ -2503,25 +2742,30 @@
       ],
       "substituido_por": null,
       "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-1279.20040521.MpyTg/2Z/SecUpd2004-05-24Jag.dmg",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-1279.20040521.MpyTg/2Z/SecUpd2004-05-24Jag.dmg",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 342772,
       "sha256": null,
       "sha1": null,
       "sha1_origem": null,
-      "apple_id": null,
+      "apple_id": "061-1279",
       "link_dist": null,
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
+      "link_oficial_verificado_em": "2026-12-23",
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
-        "kb_willen_10_0_10_3"
+        "kb_willen_10_0_10_3",
+        "apple_oficial_verificado"
       ],
       "referencias_kb": [
         "Security Update 2004-05-24Jag [10.2.8 Client] — KB: INSTALAR — CLIENT JAG"
@@ -2539,8 +2783,8 @@
       "categoria_original": "Security Update",
       "nome_oficial": "Security Update 2004-06-07 (Jaguar)",
       "arquivo_esperado": "SecUpd2004-06-07Jag.dmg",
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "SecUpd2004-06-07Jag.dmg",
+      "caminho_relativo": "03_10.2_Jaguar/02_Seguranca/SecUpd2004-06-07Jag.dmg",
       "versao": "2004-06-07",
       "arquitetura": "PPC",
       "compat_min": "10.2",
@@ -2552,26 +2796,31 @@
       ],
       "substituido_por": null,
       "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-1291.20040607.SrtUF/2Z/SecUpd2004-06-07Jag.dmg",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-1291.20040607.SrtUF/2Z/SecUpd2004-06-07Jag.dmg",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 556225,
       "sha256": null,
       "sha1": null,
       "sha1_origem": null,
-      "apple_id": null,
+      "apple_id": "061-1291",
       "link_dist": null,
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
+      "link_oficial_verificado_em": "2026-12-23",
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
-        "kb_willen_10_0_10_3"
+        "kb_willen_10_0_10_3",
+        "apple_oficial_verificado"
       ],
       "referencias_kb": [
         "Security Update 2004-06-07 [10.2.8 Client] — KB: INSTALAR"
@@ -2589,8 +2838,8 @@
       "categoria_original": "Security Update",
       "nome_oficial": "Security Update 2004-08-09 (Jaguar)",
       "arquivo_esperado": "SecUpd2004-08-09Jag.dmg",
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "SecUpd2004-08-09Jag.dmg",
+      "caminho_relativo": "03_10.2_Jaguar/02_Seguranca/SecUpd2004-08-09Jag.dmg",
       "versao": "2004-08-09",
       "arquitetura": "PPC",
       "compat_min": "10.2",
@@ -2602,26 +2851,31 @@
       ],
       "substituido_por": null,
       "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-1353.20040809.jsc67/SecUpd2004-08-09Jag.dmg",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-1353.20040809.jsc67/SecUpd2004-08-09Jag.dmg",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 3941691,
       "sha256": null,
       "sha1": null,
       "sha1_origem": null,
-      "apple_id": null,
+      "apple_id": "061-1353",
       "link_dist": null,
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
+      "link_oficial_verificado_em": "2026-12-23",
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
-        "kb_willen_10_0_10_3"
+        "kb_willen_10_0_10_3",
+        "apple_oficial_verificado"
       ],
       "referencias_kb": [
         "Security Update 2004-08-09 [10.2.8 Client] — KB: INSTALAR"
@@ -2668,6 +2922,10 @@
       "mirror_colecao": "osx-jaguar-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": "Descrito como 'Security Update 2004-09-07 v.1.1 (10.2.8 Client)'.",
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -2719,6 +2977,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -2769,6 +3031,10 @@
       "mirror_colecao": "osx-jaguar-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": "Descrito como 'Security Update 2004-09-30 (Mac OS X 10.2.8 Client Server)': pacote único para Client e Server.",
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -2791,8 +3057,8 @@
       "categoria_original": "Security Update",
       "nome_oficial": "Security Update 2004-12-02 (Jaguar Client)",
       "arquivo_esperado": "SecUpd2004-12-02Jag.dmg",
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "SecUpd2004-12-02Jag.dmg",
+      "caminho_relativo": "03_10.2_Jaguar/02_Seguranca/SecUpd2004-12-02Jag.dmg",
       "versao": "2004-12-02",
       "arquitetura": "PPC",
       "compat_min": "10.2",
@@ -2804,26 +3070,31 @@
       ],
       "substituido_por": null,
       "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-1552.20041202.jGsU4/SecUpd2004-12-02Jag.dmg",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-1552.20041202.jGsU4/SecUpd2004-12-02Jag.dmg",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 16422950,
       "sha256": null,
       "sha1": null,
       "sha1_origem": null,
-      "apple_id": null,
+      "apple_id": "061-1552",
       "link_dist": null,
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
+      "link_oficial_verificado_em": "2026-12-23",
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
-        "kb_willen_10_0_10_3"
+        "kb_willen_10_0_10_3",
+        "apple_oficial_verificado"
       ],
       "referencias_kb": [
         "Security Update 2004-12-02Jag [10.2.8 Client] — KB: INSTALAR — CLIENT JAG"
@@ -2870,6 +3141,10 @@
       "mirror_colecao": "osx-jaguar-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": "Descrito como 'Security Update 2005-001 (Mac OS X 10.2.8 Client) 1.0'.",
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -2921,6 +3196,10 @@
       "mirror_colecao": "macppc/10.2",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -2972,6 +3251,10 @@
       "mirror_colecao": "macppc/10.2",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": "O nome do arquivo não diz se o pacote é o Safari 1.0 ou o 1.0.3; conferir a versão dentro do pacote.",
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -3023,6 +3306,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -3073,6 +3360,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -3124,6 +3415,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -3180,6 +3475,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -3227,6 +3526,10 @@
       "mirror_colecao": "osx-jaguar-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": "Este arquivo cobre só o 2003-12-19 do item agregado (2003-12-19, 2004-01-26, 2004-04-05), que é PULAR — SUBSTITUÍDO pelo 2004-05-03.",
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -3280,6 +3583,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
         "kb_willen_10_0_10_3"
@@ -3329,6 +3636,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
         "kb_willen_10_0_10_3"
@@ -3378,6 +3689,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
         "kb_willen_10_0_10_3"
@@ -3427,6 +3742,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
         "kb_willen_10_0_10_3"
@@ -3476,6 +3795,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
         "kb_willen_10_0_10_3"
@@ -3523,6 +3846,10 @@
       "mirror_colecao": "macppc/10.2",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "mirror_verificado",
       "fontes_cruzadas": [
         "mirror_verificado"
@@ -3568,6 +3895,10 @@
       "mirror_colecao": "osx-jaguar-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "mirror_verificado",
       "fontes_cruzadas": [
         "mirror_verificado"
@@ -3613,6 +3944,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -3658,6 +3993,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -3703,6 +4042,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -3748,6 +4091,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -3793,6 +4140,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -3838,6 +4189,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -3883,6 +4238,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -3928,6 +4287,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -3973,6 +4336,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4023,6 +4390,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -4070,6 +4441,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4120,6 +4495,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4171,6 +4550,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4222,6 +4605,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4270,6 +4657,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4321,6 +4712,10 @@
       "mirror_colecao": "macppc/10.3",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4372,6 +4767,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4423,6 +4822,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4473,6 +4876,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4523,6 +4930,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4574,6 +4985,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4625,6 +5040,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4675,6 +5094,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4726,6 +5149,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4776,6 +5203,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4827,6 +5258,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4879,6 +5314,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4930,6 +5369,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -4981,6 +5424,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5032,6 +5479,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5083,6 +5534,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5134,6 +5589,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": "Descrito na coleção como 'Daylight Saving Time Update (Panther) v001'.",
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5182,6 +5641,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5233,6 +5696,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5283,6 +5750,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5334,6 +5805,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5385,6 +5860,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5435,6 +5914,10 @@
       "mirror_colecao": "macppc/10.3",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5486,6 +5969,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5537,6 +6024,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5588,6 +6079,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -5635,6 +6130,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -5683,6 +6182,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5733,6 +6236,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -5780,6 +6287,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5828,6 +6339,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5878,6 +6393,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -5926,6 +6445,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -5977,6 +6500,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -6032,6 +6559,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -6079,6 +6610,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -6141,6 +6676,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": "Descrito na coleção como atualização do QuickTime 7.1.3.",
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -6192,6 +6731,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -6242,6 +6785,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -6293,6 +6840,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -6341,6 +6892,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -6389,6 +6944,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -6437,6 +6996,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -6485,6 +7048,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
         "kb_willen_10_0_10_3"
@@ -6534,6 +7101,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
         "kb_willen_10_0_10_3"
@@ -6583,6 +7154,10 @@
       "mirror_colecao": "osx-panther-updates",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": "Descrito na coleção como 'Java update 4 (Java Security Update v1.3.1 and 1.4.2)'.",
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
         "kb_willen_10_0_10_3",
@@ -6631,6 +7206,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -6676,6 +7255,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -6721,6 +7304,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -6766,6 +7353,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -6811,6 +7402,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -6856,6 +7451,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -6901,6 +7500,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -6946,6 +7549,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -6991,6 +7598,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7036,6 +7647,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7081,6 +7696,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7126,6 +7745,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7171,6 +7794,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7216,6 +7843,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7261,6 +7892,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7306,6 +7941,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7351,6 +7990,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7396,6 +8039,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7441,6 +8088,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7486,6 +8137,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7531,6 +8186,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7576,6 +8235,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7621,6 +8284,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7666,6 +8333,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7711,6 +8382,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7756,6 +8431,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -7801,6 +8480,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -7848,6 +8531,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -7895,6 +8582,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -7942,6 +8633,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -7990,6 +8685,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8039,6 +8738,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8087,6 +8790,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8135,6 +8842,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8183,6 +8894,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8231,6 +8946,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8280,6 +8999,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8329,6 +9052,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -8376,6 +9103,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -8423,6 +9154,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8471,6 +9206,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -8516,6 +9255,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -8563,6 +9306,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8611,6 +9358,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8659,6 +9410,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -8706,6 +9461,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8754,6 +9513,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8802,6 +9565,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8850,6 +9617,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8898,6 +9669,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -8944,6 +9719,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -8989,6 +9768,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9034,6 +9817,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9079,6 +9866,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9124,6 +9915,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9169,6 +9964,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9214,6 +10013,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9259,6 +10062,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9304,6 +10111,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9349,6 +10160,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9394,6 +10209,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9439,6 +10258,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9484,6 +10307,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9529,6 +10356,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9574,6 +10405,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9619,6 +10454,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9664,6 +10503,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9709,6 +10552,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9754,6 +10601,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9799,6 +10650,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9844,6 +10699,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9889,6 +10748,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9934,6 +10797,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -9979,6 +10846,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10024,6 +10895,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10069,6 +10944,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10114,6 +10993,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10159,6 +11042,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10204,6 +11091,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10249,6 +11140,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10294,6 +11189,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10339,6 +11238,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10384,6 +11287,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10429,6 +11336,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10474,6 +11385,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10519,6 +11434,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10564,6 +11483,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10609,6 +11532,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10654,6 +11581,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10699,6 +11630,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10744,6 +11679,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10789,6 +11728,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10834,6 +11777,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10879,6 +11826,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10924,6 +11875,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -10969,6 +11924,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11014,6 +11973,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11059,6 +12022,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11104,6 +12071,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11149,6 +12120,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11194,6 +12169,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11239,6 +12218,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11284,6 +12267,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11329,6 +12316,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11374,6 +12365,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11419,6 +12414,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11464,6 +12463,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11509,6 +12512,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11554,6 +12561,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11599,6 +12610,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11644,6 +12659,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11689,6 +12708,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11734,6 +12757,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11779,6 +12806,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11824,6 +12855,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11869,6 +12904,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11914,6 +12953,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -11959,6 +13002,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12004,6 +13051,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12049,6 +13100,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12094,6 +13149,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12139,6 +13198,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12184,6 +13247,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12229,6 +13296,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12274,6 +13345,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12319,6 +13394,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12364,6 +13443,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12409,6 +13492,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12454,6 +13541,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12499,6 +13590,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12544,6 +13639,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12589,6 +13688,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12634,6 +13737,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12679,6 +13786,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12724,6 +13835,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12769,6 +13884,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12814,6 +13933,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12859,6 +13982,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12904,6 +14031,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12949,6 +14080,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -12994,6 +14129,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13039,6 +14178,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13084,6 +14227,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13129,6 +14276,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13174,6 +14325,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13219,6 +14374,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13264,6 +14423,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13309,6 +14472,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13354,6 +14521,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13399,6 +14570,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13444,6 +14619,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13489,6 +14668,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13534,6 +14717,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13579,6 +14766,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13624,6 +14815,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13669,6 +14864,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13714,6 +14913,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13759,6 +14962,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13804,6 +15011,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13849,6 +15060,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13894,6 +15109,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13939,6 +15158,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -13984,6 +15207,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -14029,6 +15256,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -14074,6 +15305,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -14119,6 +15354,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -14164,6 +15403,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -14209,6 +15452,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -14254,6 +15501,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -14301,6 +15552,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -14349,6 +15604,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -14397,6 +15656,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -14445,6 +15708,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -14492,6 +15759,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -14540,6 +15811,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -14588,6 +15863,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -14636,6 +15915,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -14684,6 +15967,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -14729,6 +16016,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -14774,6 +16065,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -14821,6 +16116,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -14869,6 +16168,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core"
@@ -14916,6 +16219,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -14964,6 +16271,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -15012,6 +16323,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -15060,6 +16375,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -15108,6 +16427,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -15156,6 +16479,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
@@ -15202,6 +16529,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15247,6 +16578,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15292,6 +16627,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15337,6 +16676,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15382,6 +16725,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15427,6 +16774,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15472,6 +16823,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15517,6 +16872,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15562,6 +16921,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15607,6 +16970,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15652,6 +17019,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15697,6 +17068,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15742,6 +17117,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15787,6 +17166,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15832,6 +17215,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15877,6 +17264,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15922,6 +17313,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -15967,6 +17362,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16012,6 +17411,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16057,6 +17460,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16102,6 +17509,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16147,6 +17558,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16192,6 +17607,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16237,6 +17656,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16282,6 +17705,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16327,6 +17754,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16372,6 +17803,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16417,6 +17852,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16462,6 +17901,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16507,6 +17950,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16552,6 +17999,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16597,6 +18048,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16642,6 +18097,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16687,6 +18146,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16732,6 +18195,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16777,6 +18244,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16822,6 +18293,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16867,6 +18342,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16912,6 +18391,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"
@@ -16957,6 +18440,10 @@
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
       "origem": "swcdn_verificado",
       "fontes_cruzadas": [
         "swcdn_verificado"

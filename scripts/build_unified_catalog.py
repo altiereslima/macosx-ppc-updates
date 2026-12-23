@@ -9,7 +9,10 @@ Fontes (somente leitura; este script nunca as altera):
   3. docs/referencias_willen/MacOSX_PPC_Knowledge_Base_10.0-10.3/BASE-DE-DADOS.json
                                                                   origem "kb_willen_10_0_10_3"
      Base documental do Willen (sem links): só entram os itens que faltam nos YAMLs.
-  4. catalog/mirrors_verificados.json (opcional) ............ origem "mirror_verificado"
+  4. catalog/links_oficiais_verificados.json (opcional)
+     Links OFICIAIS Apple achados fora dos YAMLs e verificados (scripts/verify_apple_links.py),
+     aplicados só em itens que nos YAMLs não tinham link Apple OK_200.
+  5. catalog/mirrors_verificados.json (opcional) ............ origem "mirror_verificado"
      Mirrors diretos verificados (Archive.org, sdfox7.com), gerados por
      scripts/verify_mirrors.py. Só preenchem itens SEM link oficial Apple.
 
@@ -52,6 +55,7 @@ SWCDN_CSV = ROOT / "output" / "catalogo_swcdn_ppc_10.1_a_10.5_verificado.csv"
 KB_JSON = (ROOT / "docs" / "referencias_willen" / "MacOSX_PPC_Knowledge_Base_10.0-10.3"
            / "BASE-DE-DADOS.json")
 MIRRORS_JSON = ROOT / "catalog" / "mirrors_verificados.json"
+OFICIAIS_JSON = ROOT / "catalog" / "links_oficiais_verificados.json"
 OUT_JSON = ROOT / "output" / "catalogo_unificado.json"
 OUT_CSV = ROOT / "output" / "catalogo_unificado.csv"
 
@@ -427,7 +431,8 @@ def registro_base() -> dict:
         "tipo_fonte": None, "url_download": None, "host_download": None, "download_direto": False,
         "tamanho_bytes": None, "sha256": None, "sha1": None, "sha1_origem": None,
         "apple_id": None, "link_dist": None, "mirror_colecao": None, "mirror_verificado_em": None,
-        "mirror_notas": None, "origem": None, "fontes_cruzadas": [], "referencias_kb": [],
+        "mirror_notas": None, "fonte_url_original": None, "status_link_original": None,
+        "link_oficial_referencia": None, "link_oficial_verificado_em": None, "origem": None, "fontes_cruzadas": [], "referencias_kb": [],
         "status_auditoria": None, "notas": None,
     }
 
@@ -695,6 +700,55 @@ def tem_link_apple(r: dict) -> bool:
                 and url_host(r["fonte_url"]) in HOSTS_OFICIAIS)
 
 
+def carregar_oficiais() -> dict | None:
+    if not OFICIAIS_JSON.is_file():
+        return None
+    return json.loads(OFICIAIS_JSON.read_text(encoding="utf-8"))
+
+
+def aplicar_oficiais_fn(registros: list[dict], dados: dict | None) -> dict:
+    """Preenche fonte_url com links oficiais Apple verificados, só onde o YAML não tinha
+    link Apple OK_200. O valor anterior fica em fonte_url_original / status_link_original."""
+    rel = {"usados": [], "recusados": []}
+    if not dados:
+        return rel
+    por_id = {r["id"]: r for r in registros}
+    for e in dados.get("links", []):
+        url = e.get("url")
+        alvo = por_id.get(e.get("alvo_id"))
+
+        def recusar(motivo):
+            rel["recusados"].append({"alvo_id": e.get("alvo_id"), "url": url, "motivo": motivo})
+
+        if not alvo:
+            recusar("alvo inexistente no catálogo")
+        elif e.get("tipo_fonte") != TIPO_APPLE or url_host(url) not in HOSTS_OFICIAIS:
+            recusar(f"não é host oficial Apple: {url_host(url)}")
+        elif e.get("http_status") != 200 or not e.get("tamanho_bytes"):
+            recusar("sem verificação HTTP 200 / tamanho")
+        elif tem_link_apple(alvo):
+            recusar("o item já tem link Apple OK_200 no YAML (nunca é substituído)")
+        elif alvo["status_link_original"] is not None:
+            recusar("o item já recebeu outro link oficial")
+        elif alvo["decisao"] == "EXCLUIR — SERVER":
+            recusar("item marcado EXCLUIR — SERVER")
+        elif alvo["tamanho_bytes"] and alvo["tamanho_bytes"] != e["tamanho_bytes"]:
+            recusar(f"tamanho {e['tamanho_bytes']} difere do catálogo ({alvo['tamanho_bytes']})")
+        else:
+            alvo["fonte_url_original"] = alvo["fonte_url"]
+            alvo["status_link_original"] = alvo["status_link"]
+            alvo["fonte_url"] = url
+            alvo["status_link"] = "OK_200"
+            alvo["tamanho_bytes"] = e["tamanho_bytes"]
+            alvo["apple_id"] = alvo["apple_id"] or apple_id_da_url(url)
+            alvo["link_oficial_referencia"] = e.get("referencia")
+            alvo["link_oficial_verificado_em"] = e.get("verificado_em")
+            alvo["fontes_cruzadas"].append("apple_oficial_verificado")
+            rel["usados"].append({"id": alvo["id"], "arquivo": url_basename(url),
+                                  "tamanho_bytes": e["tamanho_bytes"]})
+    return rel
+
+
 def carregar_mirrors() -> dict | None:
     if not MIRRORS_JSON.is_file():
         return None
@@ -884,12 +938,23 @@ def validar(registros, itens_yaml, linhas_swcdn, relatorio_kb) -> tuple[list, li
         avisos.append(f"os YAMLs têm {len(yaml_ok)} links OK_200 (briefing: {ESPERADO_YAML_OK200})")
 
     # Todos os registros do YAML entraram, sem alteração de URL/decisão.
+    sobre_ok200 = []
     for p in itens_yaml:
         r = por_id.get(p["id"])
         if not r:
             erros.append(f"item do YAML ausente: {p['id']}")
-        elif r["fonte_url"] != p.get("fonte_url") or r["decisao"] != p.get("decisao"):
+            continue
+        acrescido = r["status_link_original"] is not None
+        url_yaml = r["fonte_url_original"] if acrescido else r["fonte_url"]
+        if url_yaml != p.get("fonte_url") or r["decisao"] != p.get("decisao"):
             erros.append(f"item do YAML alterado: {p['id']}")
+        if acrescido and p.get("status_link") == "OK_200":
+            sobre_ok200.append(p["id"])
+    if sobre_ok200:
+        erros.append(f"link oficial extra sobrescreveu OK_200 do YAML: {sobre_ok200}")
+    checagens["links_oficiais_sobre_ok200_yaml"] = len(sobre_ok200)
+    checagens["links_oficiais_adicionados"] = sum(1 for r in registros
+                                                  if r["status_link_original"] is not None)
 
     # 2) Nenhum link do CSV SWCDN perdido: cada URL aparece exatamente uma vez.
     sw_urls = [s["Link"] for s in linhas_swcdn]
@@ -939,7 +1004,10 @@ def validar(registros, itens_yaml, linhas_swcdn, relatorio_kb) -> tuple[list, li
                 erros.append(f"{r['id']}: {campo} aponta para id inexistente: {alvo}")
         if r["status_link"] == "OK_200" and not r["fonte_url"]:
             erros.append(f"{r['id']}: OK_200 sem fonte_url")
-        if r["origem"] == ORIGEM_KB and (r["fonte_url"] or r["status_link"] != "PENDENTE_BUSCA"):
+        acrescido = r["status_link_original"] is not None
+        url0 = r["fonte_url_original"] if acrescido else r["fonte_url"]
+        st0 = r["status_link_original"] if acrescido else r["status_link"]
+        if r["origem"] == ORIGEM_KB and (url0 or st0 != "PENDENTE_BUSCA"):
             erros.append(f"{r['id']}: item da base do Willen deve ter url null e PENDENTE_BUSCA")
 
     # 5) Correção obrigatória do Security Update July 2002 (10.1).
@@ -1040,9 +1108,9 @@ def contagens(registros: list[dict]) -> dict:
     }
 
 
-def montar_base() -> dict:
-    """Monta os registros das 3 fontes principais (sem mirrors). Usado também por
-    scripts/verify_mirrors.py para conferir os alvos dos mirrors."""
+def montar_base(aplicar_oficiais: bool = True) -> dict:
+    """Monta os registros das fontes principais + links oficiais extras (sem mirrors).
+    Usado também por scripts/verify_mirrors.py e scripts/verify_apple_links.py."""
     itens_yaml = carregar_yaml()
     linhas_swcdn = carregar_swcdn()
     pacotes_kb = carregar_kb()
@@ -1056,9 +1124,12 @@ def montar_base() -> dict:
     urls_yaml = {r["fonte_url"] for r in reg_yaml if r["fonte_url"]}
     reg_swcdn, sw_ignorados = montar_swcdn(linhas_swcdn, urls_yaml, ids_yaml)
     reg_kb, rel_kb = montar_kb(pacotes_kb, ids_yaml)
+    registros = reg_yaml + reg_kb + reg_swcdn
+    dados_oficiais = carregar_oficiais() if aplicar_oficiais else None
+    rel_oficiais = aplicar_oficiais_fn(registros, dados_oficiais)
     return {"itens_yaml": itens_yaml, "linhas_swcdn": linhas_swcdn, "pacotes_kb": pacotes_kb,
-            "registros": reg_yaml + reg_kb + reg_swcdn, "reg_swcdn": reg_swcdn,
-            "sw_ignorados": sw_ignorados, "rel_kb": rel_kb}
+            "registros": registros, "reg_swcdn": reg_swcdn, "sw_ignorados": sw_ignorados,
+            "rel_kb": rel_kb, "dados_oficiais": dados_oficiais, "rel_oficiais": rel_oficiais}
 
 
 def main() -> int:
@@ -1072,6 +1143,7 @@ def main() -> int:
     itens_yaml, linhas_swcdn, pacotes_kb = base["itens_yaml"], base["linhas_swcdn"], base["pacotes_kb"]
     reg_swcdn, sw_ignorados, rel_kb = base["reg_swcdn"], base["sw_ignorados"], base["rel_kb"]
     registros = base["registros"]
+    dados_oficiais, rel_oficiais = base["dados_oficiais"], base["rel_oficiais"]
 
     dados_mirrors = carregar_mirrors()
     reg_mirror, rel_mirror = montar_mirrors(registros, dados_mirrors)
@@ -1089,6 +1161,8 @@ def main() -> int:
         "swcdn_csv": {SWCDN_CSV.name: sha256_arquivo(SWCDN_CSV)},
         "kb_willen_json": {KB_JSON.name: sha256_arquivo(KB_JSON)},
     }
+    if dados_oficiais is not None:
+        fontes["links_oficiais_json"] = {OFICIAIS_JSON.name: sha256_arquivo(OFICIAIS_JSON)}
     if dados_mirrors is not None:
         fontes["mirrors_json"] = {MIRRORS_JSON.name: sha256_arquivo(MIRRORS_JSON)}
     meta = {
@@ -1108,7 +1182,10 @@ def main() -> int:
             "tipo_fonte 'apple_oficial' = OK_200 em host oficial Apple (prioridade absoluta); "
             "'mirror_verificado' = Archive.org/sdfox7 verificado (HTTP 200 + tamanho), usado "
             "apenas em itens sem link oficial Apple.",
-            "fonte_url fica verbatim da fonte; url_download é o link efetivo de download.",
+            "fonte_url vem verbatim da fonte. Quando o YAML não tinha link Apple OK_200 e o "
+            "link oficial foi achado e verificado (catalog/links_oficiais_verificados.json), "
+            "fonte_url recebe esse link e o valor anterior fica em fonte_url_original / "
+            "status_link_original. url_download é o link efetivo de download.",
             "sha1 vem das notas do YAML ou dos metadados do Archive.org (conferido contra o "
             "YAML quando os dois existem); o app confere o SHA-1 após baixar.",
             "download_direto = existe url_download e a decisão é diferente de EXCLUIR — SERVER.",
@@ -1136,6 +1213,15 @@ def main() -> int:
             "extras_adicionados": len(reg_swcdn),
             "duplicados_ignorados": [i for i in sw_ignorados if i["motivo"] != "url_ja_no_yaml"],
         },
+        "links_oficiais_extras": {
+            "arquivo": str(OFICIAIS_JSON.relative_to(ROOT)).replace("\\", "/")
+            if dados_oficiais is not None else None,
+            "verificado_em": (dados_oficiais or {}).get("verificado_em"),
+            "entradas": len((dados_oficiais or {}).get("links", [])),
+            "aplicados": rel_oficiais["usados"],
+            "recusados_no_build": rel_oficiais["recusados"],
+            "recusados_na_verificacao": (dados_oficiais or {}).get("recusados", []),
+        },
         "mirrors": {
             "arquivo": str(MIRRORS_JSON.relative_to(ROOT)).replace("\\", "/")
             if dados_mirrors is not None else None,
@@ -1162,6 +1248,8 @@ def main() -> int:
     print("Por origem:", c["por_origem"])
     print("Por status_link:", c["por_status_link"])
     print("Por decisão:", c["por_decisao"])
+    print(f"Links oficiais extras: {meta['links_oficiais_extras']['entradas']} verificados, "
+          f"{len(rel_oficiais['usados'])} aplicados, {len(rel_oficiais['recusados'])} recusados no build")
     print(f"Mirrors: {meta['mirrors']['entradas']} verificados, {meta['mirrors']['usados']} usados, "
           f"{len(rel_mirror['novos'])} itens novos, {len(rel_mirror['recusados'])} recusados no build, "
           f"{len(meta['mirrors']['recusados_na_verificacao'])} recusados na verificação")

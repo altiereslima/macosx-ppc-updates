@@ -1,12 +1,12 @@
 """Gera output/Planilha_Master_Mac_OS_X_10.0_a_10.5.xlsx a partir de output/catalogo_unificado.json.
 
-Fonte única de verdade: output/catalogo_unificado.json (352 registros, 244 Apple oficiais +
-36 mirrors verificados = 280 downloads diretos).
+Fonte única de verdade: output/catalogo_unificado.json (as contagens de registros, links
+oficiais Apple e mirrors verificados são calculadas a partir dele a cada execução).
 
 Abas geradas (9):
   Resumo               Painel com fórmulas dinâmicas (SUM/COUNTIF/COUNTIFS/SUMIF) + Rota Limpa + Legenda
-  10.0 .. 10.5         Uma aba padronizada por versão do Mac OS X (todos os 352 registros)
-  Mirrors_Verificados  Lista dedicada dos 36 mirrors verificados (Archive.org / sdfox7) com SHA-1 e coleção
+  10.0 .. 10.5         Uma aba padronizada por versão do Mac OS X (todos os registros do catálogo)
+  Mirrors_Verificados  Lista dedicada dos mirrors verificados (Archive.org / sdfox7) com SHA-1 e coleção
   Faltantes_e_Links    Itens sem download direto (excluindo Server), ordenados por prioridade
 """
 from __future__ import annotations
@@ -347,9 +347,12 @@ def write_summary_sheet(ws, os_last_rows: dict[str, int], items: list[dict]):
     ws.title = "Resumo"
     ws["A1"] = "Planilha Master — Mac OS X 10.0 a 10.5 (Client PowerPC / Universal)"
     ws["A1"].font = TITLE_FONT
+    n_apple = sum(1 for it in items if it.get("tipo_fonte") == "apple_oficial")
+    n_mirror = sum(1 for it in items if it.get("tipo_fonte") == "mirror_verificado")
     ws["A2"] = (
         f"Sincronizada em {datetime.now():%Y-%m-%d %H:%M} a partir de output/catalogo_unificado.json "
-        "(Rodada 2: 244 links oficiais Apple + 36 mirrors verificados Archive.org/sdfox7)"
+        f"({len(items)} registros: {n_apple} links oficiais Apple + {n_mirror} mirrors verificados "
+        "Archive.org/sdfox7)"
     )
     ws["A2"].font = SUBTITLE_FONT
 
