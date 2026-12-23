@@ -101,8 +101,14 @@ class TestCertificados(unittest.TestCase):
 
     @unittest.skipUnless(MAC, "só no macOS")
     def test_usa_o_chaveiro_do_mac(self):
+        # A leitura do chaveiro funciona em qualquer Python: num contexto vazio, só ela conta.
+        vazio = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        self.assertGreater(app._carregar_pem(vazio, app._pem_raizes_macos()), 50)
         with self.python_sem_certificados():
-            self.assertEqual(ssl.create_default_context().get_ca_certs(), [])
+            if ssl.create_default_context().get_ca_certs():
+                # O Python da Apple (/usr/bin/python3) já confia no sistema e ignora
+                # SSL_CERT_FILE: não dá para imitar o do python.org, e nem precisa.
+                return
             self.assertGreater(len(app.criar_contexto_ssl().get_ca_certs()), 50)
 
     @unittest.skipUnless(MAC and REDE, "só no macOS, com TESTES_REDE=1")
