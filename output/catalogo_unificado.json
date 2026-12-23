@@ -19,10 +19,10 @@
         "BASE-DE-DADOS.json": "ff6ec6c618ca41b799753f3906ed9e6b94ac8582497b4de1e2c4e4469feb45b1"
       },
       "links_oficiais_json": {
-        "links_oficiais_verificados.json": "ded4da6b8fb1db8e1c6d6452624fe624d56b998776b2fe7249fff14c2abec2ca"
+        "links_oficiais_verificados.json": "5576a24c36482b9189a133a2e695d658d0eddbee614f836bf60c3a6220976c24"
       },
       "mirrors_json": {
-        "mirrors_verificados.json": "588cf98cd3c73df70cd34ed28087308ec749a1bb1863c65c738c10f7af31be17"
+        "mirrors_verificados.json": "b86bc99a8da652ad9334e607452620d0b5a06a40cfd1f7073b4831ffcab476c8"
       }
     },
     "regras": [
@@ -118,16 +118,16 @@
     ],
     "contagens": {
       "registros": 352,
-      "download_direto": 293,
-      "bytes_download_direto": 12627551173,
+      "download_direto": 295,
+      "bytes_download_direto": 12633964397,
       "por_tipo_fonte": {
         "apple_oficial": {
-          "arquivos": 277,
-          "bytes": 12375085679
+          "arquivos": 278,
+          "bytes": 12375559413
         },
         "mirror_verificado": {
-          "arquivos": 16,
-          "bytes": 252465494
+          "arquivos": 17,
+          "bytes": 258404984
         }
       },
       "por_origem": {
@@ -137,8 +137,8 @@
         "swcdn_verificado": 193
       },
       "por_status_link": {
-        "PENDENTE_BUSCA": 67,
-        "OK_200": 277,
+        "PENDENTE_BUSCA": 66,
+        "OK_200": 278,
         "ARQUIVO_PRESERVACAO": 8
       },
       "por_decisao": {
@@ -162,7 +162,7 @@
         "Sistema e Combos": 26,
         "Segurança": 45,
         "Java e Runtimes": 12,
-        "Aplicativos": 31,
+        "Aplicativos": 33,
         "Drivers e Firmwares": 15,
         "iLife / iWork / Pro Apps": 153,
         "Impressoras": 11
@@ -192,25 +192,25 @@
         },
         "10.2 Jaguar": {
           "registros": 36,
-          "download_direto": 26,
-          "bytes_download_direto": 400762349,
-          "apple_oficial": 21,
-          "bytes_apple_oficial": 353022883,
+          "download_direto": 27,
+          "bytes_download_direto": 401236083,
+          "apple_oficial": 22,
+          "bytes_apple_oficial": 353496617,
           "mirror_verificado": 5,
           "bytes_mirror_verificado": 47739466,
-          "sem_download_pendente_busca": 10,
+          "sem_download_pendente_busca": 9,
           "sem_download_arquivo_preservacao": 0
         },
         "10.3 Panther": {
           "registros": 79,
-          "download_direto": 63,
-          "bytes_download_direto": 1167551313,
+          "download_direto": 64,
+          "bytes_download_direto": 1173490803,
           "apple_oficial": 55,
           "bytes_apple_oficial": 993431024,
-          "mirror_verificado": 8,
-          "bytes_mirror_verificado": 174120289,
+          "mirror_verificado": 9,
+          "bytes_mirror_verificado": 180059779,
           "sem_download_pendente_busca": 12,
-          "sem_download_arquivo_preservacao": 4
+          "sem_download_arquivo_preservacao": 3
         },
         "10.4 Tiger": {
           "registros": 142,
@@ -246,7 +246,7 @@
         "caminhos_destino_duplicados": 0,
         "yaml_ok200_preservados": "51/51",
         "links_oficiais_sobre_ok200_yaml": 0,
-        "links_oficiais_adicionados": 33,
+        "links_oficiais_adicionados": 34,
         "swcdn_preservados": "228/228",
         "intel_only": 0,
         "server_com_download": 0,
@@ -254,8 +254,8 @@
         "security_update_july_2002": "PULAR — SUBSTITUÍDO",
         "mirrors_sobre_link_apple": 0,
         "downloads_host_nao_permitido": 0,
-        "downloads_apple_oficial": 277,
-        "downloads_mirror_verificado": 16,
+        "downloads_apple_oficial": 278,
+        "downloads_mirror_verificado": 17,
         "kb_itens_novos": 11
       }
     },
@@ -416,7 +416,7 @@
     "links_oficiais_extras": {
       "arquivo": "catalog/links_oficiais_verificados.json",
       "verificado_em": "2026-12-23",
-      "entradas": 33,
+      "entradas": 34,
       "aplicados": [
         {
           "id": "10.1-sec-7-18-02-v10.1",
@@ -582,38 +582,23 @@
           "id": "10.3-sec-2007-007",
           "arquivo": "SecUpd2007-007Pan.dmg",
           "tamanho_bytes": 51047375
+        },
+        {
+          "id": "10.2-kb-app-ard-client-1.2.4",
+          "arquivo": "ARDClient124Update.dmg",
+          "tamanho_bytes": 473734
         }
       ],
       "recusados_no_build": [],
       "recusados_na_verificacao": [
         {
-          "alvo_id": "10.3-sec-2005-004",
-          "url": "https://download.info.apple.com/Mac_OS_X/061-1748.20050419.SyNcU/SecUpd2005-004Pan.dmg",
+          "alvo_id": "10.3-sys-combo-10.3.9",
+          "url": "https://download.info.apple.com/Mac_OS_X/061-1570.20050415.39CbC/MacOSXUpdateCombo10.3.9.dmg",
           "motivo": "o item já tem link oficial Apple OK_200 no YAML"
         },
         {
-          "alvo_id": "10.3-sec-2005-006",
-          "url": "https://download.info.apple.com/Mac_OS_X/061-1872.20050602.SCRT6/SecUpd2005-006Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 no YAML"
-        },
-        {
-          "alvo_id": "10.3-sec-2005-007",
-          "url": "https://download.info.apple.com/Mac_OS_X/061-1967.20050815.Ce39U/SecUpd2005-007Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 no YAML"
-        },
-        {
-          "alvo_id": "10.3-sec-2006-001",
-          "url": "https://download.info.apple.com/Mac_OS_X/061-2285.20060301.pnCSec/SecUpd2006-001Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 no YAML"
-        },
-        {
-          "alvo_id": "10.3-sec-2006-003",
-          "url": "https://download.info.apple.com/Mac_OS_X/061-2464.20060511.Tgrcry/SecUpd2006-003Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 no YAML"
-        },
-        {
-          "alvo_id": "10.3-sec-2007-008",
-          "url": "https://download.info.apple.com/Mac_OS_X/061-3785.20071114.HH6gr/SecUpd2007-008Pan.dmg",
+          "alvo_id": "10.3-rt-java-10.3-u5",
+          "url": "https://download.info.apple.com/Mac_OS_X/061-2512.20070215.jAu5P/JavaForMacOSX10.3Update5.dmg",
           "motivo": "o item já tem link oficial Apple OK_200 no YAML"
         }
       ]
@@ -621,8 +606,8 @@
     "mirrors": {
       "arquivo": "catalog/mirrors_verificados.json",
       "verificado_em": "2026-12-23",
-      "entradas": 35,
-      "usados": 16,
+      "entradas": 17,
+      "usados": 17,
       "itens_novos": [
         {
           "id": "10.2-mirror-drv-ethernet-10.2.8",
@@ -640,128 +625,127 @@
           "host": "sdfox7.com"
         }
       ],
-      "recusados_no_build": [
+      "recusados_no_build": [],
+      "recusados_na_verificacao": [
         {
           "arquivo": "SecUpd2005-005Pan.dmg",
           "alvo_id": "10.3-sec-2005-005",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2005-005Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecUpd2005-008Pan.dmg",
           "alvo_id": "10.3-sec-2005-008",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2005-008Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecUpd2005-009Pan.dmg",
           "alvo_id": "10.3-sec-2005-009",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2005-009Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecUpd2006-002Pan.dmg",
           "alvo_id": "10.3-sec-2006-002",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-002Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecUpd2006-004Pan.dmg",
           "alvo_id": "10.3-sec-2006-004",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-004Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecUpd2006-005Pan.dmg",
           "alvo_id": "10.3-sec-2006-005",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-005Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecUpd2006-006Pan.dmg",
           "alvo_id": "10.3-sec-2006-006",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-006Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecUpd2006-007Pan.dmg",
           "alvo_id": "10.3-sec-2006-007",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-007Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecUpd2007-001Pan.dmg",
           "alvo_id": "10.3-sec-2007-001",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-001Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecUpd2007-002Pan.dmg",
           "alvo_id": "10.3-sec-2007-002",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-002Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecUpd2007-003Pan.dmg",
           "alvo_id": "10.3-sec-2007-003",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-003Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecUpd2007-005Pan.dmg",
           "alvo_id": "10.3-sec-2007-005",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-005Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecUpd2007-006Pan.dmg",
           "alvo_id": "10.3-sec-2007-006",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-006Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecUpd2007-007Pan.dmg",
           "alvo_id": "10.3-sec-2007-007",
           "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-007Pan.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
-        {
-          "arquivo": "SecUpd2005-001Jag.dmg",
-          "alvo_id": "10.2-sec-2005-001",
-          "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2005-001Jag.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
-        },
-        {
-          "arquivo": "SecUpd2004-09-30Jag.dmg",
-          "alvo_id": "10.2-sec-2004-09-30",
-          "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2004-09-30Jag.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
-        },
-        {
-          "arquivo": "SecUpd2004-09-07Jag.dmg",
-          "alvo_id": "10.2-sec-2004-09-07",
-          "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2004-09-07Jag.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
-        },
-        {
-          "arquivo": "SecUpd2004-02-23Jag.dmg",
-          "alvo_id": "10.2-sec-2004-02-23",
-          "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2004-02-23Jag.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
-        },
-        {
-          "arquivo": "SecurityUpd2003-12-05Jag.dmg",
-          "alvo_id": "10.2-sec-2003-12-05",
-          "url": "https://archive.org/download/osx-jaguar-updates/SecurityUpd2003-12-05Jag.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 (prioridade absoluta)"
-        }
-      ],
-      "recusados_na_verificacao": [
         {
           "arquivo": "JavaPantherUpdate.dmg",
           "alvo_id": "10.3-rt-java-1.4.2-u2",
           "url": "https://archive.org/download/osx-panther-updates/JavaPantherUpdate.dmg",
           "motivo": "SHA-1 do mirror (897678bb85df18b7e7feec8c2aac1aef88bad90c) difere do documentado (3f76c635936247d629814e020ae2a9c7ab7ca594, notas do YAML); tamanho do mirror 42987320 bytes"
+        },
+        {
+          "arquivo": "SecUpd2005-001Jag.dmg",
+          "alvo_id": "10.2-sec-2005-001",
+          "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2005-001Jag.dmg",
+          "motivo": "o item já tem link oficial Apple OK_200"
+        },
+        {
+          "arquivo": "SecUpd2004-09-30Jag.dmg",
+          "alvo_id": "10.2-sec-2004-09-30",
+          "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2004-09-30Jag.dmg",
+          "motivo": "o item já tem link oficial Apple OK_200"
+        },
+        {
+          "arquivo": "SecUpd2004-09-07Jag.dmg",
+          "alvo_id": "10.2-sec-2004-09-07",
+          "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2004-09-07Jag.dmg",
+          "motivo": "o item já tem link oficial Apple OK_200"
+        },
+        {
+          "arquivo": "SecUpd2004-02-23Jag.dmg",
+          "alvo_id": "10.2-sec-2004-02-23",
+          "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2004-02-23Jag.dmg",
+          "motivo": "o item já tem link oficial Apple OK_200"
+        },
+        {
+          "arquivo": "SecurityUpd2003-12-05Jag.dmg",
+          "alvo_id": "10.2-sec-2003-12-05",
+          "url": "https://archive.org/download/osx-jaguar-updates/SecurityUpd2003-12-05Jag.dmg",
+          "motivo": "o item já tem link oficial Apple OK_200"
         },
         {
           "arquivo": "SecurityUpdate7-18-02.dmg.bin.dmg",
@@ -3816,8 +3800,8 @@
       "categoria_original": "Aplicativo/runtime/driver",
       "nome_oficial": "Apple Remote Desktop Client 1.2.4",
       "arquivo_esperado": null,
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "ARDClient124Update.dmg",
+      "caminho_relativo": "03_10.2_Jaguar/04_Aplicativos/ARDClient124Update.dmg",
       "versao": "10.2.8",
       "arquitetura": "PPC",
       "compat_min": "10.2",
@@ -3829,29 +3813,30 @@
       ],
       "substituido_por": null,
       "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
+      "fonte_url": "http://download.info.apple.com/Mac_OS_X/061-0989.20031216.Rda42/0Z/ARDClient124Update.dmg",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "http://download.info.apple.com/Mac_OS_X/061-0989.20031216.Rda42/0Z/ARDClient124Update.dmg",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 473734,
       "sha256": null,
       "sha1": null,
       "sha1_origem": null,
-      "apple_id": null,
+      "apple_id": "061-0989",
       "link_dist": null,
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
       "fonte_url_original": null,
-      "status_link_original": null,
-      "link_oficial_referencia": null,
-      "link_oficial_verificado_em": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "https://tweakers.net/downloads/5250/apple-remote-desktop-124.html",
+      "link_oficial_verificado_em": "2026-12-23",
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
-        "kb_willen_10_0_10_3"
+        "kb_willen_10_0_10_3",
+        "apple_oficial_verificado"
       ],
       "referencias_kb": [
         "Apple Remote Desktop Client 1.2.4 [10.2.8] — KB: CONDICIONAL"
@@ -6364,8 +6349,8 @@
       "categoria_original": "Aplicativo",
       "nome_oficial": "iSync 1.5",
       "arquivo_esperado": "iSync1.5.dmg",
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "iSync1.5.dmg",
+      "caminho_relativo": "04_10.3_Panther/04_Aplicativos/iSync1.5.dmg",
       "versao": "1.5",
       "arquitetura": "PPC",
       "compat_min": "10.3",
@@ -6380,18 +6365,18 @@
       "fonte_url": "https://www.macintoshrepository.org/17911-isync-1-5",
       "host": "www.macintoshrepository.org",
       "status_link": "ARQUIVO_PRESERVACAO",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
+      "tipo_fonte": "mirror_verificado",
+      "url_download": "https://archive.org/download/Macintosh_Garden_Apps_I_2016/iSync1.5.dmg",
+      "host_download": "archive.org",
+      "download_direto": true,
+      "tamanho_bytes": 5939490,
       "sha256": null,
       "sha1": "5c288b6e3c1fa49e4875d3071667a69a0594a4f2",
       "sha1_origem": "notas_yaml",
       "apple_id": null,
       "link_dist": null,
-      "mirror_colecao": null,
-      "mirror_verificado_em": null,
+      "mirror_colecao": "Macintosh_Garden_Apps_I_2016",
+      "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
       "fonte_url_original": null,
       "status_link_original": null,
@@ -6399,7 +6384,8 @@
       "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
-        "yaml_core"
+        "yaml_core",
+        "mirror_verificado"
       ],
       "referencias_kb": [],
       "status_auditoria": "CONFIRMADO_DOC",

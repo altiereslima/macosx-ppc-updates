@@ -19,6 +19,11 @@
         "titulo": "Mac OS X 10.2 Jaguar Updates",
         "url_metadados": "https://archive.org/metadata/osx-jaguar-updates",
         "arquivos_na_colecao": 10
+      },
+      "Macintosh_Garden_Apps_I_2016": {
+        "titulo": " Macintosh Garden Apps I 2016",
+        "url_metadados": "https://archive.org/metadata/Macintosh_Garden_Apps_I_2016",
+        "arquivos_na_colecao": 72
       }
     },
     "sdfox7.com": {
@@ -86,7 +91,7 @@
       "novo_item": null,
       "http_status": 200,
       "content_type": "application/x-apple-diskimage",
-      "host_final": "ia801903.us.archive.org",
+      "host_final": "dn721800.ca.archive.org",
       "tamanho_bytes": 4292575,
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
@@ -117,342 +122,6 @@
       "sha1": "3fdaf990a103799255112dccb0e0c01f28d64937",
       "sha1_origem": "archive.org_metadados",
       "md5": "6ec3e095be3e894ca37eb3cd067b83cd",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "SecUpd2005-005Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2005-005Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2005-005",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721800.ca.archive.org",
-      "tamanho_bytes": 6144419,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "81c479d52830163f0992482a0b3586acf2cb1cad",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "2f8dee8efe7cf6850d4dddbfd8255848",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "SecUpd2005-008Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2005-008Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2005-008",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721800.ca.archive.org",
-      "tamanho_bytes": 7431897,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "65f4dde09ee46fb9e1d58259f4085d90f420fae0",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "bfd49a9313fd85e06a364cb4dc918175",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "SecUpd2005-009Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2005-009Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2005-009",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "ia601903.us.archive.org",
-      "tamanho_bytes": 21076925,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "ea17ad7852b3e6277f53c2863e51695ac7018650",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "c3d926d7aa18903b80e414a0cd6b5cfa",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "SecUpd2006-002Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-002Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2006-002",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721800.ca.archive.org",
-      "tamanho_bytes": 25957140,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "1dbc1e4ce152f00b4ffd49d10eb2191210a2edc9",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "6082aa908b21a1dec688797d130ec2b3",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "SecUpd2006-004Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-004Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2006-004",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721800.ca.archive.org",
-      "tamanho_bytes": 29839666,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "d27c67fb88143810d4d77d71a5c30de59a1a6942",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "5826b05263e27d46a297d8b75340848e",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "SecUpd2006-005Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-005Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2006-005",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721800.ca.archive.org",
-      "tamanho_bytes": 543601,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "e382c31989061772a7fae7bdab55efdebfdc8e1b",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "8651153ae2b27adc02b1a4f962384d14",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "SecUpd2006-006Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-006Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2006-006",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721800.ca.archive.org",
-      "tamanho_bytes": 30382030,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "fddff89d465bd850bb32573857a1dcc66b415a01",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "0c644e09c2e7d13f4f4a188d5695f9f3",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "SecUpd2006-007Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-007Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2006-007",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721800.ca.archive.org",
-      "tamanho_bytes": 33867182,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "b4c9190964cf4f9f674ab7f8cbd2c1cbe196cb2d",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "a7b67df9d73bfcb229df7bc546c1b6d0",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "SecUpd2007-001Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-001Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2007-001",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721800.ca.archive.org",
-      "tamanho_bytes": 2512861,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "237af082b203f0f7f4bee49b055fb533058db993",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "047a1028e6e493b28b2c036ba6c0ad6d",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": "Descrito na coleção como atualização do QuickTime 7.1.3."
-    },
-    {
-      "arquivo": "SecUpd2007-002Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-002Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2007-002",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721800.ca.archive.org",
-      "tamanho_bytes": 1476119,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "81199248bf7218d8788663153131ab51d31320a1",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "709912ea92b51d193a3e1c0c8ae7bffa",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "SecUpd2007-003Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-003Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2007-003",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "ia601903.us.archive.org",
-      "tamanho_bytes": 37662924,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "5b6cf9b8a9d0a9afc5d9196f2e54380e5dd6d9b6",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "cfd1af4281762cd1d7cdd337881740d2",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "SecUpd2007-005Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-005Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2007-005",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721800.ca.archive.org",
-      "tamanho_bytes": 44594856,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "2dfb56137a47a9e1b335efc7aa5bf405cc8e046e",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "aef17db8fe3032314941cd5e085a74bc",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "SecUpd2007-006Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-006Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2007-006",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721800.ca.archive.org",
-      "tamanho_bytes": 2283177,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "8c085ef167f1bfa92ec9e34834181bb034686e8a",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "b540a7d983c09b608cea4adf82cbf0ed",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "SecUpd2007-007Pan.dmg",
-      "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-007Pan.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-panther-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.3-sec-2007-007",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721800.ca.archive.org",
-      "tamanho_bytes": 51047375,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "8576955e1a4574d5cb2eb0721b130a22919e6b62",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "ba540d96496d31b4ce4aa5122203b253",
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
@@ -508,102 +177,6 @@
       "notas": "Descrito na coleção como 'Java update 4 (Java Security Update v1.3.1 and 1.4.2)'."
     },
     {
-      "arquivo": "SecUpd2005-001Jag.dmg",
-      "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2005-001Jag.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-jaguar-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.2-sec-2005-001",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "ia600509.us.archive.org",
-      "tamanho_bytes": 18117063,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "5c364b5f548a7fdced54de2149e79dfb3d90371d",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "9df03ae0e66b0dc3ce73e4effe13d02b",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": "Descrito como 'Security Update 2005-001 (Mac OS X 10.2.8 Client) 1.0'."
-    },
-    {
-      "arquivo": "SecUpd2004-09-30Jag.dmg",
-      "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2004-09-30Jag.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-jaguar-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.2-sec-2004-09-30",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721605.ca.archive.org",
-      "tamanho_bytes": 310343,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "6db70c5b76d386776f491dca52fabdc02c8284e1",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "43aabdf3bacae8405bef3bc7d0ebc252",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": "Descrito como 'Security Update 2004-09-30 (Mac OS X 10.2.8 Client Server)': pacote único para Client e Server."
-    },
-    {
-      "arquivo": "SecUpd2004-09-07Jag.dmg",
-      "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2004-09-07Jag.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-jaguar-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.2-sec-2004-09-07",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721605.ca.archive.org",
-      "tamanho_bytes": 12662364,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "2c9e5657396c8d8a8ee69808bf489aec32256984",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "b715b8c901b4fe76494ca32f40c5b49e",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": "Descrito como 'Security Update 2004-09-07 v.1.1 (10.2.8 Client)'."
-    },
-    {
-      "arquivo": "SecUpd2004-02-23Jag.dmg",
-      "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2004-02-23Jag.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-jaguar-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.2-sec-2004-02-23",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721605.ca.archive.org",
-      "tamanho_bytes": 4992027,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "4ec49f05f206649353ae20edd9b87ddb0b42a84b",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "7ed32ce5b8b6a26ae5431f5769e3793d",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
       "arquivo": "SecurityUpd2003-12-19Jag.dmg",
       "url": "https://archive.org/download/osx-jaguar-updates/SecurityUpd2003-12-19Jag.dmg",
       "host": "archive.org",
@@ -626,30 +199,6 @@
       "sha1_confere_referencia": null,
       "verificado_em": "2026-12-23",
       "notas": "Este arquivo cobre só o 2003-12-19 do item agregado (2003-12-19, 2004-01-26, 2004-04-05), que é PULAR — SUBSTITUÍDO pelo 2004-05-03."
-    },
-    {
-      "arquivo": "SecurityUpd2003-12-05Jag.dmg",
-      "url": "https://archive.org/download/osx-jaguar-updates/SecurityUpd2003-12-05Jag.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-jaguar-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.2-sec-2003-12-05",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721605.ca.archive.org",
-      "tamanho_bytes": 1014994,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "3d1137f851a3656a10eed2177c5869382a815375",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "22e95499321b11f140cdb98961276978",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
     },
     {
       "arquivo": "EthernetUpdateJag.dmg",
@@ -681,6 +230,30 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
+      "verificado_em": "2026-12-23",
+      "notas": null
+    },
+    {
+      "arquivo": "iSync1.5.dmg",
+      "url": "https://archive.org/download/Macintosh_Garden_Apps_I_2016/iSync1.5.dmg",
+      "host": "archive.org",
+      "fonte": "archive.org",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "tipo_fonte": "mirror_verificado",
+      "alvo_id": "10.3-app-isync-1.5",
+      "novo_item": null,
+      "http_status": 200,
+      "content_type": "application/x-apple-diskimage",
+      "host_final": "dn721608.ca.archive.org",
+      "tamanho_bytes": 5939490,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "sha1": "5c288b6e3c1fa49e4875d3071667a69a0594a4f2",
+      "sha1_origem": "archive.org_metadados",
+      "md5": "201c246b28a333b8b466d05d967705c0",
+      "sha1_referencia": "5c288b6e3c1fa49e4875d3071667a69a0594a4f2",
+      "sha1_referencia_fonte": "notas do YAML",
+      "sha1_confere_referencia": true,
       "verificado_em": "2026-12-23",
       "notas": null
     },
@@ -896,10 +469,124 @@
   ],
   "recusados": [
     {
+      "arquivo": "SecUpd2005-005Pan.dmg",
+      "alvo_id": "10.3-sec-2005-005",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2005-005Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2005-008Pan.dmg",
+      "alvo_id": "10.3-sec-2005-008",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2005-008Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2005-009Pan.dmg",
+      "alvo_id": "10.3-sec-2005-009",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2005-009Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2006-002Pan.dmg",
+      "alvo_id": "10.3-sec-2006-002",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-002Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2006-004Pan.dmg",
+      "alvo_id": "10.3-sec-2006-004",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-004Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2006-005Pan.dmg",
+      "alvo_id": "10.3-sec-2006-005",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-005Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2006-006Pan.dmg",
+      "alvo_id": "10.3-sec-2006-006",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-006Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2006-007Pan.dmg",
+      "alvo_id": "10.3-sec-2006-007",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2006-007Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2007-001Pan.dmg",
+      "alvo_id": "10.3-sec-2007-001",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-001Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2007-002Pan.dmg",
+      "alvo_id": "10.3-sec-2007-002",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-002Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2007-003Pan.dmg",
+      "alvo_id": "10.3-sec-2007-003",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-003Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2007-005Pan.dmg",
+      "alvo_id": "10.3-sec-2007-005",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-005Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2007-006Pan.dmg",
+      "alvo_id": "10.3-sec-2007-006",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-006Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2007-007Pan.dmg",
+      "alvo_id": "10.3-sec-2007-007",
+      "url": "https://archive.org/download/osx-panther-updates/SecUpd2007-007Pan.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
       "arquivo": "JavaPantherUpdate.dmg",
       "alvo_id": "10.3-rt-java-1.4.2-u2",
       "url": "https://archive.org/download/osx-panther-updates/JavaPantherUpdate.dmg",
       "motivo": "SHA-1 do mirror (897678bb85df18b7e7feec8c2aac1aef88bad90c) difere do documentado (3f76c635936247d629814e020ae2a9c7ab7ca594, notas do YAML); tamanho do mirror 42987320 bytes"
+    },
+    {
+      "arquivo": "SecUpd2005-001Jag.dmg",
+      "alvo_id": "10.2-sec-2005-001",
+      "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2005-001Jag.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2004-09-30Jag.dmg",
+      "alvo_id": "10.2-sec-2004-09-30",
+      "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2004-09-30Jag.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2004-09-07Jag.dmg",
+      "alvo_id": "10.2-sec-2004-09-07",
+      "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2004-09-07Jag.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecUpd2004-02-23Jag.dmg",
+      "alvo_id": "10.2-sec-2004-02-23",
+      "url": "https://archive.org/download/osx-jaguar-updates/SecUpd2004-02-23Jag.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "SecurityUpd2003-12-05Jag.dmg",
+      "alvo_id": "10.2-sec-2003-12-05",
+      "url": "https://archive.org/download/osx-jaguar-updates/SecurityUpd2003-12-05Jag.dmg",
+      "motivo": "o item já tem link oficial Apple OK_200"
     },
     {
       "arquivo": "SecurityUpdate7-18-02.dmg.bin.dmg",
@@ -948,6 +635,341 @@
       "arquivo": "SecUpd2007-008Pan.dmg",
       "colecao": "osx-panther-updates",
       "motivo": "cópia de item com link oficial Apple (10.3-sec-2007-008)"
+    },
+    {
+      "arquivo": "Bright Green 2016 Macintosh GARDEN Apps, I-100.jpg",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IBM_OS-2_Warp_Connect_for_PowerPC.iso_.rar",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IBM_OS-2_Warp_for_PowerPC_Application_Sampler.iso_.rar",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IBM_OS2_Warp_3.0_1995-12_PPC.rar",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "II.img_.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFODESKTM_Disk_1.image_.sit",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Ignore_EXIF_Color_Space.sit",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IndMovCD2_Ger.iso_.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallCGS10Update.sit",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Install_Keyspan_USA19_2.5.sit",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IntelliPoint2.32ENGAOC.sit",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Interface_Viewer_1.0_f.sit",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Italian_OS_9.2.2.toast_.sit",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_Apple_Hardware_Test.toast_.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_Applications_CD.toast_.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_Install_CD_OS_9.toast_.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_Restore_CD_Disc_1.toast__0.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_Restore_CD_Disc_2.toast_.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iChat_AV_2.0.dmg",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iEmulator_1.7.dmg",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iLife05-CD.toast_.sit",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMac_Demo_Fall_1999.toast_.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMate.sit",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMate_for_Mac_OS_9_2_7_0.sit",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMate_for_Mac_OS_X_1_5_3.sit",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPhonePPCEnabler.dmg",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPhoneSDK.dist_.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iWork_06.toast_.part01.sitx",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iWork_06.toast_.part02_0.sitx",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iWork_Trial.dmg",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "indesign-152.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "inside.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "intellipoint-41-22.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle-source-151.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle151.sit__0.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle156.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle20f2.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle21.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle216.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle218.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle25D.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle25F.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle25US.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle26a18.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle302JP.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle302US.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle304US.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle30JP.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle30b10US.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle311OSX.dmg",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle311OSX.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle31268k.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle312OSX.dmg",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle312OSX.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle312PPC.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle31b16OSX.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle31b16OSX.sitx_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle31b16OSX.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle31b16PPC.sit_.bin",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle35a6.dmg",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle35a6.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle40a5.dmg",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ircle40a5.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ironDevil_Icons.sit",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ironDevil_Icons_0.sit",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "istat_pro_4.92.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "itext_317e_mac_x_dmg.zip",
+      "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
     }
   ]
 }

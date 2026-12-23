@@ -104,6 +104,13 @@ ARCHIVE = {
         ],
         "pular": {},
     },
+    "Macintosh_Garden_Apps_I_2016": {
+        "os": "10.3",
+        "arquivos": [
+            ("iSync1.5.dmg", "10.3-app-isync-1.5", None),
+        ],
+        "pular": {},
+    },
 }
 
 SDFOX7 = [

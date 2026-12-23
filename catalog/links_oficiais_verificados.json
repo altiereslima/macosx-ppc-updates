@@ -503,37 +503,32 @@
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
       "verificado_em": "2026-12-23"
+    },
+    {
+      "alvo_id": "10.2-kb-app-ard-client-1.2.4",
+      "url": "http://download.info.apple.com/Mac_OS_X/061-0989.20031216.Rda42/0Z/ARDClient124Update.dmg",
+      "host": "download.info.apple.com",
+      "arquivo": "ARDClient124Update.dmg",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 473734,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "referencia": "https://tweakers.net/downloads/5250/apple-remote-desktop-124.html",
+      "verificado_em": "2026-12-23"
     }
   ],
   "recusados": [
     {
-      "alvo_id": "10.3-sec-2005-004",
-      "url": "https://download.info.apple.com/Mac_OS_X/061-1748.20050419.SyNcU/SecUpd2005-004Pan.dmg",
+      "alvo_id": "10.3-sys-combo-10.3.9",
+      "url": "https://download.info.apple.com/Mac_OS_X/061-1570.20050415.39CbC/MacOSXUpdateCombo10.3.9.dmg",
       "motivo": "o item já tem link oficial Apple OK_200 no YAML"
     },
     {
-      "alvo_id": "10.3-sec-2005-006",
-      "url": "https://download.info.apple.com/Mac_OS_X/061-1872.20050602.SCRT6/SecUpd2005-006Pan.dmg",
-      "motivo": "o item já tem link oficial Apple OK_200 no YAML"
-    },
-    {
-      "alvo_id": "10.3-sec-2005-007",
-      "url": "https://download.info.apple.com/Mac_OS_X/061-1967.20050815.Ce39U/SecUpd2005-007Pan.dmg",
-      "motivo": "o item já tem link oficial Apple OK_200 no YAML"
-    },
-    {
-      "alvo_id": "10.3-sec-2006-001",
-      "url": "https://download.info.apple.com/Mac_OS_X/061-2285.20060301.pnCSec/SecUpd2006-001Pan.dmg",
-      "motivo": "o item já tem link oficial Apple OK_200 no YAML"
-    },
-    {
-      "alvo_id": "10.3-sec-2006-003",
-      "url": "https://download.info.apple.com/Mac_OS_X/061-2464.20060511.Tgrcry/SecUpd2006-003Pan.dmg",
-      "motivo": "o item já tem link oficial Apple OK_200 no YAML"
-    },
-    {
-      "alvo_id": "10.3-sec-2007-008",
-      "url": "https://download.info.apple.com/Mac_OS_X/061-3785.20071114.HH6gr/SecUpd2007-008Pan.dmg",
+      "alvo_id": "10.3-rt-java-10.3-u5",
+      "url": "https://download.info.apple.com/Mac_OS_X/061-2512.20070215.jAu5P/JavaForMacOSX10.3Update5.dmg",
       "motivo": "o item já tem link oficial Apple OK_200 no YAML"
     }
   ]
