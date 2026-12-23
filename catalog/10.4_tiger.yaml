@@ -1,0 +1,311 @@
+- id: 10.4-sys-base
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4 (Client PPC Retail)
+  arquivo_esperado: MacOSX10.4_8A428.iso
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 8A428
+  pre_requisitos: []
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 1
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Mídia Retail DVD PPC (Darwin 8.0). Última versão com Classic em PPC.
+- id: 10.4-app-x11-base
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: X11User.pkg (Mídia Original 10.4)
+  arquivo_esperado: X11User.pkg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.4 (8A428)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 2
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Instalar ANTES do 10.4.11 Combo Update se precisar de X11.
+- id: 10.4-sys-10.4.1-10.4.10
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.1 a 10.4.10 Updates (PPC)
+  arquivo_esperado: MacOSXUpd10.4.1-10.4.10PPC.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 8B15..8R218
+  pre_requisitos:
+  - Mac OS X 10.4 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Consolidados pelo 10.4.11 Combo Update (PPC).
+- id: 10.4-sys-combo-10.4.11
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.11 Combo Update (Client PPC)
+  arquivo_esperado: MacOSXUpdCombo10.4.11PPC.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 8S165
+  pre_requisitos:
+  - Mac OS X 10.4 Client PPC
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 3
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Build final PPC 8S165 (Darwin 8.11); inclui Safari 3. Nunca usar variante
+    Intel (8S2167). Ref: Apple Support KB DL170.'
+- id: 10.4-sec-2007-009-a-2009-004
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Updates 2007-009 a 2009-004 (10.4.11 PPC)
+  arquivo_esperado: SecUpd2007-009_a_2009-004PPC.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2007-009..2009-004
+  pre_requisitos:
+  - Mac OS X 10.4.11 PPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Todos incorporados pelo Security Update 2009-005 (cumulativo).
+- id: 10.4-sec-2009-005
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2009-005 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2009-005PPC.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2009-005
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PPC
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 4
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Último Security Update oficial do Tiger (10/09/2009); cumulativo. Ref: Apple
+    Support KB DL931.'
+- id: 10.4-app-qt-7.6.4
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.6.4 (Tiger)
+  arquivo_esperado: QuickTime764_Tiger.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 7.6.4
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 5
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Último QuickTime oficial para Tiger PPC. Ref: Apple Support KB DL838.'
+- id: 10.4-app-safari-4.1.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 4.1.3 (Tiger)
+  arquivo_esperado: Safari4.1.3Tiger.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 4.1.3
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  - Security Update 2009-005
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 6
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Último Safari oficial para Tiger. Ref: Apple Support KB DL1069.'
+- id: 10.4-rt-java-r5
+  os_version: 10.4 Tiger
+  categoria: Runtime
+  nome_oficial: Java for Mac OS X 10.4 Release 5
+  arquivo_esperado: JavaForMacOSX104Release5.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: Release 5
+  pre_requisitos:
+  - Mac OS X 10.4.8+
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 7
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Início da cadeia incremental Java no 10.4.11 (instalar Release 5 → 6 → 7
+    → 8 → 9). Ref: KB DL281.'
+- id: 10.4-rt-java-r6
+  os_version: 10.4 Tiger
+  categoria: Runtime
+  nome_oficial: Java for Mac OS X 10.4 Release 6
+  arquivo_esperado: JavaForMacOSX104Release6.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: Release 6
+  pre_requisitos:
+  - Java 10.4 Release 5
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 8
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Etapa incremental obrigatória antes do Release 7. Ref: KB DL152.'
+- id: 10.4-rt-java-r7
+  os_version: 10.4 Tiger
+  categoria: Runtime
+  nome_oficial: Java for Mac OS X 10.4 Release 7
+  arquivo_esperado: JavaForMacOSX104Release7.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: Release 7
+  pre_requisitos:
+  - Java 10.4 Release 6
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 9
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Etapa incremental obrigatória antes do Release 8. Ref: KB DL699.'
+- id: 10.4-rt-java-r8
+  os_version: 10.4 Tiger
+  categoria: Runtime
+  nome_oficial: Java for Mac OS X 10.4 Release 8
+  arquivo_esperado: JavaForMacOSX104Release8.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: Release 8
+  pre_requisitos:
+  - Java 10.4 Release 7
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 10
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pré-requisito oficial do Release 9. Ref: KB DL776.'
+- id: 10.4-rt-java-r9
+  os_version: 10.4 Tiger
+  categoria: Runtime
+  nome_oficial: Java for Mac OS X 10.4 Release 9
+  arquivo_esperado: JavaForMacOSX104Release9.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: Release 9
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  - Java 10.4 Release 8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 11
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Final oficial do Tiger (15/06/2009): J2SE 5.0 1.5.0_19 e 1.4.2_21. Ref:
+    KB DL847 / Apple HT 104137.'
+- id: 10.4-app-itunes-9.2.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 9.2.1 (G4/G5) / iTunes 9.1.1 (G3)
+  arquivo_esperado: iTunes9.2.1.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 9.2.1 / 9.1.1
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  - QuickTime 7.6+
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 12
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Último iTunes oficial no Tiger: 9.2.1 em G4/G5, 9.1.1 em G3.'
+- id: 10.4-drv-airport-5.4.2
+  os_version: 10.4 Tiger
+  categoria: Driver
+  nome_oficial: AirPort Utility 5.4.2 (Tiger)
+  arquivo_esperado: AirPortUtility5.4.2.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 5.4.2
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 13
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Último AirPort Utility compatível com Tiger.
+- id: 10.4-app-migration-1.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Migration and DVD or CD Sharing Update 1.1
+  arquivo_esperado: MigrationDVDCDSharing1.1.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 14
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Suporte a compartilhamento de drive óptico e migração.
+- id: 10.4-srv-intel
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.11 Server / Intel (8S2167)
+  arquivo_esperado: MacOSXUpdCombo10.4.11Intel_ou_Srvr.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 8S2167 / Server
+  pre_requisitos: []
+  substituido_por: null
+  decisao: EXCLUIR — SERVER
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Excluir pacotes Server ou Intel da rota Client PowerPC.

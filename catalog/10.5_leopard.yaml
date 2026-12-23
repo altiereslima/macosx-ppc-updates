@@ -1,0 +1,235 @@
+- id: 10.5-sys-base
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5 (Client Universal DVD)
+  arquivo_esperado: MacOSX10.5_9A581.iso
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 9A581
+  pre_requisitos: []
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 1
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Mídia base Retail Universal (G4 867 MHz+ ou G5, 512 MB RAM mín.; sem suporte
+    a G3/Classic).
+- id: 10.5-sys-10.5.1-10.5.7
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.1 a 10.5.7 Updates
+  arquivo_esperado: MacOSXUpd10.5.1-10.5.7.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 9B18..9J61
+  pre_requisitos:
+  - Mac OS X 10.5
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Consolidados pelo 10.5.8 Combo Update.
+- id: 10.5-sys-combo-10.5.8
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.8 Combo Update (Client Universal)
+  arquivo_esperado: MacOSXUpdCombo10.5.8.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 9L31a
+  pre_requisitos:
+  - Mac OS X 10.5 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 2
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Revisão 9L31a (13/08/2009; build inicial 9L30 de 05/08/2009); Darwin 9.8;
+    inclui Safari 4.0.2.
+- id: 10.5-sec-2009-005-a-2011-003
+  os_version: 10.5 Leopard
+  categoria: Security Update
+  nome_oficial: Security Updates 2009-005 a 2011-003 (10.5.8)
+  arquivo_esperado: SecUpd2009-005_a_2011-003Leo.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2009-005..2011-003
+  pre_requisitos:
+  - Mac OS X 10.5.8 Client
+  substituido_por: 10.5-sec-2011-004
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Incorporados pelo Security Update 2011-004 (cumulativo).
+- id: 10.5-sec-2011-004
+  os_version: 10.5 Leopard
+  categoria: Security Update
+  nome_oficial: Security Update 2011-004 (10.5.8 Client)
+  arquivo_esperado: SecUpd2011-004Leo.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2011-004
+  pre_requisitos:
+  - Mac OS X 10.5.8 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 3
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Último Security Update geral oficial do Leopard PPC (23/06/2011); cumulativo.
+- id: 10.5-sec-2012-003
+  os_version: 10.5 Leopard
+  categoria: Security Update
+  nome_oficial: Leopard Security Update 2012-003 (Flash Player)
+  arquivo_esperado: LeopardSecUpd2012-003.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2012-003
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 4
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Apenas desativa plug-in Flash antigo (14/05/2012); relatos de incompatibilidade/foco
+    em Intel — validar no pacote real.
+- id: 10.5-app-qt-7.7
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.7 (Leopard)
+  arquivo_esperado: QuickTime7.7Leopard.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: '7.7'
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 5
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Última versão oficial do QuickTime para 10.5.8.
+- id: 10.5-app-safari-5.0.6
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 5.0.6 (Leopard)
+  arquivo_esperado: Safari5.0.6Leopard.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 5.0.6
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 6
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Último Safari oficial para 10.5.8 (20/07/2011).
+- id: 10.5-rt-java-u10
+  os_version: 10.5 Leopard
+  categoria: Runtime
+  nome_oficial: Java for Mac OS X 10.5 Update 10
+  arquivo_esperado: JavaForMacOSX10.5Update10.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: Update 10
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 7
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Atualiza J2SE 5.0 para 1.5.0_30 em PPC (Java SE 6 1.6.0_26 é exclusivo Intel
+    64-bit). Ref: KB DL1359.'
+- id: 10.5-app-itunes-10.6.3
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.6.3
+  arquivo_esperado: iTunes10.6.3.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 10.6.3
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 8
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Última versão oficial do iTunes para 10.5.8 PowerPC (11/06/2012).
+- id: 10.5-drv-airport-5.6.1
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: AirPort Utility 5.6.1
+  arquivo_esperado: AirPortUtility5.6.1.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 5.6.1
+  pre_requisitos:
+  - Mac OS X 10.5.7+
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 9
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Último AirPort Utility compatível com Leopard.
+- id: 10.5-sys-10.5.9-unofficial
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.9 (Comunidade PPC)
+  arquivo_esperado: N/A
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 10.5.9 (Não oficial)
+  pre_requisitos: []
+  substituido_por: null
+  decisao: HISTÓRICO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Projeto comunitário não oficial; fora da rota oficial Apple.
+- id: 10.5-srv-combo
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.8 Server Combo / SecUpd Server
+  arquivo_esperado: MacOSXServerUpdCombo10.5.8.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 10.5.8 Server
+  pre_requisitos: []
+  substituido_por: null
+  decisao: EXCLUIR — SERVER
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Exclusivo Server; nunca incluir na rota Client.

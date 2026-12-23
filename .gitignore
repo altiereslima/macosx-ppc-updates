@@ -1,0 +1,37 @@
+# Instaladores originais da Apple (nunca subir binários para o GitHub)
+raw_downloads/*
+!raw_downloads/.gitkeep
+*.dmg
+*.pkg
+*.mpkg
+*.iso
+*.smi
+*.cdr
+*.img
+*.toast
+*.sit
+*.sitx
+*.bin
+*.hqx
+*.zip
+
+# Arquivos temporários de extração/auditoria
+work/
+tmp/
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Excel / Office temporários
+~$*.xlsx
+~$*.docx
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

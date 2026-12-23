@@ -1,0 +1,232 @@
+- id: 10.0-sys-base
+  os_version: 10.0 Cheetah
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.0 (Client PPC)
+  arquivo_esperado: MacOSX10.0_4K78.iso
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 4K78
+  pre_requisitos: []
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 1
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Mídia base Client PPC; Java nativo J2SE 1.3.0. Preservação: Macintosh Garden
+    / Internet Archive.'
+- id: 10.0-sys-10.0.1-10.0.3
+  os_version: 10.0 Cheetah
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.0.1 a 10.0.3 Updates
+  arquivo_esperado: MacOSXUpdate10.0.1-10.0.3.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 4L13 / 4P12 / 4P13
+  pre_requisitos:
+  - Mac OS X 10.0
+  substituido_por: 10.0-sys-combo-10.0.4
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Consolidados pelo 10.0.4 Combined Update.
+- id: 10.0-sys-delta-10.0.4
+  os_version: 10.0 Cheetah
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.0.4 Update (Delta)
+  arquivo_esperado: MacOSXUpdate10.0.4.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 4Q12
+  pre_requisitos:
+  - Mac OS X 10.0.3
+  substituido_por: 10.0-sys-combo-10.0.4
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Exige 10.0.3; usar o Combined Update na rota limpa.
+- id: 10.0-sys-combo-10.0.4
+  os_version: 10.0 Cheetah
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.0.4 Combined Update
+  arquivo_esperado: MacOSXUpdateCombo10.0.4.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 4Q12
+  pre_requisitos:
+  - Mac OS X 10.0 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 2
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Atualiza 10.0.0–10.0.3 para build final geral 4Q12.
+- id: 10.0-sys-oem-quicksilver
+  os_version: 10.0 Cheetah
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.0.4 Quicksilver / Dual 800 (OEM)
+  arquivo_esperado: N/A (Mídia OEM)
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 4R14 / 4S10
+  pre_requisitos: []
+  substituido_por: null
+  decisao: HISTÓRICO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Builds OEM de fábrica; não instalar separadamente.
+- id: 10.0-sec-early
+  os_version: 10.0 Cheetah
+  categoria: Security Update
+  nome_oficial: Security Updates 10.0.1 / 10.0.2 (OpenSSH, FTP, NTP)
+  arquivo_esperado: SecurityUpdate10.0.x.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 10.0.1-10.0.2
+  pre_requisitos:
+  - Mac OS X 10.0
+  substituido_por: 10.0-sys-combo-10.0.4
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Incorporados na sequência 10.0.x / 10.0.4 Combined.
+- id: 10.0-sec-websharing
+  os_version: 10.0 Cheetah
+  categoria: Security Update
+  nome_oficial: Mac OS X Web Sharing Update 1.0
+  arquivo_esperado: WebSharingUpdate1.0.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.0.4
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 3
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apache 1.3.19, mod_hfs_apple, OpenSSH 2.9p2, sudo; instalar se usar Web Sharing.
+- id: 10.0-srv-10.0.4
+  os_version: 10.0 Cheetah
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.0.4 Server Update
+  arquivo_esperado: MacOSXServerUpdate10.0.4.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 10.0.4 Server
+  pre_requisitos: []
+  substituido_por: null
+  decisao: EXCLUIR — SERVER
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Samba 2.0.9 e sudo exclusivos do Server; nunca usar em Client.
+- id: 10.0-app-swupdate-1.3.1
+  os_version: 10.0 Cheetah
+  categoria: Aplicativo
+  nome_oficial: Software Update 1.3.1
+  arquivo_esperado: SoftwareUpdate1.3.1.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 1.3.1
+  pre_requisitos:
+  - Mac OS X 10.0
+  substituido_por: 10.0-sys-combo-10.0.4
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Pré-requisito apenas da rota incremental 10.0.1.
+- id: 10.0-rt-mrj-2.2.5
+  os_version: 10.0 Cheetah
+  categoria: Runtime
+  nome_oficial: Mac OS Runtime for Java 2.2.5 (MRJ)
+  arquivo_esperado: MRJ2.2.5.smi
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2.2.5
+  pre_requisitos:
+  - Classic (Mac OS 9.1)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 4
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Exclusivo do ambiente Classic (OS 9.1); não altera J2SE 1.3.0 nativo.
+- id: 10.0-app-qt-5.0.2
+  os_version: 10.0 Cheetah
+  categoria: Aplicativo
+  nome_oficial: QuickTime 5.0.2
+  arquivo_esperado: QuickTime5.0.2.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 5.0.2
+  pre_requisitos: []
+  substituido_por: null
+  decisao: HISTÓRICO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Pertence ao Classic / 10.1 (AppleScript incompatível com 10.0–10.0.4); não
+    instalar na rota nativa.
+- id: 10.0-app-itunes-1.1.1
+  os_version: 10.0 Cheetah
+  categoria: Aplicativo
+  nome_oficial: iTunes 1.1.1 for Mac OS X
+  arquivo_esperado: iTunes1.1.1.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 1.1.1
+  pre_requisitos:
+  - Mac OS X 10.0.2+
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 5
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Aplicativo avulso (01/05/2001); gravação de CD exige 10.0.2+.
+- id: 10.0-drv-epson
+  os_version: 10.0 Cheetah
+  categoria: Driver
+  nome_oficial: Epson Printer Driver Update 1.0 / 1.1
+  arquivo_esperado: EpsonPrinterDriver1.1.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 1.0 / 1.1
+  pre_requisitos:
+  - Mac OS X 10.0.x
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 6
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Específico por modelo de impressora Epson.

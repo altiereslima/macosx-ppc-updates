@@ -1,0 +1,599 @@
+- id: 10.3-sys-base
+  os_version: 10.3 Panther
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.3 (Client PPC)
+  arquivo_esperado: MacOSX10.3_7B85.iso
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 7B85
+  pre_requisitos: []
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 1
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Mídia base Client PPC (Darwin 7.0; nunca 7B86 Server).
+- id: 10.3-app-x11-base
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: X11User.pkg (Mídia Original 10.3)
+  arquivo_esperado: X11User.pkg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.3 (7B85)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 2
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Instalar ANTES do 10.3.9 Combo Update para não sobrescrever arquivos atualizados.
+- id: 10.3-sys-10.3.1-10.3.8
+  os_version: 10.3 Panther
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.3.1 a 10.3.8 Updates (incl. 7D28)
+  arquivo_esperado: MacOSXUpdate10.3.1-10.3.8.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 7C107..7U16
+  pre_requisitos:
+  - Mac OS X 10.3
+  substituido_por: 10.3-sys-combo-10.3.9
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cobertos pelo 10.3.9 Combo Update.
+- id: 10.3-sec-pre-10.3.9
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Updates pré-10.3.9 (2003-12-19 a 2005-003)
+  arquivo_esperado: SecUpd2003-12-19_a_2005-003.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2003-12-19..2005-003
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: 10.3-sys-combo-10.3.9
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Consolidados pelo 10.3.9 Combo (exceto apps independentes 2004-09-16, 2005-002
+    e 2005-004).
+- id: 10.3-sys-combo-10.3.9
+  os_version: 10.3 Panther
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.3.9 Combo Update (Client PPC)
+  arquivo_esperado: MacOSXUpdateCombo10.3.9.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 7W98
+  pre_requisitos:
+  - Mac OS X 10.3 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 3
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Darwin 7.9; consolida 10.3.1–10.3.8 e Security Updates até 2005-003.
+- id: 10.3-app-safari-1.3.2
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: Safari 1.3.2 Update
+  arquivo_esperado: SafariUpdate1.3.2.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 1.3.2
+  pre_requisitos:
+  - Mac OS X 10.3.9
+  - Safari 1.3.1
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 4
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Último Safari do Panther; instalar antes dos Security Updates finais de WebKit.
+- id: 10.3-sec-2005-005
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2005-005 (10.3.9 Client)
+  arquivo_esperado: SecUpd2005-005Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2005-005
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 5
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar cobertura .bom contra patches posteriores no acervo local.
+- id: 10.3-sec-2005-006
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2005-006 (10.3.9 Client)
+  arquivo_esperado: SecUpd2005-006Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2005-006
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 6
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar cobertura .bom no acervo local.
+- id: 10.3-sec-2005-007
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2005-007 (10.3.9 Client)
+  arquivo_esperado: SecUpd2005-007Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2005-007
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 7
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar cobertura .bom no acervo local.
+- id: 10.3-sec-2005-008
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2005-008 (10.3.9 Client)
+  arquivo_esperado: SecUpd2005-008Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2005-008
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 8
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar cobertura .bom no acervo local.
+- id: 10.3-sec-2005-009
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2005-009 (10.3.9 Client)
+  arquivo_esperado: SecUpd2005-009Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2005-009
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 9
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar cobertura .bom no acervo local.
+- id: 10.3-sec-2006-001
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2006-001 (10.3.9 Client)
+  arquivo_esperado: SecUpd2006-001Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2006-001
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 10
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Não confundir com AirPort Update 2006-001 do Tiger.
+- id: 10.3-sec-2006-002
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2006-002 (10.3.9 Client)
+  arquivo_esperado: SecUpd2006-002Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2006-002
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 11
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar cobertura .bom no acervo local.
+- id: 10.3-sec-2006-003
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2006-003 (10.3.9 Client)
+  arquivo_esperado: SecUpd2006-003Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2006-003
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 12
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar cobertura .bom no acervo local.
+- id: 10.3-sec-2006-004
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2006-004 (10.3.9 Client)
+  arquivo_esperado: SecUpd2006-004Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2006-004
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 13
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar cobertura .bom no acervo local.
+- id: 10.3-drv-airport-4.2
+  os_version: 10.3 Panther
+  categoria: Driver
+  nome_oficial: AirPort 4.2 + AirPort Extreme Driver Update 2005-001
+  arquivo_esperado: AirPort4.2_Driver2005-001.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: '4.2'
+  pre_requisitos:
+  - Mac OS X 10.3.9
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 14
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Instalar antes do 2006-005 se o Mac possuir placa AirPort.
+- id: 10.3-sec-2006-005
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2006-005 (10.3.9 Client)
+  arquivo_esperado: SecUpd2006-005Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2006-005
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 15
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Inclui correções AirPort (requer AirPort 4.2 + Driver 2005-001 se houver
+    Wi-Fi).
+- id: 10.3-sec-2006-006
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2006-006 (10.3.9 Client)
+  arquivo_esperado: SecUpd2006-006Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2006-006
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 16
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar cobertura .bom no acervo local.
+- id: 10.3-sec-2006-007
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2006-007 (10.3.9 Client)
+  arquivo_esperado: SecUpd2006-007Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2006-007
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 17
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: 'Atenção: 2006-008 pertence ao Tiger (10.4.8), nunca ao Panther.'
+- id: 10.3-sec-2007-001
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2007-001 (QuickTime 7.1.3)
+  arquivo_esperado: SecUpd2007-001.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2007-001
+  pre_requisitos:
+  - QuickTime 7.1.3
+  substituido_por: 10.3-app-qt-7.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Específico para QuickTime 7.1.3; dispensado ao instalar QuickTime 7.5 (confirmar
+    no pacote).
+- id: 10.3-sec-2007-002
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2007-002 (10.3.9 Client)
+  arquivo_esperado: SecUpd2007-00210.3.9Client.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2007-002
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 18
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar cobertura .bom no acervo local.
+- id: 10.3-sec-2007-003
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2007-003 (10.3.9 Client)
+  arquivo_esperado: SecUpd2007-00310.3.9Client.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2007-003
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 19
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar cobertura .bom no acervo local.
+- id: 10.3-sec-2007-004-orig
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2007-004 Original (Retirado)
+  arquivo_esperado: SecUpd2007-00410.3.9Client.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2007-004
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: 10.3-sec-2007-004-v1.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Retirado por falha de reconexão AirPort pós-repouso; usar v1.1.
+- id: 10.3-sec-2007-004-v1.1
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2007-004 v1.1 (10.3.9 Client)
+  arquivo_esperado: SecUpd2007-004v1.110.3.9Client.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2007-004 v1.1
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 20
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Corrige regressão de AirPort do 2007-004 original.
+- id: 10.3-sec-2007-005
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2007-005 (10.3.9 Client)
+  arquivo_esperado: SecUpd2007-00510.3.9Client.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2007-005
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 21
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar cobertura .bom no acervo local.
+- id: 10.3-sec-2007-006
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2007-006 (10.3.9 Client)
+  arquivo_esperado: SecUpd2007-00610.3.9Client.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2007-006
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 22
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar cobertura .bom no acervo local.
+- id: 10.3-sec-2007-007
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2007-007 (10.3.9 Client)
+  arquivo_esperado: SecUpd2007-00710.3.9Client.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2007-007
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: 10.3-sec-2007-008
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Incorporado expressamente pelo Security Update 2007-008.
+- id: 10.3-sec-2007-008
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2007-008 (10.3.9 Client)
+  arquivo_esperado: SecUpd2007-00810.3.9Client.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 2007-008
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  substituido_por: null
+  decisao: INSTALAR
+  ordem_rota_limpa: 23
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Último Security Update oficial do Panther Client; incorpora 2007-007.
+- id: 10.3-app-qt-7.5
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.5 (Panther)
+  arquivo_esperado: QuickTime7.5Panther.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: '7.5'
+  pre_requisitos:
+  - Mac OS X 10.3.9
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 24
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Última versão do QuickTime suportada no Panther (7.5.5+ é Tiger). Confirmar
+    no instalador real.
+- id: 10.3-rt-java-1.4.2-u2
+  os_version: 10.3 Panther
+  categoria: Runtime
+  nome_oficial: Java 1.4.2 Update 2 + JavaSecUpd 2005-002
+  arquivo_esperado: Java1.4.2Update2.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 1.4.2 Update 2
+  pre_requisitos:
+  - Mac OS X 10.3.4+
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 25
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cadeia final Java no Panther (Release 5..9 pertence ao Tiger).
+- id: 10.3-app-itunes-7.7.1
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: iTunes 7.7.1
+  arquivo_esperado: iTunes7.7.1.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 7.7.1
+  pre_requisitos:
+  - Mac OS X 10.3.9
+  - QuickTime 7.1.6+
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 26
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: PENDENTE
+  notas: Validar Info.plist / InstallationCheck / VolumeCheck do instalador real.
+- id: 10.3-app-ilife-pim
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: iPhoto 6.0.6, iCal 1.5.5, iSync 1.5 + 2005-004, iChat AV
+  arquivo_esperado: iApps_10.3.9.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: Vários
+  pre_requisitos:
+  - Mac OS X 10.3.9
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: 27
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versões finais compatíveis com 10.3.9.
+- id: 10.3-srv-7B86
+  os_version: 10.3 Panther
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.3 Server (7B86) / SecUpd Srvr
+  arquivo_esperado: SecUpd*_Srvr.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: null
+  build_ou_versao: 7B86 / Srvr
+  pre_requisitos: []
+  substituido_por: null
+  decisao: EXCLUIR — SERVER
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Qualquer build/pacote Server (7B86, sufixo Srvr) deve ser excluído da rota
+    Client.
