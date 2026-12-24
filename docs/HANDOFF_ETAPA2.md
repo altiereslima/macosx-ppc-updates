@@ -2,6 +2,8 @@
 
 Este arquivo é para quem continuar o projeto em outra sessão ou outra conta. Leia antes o `BRIEFING_CLAUDE_CODE.md` (regras do projeto). A seção 5 dele aponta para os quatro arquivos `docs/auditoria_nomes_descobertos.md` e `docs/etapa2_links_prioridade_*.md`.
 
+> **Atualização (24/12/2026, branch `etapa-2-catalogo`):** as seções 2.2, 2.4 e 2.6 foram aplicadas, e a decisão da seção 4 foi incluir os firmwares do Mac OS 9 e o Xcode como `CONDICIONAL`. Entraram 14 itens: os 9 firmwares (6 em `10.0_cheetah.yaml`, 2 no 10.3 e 1 no 10.4, com link oficial da Apple), o iWork 9.0.5, 9.0.4 e 9.0.3 (10.5) e o Xcode 2.5 (10.4) e 3.1.4 (10.5), estes cinco por mirror do Archive.org com o SHA-1 conferido. Os dois firmwares do G5 da seção 2.4 foram corrigidos a partir dos `.dist` da Apple, conferidos de novo. O catálogo tem agora 366 registros, com 310 downloads (14,85 GB). Seguem abertos os itens 2 a 4 da seção 5.
+
 ## 1. Estado do repositório
 
 Tudo desta rodada está na branch **`ver-o-que-instalar`**, no pull request nº 2 (<https://github.com/altiereslima/macosx-ppc-updates/pull/2>), ainda **não mesclado** no `main`. Para continuar, use essa branch (`git fetch origin && git switch ver-o-que-instalar`). Sobre `main` (`2326c1f`), ela traz:

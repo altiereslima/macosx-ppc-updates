@@ -438,19 +438,63 @@
 - id: 10.4-fw-pmg5-10.4
   os_version: 10.4 Tiger
   categoria: Firmware
-  nome_oficial: Power Mac G5 Firmware Update (10.4)
+  nome_oficial: Power Mac G5 (Late 2004) System Firmware Update 1.1
   arquivo_esperado: PMG5FirmwareUpdate10.4.tar
   arquivo_local: null
   sha256: null
   tamanho_bytes: 798720
-  build_ou_versao: '10.4'
+  build_ou_versao: '1.1'
   pre_requisitos:
-  - Mac OS X 10.4.x (Power Mac G5)
+  - Mac OS X 10.4.x
+  - Power Mac G5 1.8 GHz single (Late 2004, PowerMac9,1)
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: null
   fonte_url: http://swcdn.apple.com/content/downloads/30/44/061-2377/kvNpKSdmNkShf9S7xSJ37KKxSKvPzRFjLc/PMG5FirmwareUpdate10.4.tar
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: Atualização oficial de firmware para Power Mac G5 no Tiger. Link oficial
-    Apple HTTP 200 direto (swcdn.apple.com. 798.720 bytes).
+  notas: Atualização oficial de firmware do Power Mac G5 (Late 2004) no Tiger. O .dist
+    da Apple (061-2377.English.dist) diz SU_TITLE "Power Mac G5 (Late 2004) System
+    Firmware Update", SU_VERSION 1.1 e modelo PowerMac9,1 (KB 302212); a versão antiga
+    "10.4" estava errada (o id foi mantido). Substitui a 1.0 (10.4-fw-pmg5-late2004-1.0).
+    Link oficial Apple HTTP 200 direto (swcdn.apple.com. 798.720 bytes).
+- id: 10.4-fw-pmg5-late2004-1.0
+  os_version: 10.4 Tiger
+  categoria: Firmware
+  nome_oficial: Power Mac G5 (Late 2004) Firmware Update 1.0 (10.4.3)
+  arquivo_esperado: PMG5FirmwareUpdate10.4.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 504372
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.4.3 ou mais novo
+  - Power Mac G5 1.8 GHz single (Late 2004, PowerMac9,1)
+  substituido_por: 10.4-fw-pmg5-10.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão 1.0 (nov/2005; URL Apple 061-2196), substituída pela 1.1 do mesmo modelo (10.4-fw-pmg5-10.4,
+    .dist 061-2377).
+- id: 10.4-app-xcode-2.5
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Xcode 2.5 Developer Tools
+  arquivo_esperado: xcode25_8m2558_developerdvd.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 946768492
+  build_ou_versao: 2.5 (8M2558)
+  pre_requisitos:
+  - Mac OS X 10.4.x
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Ferramentas de desenvolvimento (opcional; só para quem programa ou compila programas).
+    Último Xcode do Tiger; roda no 10.4 e no 10.5 (About Xcode Tools 2.5). SHA-1 30884704b0a4b098f02ccbb753958cd5331b8982
+    (backlog e Archive.org).

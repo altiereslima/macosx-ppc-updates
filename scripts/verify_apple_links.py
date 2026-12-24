@@ -34,6 +34,7 @@ import verify_mirrors as vm  # noqa: E402
 
 SAIDA = buc.OFICIAIS_JSON
 APPLE_WIKI = "https://theapplewiki.com/wiki/Mac_Security_Updates"
+ETAPA2_MEDIA = "docs/etapa2_links_prioridade_media.md"
 
 # (id do item, URL oficial Apple, página onde a URL foi encontrada)
 LINKS = [
@@ -139,6 +140,41 @@ LINKS = [
     ("10.2-kb-app-ard-client-1.2.4",
      "http://download.info.apple.com/Mac_OS_X/061-0989.20031216.Rda42/0Z/ARDClient124Update.dmg",
      "https://tweakers.net/downloads/5250/apple-remote-desktop-124.html"),
+    # Etapa 2 — firmwares (URLs de docs/etapa2_links_prioridade_media.md, conferidas ao vivo
+    # em 24/12/2026: tamanho e, nos .smi.bin, o nome do cabeçalho MacBinary).
+    ("10.3-fw-pmg5-5.1.4",
+     "https://download.info.apple.com/Mac_OS_X/061-0869.20031215.5g5G3/G5FirmwareUpdate.dmg",
+     ETAPA2_MEDIA),
+    ("10.3-fw-pmg5-late2004-1.0",
+     "https://download.info.apple.com/Mac_OS_X/061-2212.20051114.pmg539/PMG5FirmwareUpdate10.3.dmg",
+     ETAPA2_MEDIA),
+    ("10.4-fw-pmg5-late2004-1.0",
+     "https://download.info.apple.com/Mac_OS_X/061-2196.20051114.PMg543/PMG5FirmwareUpdate10.4.dmg",
+     ETAPA2_MEDIA),
+    ("10.0-fw-g4-agp-4.2.8",
+     "http://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/"
+     "English-North_American/Macintosh/Power_Mac_G4/G4_FW_Update_4.2.8.smi.bin",
+     ETAPA2_MEDIA),
+    ("10.0-fw-g4-cube-4.1.9",
+     "http://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/"
+     "English-North_American/Macintosh/G4_Cube/G4_Cube_FWUpdate_4.1.9.smi.bin",
+     ETAPA2_MEDIA),
+    ("10.0-fw-imac-slot-4.1.9",
+     "http://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/"
+     "English-North_American/Macintosh/iMac/iMac_FWUpdate_4.1.9.smi.bin",
+     ETAPA2_MEDIA),
+    ("10.0-fw-imac-tray-1.2",
+     "https://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/"
+     "English-North_American/Macintosh/iMac/iMac_FirmwareUpdate_1.2.smi.bin",
+     ETAPA2_MEDIA),
+    ("10.0-fw-ibook-4.1.7",
+     "http://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/"
+     "English-North_American/Macintosh/iBook/iBook_FWUpdate_4.1.7.smi.bin",
+     ETAPA2_MEDIA),
+    ("10.0-fw-powerbook-4.2.9",
+     "http://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/"
+     "English-North_American/Macintosh/PowerBook/PBook_FWUpdate_4.2.9.smi.bin",
+     ETAPA2_MEDIA),
 ]
 
 

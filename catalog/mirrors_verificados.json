@@ -1,7 +1,7 @@
 {
   "esquema": "1.0",
   "gerado_por": "scripts/verify_mirrors.py",
-  "verificado_em": "2026-12-23",
+  "verificado_em": "2026-12-24",
   "criterios": [
     "Só itens sem link oficial Apple OK_200 recebem mirror.",
     "HTTP 200 no HEAD, Content-Length igual aos metadados/tamanho informado/catálogo, conteúdo não-HTML e redirecionamento só dentro do mesmo domínio.",
@@ -34,6 +34,16 @@
         "titulo": " Macintosh Garden Apps Q 2020",
         "url_metadados": "https://archive.org/metadata/Macintosh_Garden_Apps_Q_2020",
         "arquivos_na_colecao": 69
+      },
+      "Macintosh_Garden_Applications_2021_I": {
+        "titulo": " Macintosh Garden   Applications 2021   I",
+        "url_metadados": "https://archive.org/metadata/Macintosh_Garden_Applications_2021_I",
+        "arquivos_na_colecao": 516
+      },
+      "macoscollectionappsgames": {
+        "titulo": "Mac OS Collection Apps and Games",
+        "url_metadados": "https://archive.org/metadata/macoscollectionappsgames",
+        "arquivos_na_colecao": 152
       }
     },
     "sdfox7.com": {
@@ -63,7 +73,7 @@
       "sha1_referencia": "bf2876b1873392e64b2e1061b835d35bfb67c3a6",
       "sha1_referencia_fonte": "informado pelo usuário",
       "sha1_confere_referencia": true,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": null
     },
     {
@@ -87,7 +97,7 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": "Descrito na coleção como 'Daylight Saving Time Update (Panther) v001'."
     },
     {
@@ -111,7 +121,7 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": null
     },
     {
@@ -135,7 +145,7 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": null
     },
     {
@@ -159,7 +169,7 @@
       "sha1_referencia": "7644a909f3a9a13f80dbcd0300a41471d7ac2635",
       "sha1_referencia_fonte": "notas do YAML",
       "sha1_confere_referencia": true,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": null
     },
     {
@@ -183,7 +193,7 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": "Descrito na coleção como 'Java update 4 (Java Security Update v1.3.1 and 1.4.2)'."
     },
     {
@@ -207,7 +217,7 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": "Este arquivo cobre só o 2003-12-19 do item agregado (2003-12-19, 2004-01-26, 2004-04-05), que é PULAR — SUBSTITUÍDO pelo 2004-05-03."
     },
     {
@@ -240,7 +250,7 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": null
     },
     {
@@ -264,7 +274,7 @@
       "sha1_referencia": "5c288b6e3c1fa49e4875d3071667a69a0594a4f2",
       "sha1_referencia_fonte": "notas do YAML",
       "sha1_confere_referencia": true,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": null
     },
     {
@@ -288,7 +298,7 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": "Pacote ZIP do CHUD Tools 3.5.2 preservado na coleção Macintosh Garden Apps C 2020."
     },
     {
@@ -312,7 +322,127 @@
       "sha1_referencia": "f64842c7f291605c9b289bdfba358cade1a91a64",
       "sha1_referencia_fonte": "Macintosh Repository",
       "sha1_confere_referencia": true,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
+      "notas": null
+    },
+    {
+      "arquivo": "iWork9.0.5Update.dmg",
+      "url": "https://archive.org/download/Macintosh_Garden_Applications_2021_I/iWork9.0.5Update.dmg",
+      "host": "archive.org",
+      "fonte": "archive.org",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "tipo_fonte": "mirror_verificado",
+      "alvo_id": "10.5-app-iwork-9.0.5",
+      "novo_item": null,
+      "http_status": 200,
+      "content_type": "application/x-apple-diskimage",
+      "host_final": "dn721802.ca.archive.org",
+      "tamanho_bytes": 69988282,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "sha1": "c85dfb9219f8d15b789e5d0303e30bf9cd21ac62",
+      "sha1_origem": "archive.org_metadados",
+      "md5": "e95a88e7fc3de31098bff08817e14e21",
+      "sha1_referencia": "c85dfb9219f8d15b789e5d0303e30bf9cd21ac62",
+      "sha1_referencia_fonte": "notas do YAML",
+      "sha1_confere_referencia": true,
+      "verificado_em": "2026-12-24",
+      "notas": null
+    },
+    {
+      "arquivo": "iWork_9.0.4_Update.dmg",
+      "url": "https://archive.org/download/Macintosh_Garden_Applications_2021_I/iWork_9.0.4_Update.dmg",
+      "host": "archive.org",
+      "fonte": "archive.org",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "tipo_fonte": "mirror_verificado",
+      "alvo_id": "10.5-app-iwork-9.0.4",
+      "novo_item": null,
+      "http_status": 200,
+      "content_type": "application/x-apple-diskimage",
+      "host_final": "dn721802.ca.archive.org",
+      "tamanho_bytes": 66517712,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "sha1": "2bce877883d7f71902ffc2924dff48008b77ae99",
+      "sha1_origem": "archive.org_metadados",
+      "md5": "f6b0ec008176ac993e04d8141b024803",
+      "sha1_referencia": "2bce877883d7f71902ffc2924dff48008b77ae99",
+      "sha1_referencia_fonte": "notas do YAML",
+      "sha1_confere_referencia": true,
+      "verificado_em": "2026-12-24",
+      "notas": null
+    },
+    {
+      "arquivo": "iWork09_Update3.dmg",
+      "url": "https://archive.org/download/Macintosh_Garden_Applications_2021_I/iWork09_Update3.dmg",
+      "host": "archive.org",
+      "fonte": "archive.org",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "tipo_fonte": "mirror_verificado",
+      "alvo_id": "10.5-app-iwork-9.0.3",
+      "novo_item": null,
+      "http_status": 200,
+      "content_type": "application/x-apple-diskimage",
+      "host_final": "ia601003.us.archive.org",
+      "tamanho_bytes": 62520395,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "sha1": "cf0559669d637cb407451bd14eab6a6006fe5683",
+      "sha1_origem": "archive.org_metadados",
+      "md5": "afc9f2b1840175306756ec17762bc23f",
+      "sha1_referencia": "cf0559669d637cb407451bd14eab6a6006fe5683",
+      "sha1_referencia_fonte": "notas do YAML",
+      "sha1_confere_referencia": true,
+      "verificado_em": "2026-12-24",
+      "notas": null
+    },
+    {
+      "arquivo": "MacOS X Leopard/Apps/Xcode-3.1.4-9M2809.dmg",
+      "url": "https://archive.org/download/macoscollectionappsgames/MacOS%20X%20Leopard/Apps/Xcode-3.1.4-9M2809.dmg",
+      "host": "archive.org",
+      "fonte": "archive.org",
+      "colecao": "macoscollectionappsgames",
+      "tipo_fonte": "mirror_verificado",
+      "alvo_id": "10.5-app-xcode-3.1.4",
+      "novo_item": null,
+      "http_status": 200,
+      "content_type": "application/x-apple-diskimage",
+      "host_final": "dn721903.ca.archive.org",
+      "tamanho_bytes": 1041278004,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "sha1": "143639af09af993d1f6ea45319ddcca0cf65df72",
+      "sha1_origem": "archive.org_metadados",
+      "md5": "1107ccc98c79afb501f04f9ff1412a98",
+      "sha1_referencia": "143639af09af993d1f6ea45319ddcca0cf65df72",
+      "sha1_referencia_fonte": "notas do YAML",
+      "sha1_confere_referencia": true,
+      "verificado_em": "2026-12-24",
+      "notas": null
+    },
+    {
+      "arquivo": "MacOS X Tiger/Apps/xcode25_8m2558_developerdvd.dmg",
+      "url": "https://archive.org/download/macoscollectionappsgames/MacOS%20X%20Tiger/Apps/xcode25_8m2558_developerdvd.dmg",
+      "host": "archive.org",
+      "fonte": "archive.org",
+      "colecao": "macoscollectionappsgames",
+      "tipo_fonte": "mirror_verificado",
+      "alvo_id": "10.4-app-xcode-2.5",
+      "novo_item": null,
+      "http_status": 200,
+      "content_type": "application/x-apple-diskimage",
+      "host_final": "dn721903.ca.archive.org",
+      "tamanho_bytes": 946768492,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "sha1": "30884704b0a4b098f02ccbb753958cd5331b8982",
+      "sha1_origem": "archive.org_metadados",
+      "md5": "3bd6c24d8fbbdf9007e15861d173764d",
+      "sha1_referencia": "30884704b0a4b098f02ccbb753958cd5331b8982",
+      "sha1_referencia_fonte": "notas do YAML",
+      "sha1_confere_referencia": true,
+      "verificado_em": "2026-12-24",
       "notas": null
     },
     {
@@ -336,7 +466,7 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": null
     },
     {
@@ -369,7 +499,7 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": null
     },
     {
@@ -393,7 +523,7 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": null
     },
     {
@@ -417,7 +547,7 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": "O nome do arquivo não diz se o pacote é o Safari 1.0 ou o 1.0.3; conferir a versão dentro do pacote."
     },
     {
@@ -449,7 +579,7 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": null
     },
     {
@@ -473,7 +603,7 @@
       "sha1_referencia": "a034443943d98e0e45e867a863103bc7c39fc1fb",
       "sha1_referencia_fonte": "notas do YAML",
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": null
     },
     {
@@ -497,7 +627,7 @@
       "sha1_referencia": null,
       "sha1_referencia_fonte": null,
       "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
+      "verificado_em": "2026-12-24",
       "notas": null
     }
   ],
@@ -2253,6 +2383,3286 @@
     {
       "arquivo": "quicktime731.dmg",
       "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "I0hp_deskjet.toast_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "I0hp_deskjet.toast_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "I2PowerChute_v1.3.3.toast_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "I2PowerChute_v1.3.3.toast_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IC-2.853-Rev2.sea_.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IC-2.853-Rev2.sea_.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IC53.toast",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IC53.toast.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFINITY_v2.56.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFINITY_v2.56.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFINITY_v2.56_0.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFINITY_v3.18.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFINITY_v3.18.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFINITY_v3.18_0.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFINITY_v3.18_0.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFINITY_v3.18_1.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFINITY_v3.18_1.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFINITY_v3.18_2.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFINITY_v3.18_2.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFINITY_v3.18_2_0.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INFINITY_v3.18_2_0.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INITTracker1.3.0.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INITTracker1.3.0.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INIThound11.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INIThound11.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IN_CONTROL_3.0.7_image.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IN_CONTROL_3.0.7_image.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IN_CONTROL_3.0.image_.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IN_CONTROL_3.0.image_.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INtouch1.1.6.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "INtouch1.1.6.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Ian_Stuarts_CD.iso_.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Ian_Stuarts_CD.iso_.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Icehouse.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Icehouse.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IconClock1.1.2.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IconClock1.1.2.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IconCollection.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IconCollection.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IconToPict.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IconToPict.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IconToPict_68k-PPC.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IconToPict_68k-PPC.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IconizerPro1.7.8.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IconizerPro1.7.8.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Idea_Keeper_1.11.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Idea_Keeper_1.11.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Idea_Keeper_1.5023.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Idea_Keeper_1.5023.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Idealiner.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Idealiner.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Idealiner_3.4.dsk",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Idealiner_3.4.dsk.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Idealiner_v1.8.dsk",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Idealiner_v1.8.dsk.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Igor_Pro_3.03.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Igor_Pro_3.03.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Ikthusian-Classic-Coll.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Ikthusian-Classic-Coll.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_15_1_Content_LS1.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_15_1_Content_LS1.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_15_1_LS1.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_15_1_LS1.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_15_1_LS4.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_15_1_LS4.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_16_Content_LS16.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_16_Content_LS16.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_6.0.2.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_6.0.2.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_8.0C.iso_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_8.0C.iso_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_8.0_Tour.iso_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_8.0_Tour.iso_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_Assistant.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Illustrator_Assistant.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Image.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Image.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ImageStudio_Effects.bin",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ImageStudio_Effects.bin.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ImageStudio_Sample_Images.bin",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ImageStudio_Sample_Images.bin.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Image_Studio.sit_.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Image_Studio.sit_.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Imagery1.9.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Imagery1.9.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Imagery_1.9.3_Installer.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Imagery_1.9.3_Installer.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Imagic9d65.01f.sit_.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Imagic9d65.01f.sit_.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Impressionism.iso_.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Impressionism.iso_.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InCopy_7_5_LS1.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InCopy_7_5_LS1.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InCopy_7_5_LS4.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InCopy_7_5_LS4.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InDesignFamily_7_5_Content_ALL.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InDesignFamily_7_5_Content_ALL.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InDesignFamily_8_Content_ALL.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InDesignFamily_8_Content_ALL.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InDesign_7_5_LS1.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InDesign_7_5_LS1.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InDesign_7_5_LS4.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InDesign_7_5_LS4.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InTouch_2.1_Disk.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InTouch_2.1_Disk.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "In_Control_1.0.1.image_.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "In_Control_1.0.1.image_.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "In_Control_Disk.image_.sit_.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "In_Control_Disk.image_.sit_.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "In_Out.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "In_Out.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Infini-D_3.1.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Infini-D_3.1.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Infini-D_4.5_BSNG.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Infini-D_4.5_BSNG.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Infini-D_4.5_Installer.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Infini-D_4.5_Installer.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Infinity_2.55.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Infinity_2.55.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InfoFloater1.2.2us.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InfoFloater1.2.2us.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InfoFloater1.3.1r2.sit_.bin",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InfoFloater1.3.1r2.sit_.bin.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InfoFloater_1.2.0_US.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InfoFloater_1.2.0_US.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideMacGames_DOCMaker_dsk.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideMacGames_DOCMaker_dsk.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_1.5fc4.sit_.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_1.5fc4.sit_.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_1.6fc14.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_1.6fc14.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_1.7.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_1.7.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_1.8.9_Mac-Win.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_1.8.9_Mac-Win.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_2.0rc6.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_2.0rc6.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_2.0rc7.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_2.0rc7.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_2.5b20.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_2.5b20.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_3.0a1_Mac_unstable.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InsideScan_3.0a1_Mac_unstable.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Inside_Magic.iso_.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Inside_Magic.iso_.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Insight_GL.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Insight_GL.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Inspiration.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Inspiration.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Inspiration40.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Inspiration40.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Instalace_7.1_CZ.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Instalace_7.1_CZ.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallAIM4.0.972_0.bin",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallAIM4.0.972_0.bin.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallAIM_2.0.531.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallAIM_2.0.531.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallAOL3.0.1.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallAOL3.0.1_0.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallAOL3.0.1_0.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallAOL3.0BPPC.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallAOL3.0BPPC.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallMeFirst.img_.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallMeFirst.img_.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallMessenger3.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InstallMessenger3.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Install_Mailsmith_1.0.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Install_Mailsmith_1.0.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Install_MegaPhone_2.0.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Install_MegaPhone_2.0.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Install_MegaPhone_2.1.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Install_MegaPhone_2.1.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Install_Suitcase_3.0.img_.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Install_Suitcase_3.0.img_.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Installation_guide_2_pages.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Installation_guide_2_pages.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Installation_guide_2_pages.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Installation_guide_2_pages.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Installazione_LW_pro.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Installazione_LW_pro.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Installer_Observer_2.3.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Installer_Observer_2.3.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Intelligent_Battery_Upd.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Intelligent_Battery_Upd.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Intellihance_421_Patch.dmg_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Intellihance_421_Patch.dmg_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterLok_Extensions_Install.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterLok_Extensions_Install.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC-FPR32SPR5-G3.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC-FPR32SPR5-G3_0.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC-FPR32SPR5-G3_0.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC-FPR32SPR5-G4_7400.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC-FPR32SPR5-G4_7400.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC-FPR32SPR5-G5.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC-FPR32SPR5-G5.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC-RR1-G3.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC-RR1-G3.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC-RR1-G4.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC-RR1-G4.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC-RR1-G5.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC-RR1-G5.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC7450.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InterWebPPC7450.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Interactive_Physics.sit_.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Interactive_Physics.sit_.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internal-Use-Softw.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internal-Use-Softw.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internet-Tour.sit_.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internet-Tour.sit_.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InternetConfig1.2.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InternetConfig1.2.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InternetConfig1.3.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InternetConfig1.3.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InternetConfig1.4.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "InternetConfig1.4.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internet_Connection_Kit.toast",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internet_Connection_Kit.toast.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internet_Explorer_2.0.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internet_Explorer_2.0.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internet_Explorer_3.01.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internet_Explorer_3.01.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internet_Security_Barrier_X6.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internet_Security_Barrier_X6.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internet_Security_Barrier_X6_PPC_Updates.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Internet_Security_Barrier_X6_PPC_Updates.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IomegaWare1.1.2.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IomegaWare1.1.2.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IomegaWare2.1.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IomegaWare2.1.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Iomega_Tools_MAC_5.4_OCT_1997.sit_.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Iomega_Tools_MAC_5.4_OCT_1997.sit_.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Iomegaware1.1.0a.iso_.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Iomegaware1.1.0a.iso_.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IsingGraph.cpt_.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IsingGraph.cpt_.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IslandImpo21.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IslandImpo21.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Israeli-Warez-dtc.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Israeli-Warez-dtc.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IsraeliWarez1-iso.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IsraeliWarez1-iso.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IsraeliWarez2-iso.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "IsraeliWarez2-iso.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Italian-Mac-OS-761.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Italian-Mac-OS-761.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Italian-SSW-752-DDP.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Italian-SSW-752-DDP.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Macintosh Garden - Applications 2021 - I HERO.png",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Macintosh Garden - Applications 2021 - I_tree.txt",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "i-ching-10.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "i-ching-10.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "i-organize-30.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "i-organize-30.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "i-organize-30_PPC.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "i-organize-30_PPC.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "i-organize-553.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "i-organize-553.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "i-quit-11-x.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "i-quit-11-x.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "i-quit-11.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "i-quit-11.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iAddress_3.0.3_Installer.bin",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iAddress_3.0.3_Installer.bin.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iAddress_3.5.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iAddress_3.5.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iAddress_4.0.4.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iAddress_4.0.4.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBOTInstallerv103.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBOTInstallerv103.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_G4_Software_Restore_CD_1_-_Norwegian_H691-4556-A.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_G4_Software_Restore_CD_1_-_Norwegian_H691-4556-A.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_G4_Software_Restore_CD_2_Z691-4709-A.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_G4_Software_Restore_CD_2_Z691-4709-A.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_G4_Software_Restore_CD_2_Z691-4709-A_0.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_G4_Software_Restore_CD_2_Z691-4709-A_1.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_G4_Software_Restore_CD_2_Z691-4709-A_1.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_G4_Software_Restore_CD_3_Z691-4710-A.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iBook_G4_Software_Restore_CD_3_Z691-4710-A.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab303_OSX.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab303_OSX.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_1.1_PPC_Eng.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_1.1_PPC_Eng.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_1.1_PPC_Eng_k.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_1.1_PPC_Eng_k.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre1.2_English_PPC.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre1.2_English_PPC.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre1.2_English_PPC_k.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre1.2_English_PPC_k.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre1.3a_English_PPC.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre1.3a_English_PPC.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre1.7_English_PPC.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre1.7_English_PPC.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre1.8_English_PPC.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre1.8_English_PPC.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre1.9a_English_PPC.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre1.9a_English_PPC.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre2.0_English_PPC.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iCab_Pre2.0_English_PPC.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iDVD205_Updater.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iDVD205_Updater.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iDVD210_Updater.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iDVD210_Updater.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iDVD301.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iDVD301.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iDVD_1.0.1_Updater.smi_.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iDVD_1.0.1_Updater.smi_.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iDVD_1.0.2.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iDVD_1.0.2.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iFlava_screensavers_OS9.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iFlava_screensavers_OS9.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iLife06.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iLife06.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iLife_03_CD.toast_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iLife_03_CD.toast_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iLife_04_Install_CD_2Z691-4712-A.iso_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iLife_04_Install_CD_2Z691-4712-A.iso_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iLife_05_Install_CD.dmg_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iLife_05_Install_CD.dmg_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMac333_Install_FR.cdr_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMac333_Install_FR.cdr_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMac333_Restore_FR.cdr_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMac333_Restore_FR.cdr_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMacQTMovies.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMacQTMovies.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie211.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie211.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie212.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie212.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie301.dmg_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie301.dmg_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie302.dmg_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie302.dmg_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie3_Updaters.dmg_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie3_Updaters.dmg_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie3_collection.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie3_collection.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie_10.0.4.dmg_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie_10.0.4.dmg_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie_10_1_6.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie_10_1_6.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie_Plug-in_pack.smi_.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iMovie_Plug-in_pack.smi_.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iOrganize_6.1.2.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iOrganize_6.1.2.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPatch3.5.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPatch3.5.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPatch3.6.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPatch3.6.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPatch3.7.1.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPatch3.7.1.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPhoto1.0.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPhoto1.0.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPhoto1.1.1.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPhoto1.1.1.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPhoto1_older.toast_.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iPhoto1_older.toast_.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iScroll2-0.32.pkg_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iScroll2-0.32.pkg_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes1.NuPatched.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes1.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes1.NuPatched_0.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes1.NuPatched_0.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes10.2.2.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes10.2.2.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes1022-NuPatched.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes1022-NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes1041-NuPatched.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes1041-NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes110-OS9-NuPatched.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes110-OS9-NuPatched.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes112.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes112.NuPatched_0.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes112.NuPatched_0.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes2.NuPatched.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes2.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes204-OS9-NuPatched.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes204-OS9-NuPatched.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes204.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes204.NuPatched_0.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes204.NuPatched_0.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes3.NuPatched.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes3.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes301.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes301.NuPatched_0.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes301.NuPatched_0.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes4.NuPatched.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes4.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes471_Fixed.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes471_Fixed.NuPatched_0.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes471_Fixed.NuPatched_0.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes490.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes490.NuPatched_0.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes490.NuPatched_0.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes5.NuPatched.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes5.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes501.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes501.NuPatched_0.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes501.NuPatched_0.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes6.NuPatched.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes6.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes605.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes605.NuPatched_0.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes605.NuPatched_0.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes7.NuPatched.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes7.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes771.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes771.NuPatched_0.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes771.NuPatched_0.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes8.NuPatched.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes8.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes821.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes821.NuPatched_0.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes821.NuPatched_0.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes9.1.1.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes9.1.1.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes9.NuPatched.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes9.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes911.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes911.NuPatched_0.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes911.NuPatched_0.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes921.NuPatched.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iTunes921.NuPatched.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iVisit351_OS9.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iVisit351_OS9.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iVisit_ClassicMac.pkg_.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iVisit_ClassicMac.pkg_.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iWork09_Update3.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iWork9.0.5Update.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iWork9.1Update.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iWork9.1Update.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iWork9.2Update.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iWork9.2Update.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iWork_9.0.4_Update.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iWork_9.3_Update.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iWork_9.3_Update.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iXQ_build_0.11b2.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iXQ_build_0.11b2.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iaddress-30.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iaddress-30.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ibeep2.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ibeep2.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "idea-keeper-208.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "idea-keeper-208.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "idea-knot-04.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "idea-knot-04.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ie5en.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ie5en.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iham111.bin",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iham111.bin.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ihelp.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ihelp.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "image39-iso.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "image39-iso.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "info-floater-112us.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "info-floater-112us.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "information-manager-10.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "information-manager-10.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "init-cdev2.0.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "init-cdev2.0.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "init-cdev3.0.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "init-cdev3.0.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "insidescan-102.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "insidescan-102.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "installazioneLW_NTR.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "installazioneLW_NTR.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "installer.sea_.bin",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "installer.sea_.bin.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "inter-news-201.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "inter-news-201.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "interext.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "interext.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_2.6.0_US68K.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_2.6.0_US68K.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_2.7_PPC.bin",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_2.7_PPC.bin.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_3.3.1_CarbonOSX.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_3.3.1_CarbonOSX.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_3.3.1_PPC.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_3.3.1_PPC.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_3.4_CarbonOSX.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_3.4_CarbonOSX.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_3.4_PPC.sit",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_3.4_PPC.sit.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_4.4.7.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_4.4.7.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_5.5.5.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iorganize_5.5.5.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iphone_sdk_3.1.3_with_xcode_3.1.4_leopard_9m2809a.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iphone_sdk_3.1.3_with_xcode_3.1.4_leopard_9m2809a.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "irssi-leopard.zip",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "irssi-leopard.zip.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "isky-dvd-copy-intel_full294.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "isky-dvd-copy-intel_full294.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "isky-dvd-copy-powerpc_full294.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "isky-dvd-copy-powerpc_full294.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "isky-dvd-copy-powerpc_full294_0.dmg",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "isky-dvd-copy-powerpc_full294_0.dmg.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iso-baby-v100-sit.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iso-baby-v100-sit.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iso-cat-v100-sit.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iso-cat-v100-sit.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iso-cow-10.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iso-cow-10.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iso-pig-v100-sit.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iso-pig-v100-sit.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iso-sheep-v100-sit.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "iso-sheep-v100-sit.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "itivuttaka-15.hqx",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "itivuttaka-15.hqx.md5",
+      "colecao": "Macintosh_Garden_Applications_2021_I",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Apps/MacGLide 0.13.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Apps/StuffIt Standard Edition 7.0.3.zip",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Apps/Toast 5 Titanium 5.2.3.zip",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Apps/Virtual CD:DVD-ROM Utility 1.0d3 Alternate AutoType.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Emulators/Genesis Plus 1.2.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Emulators/Modeler 0.9.3a.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Emulators/Snes9x 1.43.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Age of Empires 1.3.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Age of Empires II/Age of Empires II Gold 1.0.5.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Age of Empires II/Age of Empires II NoCD.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Broken Sword 1.2.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Carmageddon 2.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Carmageddon/Carmageddon Splat Pack with 3Dfx.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Carmageddon/Carmageddon Splat Pack.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Carmageddon/Carmageddon with 3Dfx.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Carmageddon/Carmageddon.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Catz/Catz 1.2.0.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Catz/Serial.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Dark Castle 3.0.4.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Day of the Tentacle.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Diablo II LOD 1.13d.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Dogz/Dogz 1.0.2.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Dogz/Serial.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Doom/DOOM II 1.0.2.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Doom/DooM Legacy 1.32.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Doom/The Ultimate DOOM.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Driver/Driver.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Driver/cheats.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Driver/hacks.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Driver/hints_strategies.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Duke Nukem 3D.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Fallout/Fallout 1 & 2 Survival Kit.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Fallout/Fallout 1.1.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Fallout/cheats.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Fallout/eastereggs.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Fallout/gamedoctorcheats.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Fallout/gamedoctorhints.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Fallout/hints.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Fallout/walkthrough.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Full Throttle.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Glider PRO 1.1.2.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/HoverSpeeder/HoverSpeeder.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/HoverSpeeder/Serial.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Jazz Jackrabbit 2 1.2.8.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Lemmings Paintball.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/MacSki/MacSki 1.7.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/MacSki/Serial.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Max Payne.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Myth I & II 1.8.4.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Myth III 1.3.1.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Prince of Persia 2.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Prince of Persia.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Racing Days R/Racing Days R.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Racing Days R/Update 1.0.4.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Redneck Rampage.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Return to Wolfenstein 1.41.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/SimTheme Park/SimTheme Park 2.1.4.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/SimTheme Park/SimTheme Park.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Star Wars Episode I Racer/Star Wars Episode I Racer 1.01.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Star Wars Episode I Racer/Star Wars Racer NoCD.smi",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Star Wars Rebel Assault II/Rebel Assault II CD1.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Star Wars Rebel Assault II/Rebel Assault II CD2.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Star Wars Rebel Assault.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Tanaka 1.0.4.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/The Sims Complete Collection.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Tony Hawk's Pro Skater 2.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Tony Hawk's Pro Skater 3/THPS 3 NoCD.img",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Tony Hawk's Pro Skater 3/Tony Hawk's Pro Skater 3 1.0.1.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Transport Tycoon ENG.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Warcraft II Battle.net 2.02b.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Warcraft III TFT 1.24e.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Warcraft/Warcraft 1.1.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Warcraft/Warcraft.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Wolfenstein 3D 1.0.2.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Games/Zone Raiders 1.0.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS 9/Ross_s Mac mini OS 9 CD v9.iso",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Leopard/Games/sm64ex nightly PPC Mac OS X r4.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Leopard/Mac OS X 10.5.6 Leopard Install DVD.iso",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Apps/Aquafox G4-7450 2.2.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Apps/Keka 0.1.2.1.zip",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Apps/MacPorts-2.10.7-10.4-Tiger.dmg",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Apps/StuffIt 2010.zip",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Apps/Stuffit Deluxe 11.zip",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Emulators/Boycott Advance 0.4.0.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Emulators/Generator 0.4.4.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Emulators/Modeler 0.9.5.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Emulators/Nintendo 64/Serial.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Emulators/Nintendo 64/sixtyforce 0.9.5b1.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Emulators/PCSX 1.6.0.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Emulators/Snes9x 1.53.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Age of Empires II/Age of Empires II Gold 1.0.6.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Age of Empires II/Age of Empires II NoCD.toast",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Age of Empires III 1.0.5.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Age of Mythology 2.0.1.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Battlefield 1942/Battlefield 1942 SW WWII 1.6.1d.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Battlefield 1942/Serial.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Bud Redhead The Time Chase/Bud RedHead 1.3.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Bud Redhead The Time Chase/Serial.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Call of Duty 2/Call of Duty 2 1.3.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Call of Duty 2/Serial.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Call of Duty Deluxe 1.51c.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/ClassiCube-PPC 1.3.7rev4.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Colin McRae Rally Mac.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Dark Castle 3 1.2.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/DevilutionX/Data.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/DevilutionX/DevilutionX 1.5.4.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Diablo II LOD 1.13d.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Doom 3/Doom 3 1.3.1A.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Doom 3/Serial.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Doom/Doom Legacy OSX 1.43.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Doom/ZDoom 2.8.1.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Duke Nukem 3D/Duke It Out In D.C. 1.0 UB.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Duke Nukem 3D/JFDuke 3D 1.0 UB.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Fallout 2 1.02.31.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Fallout.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Glider PRO X/Glider PRO X.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Glider PRO X/Serial.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Glypha III 1.1.2.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Halo/Halo 2.0.4.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Halo/Serial.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Max Payne OSX.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Minecraft 1.8.9.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Oni 1.3.6.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/OpenTTD/Data.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/OpenTTD/OpenTTD 1.3.1.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Postal OSX.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Rayman 3 1.0.2.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/RollerCoaster Tycoon 3 Soaked.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/StarCraft Brood War 1.16.1.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Stubbs the Zombie in Rebel Without a Pulse 1.0.1.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/The Sims 2 1.10.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Tony Hawk's Pro Skater 2.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Tony Hawk's Pro Skater 4 1.0.1.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Unreal Tournament 2004/Serial.txt",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Unreal Tournament 2004/Unreal Tournament 2004 3369.2.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/Warcraft III TFT 1.26a.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/X-Moto 0.2.4.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Games/sm64ex nightly PPC Mac OS X r1.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/ScummVM/Day of the Tentacle.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/ScummVM/Full Throttle (CD Mac).sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/ScummVM/Grim Fandango.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/ScummVM/Little Big Adventure (USA).7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/ScummVM/ScummVM 2.9.0.7z",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/Shuriken.sitx",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "MacOS X Tiger/tiger-10-4-6-ppc.iso",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Sorbet_Leopard_R15.dmg",
+      "colecao": "macoscollectionappsgames",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "command.txt",
+      "colecao": "macoscollectionappsgames",
       "motivo": "não solicitado nesta rodada"
     }
   ]
