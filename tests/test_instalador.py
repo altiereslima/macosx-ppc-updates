@@ -1,0 +1,340 @@
+"""Testes do INSTALAR_<versão>.command (app/instalador.py).
+
+O script roda no Mac antigo e nunca é instalado de verdade aqui: os testes usam o modo
+--simular, ou um `installer` de mentira (TESTE_INSTALLER) que só anota o que recebeu.
+Precisam de um `sh` (no Windows, o do Git); sem ele, ficam pulados. O .dmg só é testado
+no macOS, onde existe o hdiutil.
+"""
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "app"))
+
+import instalador  # noqa: E402
+import rota_limpa as rl  # noqa: E402
+
+SH = shutil.which("sh")
+
+
+def item(i, nome, rel, cat, versao="10.3", nome_so="10.3 Panther"):
+    return {"id": i, "nome_oficial": nome, "caminho_relativo": rel, "categoria": cat,
+            "os_codigo": versao, "os_nome": nome_so}
+
+
+def entrada(it, decisao, ordem, combo=False):
+    return {"item": it, "decisao": decisao, "ordem": ordem, "combo": combo}
+
+
+def criar_pkg(pasta: Path) -> Path:
+    (pasta / "Contents").mkdir(parents=True, exist_ok=True)
+    (pasta / "Contents" / "Info.plist").write_text("<plist/>", encoding="utf-8")
+    return pasta
+
+
+def criar_tar(destino: Path, nome_pkg: str, aninhado: bool = False) -> Path:
+    """Um .tar como os do servidor da Apple: um .pkg dentro (ou outro .tar dentro)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        criar_pkg(tmp / nome_pkg)
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        if aninhado:
+            interno = tmp / (nome_pkg + ".tar")
+            with tarfile.open(interno, "w") as t:
+                t.add(tmp / nome_pkg, arcname=nome_pkg)
+            with tarfile.open(destino, "w") as t:
+                t.add(interno, arcname=interno.name)
+        else:
+            with tarfile.open(destino, "w") as t:
+                t.add(tmp / nome_pkg, arcname=nome_pkg)
+    return destino
+
+
+def rodar(pasta: Path, script: str, respostas: str, env_extra: dict, simular=True):
+    env = dict(os.environ, **env_extra)
+    args = [SH, script] + (["--simular"] if simular else [])
+    r = subprocess.run(args, cwd=pasta, input=respostas.encode(), capture_output=True,
+                       env=env, timeout=120)
+    return r.returncode, r.stdout.decode("utf-8", "replace") + r.stderr.decode("utf-8", "replace")
+
+
+class TestPassos(unittest.TestCase):
+    def test_fases_e_firmware(self):
+        ent = [
+            entrada(item("10.3-sec-a", "Antes", "a.dmg", "Segurança"), rl.ANTES_COMBO, 1),
+            entrada(item("10.3-sys-combo-10.3.9", "Combo", "c.dmg", "Sistema e Combos"),
+                    rl.INSTALAR, 2, combo=True),
+            entrada(item("10.3-app-x", "Programa", "x.pkg", "Aplicativos"), rl.INSTALAR, 3),
+            entrada(item("10.3-fw-g5", "Firmware G5", "f.tar", "Drivers e Firmwares"),
+                    rl.INSTALAR, 4),
+            entrada(item("10.3-sec-b", "Seg", "b.dmg", "Segurança"), rl.INSTALAR, 5),
+            entrada(item("10.3-sec-velho", "Velho", "v.dmg", "Segurança"), rl.PULAR_COBERTO, None),
+        ]
+        p = instalador.passos_da_versao(ent)
+        self.assertEqual([x["id"] for x in p],
+                         ["10.3-sec-a", "10.3-sys-combo-10.3.9", "10.3-app-x", "10.3-fw-g5",
+                          "10.3-sec-b"])
+        self.assertEqual([x["fase"] for x in p], ["antes", "combo", "depois", "manual", "depois"])
+        self.assertEqual([x["essencial"] for x in p], [True, True, False, False, True])
+
+    def test_imagem_antiga_so_e_manual_no_modo_silencioso(self):
+        ent = [entrada(item("x", "Antiga", "a/SecUpd.dmg.bin", "Segurança"), rl.INSTALAR, 1)]
+        self.assertEqual(instalador.passos_da_versao(ent, "10.3")[0]["fase"], "manual")
+        self.assertEqual(instalador.passos_da_versao(ent, "10.1")[0]["fase"], "depois")
+
+    def test_nome_e_texto_ascii(self):
+        self.assertEqual(instalador.nome_script("10.3", "10.3 Panther"),
+                         "INSTALAR_10.3_Panther.command")
+        texto = instalador.gerar_script("10.3", "10.3 Panther", [{
+            "fase": "depois", "essencial": True, "id": "10.3-x", "nome": "Atualização d'Apple — 1",
+            "arquivo": "pasta/x.pkg"}], "2026-12-24 10:00")
+        self.assertTrue(texto.startswith("#!/bin/sh\n"))
+        texto.encode("ascii")  # nada de acento no texto do script
+        self.assertIn("'Atualizacao d'\\''Apple - 1'", texto)
+        self.assertIn("MODO='silencioso'", texto)
+        self.assertIn("MODO='guiado'", instalador.gerar_script("10.1", "10.1 Puma", [], "x"))
+        self.assertNotIn("\r", texto)
+
+    def test_grava_e_apaga(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            res = {"versoes": {"10.3": [entrada(item("10.3-x", "X", "x.pkg", "Segurança"),
+                                                 rl.INSTALAR, 1)]}, "gerado_em": "agora"}
+            feitos = instalador.gravar_scripts(res, base)
+            alvo = base / "INSTALAR_10.3_Panther.command"
+            self.assertEqual(feitos, {"10.3": alvo})
+            if os.name == "posix":
+                self.assertTrue(os.access(alvo, os.X_OK))
+            self.assertEqual(instalador.scripts_na_pasta(base), {"10.3": alvo})
+            # Nada mais a instalar nessa versão: o script velho sai.
+            res["versoes"]["10.3"][0]["ordem"] = None
+            self.assertEqual(instalador.gravar_scripts(res, base), {})
+            self.assertFalse(alvo.exists())
+
+
+@unittest.skipUnless(SH, "sem sh")
+class TestScriptSimulado(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+        pan = "04_10.3_Panther"
+        self.ent = [
+            entrada(item("10.3-sec-2003-10-28", "Security Update 2003-10-28",
+                         f"{pan}/02_Seguranca/SecurityUpd2003-10-28.dmg", "Segurança"),
+                    rl.ANTES_COMBO, 1),
+            entrada(item("10.3-sys-combo-10.3.9", "Mac OS X 10.3.9 Combo Update",
+                         f"{pan}/01_Sistema_e_Combos/MacOSXUpdateCombo10.3.9.dmg",
+                         "Sistema e Combos"), rl.INSTALAR, 2, combo=True),
+            entrada(item("10.3-app-safari", "Safari 1.3.1", f"{pan}/04_Aplicativos/Safari.pkg",
+                         "Aplicativos"), rl.INSTALAR, 3),
+            entrada(item("10.3-sec-2007-008", "Security Update 2007-008",
+                         f"{pan}/02_Seguranca/SecUpd2007-008Pan.dmg", "Segurança"), rl.INSTALAR, 4),
+            entrada(item("10.3-fw-g5", "Power Mac G5 Firmware", f"{pan}/05/G5.tar",
+                         "Drivers e Firmwares"), rl.INSTALAR, 5),
+        ]
+        for e in self.ent:
+            p = self.base / e["item"]["caminho_relativo"]
+            if e["item"]["id"] == "10.3-sec-2007-008":
+                p = self.base / p.name  # cópia "achatada": baixada para a mesma pasta do script
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"x")
+        instalador.gravar_scripts({"versoes": {"10.3": self.ent}, "gerado_em": "agora"}, self.base)
+        self.script = "INSTALAR_10.3_Panther.command"
+        self.env = {"ARQUIVO_ESTADO": str(self.base / "estado.txt")}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def estado(self):
+        p = self.base / "estado.txt"
+        return p.read_text().split() if p.exists() else []
+
+    def test_sintaxe(self):
+        r = subprocess.run([SH, "-n", self.script], cwd=self.base, capture_output=True)
+        self.assertEqual(r.returncode, 0, r.stderr.decode())
+
+    def test_combo_reinicia_e_depois_continua(self):
+        cod, saida = rodar(self.base, self.script, "s\nn\n", dict(self.env, VERSAO_DE_TESTE="10.3.5"))
+        self.assertEqual(cod, 0, saida)
+        self.assertIn("Instalando 1 de 2: Security Update 2003-10-28", saida)
+        self.assertIn("Instalando 2 de 2: Mac OS X 10.3.9 Combo Update", saida)
+        self.assertIn("precisa reiniciar 1 vez", saida)
+        self.assertNotIn("Safari", saida.split("Comecar?")[1])
+        self.assertEqual(self.estado(), ["10.3-sec-2003-10-28", "10.3-sys-combo-10.3.9"])
+        self.assertIn("Power Mac G5 Firmware", saida)  # listado para fazer à mão
+
+        # Depois de reiniciar: o Combo conta como feito; opcionais aceitos.
+        cod, saida = rodar(self.base, self.script, "s\ns\nn\n", dict(self.env, VERSAO_DE_TESTE="10.3.9"))
+        self.assertEqual(cod, 0, saida)
+        self.assertIn("[ja feito ] Mac OS X 10.3.9 Combo Update", saida)
+        depois = saida.split("Comecar?")[1]
+        self.assertLess(depois.index("Safari 1.3.1"), depois.index("Security Update 2007-008"))
+        self.assertNotIn("Instalando 3", depois)
+        self.assertIn("Pronto: 2 instalado(s)", saida)
+        self.assertEqual(self.estado()[2:], ["10.3-app-safari", "10.3-sec-2007-008"])
+
+        cod, saida = rodar(self.base, self.script, "", dict(self.env, VERSAO_DE_TESTE="10.3.9"))
+        self.assertIn("Nada a fazer", saida)
+
+    def test_sem_opcionais(self):
+        # Mac já no 10.3.9, e o usuário diz não aos opcionais.
+        cod, saida = rodar(self.base, self.script, "s\n\nn\n", dict(self.env, VERSAO_DE_TESTE="10.3.9"))
+        self.assertEqual(cod, 0, saida)
+        self.assertNotIn("Instalando 1 de 1: Safari", saida)
+        self.assertIn("Instalando 1 de 1: Security Update 2007-008", saida)
+
+    def test_versao_errada_e_desistencia(self):
+        cod, saida = rodar(self.base, self.script, "", dict(self.env, VERSAO_DE_TESTE="10.4.11"))
+        self.assertEqual(cod, 1)
+        self.assertIn("Este instalador e para o Mac OS X 10.3 Panther", saida)
+        cod, saida = rodar(self.base, self.script, "n\n", dict(self.env, VERSAO_DE_TESTE="10.3.9"))
+        self.assertEqual(cod, 0)
+        self.assertIn("Nada foi instalado", saida)
+        self.assertEqual(self.estado(), [])
+
+    def test_modo_guiado_no_10_1(self):
+        rel = "02_10.1_Puma/02_Seguranca/SecurityUpdate7-18-02.dmg.bin"
+        (self.base / rel).parent.mkdir(parents=True)
+        (self.base / rel).write_bytes(b"x")
+        ent = [entrada(item("10.1-sec-7-18-02", "Security Update 7-18-02", rel, "Segurança",
+                            "10.1", "10.1 Puma"), rl.INSTALAR, 1)]
+        instalador.gravar_scripts({"versoes": {"10.1": ent}, "gerado_em": "agora"}, self.base)
+        cod, saida = rodar(self.base, "INSTALAR_10.1_Puma.command", "s\ns\nn\n",
+                           dict(self.env, VERSAO_DE_TESTE="10.1.5"))
+        self.assertEqual(cod, 0, saida)
+        self.assertIn("so existe a", saida)  # sem o comando installer
+        self.assertIn("(simulado) abriria SecurityUpdate7-18-02.dmg.bin", saida)
+        self.assertEqual(self.estado(), ["10.1-sec-7-18-02"])
+
+
+@unittest.skipUnless(SH and shutil.which("tar"), "sem sh ou tar")
+class TestScriptComInstallerFalso(unittest.TestCase):
+    """Abre de verdade .tar e .pkg; só o `installer` é de mentira."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name) / "pasta com espaço"
+        self.base.mkdir()
+        self.log = Path(self.tmp.name) / "installer.log"
+        falso = Path(self.tmp.name) / "installer_falso"
+        falso.write_bytes(b'#!/bin/sh\necho "$2" >> "$LOG_FALSO"\n'
+                          b'case "$2" in *Quebra*) exit 1 ;; esac\nexit 0\n')
+        os.chmod(falso, 0o755)
+        self.env = {"TESTE_INSTALLER": str(falso).replace("\\", "/"), "LOG_FALSO": str(self.log),
+                    "ARQUIVO_ESTADO": str(Path(self.tmp.name) / "estado.txt"),
+                    "VERSAO_DE_TESTE": "10.4.11"}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def instalados(self):
+        return [Path(l).name for l in self.log.read_text().split("\n") if l] if self.log.exists() else []
+
+    def gravar(self, ent):
+        instalador.gravar_scripts({"versoes": {"10.4": ent}, "gerado_em": "agora"}, self.base)
+        return "INSTALAR_10.4_Tiger.command"
+
+    def test_tar_aninhado_pkg_e_erros(self):
+        t = "05_10.4_Tiger"
+        criar_tar(self.base / t / "a" / "Java.tar", "JavaUpdate.pkg")
+        criar_tar(self.base / t / "a" / "iTunes.tar", "iTunes.mpkg", aninhado=True)
+        criar_pkg(self.base / t / "b" / "Quebra Opcional.pkg")
+        criar_pkg(self.base / t / "b" / "Seg Final.pkg")
+        ent = [
+            entrada(item("10.4-rt-java", "Java", f"{t}/a/Java.tar", "Java e Runtimes",
+                         "10.4", "10.4 Tiger"), rl.INSTALAR, 1),
+            entrada(item("10.4-app-itunes", "iTunes", f"{t}/a/iTunes.tar", "Aplicativos",
+                         "10.4", "10.4 Tiger"), rl.INSTALAR, 2),
+            entrada(item("10.4-app-quebra", "Quebra", f"{t}/b/Quebra Opcional.pkg", "Aplicativos",
+                         "10.4", "10.4 Tiger"), rl.INSTALAR, 3),
+            entrada(item("10.4-sec-final", "Seg", f"{t}/b/Seg Final.pkg", "Segurança",
+                         "10.4", "10.4 Tiger"), rl.INSTALAR, 4),
+        ]
+        script = self.gravar(ent)
+        cod, saida = rodar(self.base, script, "s\ns\nn\n", self.env, simular=False)
+        self.assertEqual(cod, 0, saida)
+        # O .tar com outro .tar dentro também chega ao .mpkg; o opcional que falha não para.
+        self.assertEqual(self.instalados(), ["JavaUpdate.pkg", "iTunes.mpkg",
+                                             "Quebra Opcional.pkg", "Seg Final.pkg"])
+        self.assertIn("Nao instalou", saida)
+        self.assertIn("Pronto: 3 instalado(s), 1 com problema", saida)
+        self.assertFalse(any(Path("/tmp").glob(f"mac_updater_work.*/tar/JavaUpdate.pkg")))
+
+    def test_essencial_que_falha_para(self):
+        t = "05_10.4_Tiger"
+        criar_pkg(self.base / t / "Quebra Seg.pkg")
+        criar_pkg(self.base / t / "Depois.pkg")
+        ent = [
+            entrada(item("10.4-sec-quebra", "Quebra", f"{t}/Quebra Seg.pkg", "Segurança",
+                         "10.4", "10.4 Tiger"), rl.INSTALAR, 1),
+            entrada(item("10.4-sec-depois", "Depois", f"{t}/Depois.pkg", "Segurança",
+                         "10.4", "10.4 Tiger"), rl.INSTALAR, 2),
+        ]
+        cod, saida = rodar(self.base, self.gravar(ent), "s\n", self.env, simular=False)
+        self.assertEqual(cod, 1, saida)
+        self.assertIn("ERRO: nao consegui instalar Quebra", saida)
+        self.assertEqual(self.instalados(), ["Quebra Seg.pkg"])  # parou antes do próximo
+
+    def test_arquivo_que_falta(self):
+        ent = [entrada(item("10.4-sec-x", "Some", "05_10.4_Tiger/Sumiu.dmg", "Segurança",
+                            "10.4", "10.4 Tiger"), rl.INSTALAR, 1)]
+        cod, saida = rodar(self.base, self.gravar(ent), "s\n", self.env, simular=False)
+        self.assertEqual(cod, 1, saida)
+        self.assertIn("Arquivo nao encontrado nesta pasta: 05_10.4_Tiger/Sumiu.dmg", saida)
+
+    @unittest.skipUnless(sys.platform == "darwin" and shutil.which("hdiutil"), "só no macOS")
+    def test_dmg_monta_instala_e_desmonta(self):
+        with tempfile.TemporaryDirectory() as src:
+            criar_pkg(Path(src) / "SecUpd Teste.pkg")
+            dmg = self.base / "05_10.4_Tiger" / "SecUpdTeste.dmg"
+            dmg.parent.mkdir(parents=True)
+            r = subprocess.run(["hdiutil", "create", "-quiet", "-srcfolder", src, "-volname",
+                                "SecUpd Teste", "-format", "UDZO", str(dmg)], capture_output=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+        ent = [entrada(item("10.4-sec-teste", "Teste", "05_10.4_Tiger/SecUpdTeste.dmg",
+                            "Segurança", "10.4", "10.4 Tiger"), rl.INSTALAR, 1)]
+        cod, saida = rodar(self.base, self.gravar(ent), "s\nn\n", self.env, simular=False)
+        self.assertEqual(cod, 0, saida)
+        linha = self.log.read_text().strip()
+        self.assertTrue(linha.startswith("/Volumes/") and linha.endswith("/SecUpd Teste.pkg"), linha)
+        self.assertFalse(Path(linha).exists(), "o volume deveria ter sido desmontado")
+
+
+class TestRelatorioECompartilhamento(unittest.TestCase):
+    def test_relatorio_grava_script_e_avisa_no_html(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            it = item("10.3-sec-x", "Security Update X", "04/x.dmg", "Segurança")
+            e = entrada(it, rl.INSTALAR, 1)
+            e.update({"motivo": "m", "evidencias": [], "coberto_por": None, "ficha": {}})
+            res = {"base": str(base), "gerado_em": "agora", "plataforma": "teste",
+                   "nao_baixados": {}, "versoes": {"10.3": [e]}, "inventario": []}
+            saidas = rl.gravar_relatorios(res, base)
+            self.assertEqual(saidas["scripts"], {"10.3": base / "INSTALAR_10.3_Panther.command"})
+            pagina = saidas["html"].read_text(encoding="utf-8")
+            self.assertIn("Instalar sozinho no Mac antigo", pagina)
+            self.assertIn("INSTALAR_10.3_Panther.command", pagina)
+
+    def test_pagina_da_rede_aponta_o_script(self):
+        import baixador_macosx_ppc as bx
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            alvo = base / "INSTALAR_10.3_Panther.command"
+            alvo.write_text("#!/bin/sh\n", encoding="utf-8")
+            scripts = bx.scripts_compartilhaveis(base)
+            self.assertEqual(scripts, {"10.3": alvo})
+            pagina = bx.pagina_versao("10.3", {}, scripts["10.3"]).decode("ascii")
+            self.assertIn('href="/INSTALAR_10.3_Panther.command"', pagina)
+            self.assertNotIn("INSTALAR_", bx.pagina_versao("10.4", {}, None).decode("ascii"))
+
+
+if __name__ == "__main__":
+    unittest.main()
