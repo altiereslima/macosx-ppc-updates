@@ -56,7 +56,7 @@ NOME_CSV = "o_que_instalar.csv"
 NOME_JSON = "o_que_instalar.json"
 NOME_INVENTARIO = "INVENTARIO_DA_PASTA.csv"
 NOME_CACHE = ".analise_cache.json"
-VERSAO_CACHE = 5  # aumente sempre que a leitura das fichas mudar
+VERSAO_CACHE = 6  # aumente sempre que a leitura das fichas mudar
 
 # Sistema de partida (mídia base) e de chegada (depois do Combo final) de cada versão.
 VERSAO_BASE = {"10.0": "10.0", "10.1": "10.1", "10.2": "10.2", "10.3": "10.3",
@@ -757,6 +757,97 @@ def _ifs(texto: str):
         yield cond, corpo
 
 
+def _profundidade(texto: str, ate: int) -> int:
+    """Quantos `{` estão abertos em texto[:ate] (ignora o que está entre aspas)."""
+    nivel, aspas, j = 0, None, 0
+    while j < ate:
+        c = texto[j]
+        if aspas:
+            if c == "\\":
+                j += 2
+                continue
+            if c == aspas:
+                aspas = None
+        elif c in "'\"":
+            aspas = c
+        elif c == "{":
+            nivel += 1
+        elif c == "}":
+            nivel -= 1
+        j += 1
+    return nivel
+
+
+def _ifs_de_cima(texto: str):
+    """Gera (condição, corpo, é_else_if) só dos `if` do nível de cima de um corpo de função.
+    Um `if` dentro de outro bloco só vale quando o de fora é verdadeiro (o "if Leopard"
+    de um .dist que atende Tiger e Leopard), então não é uma recusa para todo sistema."""
+    for m in re.finditer(r"\bif\s*\(", texto):
+        if _profundidade(texto, m.start()) != 0:
+            continue
+        a = m.end() - 1
+        b = _fecha(texto, a, "(", ")")
+        if b < 0:
+            continue
+        cond = texto[a + 1:b]
+        resto = texto[b + 1:]
+        k = len(resto) - len(resto.lstrip())
+        if resto[k:k + 1] == "{":
+            c = _fecha(resto, k, "{", "}")
+            corpo = resto[k + 1:c] if c >= 0 else ""
+        else:
+            corpo = resto[k:].split(";", 1)[0]
+        yield cond, corpo, bool(re.search(r"\belse\s*$", texto[:m.start()]))
+
+
+def _chamadas_sem_condicao(texto: str) -> set[str]:
+    """Funções chamadas no nível de cima, fora do corpo de um `if`/`else`/laço: essas rodam
+    sempre, então as recusas delas valem. As chamadas dentro de um bloco condicional, não."""
+    nivel, aspas, topo, j = 0, None, [], 0
+    while j < len(texto):  # tira o conteúdo dos blocos { }
+        c = texto[j]
+        if aspas:
+            if nivel == 0:
+                topo.append(c)
+            if c == "\\":
+                j += 2
+                continue
+            if c == aspas:
+                aspas = None
+        elif c in "'\"":
+            aspas = c
+            if nivel == 0:
+                topo.append(c)
+        elif c == "{":
+            nivel += 1
+        elif c == "}":
+            nivel -= 1
+        elif nivel == 0:
+            topo.append(c)
+        j += 1
+    topo = "".join(topo)
+    # tira o comando de um `if (...)`/`else`/laço sem chaves (fica só a condição do if)
+    limpo, i = [], 0
+    for m in re.finditer(r"\b(?:if|while|for)\s*\(|\belse\b", topo):
+        if m.start() < i:
+            continue
+        if m.group(0).startswith("else"):
+            fim = topo.find(";", m.end())
+            limpo.append(topo[i:m.start()])
+            i = len(topo) if fim < 0 else fim + 1
+            continue
+        a = m.end() - 1
+        b = _fecha(topo, a, "(", ")")
+        if b < 0:
+            continue
+        cond_ok = m.group(0).startswith("if")
+        limpo.append(topo[i:b + 1] if cond_ok else topo[i:m.start()])
+        fim = topo.find(";", b + 1)
+        i = len(topo) if fim < 0 else fim + 1
+    limpo.append(topo[i:])
+    return set(re.findall(r"\b(\w+)\s*\(", "".join(limpo)))
+
+
 def _partes(cond: str, operador: str) -> list[str]:
     """Divide a condição no `||` (ou `&&`) de nível mais alto."""
     partes, nivel, atual, i, aspas = [], 0, "", 0, None
@@ -829,6 +920,7 @@ def _comparacao_sistema(parte: str) -> tuple[str, str] | None:
 
 
 _RE_RETURN_FALSE = re.compile(r"\breturn\s*\(?\s*false\s*\)?")
+_RE_RETURN_TRUE = re.compile(r"\breturn\s*\(?\s*true\s*\)?")
 _RE_RECIBO_JS = re.compile(
     r"""^(!?)\s*(?:my\.target\.|system\.)?receiptForIdentifier\(\s*['"]([^'"]+)['"]\s*\)$""")
 
@@ -918,9 +1010,13 @@ def _regras_ifrequirement(info: dict) -> list[dict]:
 def _regras_distribution(texto: str) -> list[dict]:
     """Distribution / .dist (JavaScript do Installer). Só conta o que bloqueia a instalação:
 
-      * funções declaradas em <installation-check> / <volume-check> e as que elas chamam
-        (needsCombo, alreadyInstalled etc. só decidem se o Software Update MOSTRA o item);
-      * `if (...) { return false; }` simples (sem outro `if` dentro);
+      * funções declaradas em <installation-check> / <volume-check> e as que elas chamam sem
+        condição (needsCombo, alreadyInstalled etc. só decidem se o Software Update MOSTRA o
+        item; a função chamada dentro de um `if` só roda em parte dos sistemas);
+      * `if (...) { return false; }` simples (sem outro `if` dentro), no nível de cima da
+        função: um `if` dentro de outro bloco (o "se for Leopard, exige 10.5.5" de um .dist
+        que também atende o Tiger), um `else if`, ou um que vem depois de um `return true`
+        antecipado ("do 10.5.8 ao 10.6 serve") só vale para parte dos sistemas;
       * comparações sobre a versão do sistema de destino; cada parte de um `||` é uma
         recusa. Condição com `&&`, ou que não dá para entender, vira só evidência.
     """
@@ -938,11 +1034,23 @@ def _regras_distribution(texto: str) -> list[dict]:
         if nome in vistas or nome not in funcoes:
             continue
         vistas.add(nome)
-        fila += [c for c in re.findall(r"\b(\w+)\s*\(", funcoes[nome]) if c in funcoes]
+        fila += [c for c in _chamadas_sem_condicao(funcoes[nome]) if c in funcoes]
     regras, ignoradas = [], 0
     for nome in sorted(vistas):
-        for cond, corpo in _ifs(funcoes[nome]):
+        # recusas de versão dentro de outro bloco: só evidência (valem para parte dos sistemas)
+        ignoradas += (sum(1 for cond, corpo in _ifs(funcoes[nome])
+                          if _RE_RETURN_FALSE.search(corpo) and re.search(_ALVO_JS, cond))
+                      - sum(1 for cond, corpo, _ in _ifs_de_cima(funcoes[nome])
+                            if _RE_RETURN_FALSE.search(corpo) and re.search(_ALVO_JS, cond)))
+        aceitou_antes = False  # um `return true` antecipado: o que vem depois é condicional
+        for cond, corpo, eh_else in _ifs_de_cima(funcoes[nome]):
+            if _RE_RETURN_TRUE.search(corpo):
+                aceitou_antes = True
+                continue
             if not _RE_RETURN_FALSE.search(corpo) or re.search(r"\bif\s*\(", corpo):
+                continue
+            if eh_else or aceitou_antes:
+                ignoradas += bool(re.search(_ALVO_JS, cond))
                 continue
             if len(_partes(cond, "&&")) > 1 and len(_partes(cond, "||")) == 1:
                 ignoradas += "ProductVersion" in cond
