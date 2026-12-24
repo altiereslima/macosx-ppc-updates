@@ -16,6 +16,7 @@ Uso:
   python3 app/baixador_macosx_ppc.py --dry-run --perfil rota --versoes 10.4,10.5 --detalhado
   python3 app/baixador_macosx_ppc.py --dry-run --sem-mirrors   só links oficiais da Apple
   python3 app/baixador_macosx_ppc.py --compartilhar   serve a pasta baixada na rede local
+  python3 app/baixador_macosx_ppc.py --analisar       diz o que instalar (e o que pular) com base no que já foi baixado
 
 Perfis (--perfil): rota | principal | tudo (padrão do --dry-run: tudo)
 Categorias (--categorias): sistema, seguranca, java, aplicativos, drivers, ilife, impressoras
@@ -79,16 +80,16 @@ CATEGORIAS = [
 TODAS_CATEGORIAS = [c for c, _ in CATEGORIAS]
 
 ESCOPOS = {
-    "rota": ("Só a rota limpa obrigatória (INSTALAR)", {"INSTALAR"}),
-    "opcionais": ("Rota limpa + opcionais (INSTALAR e CONDICIONAL)", {"INSTALAR", "CONDICIONAL"}),
-    "acervo": ("Acervo completo (inclui também itens PULAR e HISTÓRICO)",
+    "rota": ("Só o essencial (o que o catálogo marca como INSTALAR)", {"INSTALAR"}),
+    "opcionais": ("Essencial + opcionais (INSTALAR e CONDICIONAL)", {"INSTALAR", "CONDICIONAL"}),
+    "acervo": ("Tudo, inclusive o que pode ser pulado (PULAR e HISTÓRICO)",
                {"INSTALAR", "CONDICIONAL", "PULAR — COMBO", "PULAR — SUBSTITUÍDO", "HISTÓRICO"}),
 }
 # "EXCLUIR — SERVER" nunca é baixado, em nenhum escopo.
 
 PERFIS = {
     "rota": {
-        "rotulo": "Só Rota Limpa Obrigatória (INSTALAR)",
+        "rotulo": "Só o Essencial",
         "categorias": TODAS_CATEGORIAS,
         "escopo": "rota",
     },
@@ -98,7 +99,7 @@ PERFIS = {
         "escopo": "opcionais",
     },
     "tudo": {
-        "rotulo": "Tudo Disponível (Todos os OK_200)",
+        "rotulo": "Tudo Disponível",
         "categorias": TODAS_CATEGORIAS,
         "escopo": "acervo",
     },
@@ -1282,6 +1283,42 @@ def executar_compartilhar(args) -> int:
 # ======================================================================================
 # Modo --dry-run (sem janela e sem baixar nada)
 # ======================================================================================
+def executar_analise(args) -> int:
+    """--analisar: abre os pacotes baixados e diz o que instalar, em que ordem, e o que pular."""
+    try:
+        import rota_limpa
+    except ImportError as e:
+        print(f"ERRO: módulo de análise indisponível: {e}")
+        return 2
+    try:
+        cat_path = localizar_catalogo(args.catalogo)
+        _, itens = carregar_catalogo(cat_path)
+    except ErroCatalogo as e:
+        print(f"ERRO: {e}")
+        return 2
+    base = Path(args.destino).expanduser() if args.destino else destino_padrao()
+    versoes = _resolver_versoes(args.versoes)
+    if not base.is_dir():
+        print(f"A pasta {base} não existe. Baixe os updates primeiro (ou use --destino).")
+        return 1
+    print(f"== O que instalar — verificando os pacotes baixados em {base}")
+    if sys.platform != "darwin" and not rota_limpa.achar_7z():
+        print("Aviso: fora do macOS a análise precisa do 7-Zip; sem ele os pacotes não abrem.")
+
+    def progresso(n, total, item):
+        print(f"  [{n}/{total}] {item.get('os_nome')} • {item.get('arquivo_destino')}", flush=True)
+
+    resultado = rota_limpa.analisar_pasta(base, itens, versoes, progresso)
+    if not resultado["versoes"]:
+        print("Nenhum pacote do catálogo encontrado nessa pasta.")
+        return 1
+    saidas = rota_limpa.gravar_relatorios(resultado, base)
+    print()
+    print(rota_limpa.resumo_texto(resultado))
+    print(f"\nRelatório: {saidas['html']}\nPlanilha:  {saidas['csv']}\nDados:     {saidas['json']}")
+    return 0
+
+
 def _resolver_versoes(texto: str | None) -> list[str]:
     if not texto:
         return [v for v, _, _ in VERSOES]
@@ -1435,7 +1472,7 @@ def executar_dry_run(args) -> int:
               f"baixar; {len(mirrors_sel) - com_sha1} só com conferência de tamanho)")
     print(f"\nResumo: {plural(r['arquivos'], 'arquivo', 'arquivos')} para baixar "
           f"({r['arquivos_apple']} Apple oficial + {r['arquivos_mirror']} mirror verificado) • "
-          f"{fmt_tam(r['bytes'])} • {r['pendentes']} itens da seleção sem link (PENDENTE_BUSCA) • "
+          f"{fmt_tam(r['bytes'])} • {r['pendentes']} itens da seleção sem link de download • "
           f"{r['preservacao']} só em acervo de preservação • {r['existentes']} já na pasta")
     livre = espaco_livre(base)
     if livre is not None:
@@ -1523,6 +1560,7 @@ class App:
         self.trabalhador: Trabalhador | None = None
         self.controle: Controle | None = None
         self.servidor: ServidorLocal | None = None
+        self.analise: threading.Thread | None = None
         self.selecao: list[dict] = []
         self._agendado = None
 
@@ -1724,6 +1762,9 @@ class App:
         self.btn_compartilhar = ttk.Button(f_bot, text="Compartilhar na Rede",
                                            command=self.alternar_compartilhamento)
         self.btn_compartilhar.pack(side="right", padx=(0, 8))
+        self.btn_analisar = ttk.Button(f_bot, text="Ver o Que Instalar",
+                                       command=self.analisar_rota)
+        self.btn_analisar.pack(side="right", padx=(0, 8))
         # Só aparece enquanto o compartilhamento está ligado.
         self.lbl_compartilhar = ttk.Label(f_acoes, font=self.fonte_negrito, foreground="#1565c0",
                                           wraplength=1040, justify="left")
@@ -1809,7 +1850,7 @@ class App:
             f"{plural(r['arquivos'], 'arquivo disponível', 'arquivos disponíveis')} para baixar "
             f"({origem}) • tamanho total estimado {fmt_tam(r['bytes'])}",
             f"{r['pendentes']} {'item' if r['pendentes'] == 1 else 'itens'} da seleção ainda sem "
-            f"link (PENDENTE_BUSCA)",
+            f"link de download",
         ]
         if r["preservacao"]:
             partes.append(f"{r['preservacao']} só em acervo de preservação (baixar à mão)")
@@ -1898,8 +1939,8 @@ class App:
         baixaveis = [it for it in self.selecao if it["_baixavel"]]
         if not baixaveis:
             self.messagebox.showinfo("Nada para baixar",
-                                     "A seleção atual não tem nenhum arquivo com link oficial "
-                                     "disponível (OK_200).", parent=self.root)
+                                     "A seleção atual não tem nenhum arquivo com link de "
+                                     "download disponível.", parent=self.root)
             return
         r = resumir(self.selecao, base)
         faltam = r["bytes"] - r["bytes_existentes"]
@@ -1992,6 +2033,82 @@ class App:
         self.btn_compartilhar.configure(text="Parar Compartilhamento")
         self.log(f"{texto} — {plural(n, 'arquivo pronto', 'arquivos prontos')}")
 
+    def analisar_rota(self):
+        if self.analise and self.analise.is_alive():
+            return
+        if self.trabalhador and self.trabalhador.is_alive():
+            self.messagebox.showinfo("Ver o que instalar", "Espere o download terminar e "
+                                     "depois clique de novo.", parent=self.root)
+            return
+        try:
+            import rota_limpa
+        except ImportError as e:
+            self.messagebox.showerror("Ver o que instalar", f"Módulo de análise indisponível:\n{e}",
+                                      parent=self.root)
+            return
+        base = self.destino()
+        versoes = [v for v, var in self.var_versoes.items() if var.get()] or \
+            [v for v, _, _ in VERSOES]
+        prontos = [it for it in self.itens if it.get("os_codigo") in versoes
+                   and it.get("caminho_relativo")
+                   and base.joinpath(*it["caminho_relativo"].split("/")).is_file()]
+        if not prontos:
+            self.messagebox.showinfo("Ver o que instalar",
+                                     f"Ainda não há pacotes baixados em:\n{base}\n\nBaixe os "
+                                     "updates primeiro (o ideal é o perfil Tudo Disponível) e "
+                                     "depois clique em Ver o Que Instalar.", parent=self.root)
+            return
+        if sys.platform != "darwin" and not rota_limpa.achar_7z():
+            self.log("Aviso: fora do macOS os .dmg e .pkg só abrem com o 7-Zip instalado; os que "
+                     "não abrirem aparecem como 'não analisado' no relatório.")
+        self.btn_analisar.configure(state="disabled", text="Verificando…")
+        self.log(f"Verificando {plural(len(prontos), 'pacote baixado', 'pacotes baixados')} "
+                 "para dizer o que instalar e o que pular…")
+
+        def rodar():
+            try:
+                res = rota_limpa.analisar_pasta(
+                    base, self.itens, versoes,
+                    lambda n, t, it: self.fila.put(("analise_progresso", n, t,
+                                                    it.get("arquivo_destino") or it["id"])))
+                saidas = rota_limpa.gravar_relatorios(res, base)
+                self.fila.put(("analise_fim", res, saidas, None))
+            except Exception as e:  # mostra o erro na janela em vez de sumir na thread
+                self.fila.put(("analise_fim", None, None, f"{e.__class__.__name__}: {e}"))
+
+        self.analise = threading.Thread(target=rodar, daemon=True)
+        self.analise.start()
+
+    def _fim_analise(self, res, saidas, erro):
+        self.btn_analisar.configure(state="normal", text="Ver o Que Instalar")
+        self.var_atual.set("Arquivo atual: —")
+        self.var_atual_det.set("")
+        self.pb_atual.configure(value=0)
+        if erro:
+            self.log(f"A verificação falhou: {erro}")
+            self.messagebox.showerror("Ver o que instalar", f"A verificação falhou:\n{erro}",
+                                      parent=self.root)
+            return
+        import rota_limpa
+        linhas = []
+        for v, entradas in res["versoes"].items():
+            rota = sum(1 for e in entradas if e.get("ordem"))
+            pular = sum(1 for e in entradas if e["decisao"] in (
+                rota_limpa.PULAR_COBERTO, rota_limpa.PULAR_COMBO, rota_limpa.PULAR_IDENTICO,
+                rota_limpa.NAO_INSTALA))
+            falhas = sum(1 for e in entradas if e["decisao"] == rota_limpa.NAO_ANALISADO)
+            div = sum(1 for e in entradas if e.get("concorda_catalogo") is False)
+            nome = entradas[0]["item"].get("os_nome") if entradas else v
+            linhas.append(f"{nome}: instalar {rota}, pode pular {pular}"
+                          + (f", não consegui abrir {falhas}" if falhas else "")
+                          + (f", {div} diferente(s) do catálogo" if div else ""))
+        self.log("O que instalar — " + " | ".join(linhas))
+        if self.messagebox.askyesno(
+                "O que instalar", "\n".join(linhas) + f"\n\nA lista completa, na ordem, está em:\n"
+                f"{saidas['html']}\n\nAbrir agora?", parent=self.root):
+            import webbrowser
+            webbrowser.open(saidas["html"].resolve().as_uri())
+
     def _confirmar_parar_envio(self) -> bool:
         return not (self.servidor and self.servidor.ativos) or self.messagebox.askyesno(
             "Compartilhar na rede", "O Mac antigo ainda está baixando um arquivo. Parar mesmo "
@@ -2062,6 +2179,14 @@ class App:
             self.var_atual_det.set(det)
             self._atualizar_geral(getattr(self, "_n_atual", 0), getattr(self, "_total_atual", 0),
                                   base_bytes + feito, total_bytes)
+        elif tipo == "analise_progresso":
+            _, n, total, nome = msg
+            self.var_atual.set(f"Verificando ({n} de {total}): {nome}")
+            self.var_atual_det.set("abrindo o pacote para ler o que ele instala (sem instalar)…")
+            self.pb_atual.configure(value=min(1000, n * 1000 // max(total, 1)))
+        elif tipo == "analise_fim":
+            _, res, saidas, erro = msg
+            self._fim_analise(res, saidas, erro)
         elif tipo == "item_hash":
             self.var_atual_det.set("calculando SHA-256…")
         elif tipo == "item_fim":
@@ -2134,6 +2259,9 @@ def main(argv=None) -> int:
                          "janela (Ctrl+C encerra)")
     ap.add_argument("--porta", type=int, help="porta do --compartilhar (padrão: 8000 ou a "
                                               "próxima livre)")
+    ap.add_argument("--analisar", action="store_true",
+                    help="abre os pacotes já baixados (só leitura) e diz o que instalar, em que "
+                         "ordem, e o que pular; grava O_QUE_INSTALAR.html na pasta")
     ap.add_argument("--detalhado", action="store_true", help="no --dry-run, lista cada arquivo")
     args = ap.parse_args(argv)
     for fluxo in (sys.stdout, sys.stderr):
@@ -2146,6 +2274,8 @@ def main(argv=None) -> int:
         return executar_dry_run(args)
     if args.compartilhar:
         return executar_compartilhar(args)
+    if args.analisar:
+        return executar_analise(args)
     return executar_interface(args)
 
 

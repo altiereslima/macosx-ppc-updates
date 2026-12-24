@@ -1,0 +1,559 @@
+#!/usr/bin/env python3
+"""Testes da rota limpa calculada (app/rota_limpa.py). Só biblioteca padrão.
+
+  python3 -m unittest discover -s tests -v
+
+Com TESTES_REDE=1 também baixa 4 pacotes reais pequenos da Apple e os analisa (no macOS
+pelo hdiutil/pkgutil; fora dele pelo 7-Zip, se houver).
+"""
+from __future__ import annotations
+
+import io
+import os
+import plistlib
+import struct
+import sys
+import tarfile
+import tempfile
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "app"))
+import baixador_macosx_ppc as app  # noqa: E402
+import rota_limpa as rl  # noqa: E402
+
+REDE = os.environ.get("TESTES_REDE") == "1"
+MAC = sys.platform == "darwin"
+
+
+# --------------------------------------------------------------------------------------
+# Gerador mínimo de Archive.bom (o mesmo formato que scripts/maclib/bom.py lê)
+# --------------------------------------------------------------------------------------
+def gerar_bom(arquivos: dict) -> bytes:
+    """arquivos: {"System/Library/x": (mtime, checksum, tamanho)} -> bytes de um BOMStore."""
+    blocos = [b""]  # bloco 0 é nulo
+
+    def novo(dados: bytes) -> int:
+        blocos.append(dados)
+        return len(blocos) - 1
+
+    ids, nomes, pares = {}, {}, []
+    proximo = [1]
+
+    def entrada(caminho: str, tipo: int, mtime=0, ck=0, tam=0):
+        if caminho in ids:
+            return ids[caminho]
+        pai = 0
+        if caminho != ".":
+            pai = entrada(caminho.rsplit("/", 1)[0] if "/" in caminho else ".", 2)
+        fid = proximo[0]
+        proximo[0] += 1
+        ids[caminho] = fid
+        info2 = struct.pack(">BBHHIIIIBI", tipo, 0, 0, 0o100644 if tipo == 1 else 0o40755,
+                            0, 0, mtime, tam, 0, ck) + struct.pack(">I", 0)
+        i2 = novo(info2)
+        i1 = novo(struct.pack(">II", fid, i2))
+        nome = caminho.rsplit("/", 1)[-1].encode() + b"\0"
+        nf = novo(struct.pack(">I", pai) + nome)
+        pares.append((i1, nf))
+        return fid
+
+    entrada(".", 2)
+    for p, (mt, ck, tam) in sorted(arquivos.items()):
+        entrada("./" + p, 1, mt, ck, tam)
+    folha = struct.pack(">HHII", 1, len(pares), 0, 0) + b"".join(struct.pack(">II", a, b)
+                                                               for a, b in pares)
+    folha_idx = novo(folha)
+    arvore = novo(b"tree" + struct.pack(">IIIIB", 1, folha_idx, 4096, len(pares), 0))
+    corpo, enderecos, pos = io.BytesIO(), [], 32
+    for b in blocos:
+        enderecos.append((pos if b else 0, len(b)))
+        corpo.write(b)
+        pos += len(b)
+    indice = struct.pack(">I", len(blocos)) + b"".join(struct.pack(">II", a, n) for a, n in enderecos)
+    nome_var = b"Paths"
+    vars_ = struct.pack(">I", 1) + struct.pack(">IB", arvore, len(nome_var)) + nome_var
+    idx_off = 32 + len(corpo.getvalue())
+    vars_off = idx_off + len(indice)
+    cab = b"BOMStore" + struct.pack(">6I", 1, len(blocos), idx_off, len(indice), vars_off, len(vars_))
+    return cab + corpo.getvalue() + indice + vars_
+
+
+def pacote_tar(destino: Path, nome_pkg: str, arquivos: dict, instalacao_check: str = "",
+               info_extra: dict | None = None, readme: str = "") -> None:
+    """Grava um .tar com um bundle <nome_pkg>/Contents/{Info.plist, Archive.bom, Resources/...}."""
+    info = {"CFBundleIdentifier": f"com.apple.pkg.{nome_pkg[:-4]}", "CFBundleShortVersionString": "1.0"}
+    info.update(info_extra or {})
+    membros = {
+        f"{nome_pkg}/Contents/Info.plist": plistlib.dumps(info),
+        f"{nome_pkg}/Contents/Archive.bom": gerar_bom(arquivos),
+        f"{nome_pkg}/Contents/Archive.pax.gz": b"\x1f\x8b payload que nunca e lido",
+    }
+    if instalacao_check:
+        membros[f"{nome_pkg}/Contents/Resources/InstallationCheck"] = instalacao_check.encode()
+        membros[f"{nome_pkg}/Contents/Resources/English.lproj/InstallationCheck.strings"] = \
+            '"18" = "This update requires Mac OS X version 10.3.";'.encode("utf-16")
+    if readme:
+        membros[f"{nome_pkg}/Contents/Resources/English.lproj/ReadMe.rtf"] = readme.encode("mac_roman")
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(destino, "w") as tf:
+        for nome, dados in membros.items():
+            ti = tarfile.TarInfo(nome)
+            ti.size = len(dados)
+            tf.addfile(ti, io.BytesIO(dados))
+
+
+PANTHER_CHECK = '''#!/usr/bin/perl
+DO_CHECKS: {
+    if(CheckVersion("$SYSTEM_VERS", "10.3", "ProductVersion", "<")) { $EXIT_VALUE = 18; last; }
+    if(CheckVersion("$SYSTEM_VERS", "10.4", "ProductVersion", ">=")) { $EXIT_VALUE = 18; last; }
+}
+'''
+
+
+def item(id_, os_="10.3", categoria="Segurança", decisao="INSTALAR", nome=None, arquivo=None):
+    arquivo = arquivo or f"{id_}.tar"
+    pastas = {"10.1": "02_10.1_Puma", "10.3": "04_10.3_Panther"}
+    cat = {"Segurança": "02_Seguranca", "Sistema e Combos": "01_Sistema_e_Combos"}[categoria]
+    return {"id": id_, "os_codigo": os_, "os_nome": f"{os_} teste", "categoria": categoria,
+            "decisao": decisao, "nome_oficial": nome or id_, "arquivo_destino": arquivo,
+            "caminho_relativo": f"{pastas[os_]}/{cat}/{arquivo}", "download_direto": True,
+            "tipo_fonte": "apple_oficial"}
+
+
+def ficha(arquivos=None, regras=None, nomes=None, data=None):
+    arquivos = arquivos or {}
+    return {"arquivos": {p: [mt, ck] for p, (mt, ck) in arquivos.items()},
+            "regras": regras or [], "recibos_citados": [], "mensagens": [], "readme": "",
+            "mencoes": [], "frases_substituicao": [],
+            "pacotes": [{"nome": n, "identificador": None, "subpacotes": []} for n in (nomes or [])],
+            "data_pacote": data if data is not None else max((v[0] for v in arquivos.values()), default=0)}
+
+
+def recusa(op, valor):
+    return {"tipo": "sistema", "chave": "ProductVersion", "op": op, "valor": valor, "efeito": "recusa",
+            "texto": f"recusa se ProductVersion {op} {valor}"}
+
+
+def decisoes(entradas):
+    return {e["item"]["id"]: e["decisao"] for e in entradas}
+
+
+class TestCalculoDaRota(unittest.TestCase):
+    """A lógica pura, com fichas montadas à mão."""
+
+    def test_pacote_mais_novo_que_traz_todos_os_arquivos_cobre_o_antigo(self):
+        ents = [{"item": item("2007-007"), "ficha": ficha({"a": (100, 1), "b": (100, 2)})},
+                {"item": item("2007-008"), "ficha": ficha({"a": (200, 3), "b": (200, 4), "c": (200, 5)})}]
+        rl.calcular_rota(ents, "10.3")
+        self.assertEqual(decisoes(ents), {"2007-007": rl.PULAR_COBERTO, "2007-008": rl.INSTALAR})
+        self.assertEqual(ents[0]["coberto_por"], "2007-008")
+        self.assertIn("2 arquivo", ents[0]["motivo"])
+
+    def test_sobreposicao_parcial_mantem_os_dois(self):
+        ents = [{"item": item("a"), "ficha": ficha({"x": (100, 1), "y": (100, 2)})},
+                {"item": item("b"), "ficha": ficha({"x": (200, 3), "z": (200, 4)})}]
+        rl.calcular_rota(ents, "10.3")
+        self.assertEqual(set(decisoes(ents).values()), {rl.INSTALAR})
+        self.assertEqual([e["ordem"] for e in ents], [1, 2])
+
+    def test_arquivo_mais_antigo_no_outro_pacote_nao_conta_como_cobertura(self):
+        ents = [{"item": item("novo"), "ficha": ficha({"x": (300, 1)})},
+                {"item": item("velho"), "ficha": ficha({"x": (100, 2), "y": (100, 3)})}]
+        rl.calcular_rota(ents, "10.3")
+        self.assertEqual(decisoes(ents)["novo"], rl.INSTALAR)
+
+    def test_pacotes_identicos_ficam_um_so(self):
+        f = {"x": (100, 7)}
+        ents = [{"item": item("copia", decisao="CONDICIONAL"), "ficha": ficha(f)},
+                {"item": item("oficial", decisao="INSTALAR"), "ficha": ficha(f)}]
+        rl.calcular_rota(ents, "10.3")
+        self.assertEqual(decisoes(ents), {"copia": rl.PULAR_IDENTICO, "oficial": rl.INSTALAR})
+
+    def test_combo_avaliado_na_base_e_delta_coberto_por_ele(self):
+        combo = item("10.3-sys-combo-10.3.9", categoria="Sistema e Combos", nome="Combo 10.3.9")
+        delta = item("10.3-sys-delta", categoria="Sistema e Combos", decisao="PULAR — COMBO")
+        ents = [{"item": combo, "ficha": ficha({"k": (500, 1), "l": (500, 2)},
+                                               [recusa(">=", "10.3.9"), recusa("<", "10.3")])},
+                {"item": delta, "ficha": ficha({"k": (400, 3)}, [recusa("<", "10.3.8")])},
+                {"item": item("su"), "ficha": ficha({"s": (600, 4)}, [recusa("<", "10.3")])}]
+        rl.calcular_rota(ents, "10.3")
+        d = decisoes(ents)
+        self.assertEqual(d["10.3-sys-combo-10.3.9"], rl.INSTALAR)
+        self.assertEqual(d["10.3-sys-delta"], rl.PULAR_COMBO)
+        self.assertEqual(d["su"], rl.INSTALAR)
+        ordem = {e["item"]["id"]: e["ordem"] for e in ents}
+        self.assertLess(ordem["10.3-sys-combo-10.3.9"], ordem["su"])
+        self.assertTrue(all(e["concorda_catalogo"] for e in ents))
+
+    def test_pacote_so_para_o_sistema_original_vai_antes_do_combo(self):
+        combo = item("10.1-sys-combo-10.1.5", os_="10.1", categoria="Sistema e Combos")
+        ents = [{"item": combo, "ficha": ficha({"k": (500, 1)}, [recusa(">=", "10.1.5")])},
+                {"item": item("su-v10.1", os_="10.1"), "ficha": ficha({"s": (100, 2)}, [recusa(">", "10.1")])}]
+        rl.calcular_rota(ents, "10.1")
+        self.assertEqual(decisoes(ents)["su-v10.1"], rl.ANTES_COMBO)
+        self.assertEqual({e["item"]["id"]: e["ordem"] for e in ents},
+                         {"su-v10.1": 1, "10.1-sys-combo-10.1.5": 2})
+
+    def test_pacote_de_outra_geracao_nao_instala(self):
+        ents = [{"item": item("so-tiger"), "ficha": ficha({"x": (1, 1)}, [recusa("<", "10.4")])}]
+        rl.calcular_rota(ents, "10.3")
+        self.assertEqual(decisoes(ents)["so-tiger"], rl.NAO_INSTALA)
+        self.assertFalse(ents[0]["concorda_catalogo"])
+
+    def test_recibo_exigido_traz_o_pacote_de_volta(self):
+        base = {"item": item("safari-1.3.1"), "ficha": ficha({"s": (100, 1)}, nomes=["SafariUpdate1.3.1.pkg"])}
+        exige = {"tipo": "recibo", "alvo": "SafariUpdate1.3.1.pkg", "existe": True,
+                 "texto": "exige SafariUpdate1.3.1.pkg"}
+        novo = {"item": item("safari-1.3.2"), "ficha": ficha({"s": (200, 2)}, [exige])}
+        ents = [base, novo]
+        rl.calcular_rota(ents, "10.3")
+        self.assertEqual(decisoes(ents), {"safari-1.3.1": rl.INSTALAR, "safari-1.3.2": rl.INSTALAR})
+        self.assertIn("precisa estar instalado antes", base["motivo"])
+
+    def test_recusa_por_recibo_de_outro_pacote(self):
+        recusa_recibo = {"tipo": "recibo", "alvo": "SecUpd2005-009Pan.pkg", "existe": False,
+                         "texto": "recusa se existir SecUpd2005-009Pan.pkg"}
+        ents = [{"item": item("antigo"), "ficha": ficha({"x": (100, 1)}, [recusa_recibo])},
+                {"item": item("novo"), "ficha": ficha({"y": (200, 2)}, nomes=["SecUpd2005-009Pan.pkg"])}]
+        rl.calcular_rota(ents, "10.3")
+        self.assertEqual(decisoes(ents), {"antigo": rl.PULAR_COBERTO, "novo": rl.INSTALAR})
+
+    def test_sem_bom_e_sem_arquivo(self):
+        ents = [{"item": item("vazio"), "ficha": ficha({})},
+                {"item": item("quebrado"), "ficha": None, "erro": "hdiutil não abriu"}]
+        rl.calcular_rota(ents, "10.3")
+        self.assertEqual(decisoes(ents), {"vazio": rl.SEM_ARQUIVOS, "quebrado": rl.NAO_ANALISADO})
+        self.assertEqual(ents[1]["motivo"], "hdiutil não abriu")
+
+
+class TestLeitura(unittest.TestCase):
+    def test_regras_do_installationcheck(self):
+        r = rl._regras_do_script(PANTHER_CHECK + 'if(!CheckVersion("$SYSTEM_VERS", "10.3.9", '
+                                 '"ProductVersion", ">=")) { $EXIT_VALUE = 18; }', "InstallationCheck")
+        self.assertEqual([(x["op"], x["valor"], x["efeito"]) for x in r],
+                         [("<", "10.3", "recusa"), (">=", "10.4", "recusa"), (">=", "10.3.9", "exige")])
+        f = {"regras": r}
+        self.assertEqual(rl.instala_em(f, "10.3.9")[0], True)
+        self.assertEqual(rl.instala_em(f, "10.3.5")[0], False)
+        self.assertEqual(rl.instala_em(f, "10.4.11")[0], False)
+
+    def test_ifrequirementdicts(self):
+        info = {"IFRequirementDicts": [
+            {"SpecType": "plist", "SpecArgument": "/System/Library/CoreServices/SystemVersion.plist",
+             "SpecProperty": "ProductVersion", "TestOperator": "ge", "TestObject": "10.3.9",
+             "Level": "requires"},
+            {"SpecType": "file", "SpecArgument": "/Library/Receipts/SecUpd2007-008Pan.pkg",
+             "TestOperator": "eq", "TestObject": False, "Level": "requires"}]}
+        r = rl._regras_ifrequirement(info)
+        self.assertEqual(r[0]["op"], ">=")
+        self.assertEqual((r[1]["tipo"], r[1]["alvo"], r[1]["existe"]), ("recibo", "SecUpd2007-008Pan.pkg", False))
+
+    def test_rtf_vira_texto(self):
+        rtf = (r"{\rtf1\mac\ansicpg10000{\fonttbl\f0\fswiss Helvetica;}{\colortbl;\red255\green255\blue255;}"
+               r"\deftab720\pard\f0\fs24 Security Update 2007-008 includes\par Security Update 2007-007"
+               r"\'8e\par}")
+        texto = rl.rtf_para_texto(rtf)
+        self.assertEqual(texto, "Security Update 2007-008 includes\nSecurity Update 2007-007é")
+
+    def test_tipos_de_arquivo(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            casos = {"udif": b"\0" * 1000 + b"koly" + b"\0" * 508, "xar": b"xar!" + b"\0" * 100,
+                     "hfs": b"\0" * 1024 + b"H+" + b"\0" * 2000,
+                     "macbinary": bytes([0, 9]) + b"teste.dmg" + b"\0" * 63 + b"\0" * 9 +
+                     (10).to_bytes(4, "big") + b"\0" * 41 + b"0123456789"}
+            for esperado, dados in casos.items():
+                (d / esperado).write_bytes(dados)
+                self.assertEqual(rl.tipo_arquivo(d / esperado), esperado)
+            with tarfile.open(d / "a.tar", "w") as tf:
+                ti = tarfile.TarInfo("x")
+                ti.size = 1
+                tf.addfile(ti, io.BytesIO(b"x"))
+            self.assertEqual(rl.tipo_arquivo(d / "a.tar"), "tar")
+
+    def test_tar_nao_extrai_para_fora(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            with tarfile.open(d / "mau.tar", "w") as tf:
+                for nome in ("../fora.txt", "/abs.txt", "ok/dentro.txt"):
+                    ti = tarfile.TarInfo(nome)
+                    ti.size = 2
+                    tf.addfile(ti, io.BytesIO(b"oi"))
+                lk = tarfile.TarInfo("ok/link")
+                lk.type = tarfile.SYMTYPE
+                lk.linkname = "/etc/passwd"
+                tf.addfile(lk)
+            rl._extrair_tar_seguro(d / "mau.tar", d / "x")
+            self.assertTrue((d / "x" / "ok" / "dentro.txt").is_file())
+            self.assertFalse((d / "fora.txt").exists())
+            self.assertFalse((d / "x" / "ok" / "link").exists())
+            self.assertFalse((d / "x" / "abs.txt").exists())
+
+    def test_bom_gerado_e_lido(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = Path(d) / "Archive.bom"
+            b.write_bytes(gerar_bom({"System/Library/a": (10, 20, 30), "usr/lib/b": (11, 21, 31)}))
+            self.assertEqual(rl.arquivos_do_bom(b), {"System/Library/a": [10, 20], "usr/lib/b": [11, 21]})
+
+
+DIST = """<?xml version="1.0" encoding="utf-8"?>
+<installer-script minSpecVersion="1.000000">
+<volume-check script='volumeCheck()'/>
+<installation-check script="installationCheck()"/>
+<script>
+function installationCheck() {
+    if ((system.compareVersions(system.version.ProductVersion, "10.4.11") &lt; 0) ||
+        (system.compareVersions(system.version.ProductVersion, "10.5.0") &gt;= 0)) {
+        my.result.type = 'Fatal';
+        return false;
+    }
+    if (1 == system.compareVersions(my.target.systemVersion.ProductVersion, '10.4.11')) return(false);
+    return true;
+}
+function volumeCheck() {
+    if (requisitosComuns()) { return true; }
+    return false;
+}
+function requisitosComuns() {
+    if (my.target.systemVersion.ProductVersion != '10.4.11') { return (false); }
+    // composta: só evidência
+    if ((system.compareVersions(system.version.ProductVersion, '10.4') &gt;= 0) &amp;&amp; isServer()) {
+        return false;
+    }
+    // aninhada: só evidência
+    if (0 == system.compareVersions(serverVersion.ProductVersion, '10.4')) {
+        if (-1 == system.compareVersions(serverVersion.ProductBuildVersion, '581')) { return false; }
+    }
+    if (-1 == system.compareVersions(plist.ProductVersion, '10.4.9')) { return false; }
+    if (system.compareVersions(system.version.ProductVersion, '10.4.11') == 0) { return true; }
+    return true;
+}
+function precisaAtualizar() {
+    if (system.compareVersions(system.version.ProductVersion, '10.4.10') &gt; 0) { return false; }
+    return true;
+}
+function isServer() { return false; }
+</script>
+<choice id='su' visible='precisaAtualizar()'/>
+</installer-script>"""
+
+PERL_EXTRA = """
+if (CheckVersion("$SYSTEM_VERS", "10.3.5", "ProductVersion", ">=")) { $precisaCombo = 0; }
+if (CheckVersion("$SYSTEM_VERS", "10.3.2", "ProductVersion", "<") ||
+    (CheckVersion("$SYSTEM_VERS", "10.3.4", "ProductVersion", ">") && $x)) { $EXIT_VALUE = 18; }
+"""
+
+
+class TestRegrasDoInstaller(unittest.TestCase):
+    """Leitura conservadora de Distribution/.dist e InstallationCheck (Perl)."""
+
+    def test_distribution_so_conta_recusas_claras_das_funcoes_de_verificacao(self):
+        regras = rl._regras_distribution(DIST)
+        sistema = sorted((r["origem"], r["op"], r["valor"]) for r in regras if r["tipo"] == "sistema")
+        self.assertEqual(sistema, [
+            ("Distribution:installationCheck()", "<", "10.4.11"),
+            ("Distribution:installationCheck()", ">", "10.4.11"),
+            ("Distribution:installationCheck()", ">=", "10.5.0"),
+            ("Distribution:requisitosComuns()", "!=", "10.4.11"),
+        ])
+        self.assertTrue(all(r["efeito"] == "recusa" for r in regras if r["tipo"] == "sistema"))
+        # precisaAtualizar() só decide se o Software Update mostra o item: não conta
+        self.assertFalse(any("10.4.10" in r["texto"] for r in regras))
+        self.assertTrue(any(r["tipo"] == "outro" and "compostas" in r["texto"] for r in regras))
+
+    def test_recusa_nao_vira_exigencia_invertida(self):
+        f = {"regras": rl._regras_distribution(DIST)}
+        self.assertTrue(rl.instala_em(f, "10.4.11")[0])
+        self.assertFalse(rl.instala_em(f, "10.4.10")[0])
+        self.assertFalse(rl.instala_em(f, "10.5")[0])
+        self.assertFalse(rl.instala_em(f, "10.4")[0])
+
+    def test_condicao_nao_entendida_nao_tira_o_pacote_da_rota(self):
+        dist = ("<installation-check script='ic()'/><script>function ic() {"
+                "if (system.compareVersions(system.version.ProductVersion, '10.5') &lt; 0 &amp;&amp; x()) "
+                "{ return false; } return true; }</script>")
+        f = {"regras": rl._regras_distribution(dist)}
+        self.assertTrue(rl.instala_em(f, "10.4.11")[0])
+        self.assertEqual([r["tipo"] for r in f["regras"]], ["outro"])
+
+    def test_perl_so_conta_if_que_sai_com_erro(self):
+        regras = rl._regras_do_script(PANTHER_CHECK + PERL_EXTRA, "InstallationCheck")
+        sistema = [(r["op"], r["valor"]) for r in regras if r["tipo"] == "sistema"]
+        self.assertEqual(sistema, [("<", "10.3"), (">=", "10.4"), ("<", "10.3.2")])
+        outros = sorted(r["valor"] for r in regras if r["tipo"] == "outro")
+        self.assertEqual(outros, ["10.3.4", "10.3.5"])
+
+
+class TestCache(unittest.TestCase):
+    def test_falha_nao_fica_no_cache_e_e_tentada_de_novo(self):
+        import json
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            it = item("10.3-sec-x", nome="SU x")
+            pacote_tar(base / it["caminho_relativo"], "SecUpdX.pkg", {"a": (1, 1, 1)}, PANTHER_CHECK)
+            with mock.patch.object(rl, "analisar_arquivo",
+                                   side_effect=rl.ErroAnalise("7-Zip ausente (simulado)")):
+                r1 = rl.analisar_pasta(base, [it], ["10.3"])
+            self.assertEqual(r1["versoes"]["10.3"][0]["decisao"], rl.NAO_ANALISADO)
+            cache = json.loads((base / rl.NOME_CACHE).read_text(encoding="utf-8"))
+            self.assertEqual(cache["fichas"], {})
+            vistos = []
+            r2 = rl.analisar_pasta(base, [it], ["10.3"], lambda n, t, i: vistos.append(i["id"]))
+            self.assertEqual(vistos, ["10.3-sec-x"])
+            self.assertEqual(r2["versoes"]["10.3"][0]["decisao"], rl.INSTALAR)
+            cache = json.loads((base / rl.NOME_CACHE).read_text(encoding="utf-8"))
+            self.assertEqual(len(cache["fichas"]), 1)
+            self.assertTrue(all(v.get("ficha") and "erro" not in v for v in cache["fichas"].values()))
+
+    def test_cache_de_versao_antiga_e_ignorado(self):
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            it = item("10.3-sec-y", nome="SU y")
+            pacote_tar(base / it["caminho_relativo"], "SecUpdY.pkg", {"a": (1, 1, 1)}, PANTHER_CHECK)
+            st = (base / it["caminho_relativo"]).stat()
+            chave = f"{it['caminho_relativo']}|{st.st_size}|{st.st_mtime_ns}"
+            (base / rl.NOME_CACHE).write_text(json.dumps(
+                {"versao": 2, "fichas": {chave: {"ficha": None, "erro": "falha antiga"}}}),
+                encoding="utf-8")
+            r = rl.analisar_pasta(base, [it], ["10.3"])
+            self.assertEqual(r["versoes"]["10.3"][0]["decisao"], rl.INSTALAR)
+
+
+class TestPastaDeVerdade(unittest.TestCase):
+    """De ponta a ponta numa pasta com .tar montados aqui (funciona em qualquer sistema)."""
+
+    def test_analisa_pasta_e_grava_relatorios(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            itens = [item("10.3-sec-2007-007", decisao="PULAR — SUBSTITUÍDO", nome="SU 2007-007"),
+                     item("10.3-sec-2007-008", nome="SU 2007-008"),
+                     item("10.3-sec-2006-005", nome="SU 2006-005"),
+                     item("10.3-sec-nao-baixado", nome="não baixado")]
+            pacote_tar(base / itens[0]["caminho_relativo"], "SecUpd2007-007Pan.pkg",
+                       {"usr/bin/a": (100, 1, 5), "usr/bin/b": (100, 2, 5)}, PANTHER_CHECK,
+                       readme=r"{\rtf1 Security Update 2007-007 includes 2007-006\par}")
+            pacote_tar(base / itens[1]["caminho_relativo"], "SecUpd2007-008Pan.pkg",
+                       {"usr/bin/a": (200, 3, 5), "usr/bin/b": (200, 4, 5), "usr/bin/c": (200, 5, 5)},
+                       PANTHER_CHECK)
+            pacote_tar(base / itens[2]["caminho_relativo"], "SecUpd2006-005Pan.pkg",
+                       {"System/Library/Extensions/AirPort": (50, 9, 5)}, PANTHER_CHECK)
+            vistos = []
+            res = rl.analisar_pasta(base, itens, ["10.3"], lambda n, t, it: vistos.append(it["id"]))
+            self.assertEqual(len(vistos), 3)
+            d10_3 = decisoes(res["versoes"]["10.3"])
+            self.assertEqual(d10_3, {"10.3-sec-2007-007": rl.PULAR_COBERTO,
+                                     "10.3-sec-2007-008": rl.INSTALAR,
+                                     "10.3-sec-2006-005": rl.INSTALAR})
+            self.assertEqual(res["nao_baixados"]["10.3"], 1)
+            e7 = next(e for e in res["versoes"]["10.3"] if e["item"]["id"] == "10.3-sec-2007-007")
+            self.assertIn("Security Update 2007-007", e7["ficha"]["mencoes"])
+            self.assertIn("This update requires Mac OS X version 10.3.", e7["ficha"]["mensagens"])
+            saidas = rl.gravar_relatorios(res, base)
+            html = saidas["html"].read_text(encoding="utf-8")
+            self.assertIn("Pode pular", html)
+            self.assertIn("SU 2007-007", html)
+            self.assertIn(rl.PULAR_COBERTO, saidas["csv"].read_text(encoding="utf-8-sig"))
+            # 2.ª vez usa o cache (não reabre nada) e dá o mesmo resultado
+            vistos.clear()
+            res2 = rl.analisar_pasta(base, itens, ["10.3"], lambda n, t, it: vistos.append(it["id"]))
+            self.assertEqual(decisoes(res2["versoes"]["10.3"]), d10_3)
+            self.assertTrue((base / rl.NOME_CACHE).is_file())
+
+    def test_opcao_analisar_da_linha_de_comando(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            itens = app.carregar_catalogo(app.localizar_catalogo())[1]
+            alvo = next(i for i in itens if i["id"] == "10.3-drv-desktop-video-1.2.1")
+            pacote_tar(base / alvo["caminho_relativo"], "DesktopVideoOutUpdate.pkg",
+                       {"System/Library/Extensions/x.kext": (1, 1, 1)}, PANTHER_CHECK)
+            import contextlib
+            saida = io.StringIO()
+            with contextlib.redirect_stdout(saida):
+                codigo = app.main(["--analisar", "--destino", str(base), "--versoes", "10.3"])
+            self.assertEqual(codigo, 0, saida.getvalue())
+            self.assertIn(rl.NOME_HTML, saida.getvalue())
+            self.assertTrue((base / rl.NOME_HTML).is_file())
+
+
+class TestBotaoDaJanela(unittest.TestCase):
+    """O botão "Ver o Que Instalar" roda em segundo plano e mostra o resultado."""
+
+    def setUp(self):
+        try:
+            import tkinter as tk
+            from tkinter import filedialog, font, ttk
+            from tkinter.scrolledtext import ScrolledText
+            self.root = tk.Tk()
+        except Exception as e:  # sem tkinter ou sem tela
+            if os.environ.get("EXIGIR_GUI") == "1":
+                raise
+            self.skipTest(f"sem interface gráfica: {e}")
+        self.addCleanup(self.root.destroy)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        import queue
+        from unittest import mock
+        self.caixas = mock.Mock()
+        self.caixas.askyesno.return_value = False  # não abre o navegador no teste
+        itens = app.carregar_catalogo(app.localizar_catalogo())[1]
+        por_id = {i["id"]: i for i in itens}
+        for id_, nome, arq in (("10.3-sec-2007-007", "SecUpd2007-007Pan.pkg", {"a": (100, 1, 1)}),
+                               ("10.3-sec-2007-008", "SecUpd2007-008Pan.pkg",
+                                {"a": (200, 2, 1), "b": (200, 3, 1)})):
+            pacote_tar(app.destino_do_item(self.base, por_id[id_]), nome, arq, PANTHER_CHECK)
+        self.app = app.App(self.root, tk, ttk, filedialog, self.caixas, font, ScrolledText, queue,
+                           app.localizar_catalogo(), {}, itens, self.base)
+
+    def test_analisa_pela_janela(self):
+        import time
+        self.app.analisar_rota()
+        self.assertEqual(str(self.app.btn_analisar["state"]), "disabled")
+        fim = time.monotonic() + 60
+        while time.monotonic() < fim and str(self.app.btn_analisar["state"]) == "disabled":
+            self.root.update()
+            time.sleep(0.05)
+        self.assertEqual(str(self.app.btn_analisar["state"]), "normal")
+        self.assertTrue(self.caixas.askyesno.called)
+        texto = self.caixas.askyesno.call_args[0][1]
+        self.assertIn("instalar 1, pode pular 1", texto)
+        self.assertEqual(self.app.btn_analisar["text"], "Ver o Que Instalar")
+        self.assertTrue((self.base / rl.NOME_HTML).is_file())
+        self.assertIn("O que instalar", self.app.txt_log.get("1.0", "end"))
+
+
+@unittest.skipUnless(REDE, "defina TESTES_REDE=1")
+class TestPacotesReais(unittest.TestCase):
+    """Baixa 4 pacotes pequenos da Apple (~3,5 MB) e analisa de verdade."""
+
+    IDS = ["10.3-sec-2006-005", "10.3-sec-2007-002", "10.3-drv-desktop-video-1.2.1",
+           "10.5-sec-2012-003"]
+
+    def test_abre_e_le_pacotes_reais(self):
+        if not MAC and not rl.achar_7z():
+            self.skipTest("fora do macOS a análise precisa do 7-Zip")
+        itens = app.carregar_catalogo(app.localizar_catalogo())[1]
+        sel = [i for i in itens if i["id"] in self.IDS]
+        self.assertEqual(len(sel), len(self.IDS))
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            for it in sel:
+                destino = app.destino_do_item(base, it)
+                app.baixar_arquivo(app.url_do_item(it), destino, it.get("tamanho_bytes"), app.Controle())
+            res = rl.analisar_pasta(base, itens, ["10.3", "10.5"])
+            ents = [e for v in res["versoes"].values() for e in v]
+            self.assertEqual(len(ents), len(self.IDS))
+            for e in ents:
+                self.assertNotEqual(e["decisao"], rl.NAO_ANALISADO, f"{e['item']['id']}: {e['motivo']}")
+                self.assertGreater(len(e["ficha"]["arquivos"]), 0, e["item"]["id"])
+            su = next(e for e in ents if e["item"]["id"] == "10.3-sec-2006-005")
+            self.assertTrue(any(r["texto"].endswith(">= 10.4") for r in su["ficha"]["regras"]))
+            self.assertEqual(su["decisao"], rl.INSTALAR)
+
+
+if __name__ == "__main__":
+    unittest.main()
