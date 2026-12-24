@@ -1976,10 +1976,13 @@ def gravar_relatorios(resultado: dict, base: Path) -> dict[str, Path]:
                 "n_arquivos": len(f.get("arquivos") or {}), "mencoes": f.get("mencoes", [])})
     caminho_json = base / NOME_JSON
     caminho_json.write_text(json.dumps(leve, ensure_ascii=False, indent=1), encoding="utf-8")
+    import instalador  # aqui dentro: o instalador importa este módulo
+    scripts = instalador.gravar_scripts(resultado, base)
+    resultado["scripts"] = {v: c.name for v, c in scripts.items()}
     caminho_html = base / NOME_HTML
     caminho_html.write_text(_html(resultado), encoding="utf-8")
     return {"html": caminho_html, "csv": caminho_csv, "json": caminho_json,
-            "inventario": caminho_inv}
+            "inventario": caminho_inv, "scripts": scripts}
 
 
 def _raros(resultado: dict) -> list[dict]:
@@ -2026,6 +2029,22 @@ def _html(resultado: dict) -> str:
                       + (f", <span class='alerta'>{len(diverge)} diferente(s) do catálogo</span>"
                          if diverge else "")
                       + f". Ainda não baixados: {resultado['nao_baixados'].get(v, 0)}.</p>")
+        script = (resultado.get("scripts") or {}).get(v)
+        if script:
+            if v in ("10.0", "10.1"):
+                como = ("O comando de instalação automática só chegou no Mac OS X 10.2. Neste "
+                        "sistema, o arquivo abre cada pacote na ordem desta lista e espera você "
+                        "terminar no Instalador da Apple.")
+            else:
+                como = ("Ele pede a senha de administrador uma vez e instala tudo na ordem desta "
+                        "lista, sem abrir o Instalador. Reinicia 1 vez depois do Combo (aí é só "
+                        "abrir o arquivo de novo, que ele continua) e 1 vez no fim. Firmwares "
+                        "ficam de fora: faça à mão.")
+            partes.append(f"<div class='nota'><b>Instalar sozinho no Mac antigo:</b> leve esta pasta "
+                          f"para o Mac com o {esc(nome)} e dê dois cliques em <code>{esc(script)}</code>. "
+                          f"{como} Se o Mac não deixar abrir, no Terminal digite <code>sh</code>, "
+                          "um espaço, arraste o arquivo para a janela e aperte Enter. Para só ver o "
+                          f"que ele faria: <code>sh {esc(script)} --simular</code>.</div>")
         blocos = [(k, list(g)) for k, g in groupby(rota, key=na_rota_principal)]
         for n, (da_principal, grupo) in enumerate(blocos):
             if da_principal:

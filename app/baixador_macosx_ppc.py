@@ -48,7 +48,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 APP_DIR = Path(__file__).resolve().parent
 REPO_DIR = APP_DIR.parent
-VERSAO_APP = "1.4"
+VERSAO_APP = "1.5"
 TEXTO_LER = "Ler Meus Arquivos…"
 TITULO = "Baixador de Updates Oficiais — Mac OS X 10.0 a 10.5 (PowerPC)"
 USER_AGENT = f"Mozilla/5.0 (compatible; BaixadorMacOSXPPC/{VERSAO_APP})"
@@ -1029,11 +1029,27 @@ def pagina_inicial(arquivos: dict[str, dict], tem_somas: bool) -> bytes:
     return _pagina("Updates do Mac OS X PowerPC", corpo)
 
 
-def pagina_versao(versao: str, arquivos: dict[str, dict]) -> bytes:
+def scripts_compartilhaveis(base: Path) -> dict[str, Path]:
+    """Os INSTALAR_<versão>.command que o Ver o Que Instalar gravou na pasta, por versão."""
+    try:
+        import instalador
+    except ImportError:
+        return {}
+    return instalador.scripts_na_pasta(base)
+
+
+def pagina_versao(versao: str, arquivos: dict[str, dict], script: Path | None = None) -> bytes:
     nome = next(n for v, n, _ in VERSOES if v == versao)
-    partes = ['<p><a href="/">Voltar às versões</a></p>',
-              "<p>A coluna Ordem é a posição na instalação limpa. Se faltar um número, esse item "
-              "não está nesta pasta.</p>"]
+    partes = ['<p><a href="/">Voltar às versões</a></p>']
+    if script is not None:
+        nome_s = html.escape(script.name)
+        partes.append(
+            f'<p><b>Instalar sozinho:</b> baixe <a href="/{html.escape(quote(script.name))}">'
+            f"{nome_s}</a> para a <b>mesma pasta</b> dos updates abaixo. Depois abra o Terminal, "
+            "digite <code>sh</code> e um espaço, arraste o arquivo para a janela e aperte Enter. "
+            "Ele instala tudo na ordem certa e pede a senha uma vez só.</p>")
+    partes.append("<p>A coluna Ordem é a posição na instalação limpa. Se faltar um número, esse "
+                  "item não está nesta pasta.</p>")
 
     def ordem(it):
         # A ordem do catálogo só vale para a versão em que o item foi catalogado.
@@ -1089,12 +1105,16 @@ class ManipuladorLocal(BaseHTTPRequestHandler):
         try:
             self._avisar_visita()
             arquivos = arquivos_compartilhaveis(base, srv.itens)
+            scripts = scripts_compartilhaveis(base)
+            por_nome = {p.name: p for p in scripts.values()}
             if caminho == "":
                 self._html(200, pagina_inicial(arquivos, (base / NOME_CHECKSUMS).is_file()))
             elif caminho in {v for v, _, _ in VERSOES}:
-                self._html(200, pagina_versao(caminho, arquivos))
+                self._html(200, pagina_versao(caminho, arquivos, scripts.get(caminho)))
             elif caminho in arquivos:
                 self._arquivo(destino_do_item(base, arquivos[caminho]))
+            elif caminho in por_nome:
+                self._arquivo(por_nome[caminho])
             elif caminho == NOME_CHECKSUMS and (base / NOME_CHECKSUMS).is_file():
                 self._arquivo(base / NOME_CHECKSUMS, "text/plain")
             else:
@@ -1329,6 +1349,8 @@ def executar_analise(args) -> int:
     print(rota_limpa.resumo_texto(resultado))
     print(f"\nRelatório: {saidas['html']}\nPlanilha:  {saidas['csv']}\nDados:     {saidas['json']}\n"
           f"Log da pasta (para enviar): {saidas['inventario']}")
+    for v, caminho in (saidas.get("scripts") or {}).items():
+        print(f"Instalador para o Mac antigo ({v}): {caminho}")
     return 0
 
 
@@ -2217,6 +2239,10 @@ class App:
             linhas.append(f"\n{plural(raros, 'arquivo da pasta não está', 'arquivos da pasta não estão')} "
                           f"nos downloads do app. O log {saidas['inventario'].name}, na mesma pasta, "
                           "traz a lista para enviar.")
+        scripts = saidas.get("scripts") or {}
+        if scripts:
+            linhas.append("\nPara instalar sozinho no Mac antigo, leve a pasta para ele e dê dois "
+                          "cliques em " + ", ".join(c.name for c in scripts.values()) + ".")
         self.log("O que instalar — " + " | ".join(l.strip() for l in linhas))
         if self.messagebox.askyesno(
                 "O que instalar", "\n".join(linhas) + f"\n\nA lista completa, na ordem, está em:\n"

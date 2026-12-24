@@ -51,6 +51,22 @@ No Mac, a verificação usa as ferramentas do próprio sistema (`hdiutil` e `pkg
 
 Pela linha de comando: `python3 app/baixador_macosx_ppc.py --analisar` (com `--destino` e `--versoes`, se quiser).
 
+### Instalar sozinho no Mac antigo
+
+Junto com o `O_QUE_INSTALAR.html`, o **Ver o Que Instalar** grava na pasta um instalador para cada versão que tem algo a instalar: **`INSTALAR_10.3_Panther.command`**, **`INSTALAR_10.4_Tiger.command`** e assim por diante. Ele roda no próprio Mac antigo e só usa o que o Mac OS X já traz; não precisa de Python nem de internet.
+
+1. Leve a pasta para o Mac antigo, por pendrive, disco ou rede. Pelo **Compartilhar na Rede**, a página de cada versão traz o instalador: baixe-o para a **mesma pasta** dos updates. Ele acha cada arquivo pelo nome, mesmo fora das subpastas.
+2. Dê dois cliques no `INSTALAR_….command`. Se o Mac não deixar abrir (comum quando o arquivo veio pela rede), abra o Terminal, digite `sh` e um espaço, arraste o arquivo para a janela e aperte Enter.
+3. Ele mostra a lista na ordem do relatório e pede a senha de administrador **uma vez só**. Antes de começar, ele avisa que o instalador automático aceita os contratos de licença da Apple sem mostrá-los.
+4. Se o Mac ainda não está na versão final (10.2.8, 10.3.9, 10.4.11 ou 10.5.8), ele instala primeiro o Combo, junto com o que só instala antes dele, e pede para **reiniciar 1 vez**. Depois de reiniciar, abra o mesmo arquivo de novo: ele lembra o que já fez e instala todo o resto em sequência, sem abrir o Instalador e sem reiniciar no meio. No fim, oferece reiniciar.
+5. Os opcionais (programas e drivers) só entram se você disser que sim. Se um opcional não servir para aquele Mac, ele anota e segue. Se um item essencial falhar, ele para e mostra onde está o registro; ao rodar de novo, continua daquele ponto.
+
+O que fica de fora, de propósito:
+- **Firmwares:** sempre à mão, seguindo as instruções da Apple. O script só lembra deles no fim.
+- **Mac OS X 10.0 e 10.1:** o comando `installer`, que instala sem janelas, só existe a partir do 10.2. Nessas versões o script abre cada pacote na ordem no Instalador da Apple e espera você terminar.
+
+O registro fica em `/Library/Logs/MacOSXUpdatesInstaller.log`, que abre no Console. Para ver o que ele faria sem instalar nada: `sh INSTALAR_10.3_Panther.command --simular`.
+
 ### Levar os arquivos para o Mac antigo pela rede
 
 Os navegadores do Mac OS X 10.0 a 10.5 quase não abrem mais sites HTTPS. O botão **Compartilhar na Rede** resolve isso: o computador moderno serve os arquivos já baixados numa página simples (HTTP, sem JavaScript).
@@ -60,7 +76,7 @@ Os navegadores do Mac OS X 10.0 a 10.5 quase não abrem mais sites HTTPS. O bot�
 3. No Mac antigo, abra no navegador o endereço que o app mostra em azul (ex.: `http://192.168.0.10:8000/`) e escolha a versão do sistema. Se aparecer mais de um endereço, tente o primeiro e depois os outros.
 4. Ao terminar, clique em **Parar Compartilhamento** ou feche o app.
 
-O servidor só atende endereços de rede local, é somente leitura e só entrega arquivos do catálogo com o tamanho certo. Não há senha: qualquer aparelho da mesma rede consegue abrir a página enquanto ela estiver ligada.
+O servidor só atende endereços de rede local, é somente leitura e só entrega arquivos do catálogo com o tamanho certo, além dos instaladores `INSTALAR_….command` que o app gravou na pasta. Não há senha: qualquer aparelho da mesma rede consegue abrir a página enquanto ela estiver ligada.
 
 ### Organização das pastas
 
