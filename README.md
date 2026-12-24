@@ -73,8 +73,16 @@ Quem preferir uma janela em vez do Terminal pode usar o **Assistente de Updates*
 
 1. O **Ver o Que Instalar** põe na pasta, junto com o instalador, o arquivo **`Compilar o Assistente.command`** e o código, na subpasta `Assistente_codigo`.
 2. No Mac antigo, dê dois cliques em **`Compilar o Assistente.command`**. Ele cria o **`Assistente de Updates.app`** na mesma pasta e já o abre.
-   Se o Assistente não mostrar a lista, clique em **Escolher Pasta…** e escolha a pasta `Mac_OS_X_PPC_Updates`. Também serve a pasta de cima (por exemplo, a Mesa), uma subpasta dela ou o próprio `INSTALAR_….command`: ele procura o instalador da versão do Mac. A pasta `mac_antigo` do ZIP do GitHub é só o código do Assistente, sem os updates nem o instalador.
+   Se o Assistente não mostrar a lista, clique em **Escolher Pasta…** e escolha a pasta `Mac_OS_X_PPC_Updates`. Também serve a pasta de cima (por exemplo, a Mesa), uma subpasta dela ou o próprio `INSTALAR_….command`: ele procura o instalador da versão do Mac.
 3. Na janela, marque se quer os opcionais e clique em **Instalar Tudo Agora**. Se houver Combo, ele instala o Combo e pede para reiniciar; depois, abra o Assistente de novo para terminar.
+
+**No 10.4 Tiger, não precisa do Mac novo.** A lista do Tiger já vai dentro do Assistente:
+
+- Copie a pasta `mac_antigo` do ZIP do GitHub para o Mac antigo, dê dois cliques em `Compilar o Assistente.command` e, em **Escolher Pasta…**, mostre a pasta onde estão os seus updates, com qualquer organização. Ele os reconhece pelo nome e pelo tamanho, mesmo já abertos pelo Mac.
+- Se faltar o Combo 10.4.11 ou o Security Update 2009-005, ele baixa da Apple nesse mesmo Mac, continua de onde parou se a internet cair e só instala se o SHA-1 for o do original.
+- Os outros updates só aparecem se já estiverem na pasta; ele não baixa opcionais. Firmware continua sempre à mão.
+
+A lista (`mac_antigo/AssistenteUpdates/LISTA_10.4.sh`) é gerada por `scripts/gerar_lista_pronta.py` a partir dos pacotes de verdade. Nas outras versões, o Assistente ainda precisa do `INSTALAR_….command` feito no Mac novo.
 
 Se a compilação falhar, as mensagens ficam no arquivo **`Erro ao compilar o Assistente.txt`**, na mesma pasta. Basta mandar esse arquivo para quem cuida do projeto, por exemplo pelo WhatsApp ou num *issue* do GitHub aberto no Mac novo (o Safari do Mac antigo não abre o GitHub).
 
