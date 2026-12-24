@@ -72,7 +72,7 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 'Consolidados pelo 10.3.9 Combo (exceto pacotes independentes de apps/runtimes:
-    2004-09-16 iChat, 2005-002 Java e 2005-004 iSync).'
+    2005-002 Java e 2005-004 iSync; o 2004-09-16 do iChat já vem no Combo, conferido no BOM).'
 - id: 10.3-sys-combo-10.3.9
   os_version: 10.3 Panther
   categoria: Sistema
@@ -181,14 +181,15 @@
   pre_requisitos:
   - Mac OS X 10.3.9
   - Safari 1.3.1
-  substituido_por: null
-  decisao: INSTALAR
+  substituido_por: 10.3-sec-2006-006
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 8
   fonte_url: https://support.apple.com/kb/DL403
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 11/01/2006 (3.77 MB, KB DL403). Último Safari oficial do Panther; instalar
     antes dos Security Updates finais de WebKit (2006-004, 2006-006, 2007-006, 2007-008).
+    Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM).
 - id: 10.3-sec-2005-005
   os_version: 10.3 Panther
   categoria: Security Update
@@ -200,15 +201,15 @@
   build_ou_versao: 2005-005
   pre_requisitos:
   - Mac OS X 10.3.9 Client
-  substituido_por: null
-  decisao: INSTALAR
+  substituido_por: 10.3-sec-2006-006
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 9
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 03/05/2005 (5.9 MB, TA23185). Apache, AppKit, AppleScript, Bluetooth, Finder,
-    Foundation, Help Viewer, lukemftpd, sudo, Terminal, VPN, X11. Validar .bom no
-    acervo.
+    Foundation, Help Viewer, lukemftpd, sudo, Terminal, VPN, X11.
+    Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM).
 - id: 10.3-sec-2005-006
   os_version: 10.3 Panther
   categoria: Security Update
@@ -220,14 +221,15 @@
   build_ou_versao: 2005-006
   pre_requisitos:
   - Mac OS X 10.3.9 Client
-  substituido_por: null
-  decisao: INSTALAR
+  substituido_por: 10.3-sec-2006-006
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 10
   fonte_url: https://download.info.apple.com/Mac_OS_X/061-1872.20050602.SCRT6/SecUpd2005-006Pan.dmg
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: 08/06/2005 (TA23304). Bluetooth e PHP no 10.3.9 Client. Validar .bom no acervo.
+  notas: 08/06/2005 (TA23304). Bluetooth e PHP no 10.3.9 Client.
     Link oficial Apple HTTP 200 direto (download.info.apple.com, 3.667.408 bytes).
+    Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM).
 - id: 10.3-sec-2005-007
   os_version: 10.3 Panther
   categoria: Security Update
@@ -239,8 +241,8 @@
   build_ou_versao: 2005-007
   pre_requisitos:
   - Mac OS X 10.3.9 Client
-  substituido_por: null
-  decisao: INSTALAR
+  substituido_por: 10.3-sec-2006-006
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 11
   fonte_url: https://download.info.apple.com/Mac_OS_X/061-1967.20050815.Ce39U/SecUpd2005-007Pan.dmg
   status_link: OK_200
@@ -248,6 +250,7 @@
   notas: 15/08/2005 (13.3 MB, TA23465). AppKit, Bluetooth, CoreFoundation, CUPS, Kerberos,
     loginwindow, Mail, OpenSSL, Safari, X11, zlib. Validar .bom. Link oficial Apple
     HTTP 200 direto (download.info.apple.com, 13.911.906 bytes).
+    Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM).
 - id: 10.3-sec-2005-008
   os_version: 10.3 Panther
   categoria: Security Update
@@ -259,14 +262,15 @@
   build_ou_versao: 2005-008
   pre_requisitos:
   - Mac OS X 10.3.9 Client
-  substituido_por: null
-  decisao: INSTALAR
+  substituido_por: 10.3-sec-2006-006
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 12
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 22/09/2005 (7.1 MB, TA23535). LibSystem, LoginWindow, Mail, QuickDraw, QuickTimeJava,
     Safari, SecurityAgent, SecurityServer.
+    Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM).
 - id: 10.3-sec-2005-009
   os_version: 10.3 Panther
   categoria: Security Update
@@ -278,14 +282,15 @@
   build_ou_versao: 2005-009
   pre_requisitos:
   - Mac OS X 10.3.9 Client
-  substituido_por: null
-  decisao: INSTALAR
+  substituido_por: 10.3-sec-2006-006
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 13
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 29/11/2005 (20 MB, TA23742 / DL732). apache_mod_ssl, iodbcadmin, OpenSSL,
     QuickDraw, Safari, sudo.
+    Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM).
 - id: 10.3-sec-2006-001
   os_version: 10.3 Panther
   categoria: Security Update
@@ -297,8 +302,8 @@
   build_ou_versao: 2006-001
   pre_requisitos:
   - Mac OS X 10.3.9 Client
-  substituido_por: null
-  decisao: INSTALAR
+  substituido_por: 10.3-sec-2006-006
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 14
   fonte_url: https://download.info.apple.com/Mac_OS_X/061-2285.20060301.pnCSec/SecUpd2006-001Pan.dmg
   status_link: OK_200
@@ -306,6 +311,7 @@
   notas: 01/03/2006 (25.3 MB, TA23971, SHA-1 b6a000d451a1b1696726ff60142fc3da08042433).
     Safari/LaunchServices (CVE-2006-0848). Não confundir com AirPort Update 2006-001.
     Link oficial Apple HTTP 200 direto (download.info.apple.com, 25.956.167 bytes).
+    Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM).
 - id: 10.3-sec-2006-002
   os_version: 10.3 Panther
   categoria: Security Update
@@ -317,14 +323,15 @@
   build_ou_versao: 2006-002
   pre_requisitos:
   - Mac OS X 10.3.9 Client
-  substituido_por: null
-  decisao: INSTALAR
+  substituido_por: 10.3-sec-2006-006
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 15
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: PENDENTE
   notas: 13/03/2006 (TA23996). Verificar revisão v1.1 específica para 10.3.9 Client
     no acervo (bug de ícone do Safari movido de /Applications).
+    Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM).
 - id: 10.3-sec-2006-003
   os_version: 10.3 Panther
   categoria: Security Update
@@ -336,8 +343,8 @@
   build_ou_versao: 2006-003
   pre_requisitos:
   - Mac OS X 10.3.9 Client
-  substituido_por: null
-  decisao: INSTALAR
+  substituido_por: 10.3-sec-2006-006
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 16
   fonte_url: https://download.info.apple.com/Mac_OS_X/061-2464.20060511.Tgrcry/SecUpd2006-003Pan.dmg
   status_link: OK_200
@@ -345,6 +352,7 @@
   notas: 11/05/2006 (HT104028). AppKit, BOM, CoreFoundation, Finder, FTPServer, Flash
     8.0.24.0, Keychain, Mail, QuickDraw, Ruby. Link oficial Apple HTTP 200 direto
     (download.info.apple.com, 28.720.151 bytes).
+    Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM).
 - id: 10.3-sec-2006-004
   os_version: 10.3 Panther
   categoria: Security Update
@@ -356,14 +364,15 @@
   build_ou_versao: 2006-004
   pre_requisitos:
   - Mac OS X 10.3.9 Client
-  substituido_por: null
-  decisao: INSTALAR
+  substituido_por: 10.3-sec-2006-006
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 17
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 01/08/2006 (29.5 MB, TA24252). AFP Server, Bom, DHCP/bootpd, dyld, fetchmail,
     gunzip, telnet, WebKit, AppKit/TIFF (CVE-2006-3462).
+    Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM).
 - id: 10.3-drv-airport-4.2
   os_version: 10.3 Panther
   categoria: Driver
@@ -382,7 +391,8 @@
   status_link: ARQUIVO_PRESERVACAO
   status_auditoria: CONFIRMADO_DOC
   notas: 14/07/2005 (13.75 MB, SHA-1 bf2876b1873392e64b2e1061b835d35bfb67c3a6). Pré-requisito
-    oficial do Security Update 2006-005 (HT104066) se houver hardware AirPort.
+    oficial do Security Update 2006-005 (HT104066) se houver hardware AirPort. Instalar antes
+    dos Security Updates 2006-005, 2007-005 e 2007-008, que trazem arquivos mais novos.
 - id: 10.3-drv-airport-2005-001
   os_version: 10.3 Panther
   categoria: Driver
@@ -422,7 +432,7 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 21/09/2006 (HT104066 / DL328). Corrige CVE-2006-3507 no AirPort do 10.3.9
-    Client.
+    Client. Nenhum outro pacote do Panther conferido traz os 3 arquivos dele (BOM).
 - id: 10.3-sec-2006-006
   os_version: 10.3 Panther
   categoria: Security Update
@@ -453,14 +463,15 @@
   build_ou_versao: 2006-007
   pre_requisitos:
   - Mac OS X 10.3.9 Client
-  substituido_por: null
-  decisao: INSTALAR
+  substituido_por: 10.3-sec-2007-005
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 22
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: PENDENTE
   notas: '28/11/2006 (33 MB, TA24494). AirPort, ATS, CFNetwork, Finder, Font Book,
-    Installer, OpenSSL. Atenção: 2006-008 pertence ao 10.4 Tiger.'
+    Installer, OpenSSL. Atenção: 2006-008 pertence ao 10.4 Tiger.
+    Os arquivos dele estão todos na soma de 2006-006, 2007-002 e 2007-005, em versão igual ou mais nova (conferido no BOM).'
 - id: 10.3-sec-2007-001
   os_version: 10.3 Panther
   categoria: Security Update
@@ -528,14 +539,15 @@
   build_ou_versao: 2007-003
   pre_requisitos:
   - Mac OS X 10.3.9 Client
-  substituido_por: null
-  decisao: INSTALAR
+  substituido_por: 10.3-sec-2007-005
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 25
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: PENDENTE
   notas: 13/03/2007 (TA24626). Correções de segurança acompanhando 10.4.9 (incl. MoAB);
     validar lista exata via .bom no acervo.
+    Os arquivos dele estão todos na soma de 2006-006, 2007-002 e 2007-005, em versão igual ou mais nova (conferido no BOM).
 - id: 10.3-sec-2007-004-orig
   os_version: 10.3 Panther
   categoria: Security Update
@@ -605,13 +617,14 @@
   build_ou_versao: 2007-006
   pre_requisitos:
   - Mac OS X 10.3.9 Client
-  substituido_por: null
-  decisao: INSTALAR
+  substituido_por: 10.3-sec-2007-008
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 28
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 22/06/2007 (2.2 MB, TA24792). Corrige 2 vulnerabilidades no WebKit.
+    Os arquivos dele estão todos no 2007-008, em versão igual ou mais nova (conferido no BOM).
 - id: 10.3-sec-2007-007
   os_version: 10.3 Panther
   categoria: Security Update
@@ -688,8 +701,9 @@
   status_auditoria: PENDENTE
   notas: 15/02/2007, KB DL280. Link oficial Apple HTTP 200 direto (38.129.988 bytes).
     Último Java oficial do Panther (1.4.2_12, DST 2007, JAI/Java3D, corrige abertura
-    de apps Java após QuickTime 7.0.4+). Validar no InstallationCheck se dispensa
-    Update 2 e 2005-002.
+    de apps Java após QuickTime 7.0.4+). O InstallationCheck só exige 10.3.9 e
+    o JavaVM.framework 2.2.0 a 2.3.0; não cita o Update 2 nem o 2005-002. O Java Security
+    Update 4 recusa instalar depois deste.
 - id: 10.3-app-itunes-7.7.1
   os_version: 10.3 Panther
   categoria: Aplicativo
@@ -701,15 +715,15 @@
   build_ou_versao: 7.7.1
   pre_requisitos:
   - Mac OS X 10.3.9
-  - QuickTime 7.x (validar versão mínima no InstallationCheck)
+  - QuickTime 7.4.5 ou mais novo (só para a iTunes Store)
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 32
   fonte_url: https://archive.org/details/Complete_iTunes_Archive
   status_link: ARQUIVO_PRESERVACAO
   status_auditoria: PENDENTE
-  notas: 31/07/2008 (48.3 MB no Archive.org). Último iTunes para 10.3.9. Validar CPU/RAM/QT
-    exatos no InstallationCheck do .dmg real.
+  notas: 31/07/2008 (48.3 MB no Archive.org). Último iTunes para 10.3.9. LeiaMe - G3 ou
+    melhor, 256 MB de RAM, 10.3.9 (ou 10.4.9+). O suporte ao iPhone não instala no 10.3.9.
 - id: 10.3-app-ard-3.2.2
   os_version: 10.3 Panther
   categoria: Aplicativo
@@ -798,14 +812,15 @@
   build_ou_versao: '2.1'
   pre_requisitos:
   - Mac OS X 10.3.9
-  substituido_por: null
-  decisao: CONDICIONAL
+  substituido_por: 10.3-sys-combo-10.3.9
+  decisao: PULAR — COMBO
   ordem_rota_limpa: 37
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: Última versão oficial do iChat AV compatível com Panther; aplicar Security
-    Update 2004-09-16 em seguida se instalado.
+  notas: O 10.3.9 Combo já traz o iChat 2.1 (153), com 14 arquivos mais novos que os deste
+    pacote (conferido no BOM). Dispensável depois do Combo; instalar por cima volta esses
+    arquivos para versões antigas.
 - id: 10.3-sec-2004-09-16
   os_version: 10.3 Panther
   categoria: Security Update
@@ -817,14 +832,14 @@
   build_ou_versao: 2004-09-16
   pre_requisitos:
   - iChat AV 2.1
-  substituido_por: null
-  decisao: CONDICIONAL
+  substituido_por: 10.3-sys-combo-10.3.9
+  decisao: PULAR — COMBO
   ordem_rota_limpa: 38
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: CAN-2004-0873. Patch independente para iChat AV (não consolidado no 10.3.9
-    Combo).
+  notas: CAN-2004-0873. Já consolidado no 10.3.9 Combo; os 3 arquivos dele estão lá em versão
+    mais nova (conferido no BOM).
 - id: 10.3-app-ilife-06
   os_version: 10.3 Panther
   categoria: Aplicativo

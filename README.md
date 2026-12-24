@@ -20,8 +20,8 @@ O aplicativo `app/baixador_macosx_ppc.py` baixa os instaladores listados em `out
 
       | Perfil | O que baixa | Arquivos (Apple + mirrors) | Tamanho |
       | :--- | :--- | ---: | ---: |
-      | Só o Essencial | Combos finais e Security Updates obrigatórios (o que o catálogo marca como `INSTALAR`) | 41 (39 + 2) | 2,08 GB |
-      | Sistema + Segurança + Apps Principais | Sistema, segurança, Java e aplicativos (INSTALAR + CONDICIONAL) | 109 (93 + 16) | 7,06 GB |
+      | Só o Essencial | Combos finais e Security Updates obrigatórios (o que o catálogo marca como `INSTALAR`) | 28 (27 + 1) | 1,84 GB |
+      | Sistema + Segurança + Apps Principais | Sistema, segurança, Java e aplicativos (INSTALAR + CONDICIONAL) | 94 (80 + 14) | 6,82 GB |
       | Tudo Disponível | Todo o acervo com download direto, inclusive o que pode ser pulado (`PULAR` e `HISTÓRICO`) | 310 (287 + 23) | 14,85 GB |
 
       A caixa **Incluir mirrors diretos verificados (Archive.org / sdfox7) para itens removidos pela Apple** vem marcada. Desmarcada, o app usa só os links oficiais da Apple (287 arquivos, 12,39 GB). A coluna **Fonte** da lista mostra de onde cada arquivo vem.
@@ -32,17 +32,18 @@ O aplicativo `app/baixador_macosx_ppc.py` baixa os instaladores listados em `out
 
 ### Ver o que instalar (e o que pular)
 
-Na época, a Atualização de Software da Apple não mandava instalar todos os updates: ela pulava os que já estavam incluídos num update mais novo e mostrava só o que faltava, na ordem certa. O botão **Ver o Que Instalar** faz esse papel com os arquivos que você já baixou.
+Na época, a Atualização de Software da Apple não mandava instalar todos os updates: ela pulava os que já estavam incluídos num update mais novo e mostrava só o que faltava, na ordem certa. O botão **Ver o Que Instalar** faz esse papel com os instaladores que estão na sua pasta.
 
-1. Baixe os updates primeiro. O ideal é o perfil **Tudo Disponível**, para o app ter todos os pacotes para comparar.
+1. Baixe os updates primeiro. Se você já tem instaladores, copie-os para a pasta de destino, em qualquer subpasta: o app também lê os que não baixou, sem mover nem apagar nada. Se ele não descobrir de qual versão é um arquivo, ponha-o numa pasta com o número no nome (ex.: `10.3`).
 2. Clique em **Ver o Que Instalar**. O app abre cada pacote só para leitura, sem instalar nada, e verifica:
    - que arquivos o pacote instala, e em que versão;
    - em que versão do sistema ele aceita ser instalado;
    - o que o texto da Apple (ReadMe) diz sobre ele.
 3. No fim, ele oferece abrir o **`O_QUE_INSTALAR.html`**, gravado na pasta dos downloads. Para cada versão do Mac OS X, ele mostra:
-   - **Instale nesta ordem:** o Combo e depois os updates que faltam, de cima para baixo;
+   - **Instale nesta ordem:** o Combo e depois os updates que faltam, de cima para baixo. Quem traz arquivos mais antigos vem antes de quem traz os mais novos, por isso alguns opcionais (como o AirPort 4.2) aparecem logo depois do Combo;
    - **Pode pular:** cada pacote dispensável, com o motivo (por exemplo: *"já vem dentro do Security Update 2007-008: os 843 arquivos dele estão lá, em versão igual ou mais nova"*);
    - **Não consegui abrir:** os pacotes que o app não conseguiu ler, se houver.
+4. Na mesma pasta fica o **`INVENTARIO_DA_PASTA.csv`**, o log de todos os instaladores que você tem: nome, tamanho e se o app sabe baixar cada um. Os que faltam no catálogo levam SHA-1 e SHA-256. Envie esse arquivo para ajudar a completar o catálogo; ele não traz seu nome de usuário nem outras pastas do computador.
 
 A primeira verificação de todo o acervo leva alguns minutos. As seguintes são rápidas, porque o app guarda o que já leu (`.analise_cache.json`). A coluna *Catálogo* mostra o que o projeto dizia antes, e *diferente* marca onde os próprios pacotes apontam outra coisa. Nada no catálogo é alterado automaticamente.
 
@@ -178,6 +179,6 @@ Todos os arquivos em `catalog\*.yaml` e na Planilha Master usam exclusivamente e
 ## Pontos em Aberto para Auditoria nos Pacotes Reais
 
 Quando os instaladores chegarem em `raw_downloads\`, validar diretamente nos metadados internos:
-- **10.3 Panther:** sobreposição real via `.bom` dos Security Updates `2005-005` a `2007-006`, relação entre `QuickTime 7.5` e `Security Update 2007-001`, e requisitos reais (`InstallationCheck` / `VolumeCheck`) do `iTunes 7.7.1`.
+- **10.3 Panther:** se o `Java for Mac OS X 10.3 Update 5` precisa do `Java 1.4.2 Update 2` antes, e qual é o SHA-1 correto do `QuickTime 7.5` (o arquivo do mirror não bate com o do catálogo).
 - **10.2 Jaguar:** confirmação da sobreposição entre `Security Update 2003-12-05` e `Safari 1.0.3`.
 - **10.5 Leopard:** validação da compatibilidade/bloqueio do `Leopard Security Update 2012-003` em hardware PowerPC.

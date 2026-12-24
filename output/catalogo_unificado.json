@@ -8,7 +8,7 @@
         "10.0_cheetah.yaml": "76214640aa256c4ca3415509d849f7a0205f52ba2e513435243b54756654663a",
         "10.1_puma.yaml": "6567414b72da57cfbfd8f46e303e795e51cab75eee581225b6b1713320c01ade",
         "10.2_jaguar.yaml": "da0e72719719b1fbe3780e1bad255699b31c800bfe2686e9ac5e9ebbacfc32fb",
-        "10.3_panther.yaml": "180bc5bc26fe22395dbceceedf15208c4fb7b0e892e8e7c069e7c7db5c65c42f",
+        "10.3_panther.yaml": "cd0964d4a778b71b5aff2961e3f7cbdbf23f6db44c90d3a1633fa2d772e9e507",
         "10.4_tiger.yaml": "751357fe65443e9fcdcd6c43fd2857ee624cd499651625b7d90857eeaba9a442",
         "10.5_leopard.yaml": "e2ccfb463d02625bd5196647b2b0c3d1225a84bb431e02967683ab7170dbed65"
       },
@@ -19,10 +19,10 @@
         "BASE-DE-DADOS.json": "ff6ec6c618ca41b799753f3906ed9e6b94ac8582497b4de1e2c4e4469feb45b1"
       },
       "links_oficiais_json": {
-        "links_oficiais_verificados.json": "5716daa23293b01b3e53687f7f9824cc6af9da5d6e4adf2a9119b4ffe2699b5c"
+        "links_oficiais_verificados.json": "0a15313799e9e78c01385f99e16326420e243e3d564170532c1fabaccca57f75"
       },
       "mirrors_json": {
-        "mirrors_verificados.json": "ab5d74ad0b9c0ffe67b8b3696c0eb1b67c9035a3a3457c5bd8dae46f0d596f8d"
+        "mirrors_verificados.json": "3dc5b9f7280187fa116f090925ed653614a3ef530b0f2c8f1106fe5f240ca84a"
       }
     },
     "regras": [
@@ -142,10 +142,10 @@
         "ARQUIVO_PRESERVACAO": 8
       },
       "por_decisao": {
-        "INSTALAR": 50,
-        "PULAR — COMBO": 16,
-        "PULAR — SUBSTITUÍDO": 11,
-        "CONDICIONAL": 281,
+        "INSTALAR": 37,
+        "PULAR — COMBO": 18,
+        "PULAR — SUBSTITUÍDO": 24,
+        "CONDICIONAL": 279,
         "HISTÓRICO": 4,
         "EXCLUIR — SERVER": 4
       },
@@ -385,10 +385,101 @@
           "prevalece": "yaml_core"
         },
         {
+          "id": "10.3-sec-2004-09-16",
+          "decisao_yaml": "PULAR — COMBO",
+          "decisao_kb": "CONDICIONAL",
+          "rotulo_kb": "CONDICIONAL — iCHAT",
+          "prevalece": "yaml_core"
+        },
+        {
+          "id": "10.3-sec-2005-005",
+          "decisao_yaml": "PULAR — SUBSTITUÍDO",
+          "decisao_kb": "INSTALAR",
+          "rotulo_kb": "INSTALAR — CLIENT",
+          "prevalece": "yaml_core"
+        },
+        {
+          "id": "10.3-sec-2005-006",
+          "decisao_yaml": "PULAR — SUBSTITUÍDO",
+          "decisao_kb": "INSTALAR",
+          "rotulo_kb": "INSTALAR — CLIENT",
+          "prevalece": "yaml_core"
+        },
+        {
+          "id": "10.3-sec-2005-007",
+          "decisao_yaml": "PULAR — SUBSTITUÍDO",
+          "decisao_kb": "INSTALAR",
+          "rotulo_kb": "INSTALAR — CLIENT",
+          "prevalece": "yaml_core"
+        },
+        {
+          "id": "10.3-sec-2005-008",
+          "decisao_yaml": "PULAR — SUBSTITUÍDO",
+          "decisao_kb": "INSTALAR",
+          "rotulo_kb": "INSTALAR — CLIENT",
+          "prevalece": "yaml_core"
+        },
+        {
+          "id": "10.3-sec-2005-009",
+          "decisao_yaml": "PULAR — SUBSTITUÍDO",
+          "decisao_kb": "INSTALAR",
+          "rotulo_kb": "INSTALAR — CLIENT",
+          "prevalece": "yaml_core"
+        },
+        {
+          "id": "10.3-sec-2006-001",
+          "decisao_yaml": "PULAR — SUBSTITUÍDO",
+          "decisao_kb": "INSTALAR",
+          "rotulo_kb": "INSTALAR — CLIENT",
+          "prevalece": "yaml_core"
+        },
+        {
+          "id": "10.3-sec-2006-002",
+          "decisao_yaml": "PULAR — SUBSTITUÍDO",
+          "decisao_kb": "INSTALAR",
+          "rotulo_kb": "INSTALAR — CLIENT",
+          "prevalece": "yaml_core"
+        },
+        {
+          "id": "10.3-sec-2006-003",
+          "decisao_yaml": "PULAR — SUBSTITUÍDO",
+          "decisao_kb": "INSTALAR",
+          "rotulo_kb": "INSTALAR — CLIENT",
+          "prevalece": "yaml_core"
+        },
+        {
+          "id": "10.3-sec-2006-004",
+          "decisao_yaml": "PULAR — SUBSTITUÍDO",
+          "decisao_kb": "INSTALAR",
+          "rotulo_kb": "INSTALAR — CLIENT",
+          "prevalece": "yaml_core"
+        },
+        {
+          "id": "10.3-sec-2006-007",
+          "decisao_yaml": "PULAR — SUBSTITUÍDO",
+          "decisao_kb": "INSTALAR",
+          "rotulo_kb": "INSTALAR — CLIENT",
+          "prevalece": "yaml_core"
+        },
+        {
           "id": "10.3-sec-2007-001",
           "decisao_yaml": "PULAR — SUBSTITUÍDO",
           "decisao_kb": "CONDICIONAL",
           "rotulo_kb": "CONDICIONAL — QUICKTIME",
+          "prevalece": "yaml_core"
+        },
+        {
+          "id": "10.3-sec-2007-003",
+          "decisao_yaml": "PULAR — SUBSTITUÍDO",
+          "decisao_kb": "INSTALAR",
+          "rotulo_kb": "INSTALAR — CLIENT",
+          "prevalece": "yaml_core"
+        },
+        {
+          "id": "10.3-sec-2007-006",
+          "decisao_yaml": "PULAR — SUBSTITUÍDO",
+          "decisao_kb": "INSTALAR",
+          "rotulo_kb": "INSTALAR — CLIENT",
           "prevalece": "yaml_core"
         },
         {
@@ -400,7 +491,7 @@
         },
         {
           "id": "10.3-app-safari-1.3.2",
-          "decisao_yaml": "INSTALAR",
+          "decisao_yaml": "PULAR — SUBSTITUÍDO",
           "decisao_kb": "CONDICIONAL",
           "rotulo_kb": "CONDICIONAL — UPDATE FINAL",
           "prevalece": "yaml_core"
@@ -5289,13 +5380,13 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "INSTALAR",
+      "decisao": "PULAR — SUBSTITUÍDO",
       "ordem_rota_limpa": 8,
       "pre_requisitos": [
         "Mac OS X 10.3.9",
         "Safari 1.3.1"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sec-2006-006",
       "relacionado_a": null,
       "fonte_url": "https://support.apple.com/kb/DL403",
       "host": "support.apple.com",
@@ -5327,7 +5418,7 @@
         "Safari 1.3.2 Update [10.3.9 Client] — KB: CONDICIONAL — UPDATE FINAL"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "11/01/2006 (3.77 MB, KB DL403). Último Safari oficial do Panther; instalar antes dos Security Updates finais de WebKit (2006-004, 2006-006, 2007-006, 2007-008)."
+      "notas": "11/01/2006 (3.77 MB, KB DL403). Último Safari oficial do Panther; instalar antes dos Security Updates finais de WebKit (2006-004, 2006-006, 2007-006, 2007-008). Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-sec-2005-005",
@@ -5345,12 +5436,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "INSTALAR",
+      "decisao": "PULAR — SUBSTITUÍDO",
       "ordem_rota_limpa": 9,
       "pre_requisitos": [
         "Mac OS X 10.3.9 Client"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sec-2006-006",
       "relacionado_a": null,
       "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-1784.20050503.Scr5t/SecUpd2005-005Pan.dmg",
       "host": "download.info.apple.com",
@@ -5382,7 +5473,7 @@
         "Security Update 2005-005 [10.3.9 Client] — KB: INSTALAR — CLIENT"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "03/05/2005 (5.9 MB, TA23185). Apache, AppKit, AppleScript, Bluetooth, Finder, Foundation, Help Viewer, lukemftpd, sudo, Terminal, VPN, X11. Validar .bom no acervo."
+      "notas": "03/05/2005 (5.9 MB, TA23185). Apache, AppKit, AppleScript, Bluetooth, Finder, Foundation, Help Viewer, lukemftpd, sudo, Terminal, VPN, X11. Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-sec-2005-006",
@@ -5400,12 +5491,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "INSTALAR",
+      "decisao": "PULAR — SUBSTITUÍDO",
       "ordem_rota_limpa": 10,
       "pre_requisitos": [
         "Mac OS X 10.3.9 Client"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sec-2006-006",
       "relacionado_a": null,
       "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-1872.20050602.SCRT6/SecUpd2005-006Pan.dmg",
       "host": "download.info.apple.com",
@@ -5436,7 +5527,7 @@
         "Security Update 2005-006 [10.3.9 Client] — KB: INSTALAR — CLIENT"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "08/06/2005 (TA23304). Bluetooth e PHP no 10.3.9 Client. Validar .bom no acervo. Link oficial Apple HTTP 200 direto (download.info.apple.com, 3.667.408 bytes)."
+      "notas": "08/06/2005 (TA23304). Bluetooth e PHP no 10.3.9 Client. Link oficial Apple HTTP 200 direto (download.info.apple.com, 3.667.408 bytes). Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-sec-2005-007",
@@ -5454,12 +5545,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "INSTALAR",
+      "decisao": "PULAR — SUBSTITUÍDO",
       "ordem_rota_limpa": 11,
       "pre_requisitos": [
         "Mac OS X 10.3.9 Client"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sec-2006-006",
       "relacionado_a": null,
       "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-1967.20050815.Ce39U/SecUpd2005-007Pan.dmg",
       "host": "download.info.apple.com",
@@ -5490,7 +5581,7 @@
         "Security Update 2005-007 [10.3.9 Client] — KB: INSTALAR — CLIENT"
       ],
       "status_auditoria": "PENDENTE",
-      "notas": "15/08/2005 (13.3 MB, TA23465). AppKit, Bluetooth, CoreFoundation, CUPS, Kerberos, loginwindow, Mail, OpenSSL, Safari, X11, zlib. Validar .bom. Link oficial Apple HTTP 200 direto (download.info.apple.com, 13.911.906 bytes)."
+      "notas": "15/08/2005 (13.3 MB, TA23465). AppKit, Bluetooth, CoreFoundation, CUPS, Kerberos, loginwindow, Mail, OpenSSL, Safari, X11, zlib. Validar .bom. Link oficial Apple HTTP 200 direto (download.info.apple.com, 13.911.906 bytes). Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-sec-2005-008",
@@ -5508,12 +5599,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "INSTALAR",
+      "decisao": "PULAR — SUBSTITUÍDO",
       "ordem_rota_limpa": 12,
       "pre_requisitos": [
         "Mac OS X 10.3.9 Client"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sec-2006-006",
       "relacionado_a": null,
       "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-2058.20050921.sUPo8/SecUpd2005-008Pan.dmg",
       "host": "download.info.apple.com",
@@ -5545,7 +5636,7 @@
         "Security Update 2005-008 [10.3.9 Client] — KB: INSTALAR — CLIENT"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "22/09/2005 (7.1 MB, TA23535). LibSystem, LoginWindow, Mail, QuickDraw, QuickTimeJava, Safari, SecurityAgent, SecurityServer."
+      "notas": "22/09/2005 (7.1 MB, TA23535). LibSystem, LoginWindow, Mail, QuickDraw, QuickTimeJava, Safari, SecurityAgent, SecurityServer. Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-sec-2005-009",
@@ -5563,12 +5654,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "INSTALAR",
+      "decisao": "PULAR — SUBSTITUÍDO",
       "ordem_rota_limpa": 13,
       "pre_requisitos": [
         "Mac OS X 10.3.9 Client"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sec-2006-006",
       "relacionado_a": null,
       "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-2205.20051115.PcsU09/SecUpd2005-009Pan.dmg",
       "host": "download.info.apple.com",
@@ -5600,7 +5691,7 @@
         "Security Update 2005-009 [10.3.9 Client] — KB: INSTALAR — CLIENT"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "29/11/2005 (20 MB, TA23742 / DL732). apache_mod_ssl, iodbcadmin, OpenSSL, QuickDraw, Safari, sudo."
+      "notas": "29/11/2005 (20 MB, TA23742 / DL732). apache_mod_ssl, iodbcadmin, OpenSSL, QuickDraw, Safari, sudo. Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-sec-2006-001",
@@ -5618,12 +5709,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "INSTALAR",
+      "decisao": "PULAR — SUBSTITUÍDO",
       "ordem_rota_limpa": 14,
       "pre_requisitos": [
         "Mac OS X 10.3.9 Client"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sec-2006-006",
       "relacionado_a": null,
       "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-2285.20060301.pnCSec/SecUpd2006-001Pan.dmg",
       "host": "download.info.apple.com",
@@ -5654,7 +5745,7 @@
         "Security Update 2006-001 [10.3.9 Client] — KB: INSTALAR — CLIENT"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "01/03/2006 (25.3 MB, TA23971, SHA-1 b6a000d451a1b1696726ff60142fc3da08042433). Safari/LaunchServices (CVE-2006-0848). Não confundir com AirPort Update 2006-001. Link oficial Apple HTTP 200 direto (download.info.apple.com, 25.956.167 bytes)."
+      "notas": "01/03/2006 (25.3 MB, TA23971, SHA-1 b6a000d451a1b1696726ff60142fc3da08042433). Safari/LaunchServices (CVE-2006-0848). Não confundir com AirPort Update 2006-001. Link oficial Apple HTTP 200 direto (download.info.apple.com, 25.956.167 bytes). Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-sec-2006-002",
@@ -5672,12 +5763,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "INSTALAR",
+      "decisao": "PULAR — SUBSTITUÍDO",
       "ordem_rota_limpa": 15,
       "pre_requisitos": [
         "Mac OS X 10.3.9 Client"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sec-2006-006",
       "relacionado_a": null,
       "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-2405.20060313.pN2SCP/SecUpd2006-002Pan.dmg",
       "host": "download.info.apple.com",
@@ -5709,7 +5800,7 @@
         "Security Update 2006-002 [10.3.9 Client] — KB: INSTALAR — CLIENT"
       ],
       "status_auditoria": "PENDENTE",
-      "notas": "13/03/2006 (TA23996). Verificar revisão v1.1 específica para 10.3.9 Client no acervo (bug de ícone do Safari movido de /Applications)."
+      "notas": "13/03/2006 (TA23996). Verificar revisão v1.1 específica para 10.3.9 Client no acervo (bug de ícone do Safari movido de /Applications). Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-sec-2006-003",
@@ -5727,12 +5818,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "INSTALAR",
+      "decisao": "PULAR — SUBSTITUÍDO",
       "ordem_rota_limpa": 16,
       "pre_requisitos": [
         "Mac OS X 10.3.9 Client"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sec-2006-006",
       "relacionado_a": null,
       "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-2464.20060511.Tgrcry/SecUpd2006-003Pan.dmg",
       "host": "download.info.apple.com",
@@ -5763,7 +5854,7 @@
         "Security Update 2006-003 [10.3.9 Client] — KB: INSTALAR — CLIENT"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "11/05/2006 (HT104028). AppKit, BOM, CoreFoundation, Finder, FTPServer, Flash 8.0.24.0, Keychain, Mail, QuickDraw, Ruby. Link oficial Apple HTTP 200 direto (download.info.apple.com, 28.720.151 bytes)."
+      "notas": "11/05/2006 (HT104028). AppKit, BOM, CoreFoundation, Finder, FTPServer, Flash 8.0.24.0, Keychain, Mail, QuickDraw, Ruby. Link oficial Apple HTTP 200 direto (download.info.apple.com, 28.720.151 bytes). Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-sec-2006-004",
@@ -5781,12 +5872,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "INSTALAR",
+      "decisao": "PULAR — SUBSTITUÍDO",
       "ordem_rota_limpa": 17,
       "pre_requisitos": [
         "Mac OS X 10.3.9 Client"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sec-2006-006",
       "relacionado_a": null,
       "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-2671.20060801.Sepc4/SecUpd2006-004Pan.dmg",
       "host": "download.info.apple.com",
@@ -5818,7 +5909,7 @@
         "Security Update 2006-004 [10.3.9 Client] — KB: INSTALAR — CLIENT"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "01/08/2006 (29.5 MB, TA24252). AFP Server, Bom, DHCP/bootpd, dyld, fetchmail, gunzip, telnet, WebKit, AppKit/TIFF (CVE-2006-3462)."
+      "notas": "01/08/2006 (29.5 MB, TA24252). AFP Server, Bom, DHCP/bootpd, dyld, fetchmail, gunzip, telnet, WebKit, AppKit/TIFF (CVE-2006-3462). Os arquivos dele estão todos no 2006-006, em versão igual ou mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-drv-airport-4.2",
@@ -5873,7 +5964,7 @@
         "AirPort 4.2 [10.3.9 Client] — KB: CONDICIONAL — HARDWARE"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "14/07/2005 (13.75 MB, SHA-1 bf2876b1873392e64b2e1061b835d35bfb67c3a6). Pré-requisito oficial do Security Update 2006-005 (HT104066) se houver hardware AirPort."
+      "notas": "14/07/2005 (13.75 MB, SHA-1 bf2876b1873392e64b2e1061b835d35bfb67c3a6). Pré-requisito oficial do Security Update 2006-005 (HT104066) se houver hardware AirPort. Instalar antes dos Security Updates 2006-005, 2007-005 e 2007-008, que trazem arquivos mais novos."
     },
     {
       "id": "10.3-drv-airport-2005-001",
@@ -5984,7 +6075,7 @@
         "Security Update 2006-005 [10.3.9 Client] — KB: INSTALAR — CLIENT; VERIFICAR AIRPORT"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "21/09/2006 (HT104066 / DL328). Corrige CVE-2006-3507 no AirPort do 10.3.9 Client."
+      "notas": "21/09/2006 (HT104066 / DL328). Corrige CVE-2006-3507 no AirPort do 10.3.9 Client. Nenhum outro pacote do Panther conferido traz os 3 arquivos dele (BOM)."
     },
     {
       "id": "10.3-sec-2006-006",
@@ -6057,12 +6148,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "INSTALAR",
+      "decisao": "PULAR — SUBSTITUÍDO",
       "ordem_rota_limpa": 22,
       "pre_requisitos": [
         "Mac OS X 10.3.9 Client"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sec-2007-005",
       "relacionado_a": null,
       "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-2837.20061128.meixY/SecUpd2006-007Pan.dmg",
       "host": "download.info.apple.com",
@@ -6094,7 +6185,7 @@
         "Security Update 2006-007 [10.3.9 Client] — KB: INSTALAR — CLIENT"
       ],
       "status_auditoria": "PENDENTE",
-      "notas": "28/11/2006 (33 MB, TA24494). AirPort, ATS, CFNetwork, Finder, Font Book, Installer, OpenSSL. Atenção: 2006-008 pertence ao 10.4 Tiger."
+      "notas": "28/11/2006 (33 MB, TA24494). AirPort, ATS, CFNetwork, Finder, Font Book, Installer, OpenSSL. Atenção: 2006-008 pertence ao 10.4 Tiger. Os arquivos dele estão todos na soma de 2006-006, 2007-002 e 2007-005, em versão igual ou mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-sec-2007-002",
@@ -6219,12 +6310,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "INSTALAR",
+      "decisao": "PULAR — SUBSTITUÍDO",
       "ordem_rota_limpa": 25,
       "pre_requisitos": [
         "Mac OS X 10.3.9 Client"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sec-2007-005",
       "relacionado_a": null,
       "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-2992.20070307.kjUi8/SecUpd2007-003Pan.dmg",
       "host": "download.info.apple.com",
@@ -6256,7 +6347,7 @@
         "Security Update 2007-003 [10.3.9 Client] — KB: INSTALAR — CLIENT"
       ],
       "status_auditoria": "PENDENTE",
-      "notas": "13/03/2007 (TA24626). Correções de segurança acompanhando 10.4.9 (incl. MoAB); validar lista exata via .bom no acervo."
+      "notas": "13/03/2007 (TA24626). Correções de segurança acompanhando 10.4.9 (incl. MoAB); validar lista exata via .bom no acervo. Os arquivos dele estão todos na soma de 2006-006, 2007-002 e 2007-005, em versão igual ou mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-sec-2007-004-v1.1",
@@ -6383,12 +6474,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "INSTALAR",
+      "decisao": "PULAR — SUBSTITUÍDO",
       "ordem_rota_limpa": 28,
       "pre_requisitos": [
         "Mac OS X 10.3.9 Client"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sec-2007-008",
       "relacionado_a": null,
       "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-3519.20070622.U87yh/SecUpd2007-006Pan.dmg",
       "host": "download.info.apple.com",
@@ -6420,7 +6511,7 @@
         "Security Update 2007-006 [10.3.9 Client] — KB: INSTALAR — CLIENT"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "22/06/2007 (2.2 MB, TA24792). Corrige 2 vulnerabilidades no WebKit."
+      "notas": "22/06/2007 (2.2 MB, TA24792). Corrige 2 vulnerabilidades no WebKit. Os arquivos dele estão todos no 2007-008, em versão igual ou mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-sec-2007-008",
@@ -6583,7 +6674,7 @@
         "Java for Mac OS X 10.3 Update 5 [10.3.9 Client] — KB: CONDICIONAL / SEQUENCIAL"
       ],
       "status_auditoria": "PENDENTE",
-      "notas": "15/02/2007, KB DL280. Link oficial Apple HTTP 200 direto (38.129.988 bytes). Último Java oficial do Panther (1.4.2_12, DST 2007, JAI/Java3D, corrige abertura de apps Java após QuickTime 7.0.4+). Validar no InstallationCheck se dispensa Update 2 e 2005-002."
+      "notas": "15/02/2007, KB DL280. Link oficial Apple HTTP 200 direto (38.129.988 bytes). Último Java oficial do Panther (1.4.2_12, DST 2007, JAI/Java3D, corrige abertura de apps Java após QuickTime 7.0.4+). O InstallationCheck só exige 10.3.9 e o JavaVM.framework 2.2.0 a 2.3.0; não cita o Update 2 nem o 2005-002. O Java Security Update 4 recusa instalar depois deste."
     },
     {
       "id": "10.3-app-itunes-7.7.1",
@@ -6605,7 +6696,7 @@
       "ordem_rota_limpa": 32,
       "pre_requisitos": [
         "Mac OS X 10.3.9",
-        "QuickTime 7.x (validar versão mínima no InstallationCheck)"
+        "QuickTime 7.4.5 ou mais novo (só para a iTunes Store)"
       ],
       "substituido_por": null,
       "relacionado_a": null,
@@ -6639,7 +6730,7 @@
         "iTunes 7.7.1 [10.3.9 Client] — KB: INSTALAR SE DESEJADO — APÓS QT 7.5"
       ],
       "status_auditoria": "PENDENTE",
-      "notas": "31/07/2008 (48.3 MB no Archive.org). Último iTunes para 10.3.9. Validar CPU/RAM/QT exatos no InstallationCheck do .dmg real."
+      "notas": "31/07/2008 (48.3 MB no Archive.org). Último iTunes para 10.3.9. LeiaMe - G3 ou melhor, 256 MB de RAM, 10.3.9 (ou 10.4.9+). O suporte ao iPhone não instala no 10.3.9."
     },
     {
       "id": "10.3-app-ard-3.2.2",
@@ -6866,12 +6957,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "CONDICIONAL",
+      "decisao": "PULAR — COMBO",
       "ordem_rota_limpa": 37,
       "pre_requisitos": [
         "Mac OS X 10.3.9"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sys-combo-10.3.9",
       "relacionado_a": null,
       "fonte_url": null,
       "host": null,
@@ -6900,7 +6991,7 @@
       ],
       "referencias_kb": [],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "Última versão oficial do iChat AV compatível com Panther; aplicar Security Update 2004-09-16 em seguida se instalado."
+      "notas": "O 10.3.9 Combo já traz o iChat 2.1 (153), com 14 arquivos mais novos que os deste pacote (conferido no BOM). Dispensável depois do Combo; instalar por cima volta esses arquivos para versões antigas."
     },
     {
       "id": "10.3-sec-2004-09-16",
@@ -6918,12 +7009,12 @@
       "arquitetura": "PPC",
       "compat_min": "10.3",
       "compat_max": "10.3",
-      "decisao": "CONDICIONAL",
+      "decisao": "PULAR — COMBO",
       "ordem_rota_limpa": 38,
       "pre_requisitos": [
         "iChat AV 2.1"
       ],
-      "substituido_por": null,
+      "substituido_por": "10.3-sys-combo-10.3.9",
       "relacionado_a": null,
       "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-1463.20040816.CMcTS/SecUpd2004-09-16Pan.dmg",
       "host": "download.info.apple.com",
@@ -6955,7 +7046,7 @@
         "Security Update 2004-09-16 iChat [10.3.2–10.3.6] — KB: CONDICIONAL — iCHAT"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "CAN-2004-0873. Patch independente para iChat AV (não consolidado no 10.3.9 Combo)."
+      "notas": "CAN-2004-0873. Já consolidado no 10.3.9 Combo; os 3 arquivos dele estão lá em versão mais nova (conferido no BOM)."
     },
     {
       "id": "10.3-app-ilife-06",
@@ -7238,7 +7329,7 @@
         "Security Update 2005-003 [10.3.9 Client] — KB: PULAR — ANTERIOR AO COMBO 10.3.9"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "Consolidados pelo 10.3.9 Combo (exceto pacotes independentes de apps/runtimes: 2004-09-16 iChat, 2005-002 Java e 2005-004 iSync)."
+      "notas": "Consolidados pelo 10.3.9 Combo (exceto pacotes independentes de apps/runtimes: 2005-002 Java e 2005-004 iSync; o 2004-09-16 do iChat já vem no Combo, conferido no BOM)."
     },
     {
       "id": "10.3-sec-2007-001",
