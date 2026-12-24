@@ -4,3 +4,5 @@
 *.sh      text eol=lf
 *.py      text eol=lf
 *.bat     text eol=crlf
+*.m       text eol=lf
+*.plist   text eol=lf

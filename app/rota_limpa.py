@@ -1979,10 +1979,12 @@ def gravar_relatorios(resultado: dict, base: Path) -> dict[str, Path]:
     import instalador  # aqui dentro: o instalador importa este módulo
     scripts = instalador.gravar_scripts(resultado, base)
     resultado["scripts"] = {v: c.name for v, c in scripts.items()}
+    assistente = instalador.copiar_assistente(base) if scripts else None
+    resultado["assistente"] = assistente.name if assistente else None
     caminho_html = base / NOME_HTML
     caminho_html.write_text(_html(resultado), encoding="utf-8")
     return {"html": caminho_html, "csv": caminho_csv, "json": caminho_json,
-            "inventario": caminho_inv, "scripts": scripts}
+            "inventario": caminho_inv, "scripts": scripts, "assistente": assistente}
 
 
 def _raros(resultado: dict) -> list[dict]:
@@ -2044,7 +2046,13 @@ def _html(resultado: dict) -> str:
                           f"para o Mac com o {esc(nome)} e dê dois cliques em <code>{esc(script)}</code>. "
                           f"{como} Se o Mac não deixar abrir, no Terminal digite <code>sh</code>, "
                           "um espaço, arraste o arquivo para a janela e aperte Enter. Para só ver o "
-                          f"que ele faria: <code>sh {esc(script)} --simular</code>.</div>")
+                          f"que ele faria: <code>sh {esc(script)} --simular</code>."
+                          + (f" <b>Prefere uma janela de Mac?</b> No Mac antigo (10.2 a 10.5), dê dois "
+                             f"cliques em <code>{esc(resultado['assistente'])}</code>: ele cria o "
+                             "<i>Assistente de Updates</i> nesta pasta e o abre (precisa das ferramentas "
+                             "de desenvolvedor da Apple daquela versão, como o Xcode Tools 1.5 no Panther)."
+                             if resultado.get("assistente") and v not in ("10.0", "10.1") else "")
+                          + "</div>")
         blocos = [(k, list(g)) for k, g in groupby(rota, key=na_rota_principal)]
         for n, (da_principal, grupo) in enumerate(blocos):
             if da_principal:

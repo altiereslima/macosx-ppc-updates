@@ -67,6 +67,25 @@ O que fica de fora, de propósito:
 
 O registro fica em `/Library/Logs/MacOSXUpdatesInstaller.log`, que abre no Console. Para ver o que ele faria sem instalar nada: `sh INSTALAR_10.3_Panther.command --simular`.
 
+#### Com uma janela de Mac: o Assistente de Updates (10.2 a 10.5)
+
+Quem preferir uma janela em vez do Terminal pode usar o **Assistente de Updates**. Ele mostra a lista na ordem, com a situação de cada pacote, e uma barra de progresso. A senha é pedida na janela padrão do Mac. Por baixo, quem decide e instala continua sendo o mesmo `INSTALAR_….command`.
+
+1. O **Ver o Que Instalar** põe na pasta, junto com o instalador, o arquivo **`Compilar o Assistente.command`** e o código, na subpasta `Assistente_codigo`.
+2. No Mac antigo, dê dois cliques em **`Compilar o Assistente.command`**. Ele cria o **`Assistente de Updates.app`** na mesma pasta e já o abre.
+3. Na janela, marque se quer os opcionais e clique em **Instalar Tudo Agora**. Se houver Combo, ele instala o Combo e pede para reiniciar; depois, abra o Assistente de novo para terminar.
+
+Compilar precisa, uma vez só, das ferramentas de desenvolvedor da Apple daquela versão. O arquivo avisa se faltarem:
+
+| Versão | Ferramentas |
+| :--- | :--- |
+| 10.2 | December 2002 Developer Tools |
+| 10.3 | Xcode Tools 1.5 |
+| 10.4 | Xcode 2.5 |
+| 10.5 | Xcode 3.1.4 |
+
+O Assistente não pode vir pronto pelo GitHub: os Macs de lá só têm o Xcode atual, que não gera programas para PowerPC desde 2011. O GitHub confere o código compilando-o num Mac atual a cada mudança. O 10.0 e o 10.1 não têm a instalação automática; neles, use o `INSTALAR_….command` no Terminal.
+
 ### Levar os arquivos para o Mac antigo pela rede
 
 Os navegadores do Mac OS X 10.0 a 10.5 quase não abrem mais sites HTTPS. O botão **Compartilhar na Rede** resolve isso: o computador moderno serve os arquivos já baixados numa página simples (HTTP, sem JavaScript).
@@ -76,7 +95,7 @@ Os navegadores do Mac OS X 10.0 a 10.5 quase não abrem mais sites HTTPS. O bot�
 3. No Mac antigo, abra no navegador o endereço que o app mostra em azul (ex.: `http://192.168.0.10:8000/`) e escolha a versão do sistema. Se aparecer mais de um endereço, tente o primeiro e depois os outros.
 4. Ao terminar, clique em **Parar Compartilhamento** ou feche o app.
 
-O servidor só atende endereços de rede local, é somente leitura e só entrega arquivos do catálogo com o tamanho certo, além dos instaladores `INSTALAR_….command` que o app gravou na pasta. Não há senha: qualquer aparelho da mesma rede consegue abrir a página enquanto ela estiver ligada.
+O servidor só atende endereços de rede local, é somente leitura e só entrega arquivos do catálogo com o tamanho certo, além dos instaladores `INSTALAR_….command` e dos arquivos do Assistente que o app gravou na pasta. Não há senha: qualquer aparelho da mesma rede consegue abrir a página enquanto ela estiver ligada.
 
 ### Organização das pastas
 

@@ -163,7 +163,7 @@ class TestScriptSimulado(unittest.TestCase):
 
     def test_combo_reinicia_e_depois_continua(self):
         cod, saida = rodar(self.base, self.script, "s\nn\n", dict(self.env, VERSAO_DE_TESTE="10.3.5"))
-        self.assertEqual(cod, 0, saida)
+        self.assertEqual(cod, 3, saida)  # 3 = Combo instalado, falta reiniciar
         self.assertIn("Instalando 1 de 2: Security Update 2003-10-28", saida)
         self.assertIn("Instalando 2 de 2: Mac OS X 10.3.9 Combo Update", saida)
         self.assertIn("precisa reiniciar 1 vez", saida)
@@ -196,7 +196,7 @@ class TestScriptSimulado(unittest.TestCase):
         self.assertEqual(cod, 1)
         self.assertIn("Este instalador e para o Mac OS X 10.3 Panther", saida)
         cod, saida = rodar(self.base, self.script, "n\n", dict(self.env, VERSAO_DE_TESTE="10.3.9"))
-        self.assertEqual(cod, 0)
+        self.assertEqual(cod, 2)  # 2 = nada feito
         self.assertIn("Nada foi instalado", saida)
         self.assertEqual(self.estado(), [])
 
@@ -290,6 +290,79 @@ class TestScriptComInstallerFalso(unittest.TestCase):
         self.assertEqual(cod, 1, saida)
         self.assertIn("Arquivo nao encontrado nesta pasta: 05_10.4_Tiger/Sumiu.dmg", saida)
 
+    def test_lista_para_a_janela(self):
+        t = "05_10.4_Tiger"
+        criar_pkg(self.base / t / "Seg Um.pkg")
+        ent = [
+            entrada(item("10.4-sys-combo-10.4.11", "Combo", f"{t}/Combo.dmg", "Sistema e Combos",
+                         "10.4", "10.4 Tiger"), rl.INSTALAR, 1, combo=True),
+            entrada(item("10.4-sec-um", "Seg Um", f"{t}/Seg Um.pkg", "Segurança",
+                         "10.4", "10.4 Tiger"), rl.INSTALAR, 2),
+            entrada(item("10.4-app-opc", "Opcional", f"{t}/Falta.pkg", "Aplicativos",
+                         "10.4", "10.4 Tiger"), rl.INSTALAR, 3),
+        ]
+        cod, saida = rodar(self.base, self.gravar(ent), "", self.env, simular=False)
+        script = "INSTALAR_10.4_Tiger.command"
+        r = subprocess.run([SH, script, "--lista"], cwd=self.base, capture_output=True,
+                           env=dict(os.environ, **self.env), timeout=60)
+        linhas = [l.split("\t") for l in r.stdout.decode().splitlines()
+                  if l.startswith(("SISTEMA\t", "ITEM\t"))]
+        self.assertEqual(linhas[0], ["SISTEMA", "10.4.11", "10.4", "10.4.11", "silencioso"])
+        itens = {l[3]: l for l in linhas[1:]}
+        self.assertEqual(itens["10.4-sys-combo-10.4.11"][7], "1")  # Mac já no 10.4.11
+        self.assertTrue(itens["10.4-sec-um"][6].endswith("Seg Um.pkg"))
+        self.assertEqual(itens["10.4-app-opc"][6], "")  # não está na pasta
+        self.assertEqual(itens["10.4-app-opc"][2], "0")  # opcional
+
+    def test_automatico_com_marcas(self):
+        t = "05_10.4_Tiger"
+        criar_pkg(self.base / t / "Seg Um.pkg")
+        criar_pkg(self.base / t / "Prog.pkg")
+        ent = [
+            entrada(item("10.4-sec-um", "Seg Um", f"{t}/Seg Um.pkg", "Segurança",
+                         "10.4", "10.4 Tiger"), rl.INSTALAR, 1),
+            entrada(item("10.4-app-prog", "Prog", f"{t}/Prog.pkg", "Aplicativos",
+                         "10.4", "10.4 Tiger"), rl.INSTALAR, 2),
+        ]
+        script = self.gravar(ent)
+        r = subprocess.run([SH, script, "--automatico"], cwd=self.base, capture_output=True,
+                           stdin=subprocess.DEVNULL, env=dict(os.environ, **self.env), timeout=60)
+        marcas = [l.split("\t") for l in r.stdout.decode().splitlines() if l.startswith("@@")]
+        self.assertEqual(marcas, [["@@ITEM", "1", "1", "Seg Um"], ["@@OK", "10.4-sec-um"],
+                                  ["@@FIM", "0", "1 instalado(s), 0 com problema"]])
+        self.assertEqual(self.instalados(), ["Seg Um.pkg"])  # sem --com-opcionais
+        r = subprocess.run([SH, script, "--automatico", "--com-opcionais"], cwd=self.base,
+                           capture_output=True, stdin=subprocess.DEVNULL,
+                           env=dict(os.environ, **self.env), timeout=60)
+        self.assertIn("@@OK\t10.4-app-prog", r.stdout.decode())
+        r = subprocess.run([SH, script, "--automatico"], cwd=self.base, capture_output=True,
+                           stdin=subprocess.DEVNULL, env=dict(os.environ, **self.env), timeout=60)
+        self.assertIn("@@FIM\t2\tnada a fazer", r.stdout.decode())
+
+    def test_automatico_combo_e_erro(self):
+        t = "05_10.4_Tiger"
+        criar_pkg(self.base / t / "Combo.pkg")
+        criar_pkg(self.base / t / "Quebra Seg.pkg")
+        ent = [
+            entrada(item("10.4-sys-combo-10.4.11", "Combo", f"{t}/Combo.pkg", "Sistema e Combos",
+                         "10.4", "10.4 Tiger"), rl.INSTALAR, 1, combo=True),
+            entrada(item("10.4-sec-quebra", "Quebra", f"{t}/Quebra Seg.pkg", "Segurança",
+                         "10.4", "10.4 Tiger"), rl.INSTALAR, 2),
+        ]
+        script = self.gravar(ent)
+        env = dict(os.environ, **self.env)
+        env["VERSAO_DE_TESTE"] = "10.4.6"
+        r = subprocess.run([SH, script, "--automatico"], cwd=self.base, capture_output=True,
+                           stdin=subprocess.DEVNULL, env=env, timeout=60)
+        self.assertEqual(r.returncode, 3)
+        self.assertIn("@@FIM\t3\t10.4.11", r.stdout.decode())
+        env["VERSAO_DE_TESTE"] = "10.4.11"
+        r = subprocess.run([SH, script, "--automatico"], cwd=self.base, capture_output=True,
+                           stdin=subprocess.DEVNULL, env=env, timeout=60)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("@@FALHOU\t10.4-sec-quebra", r.stdout.decode())
+        self.assertIn("@@FIM\t1\tQuebra", r.stdout.decode())
+
     @unittest.skipUnless(sys.platform == "darwin" and shutil.which("hdiutil"), "só no macOS")
     def test_dmg_monta_instala_e_desmonta(self):
         with tempfile.TemporaryDirectory() as src:
@@ -322,6 +395,34 @@ class TestRelatorioECompartilhamento(unittest.TestCase):
             pagina = saidas["html"].read_text(encoding="utf-8")
             self.assertIn("Instalar sozinho no Mac antigo", pagina)
             self.assertIn("INSTALAR_10.3_Panther.command", pagina)
+            # O Assistente (janela de Mac) vai junto, para compilar no Mac antigo.
+            self.assertEqual(saidas["assistente"], base / "Compilar o Assistente.command")
+            self.assertTrue((base / "Assistente_codigo" / "main.m").is_file())
+            self.assertNotIn(b"\r\n", (base / "Assistente_codigo" / "main.m").read_bytes())
+            self.assertIn("Prefere uma janela de Mac?", pagina)
+            if os.name == "posix":
+                self.assertTrue(os.access(saidas["assistente"], os.X_OK))
+
+    @unittest.skipUnless(SH, "sem sh")
+    def test_compilar_avisa_sem_compilador_e_compila_no_mac(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            cmd = instalador.copiar_assistente(base)
+            r = subprocess.run([SH, "-n", cmd.name], cwd=base, capture_output=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            env = dict(os.environ, ALVO_MINIMO="11.0", NAO_ABRIR="1")
+            r = subprocess.run([SH, cmd.name], cwd=base, capture_output=True, env=env, timeout=300)
+            saida = r.stdout.decode("utf-8", "replace") + r.stderr.decode("utf-8", "replace")
+            binario = base / "Assistente de Updates.app" / "Contents" / "MacOS" / "AssistenteUpdates"
+            if sys.platform == "darwin" and shutil.which("cc"):
+                # No Mac do GitHub: o mesmo clique, com o compilador atual (confere o código).
+                self.assertEqual(r.returncode, 0, saida)
+                self.assertTrue(binario.is_file(), saida)
+                self.assertTrue((binario.parent.parent / "Info.plist").is_file())
+            elif not Path("/usr/bin/gcc").exists() and not Path("/usr/bin/cc").exists():
+                self.assertEqual(r.returncode, 1)
+                self.assertIn("Xcode Tools 1.5", saida)
+                self.assertFalse(binario.exists())
 
     def test_pagina_da_rede_aponta_o_script(self):
         import baixador_macosx_ppc as bx
@@ -334,6 +435,12 @@ class TestRelatorioECompartilhamento(unittest.TestCase):
             pagina = bx.pagina_versao("10.3", {}, scripts["10.3"]).decode("ascii")
             self.assertIn('href="/INSTALAR_10.3_Panther.command"', pagina)
             self.assertNotIn("INSTALAR_", bx.pagina_versao("10.4", {}, None).decode("ascii"))
+            instalador.copiar_assistente(base)
+            kit = bx.kit_compartilhavel(base)
+            self.assertEqual(sorted(kit), ["Compilar o Assistente.command", "Info.plist", "main.m"])
+            pagina = bx.pagina_versao("10.3", {}, scripts["10.3"], kit).decode("ascii")
+            self.assertIn('href="/Compilar%20o%20Assistente.command"', pagina)
+            self.assertNotIn("Compilar", bx.pagina_versao("10.1", {}, None, kit).decode("ascii"))
 
 
 if __name__ == "__main__":

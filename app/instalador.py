@@ -116,8 +116,15 @@ MODO={modo}
 """
 
 _MOTOR = r"""
-SIMULAR=0
-if [ "$1" = "--simular" ]; then SIMULAR=1; fi
+SIMULAR=0; LISTA=0; AUTO=0; COM_OPC=0
+for o_arg in "$@"; do
+  case "$o_arg" in
+    --simular) SIMULAR=1 ;;
+    --lista) LISTA=1 ;;            # lista para o Assistente (janela): uma linha por item
+    --automatico) AUTO=1 ;;        # sem perguntas, com marcas @@ para o Assistente
+    --com-opcionais) COM_OPC=1 ;;  # no --automatico, instala tambem os opcionais
+  esac
+done
 
 SCRIPT="$0"
 case "$SCRIPT" in /*) ;; *) SCRIPT="`pwd`/$SCRIPT" ;; esac
@@ -149,11 +156,34 @@ diga() {
   echo "`date '+%Y-%m-%d %H:%M:%S'` $*" >> "$LOG" 2>/dev/null
 }
 
+# pergunta "texto" resposta_no_automatico(s/n)
 pergunta() {
   printf '%s ' "$1"
-  read p_resp
+  if [ $AUTO = 1 ]; then
+    echo "$2"
+    p_resp="$2"
+  else
+    read p_resp
+  fi
   case "$p_resp" in s|S|sim|Sim|SIM|y|Y|yes) return 0 ;; esac
   return 1
+}
+
+# Marcas para o Assistente (so no --automatico): @@ITEM n total nome, @@OK id, @@FALHOU id,
+# @@FIM codigo mensagem. Codigos: 0 concluido, 1 erro, 2 nada a fazer, 3 Combo instalado
+# (reiniciar e abrir de novo), 4 falta o Combo.
+marca() {
+  if [ $AUTO = 1 ]; then
+    m_tipo=$1; shift
+    printf '@@%s' "$m_tipo"
+    for m_x in "$@"; do printf '\t%s' "$m_x"; done
+    printf '\n'
+  fi
+}
+
+terminar() {
+  marca FIM "$1" "$2"
+  exit "$1"
 }
 
 versao_sistema() {
@@ -217,10 +247,12 @@ montar() {
   VOLUME=''
   mkdir -p "$TRAB"
   ls -1 /Volumes > "$TRAB/antes" 2>/dev/null
-  if hdiutil help 2>&1 | grep -- -nobrowse > /dev/null; then
-    hdiutil attach "$1" -nobrowse || return 1
+  if hdiutil help 2>&1 | grep -- -nobrowse > /dev/null; then m_opc=-nobrowse; else m_opc=''; fi
+  if [ $AUTO = 1 ]; then
+    # O usuario ja aceitou os contratos na janela do Assistente; aqui so os confirma.
+    yes | hdiutil attach "$1" $m_opc >> "$LOG" 2>&1 || return 1
   else
-    hdiutil attach "$1" || return 1
+    hdiutil attach "$1" $m_opc || return 1
   fi
   ls -1 /Volumes > "$TRAB/depois" 2>/dev/null
   comm -13 "$TRAB/antes" "$TRAB/depois" > "$TRAB/novos"
@@ -301,12 +333,12 @@ abrir_guiado() {
   echo "   Abri `basename "$g_arq"`. Se abrir uma janela com o pacote, de dois cliques nele."
   echo "   Siga o Instalador ate o fim. Se ele obrigar a reiniciar, reinicie e abra este"
   echo "   arquivo de novo; no pacote que voce ja instalou, aperte so Enter para pular."
-  pergunta "   Terminou? Digite s e Enter (ou so Enter para pular este):"
+  pergunta "   Terminou? Digite s e Enter (ou so Enter para pular este):" n
 }
 
 # A lista e percorrida varias vezes; ACAO diz o que fazer com cada passo.
 N_ANTES=0; N_COMBO=0; N_ESS=0; N_OPC=0; N_MANUAL=0; N_PEND=0
-FEITOS=0; FALHAS=0; PULADOS=0; ATUAL_N=0; TOTAL_N=0; QUER_OPC=0; PAROU=0
+FEITOS=0; FALHAS=0; PULADOS=0; ATUAL_N=0; TOTAL_N=0; QUER_OPC=0; PAROU=0; PAROU_EM=''
 passo() {
   s_fase=$1; s_ess=$2; s_id=$3; s_nome=$4; s_arq=$5
   case "$ACAO" in
@@ -332,6 +364,12 @@ passo() {
       echo "   - [$s_tipo] $s_nome" ;;
     listar_manual)
       if [ "$s_fase" = manual ]; then echo "   - $s_nome ($s_arq)"; fi ;;
+    lista_maquina)
+      s_feito=0
+      if ja_feito "$s_id"; then s_feito=1; fi
+      if [ "$s_fase" != depois ] && [ "$s_fase" != manual ] && [ "$ATUAL" = "$VERSAO_FINAL" ]; then s_feito=1; fi
+      s_achado=`achar_arquivo "$s_arq"`
+      printf 'ITEM\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$s_fase" "$s_ess" "$s_id" "$s_nome" "$s_arq" "$s_achado" "$s_feito" ;;
     antes|combo|depois)
       if [ "$s_fase" != "$ACAO" ]; then return 0; fi
       if [ $PAROU = 1 ]; then return 0; fi
@@ -339,6 +377,7 @@ passo() {
       if ja_feito "$s_id"; then return 0; fi
       ATUAL_N=`soma $ATUAL_N`
       diga ""
+      marca ITEM "$ATUAL_N" "$TOTAL_N" "$s_nome"
       diga "Instalando $ATUAL_N de $TOTAL_N: $s_nome"
       if [ "$MODO" = guiado ]; then
         if abrir_guiado "$s_fase" "$s_nome" "$s_arq"; then
@@ -351,14 +390,17 @@ passo() {
       if instalar "$s_fase" "$s_nome" "$s_arq"; then
         diga "   Concluido."
         marcar_feito "$s_id"; FEITOS=`soma $FEITOS`
+        marca OK "$s_id"
       elif [ "$s_ess" = 1 ] && [ "$s_fase" != antes ]; then
         diga "   ERRO: nao consegui instalar $s_nome."
         diga "   Veja o motivo no registro: $LOG"
         diga "   Depois de resolver, rode este arquivo de novo: ele continua deste ponto."
-        FALHAS=`soma $FALHAS`; PAROU=1
+        FALHAS=`soma $FALHAS`; PAROU=1; PAROU_EM="$s_nome"
+        marca FALHOU "$s_id"
       else
         diga "   Nao instalou (talvez nao sirva para este Mac, ou o programa nao esteja instalado). Sigo com os proximos."
         FALHAS=`soma $FALHAS`
+        marca FALHOU "$s_id"
       fi ;;
   esac
 }
@@ -383,15 +425,29 @@ case "$ATUAL" in
   "$VERSAO_ALVO"|"$VERSAO_ALVO".*) ;;
   *)
     echo "Este instalador e para o $NOME_SISTEMA. Use o arquivo INSTALAR_ da versao deste Mac."
-    exit 1 ;;
+    if [ $LISTA = 1 ]; then printf 'ERRO\tversao\t%s\t%s\n' "$ATUAL" "$VERSAO_ALVO"; fi
+    terminar 1 "versao errada" ;;
 esac
 
+if [ $LISTA = 1 ]; then
+  printf 'SISTEMA\t%s\t%s\t%s\t%s\n' "$ATUAL" "$VERSAO_ALVO" "$VERSAO_FINAL" "$MODO"
+  ACAO=lista_maquina; lista
+  exit 0
+fi
+
+if [ $AUTO = 1 ] && [ "$MODO" = guiado ]; then
+  echo "No Mac OS X $ATUAL nao ha instalacao automatica: use este arquivo no Terminal."
+  terminar 1 "sem instalacao automatica no $ATUAL"
+fi
+
 if [ "$MODO" = silencioso ] && [ $SIMULAR = 0 ] && [ -z "$TESTE_INSTALLER" ] && [ "`id -u`" != 0 ]; then
+  if [ $AUTO = 1 ]; then terminar 1 "precisa rodar como administrador"; fi
   echo ""
   echo "Ele precisa da senha de administrador deste Mac (pede uma vez so)."
   exec sudo /bin/sh "$SCRIPT" "$@"
   exit 1
 fi
+if [ $AUTO = 1 ] && [ $COM_OPC = 1 ]; then QUER_OPC=1; fi
 
 ACAO=contar; lista
 diga "Inicio: Mac OS X $ATUAL, modo $MODO"
@@ -406,7 +462,7 @@ fi
 echo ""
 if [ $N_PEND = 0 ]; then
   diga "Tudo desta lista ja foi instalado neste Mac. Nada a fazer."
-  exit 0
+  terminar 2 "nada a fazer"
 fi
 if [ "$MODO" = guiado ]; then
   echo "O Mac OS X $ATUAL nao tem instalacao automatica (o comando installer so existe a"
@@ -417,7 +473,7 @@ else
   echo "continuar, voce aceita os contratos de licenca da Apple de cada pacote (o instalador"
   echo "automatico nao os mostra)."
 fi
-pergunta "Comecar? Digite s e Enter:" || { echo "Nada foi instalado."; exit 0; }
+pergunta "Comecar? Digite s e Enter:" s || { echo "Nada foi instalado."; terminar 2 "cancelado"; }
 
 # Etapa 1: o Combo (e o que so instala antes dele), se o sistema ainda nao esta no final.
 if [ "$ATUAL" != "$VERSAO_FINAL" ]; then
@@ -426,23 +482,25 @@ if [ "$ATUAL" != "$VERSAO_FINAL" ]; then
     QUER_OPC=1
     ACAO=antes; lista
     ACAO=combo; lista
-    if [ $PAROU = 1 ]; then exit 1; fi
+    if [ $PAROU = 1 ]; then terminar 1 "$PAROU_EM"; fi
     diga ""
     diga "O sistema foi atualizado para o $VERSAO_FINAL. O Mac precisa reiniciar 1 vez agora."
     diga "Depois de reiniciar, de dois cliques de novo neste arquivo para instalar o resto."
-    if pergunta "Reiniciar agora? Digite s e Enter:"; then reiniciar; fi
-    exit 0
+    if pergunta "Reiniciar agora? Digite s e Enter:" n; then reiniciar; fi
+    terminar 3 "$VERSAO_FINAL"
   fi
   echo ""
   echo "ATENCAO: o Combo do $VERSAO_FINAL nao esta nesta pasta, e este Mac esta no $ATUAL."
   echo "Varios updates so instalam no $VERSAO_FINAL: o certo e baixar o Combo e rodar de novo."
-  pergunta "Continuar mesmo assim? Digite s e Enter:" || exit 0
+  pergunta "Continuar mesmo assim? Digite s e Enter:" n || terminar 4 "$VERSAO_FINAL"
 fi
 
 # Etapa 2: todo o resto, em sequencia.
 if [ $N_OPC -gt 0 ]; then
   echo ""
-  if pergunta "Instalar tambem os opcionais da lista ($N_OPC: programas e drivers, so servem se voce os usa)? Digite s e Enter:"; then
+  if [ $AUTO = 1 ]; then
+    :
+  elif pergunta "Instalar tambem os opcionais da lista ($N_OPC: programas e drivers, so servem se voce os usa)? Digite s e Enter:" n; then
     QUER_OPC=1
   fi
 fi
@@ -450,7 +508,7 @@ TOTAL_N=$N_ESS
 if [ $QUER_OPC = 1 ]; then TOTAL_N=`expr $N_ESS + $N_OPC`; fi
 ATUAL_N=0
 ACAO=depois; lista
-if [ $PAROU = 1 ]; then exit 1; fi
+if [ $PAROU = 1 ]; then terminar 1 "$PAROU_EM"; fi
 
 if [ "$VERSAO_ALVO" = 10.5 ] && [ "$MODO" = silencioso ] && [ -x /usr/bin/update_dyld_shared_cache ]; then
   diga "Atualizando o cache do sistema (deixa a inicializacao mais rapida)..."
@@ -464,9 +522,9 @@ if [ $N_MANUAL -gt 0 ]; then
   ACAO=listar_manual; lista
 fi
 if [ $FEITOS -gt 0 ]; then
-  if pergunta "Reiniciar agora? Digite s e Enter (ou so Enter para reiniciar depois):"; then reiniciar; fi
+  if pergunta "Reiniciar agora? Digite s e Enter (ou so Enter para reiniciar depois):" n; then reiniciar; fi
 fi
-exit 0
+terminar 0 "$FEITOS instalado(s), $FALHAS com problema"
 """
 
 
@@ -513,6 +571,45 @@ def gravar_scripts(resultado: dict, base: Path) -> dict[str, Path]:
             pass
         gravados[versao] = alvo
     return gravados
+
+
+# O Assistente (janela nativa para o Mac antigo) vai junto, para compilar lá com um clique.
+KIT_ORIGEM = rl.REPO_DIR / "mac_antigo"
+NOME_COMPILAR = "Compilar o Assistente.command"
+PASTA_CODIGO = "Assistente_codigo"
+ARQUIVOS_CODIGO = ("main.m", "Info.plist")
+
+
+def copiar_assistente(base: Path) -> Path | None:
+    """Põe em `base` o "Compilar o Assistente.command" e o código (Assistente_codigo/)."""
+    cmd = KIT_ORIGEM / NOME_COMPILAR
+    src = KIT_ORIGEM / "AssistenteUpdates"
+    if not cmd.is_file() or not all((src / n).is_file() for n in ARQUIVOS_CODIGO):
+        return None
+    destino = Path(base) / PASTA_CODIGO
+    destino.mkdir(exist_ok=True)
+    for n in ARQUIVOS_CODIGO:  # fim de linha do Mac (LF), mesmo vindo de um Windows
+        (destino / n).write_bytes((src / n).read_bytes().replace(b"\r\n", b"\n"))
+    alvo = Path(base) / NOME_COMPILAR
+    alvo.write_bytes(cmd.read_bytes().replace(b"\r\n", b"\n"))
+    try:
+        os.chmod(alvo, 0o755)
+    except OSError:
+        pass
+    return alvo
+
+
+def kit_na_pasta(base: Path) -> dict[str, Path]:
+    """Arquivos do Assistente já postos em `base`, pelo nome (para o Compartilhar na Rede)."""
+    achados = {}
+    cmd = Path(base) / NOME_COMPILAR
+    if cmd.is_file():
+        achados[cmd.name] = cmd
+        for n in ARQUIVOS_CODIGO:
+            p = Path(base) / PASTA_CODIGO / n
+            if p.is_file():
+                achados[n] = p
+    return achados
 
 
 def scripts_na_pasta(base: Path) -> dict[str, Path]:
