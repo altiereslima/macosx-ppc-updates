@@ -225,8 +225,8 @@ class TestScriptComInstallerFalso(unittest.TestCase):
         self.base.mkdir()
         self.log = Path(self.tmp.name) / "installer.log"
         falso = Path(self.tmp.name) / "installer_falso"
-        falso.write_text('#!/bin/sh\necho "$2" >> "$LOG_FALSO"\n'
-                         'case "$2" in *Quebra*) exit 1 ;; esac\nexit 0\n', newline="\n")
+        falso.write_bytes(b'#!/bin/sh\necho "$2" >> "$LOG_FALSO"\n'
+                          b'case "$2" in *Quebra*) exit 1 ;; esac\nexit 0\n')
         os.chmod(falso, 0o755)
         self.env = {"TESTE_INSTALLER": str(falso).replace("\\", "/"), "LOG_FALSO": str(self.log),
                     "ARQUIVO_ESTADO": str(Path(self.tmp.name) / "estado.txt"),

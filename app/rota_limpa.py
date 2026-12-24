@@ -1950,7 +1950,7 @@ def gravar_relatorios(resultado: dict, base: Path) -> dict[str, Path]:
     for l in linhas:
         w.writerow(l)
     caminho_csv = base / NOME_CSV
-    caminho_csv.write_text("\ufeff" + buf.getvalue(), encoding="utf-8", newline="")
+    caminho_csv.write_bytes(("\ufeff" + buf.getvalue()).encode("utf-8"))  # sem newline=: Python 3.9
     # Inventário: o que existe na pasta, para completar o catálogo
     buf = io.StringIO()
     inventario = resultado.get("inventario") or []
@@ -1960,7 +1960,7 @@ def gravar_relatorios(resultado: dict, base: Path) -> dict[str, Path]:
     w.writeheader()
     w.writerows(inventario)
     caminho_inv = base / NOME_INVENTARIO
-    caminho_inv.write_text("\ufeff" + buf.getvalue(), encoding="utf-8", newline="")
+    caminho_inv.write_bytes(("\ufeff" + buf.getvalue()).encode("utf-8"))
     # JSON (sem as listas completas de arquivos, para ficar leve)
     leve = {"base": resultado["base"], "gerado_em": resultado["gerado_em"],
             "plataforma": resultado["plataforma"], "nao_baixados": resultado["nao_baixados"],

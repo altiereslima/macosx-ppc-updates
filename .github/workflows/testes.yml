@@ -47,4 +47,4 @@ jobs:
         run: >-
           /usr/bin/python3 -m unittest discover -s tests -v
           -k TestLancador -k TestCertificados -k TestCatalogo -k TestDownload -k TestCompartilhar
-          -k TestPassos -k TestScript
+          -k TestPassos -k TestScript -k TestRelatorioECompartilhamento

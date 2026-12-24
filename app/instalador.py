@@ -503,8 +503,10 @@ def gravar_scripts(resultado: dict, base: Path) -> dict[str, Path]:
             for velho in base.glob(f"{PREFIXO}{versao}_*{SUFIXO}"):
                 velho.unlink()
             continue
-        alvo.write_text(gerar_script(versao, nome_so, passos, resultado.get("gerado_em")),
-                        encoding="utf-8", newline="\n")
+        # write_bytes: o newline= do write_text só existe a partir do Python 3.10, e o Mac
+        # pode estar com o Python 3.9 da Apple. O texto já vem só com \n.
+        alvo.write_bytes(gerar_script(versao, nome_so, passos, resultado.get("gerado_em"))
+                         .encode("utf-8"))
         try:
             os.chmod(alvo, 0o755)
         except OSError:
