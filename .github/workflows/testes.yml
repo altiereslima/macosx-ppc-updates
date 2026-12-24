@@ -22,7 +22,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        # Mac Intel: a fila dos Macs com chip Apple (macos-latest) vive sem máquina livre.
+        os: [macos-26-intel, windows-latest]
     env:
       PYTHONUTF8: "1"
       TESTES_REDE: "1"
