@@ -48,7 +48,8 @@ from urllib.parse import quote, unquote, urlsplit
 
 APP_DIR = Path(__file__).resolve().parent
 REPO_DIR = APP_DIR.parent
-VERSAO_APP = "1.2"
+VERSAO_APP = "1.3"
+TEXTO_LER = "Ler Meus Arquivos…"
 TITULO = "Baixador de Updates Oficiais — Mac OS X 10.0 a 10.5 (PowerPC)"
 USER_AGENT = f"Mozilla/5.0 (compatible; BaixadorMacOSXPPC/{VERSAO_APP})"
 
@@ -1615,7 +1616,8 @@ class App:
             "Instaladores oficiais da Apple (e, para itens que a Apple removeu, mirrors diretos "
             "verificados), organizados em pastas por versão e categoria. "
             "1) Escolha a pasta  2) Escolha um perfil ou marque as opções  3) Clique em "
-            "Iniciar Download (dá para pausar e continuar depois)."),
+            "Iniciar Download (dá para pausar e continuar depois). Já tem instaladores guardados? "
+            "Clique em Ler Meus Arquivos e mostre a pasta onde eles estão."),
             wraplength=1060, justify="left").grid(row=1, column=0, sticky="we", pady=(2, 6))
 
         # 1. Pasta de destino
@@ -1628,7 +1630,9 @@ class App:
         self.ent_destino.bind("<Return>", lambda e: self.agendar_resumo())
         self.btn_escolher = ttk.Button(f_dest, text="Escolher pasta…", command=self.escolher_pasta)
         self.btn_escolher.grid(row=0, column=1)
-        ttk.Label(f_dest, textvariable=self.var_espaco).grid(row=1, column=0, columnspan=2,
+        self.btn_ler = ttk.Button(f_dest, text=TEXTO_LER, command=self.ler_meus_arquivos)
+        self.btn_ler.grid(row=0, column=2, padx=(8, 0))
+        ttk.Label(f_dest, textvariable=self.var_espaco).grid(row=1, column=0, columnspan=3,
                                                             sticky="w", pady=(4, 0))
 
         # 2. Perfis
@@ -2039,7 +2043,21 @@ class App:
         self.btn_compartilhar.configure(text="Parar Compartilhamento")
         self.log(f"{texto} — {plural(n, 'arquivo pronto', 'arquivos prontos')}")
 
-    def analisar_rota(self):
+    def ler_meus_arquivos(self):
+        """Pergunta em que pasta estão os instaladores do usuário e já faz a leitura dela."""
+        if self.analise and self.analise.is_alive():
+            return
+        inicial = self.destino()
+        while not inicial.exists() and inicial.parent != inicial:
+            inicial = inicial.parent
+        pasta = self.filedialog.askdirectory(parent=self.root, initialdir=str(inicial), mustexist=True,
+                                             title="Mostre a pasta onde estão os seus instaladores")
+        if pasta:
+            self.analisar_rota(Path(pasta))
+
+    def analisar_rota(self, meus: Path | None = None):
+        """Ver o Que Instalar na pasta de destino ou, com `meus`, na pasta que o usuário mostrou
+        (todas as versões; o destino dos downloads não muda)."""
         if self.analise and self.analise.is_alive():
             return
         if self.trabalhador and self.trabalhador.is_alive():
@@ -2052,22 +2070,21 @@ class App:
             self.messagebox.showerror("Ver o que instalar", f"Módulo de análise indisponível:\n{e}",
                                       parent=self.root)
             return
-        base = self.destino()
-        versoes = [v for v, var in self.var_versoes.items() if var.get()] or \
-            [v for v, _, _ in VERSOES]
-        prontos = rota_limpa.listar_pacotes(base, self.itens, versoes)
-        if not prontos:
+        base, destino = meus or self.destino(), self.destino()
+        todas = [v for v, _, _ in VERSOES]
+        versoes = todas if meus else [v for v, var in self.var_versoes.items() if var.get()] or todas
+        if not meus and not rota_limpa.listar_pacotes(base, self.itens, versoes):
             self.messagebox.showinfo("Ver o que instalar",
                                      f"Ainda não há instaladores em:\n{base}\n\nBaixe os "
-                                     "updates, ou copie para essa pasta os que você já tem, e "
-                                     "depois clique em Ver o Que Instalar.", parent=self.root)
+                                     "updates ou, se você já tem instaladores em outra "
+                                     "pasta, clique em Ler Meus Arquivos.", parent=self.root)
             return
         if sys.platform != "darwin" and not rota_limpa.achar_7z():
             self.log("Aviso: fora do macOS os .dmg e .pkg só abrem com o 7-Zip instalado; os que "
                      "não abrirem aparecem como 'não analisado' no relatório.")
         self.btn_analisar.configure(state="disabled", text="Verificando…")
-        self.log(f"Verificando {plural(len(prontos), 'pacote da pasta', 'pacotes da pasta')} "
-                 "para dizer o que instalar e o que pular…")
+        self.btn_ler.configure(state="disabled")
+        self.log(f"Lendo os instaladores de {base} (nada é movido, alterado nem apagado)…")
 
         def rodar():
             try:
@@ -2075,7 +2092,14 @@ class App:
                     base, self.itens, versoes,
                     lambda n, t, it: self.fila.put(("analise_progresso", n, t,
                                                     it.get("arquivo_destino") or it["id"])))
-                saidas = rota_limpa.gravar_relatorios(res, base)
+                try:
+                    saidas = rota_limpa.gravar_relatorios(res, base)
+                except OSError:  # CD, disco NTFS no Mac etc.: a pasta lida não aceita gravação
+                    if not meus:
+                        raise
+                    destino.mkdir(parents=True, exist_ok=True)
+                    saidas = rota_limpa.gravar_relatorios(res, destino)
+                res["lido_de"] = meus
                 self.fila.put(("analise_fim", res, saidas, None))
             except Exception as e:  # mostra o erro na janela em vez de sumir na thread
                 self.fila.put(("analise_fim", None, None, f"{e.__class__.__name__}: {e}"))
@@ -2085,6 +2109,7 @@ class App:
 
     def _fim_analise(self, res, saidas, erro):
         self.btn_analisar.configure(state="normal", text="Ver o Que Instalar")
+        self.btn_ler.configure(state="normal")
         self.var_atual.set("Arquivo atual: —")
         self.var_atual_det.set("")
         self.pb_atual.configure(value=0)
@@ -2106,6 +2131,9 @@ class App:
             linhas.append(f"{nome}: instalar {rota}, pode pular {pular}"
                           + (f", não consegui abrir {falhas}" if falhas else "")
                           + (f", {div} diferente(s) do catálogo" if div else ""))
+        if res.get("lido_de"):
+            self._fim_leitura(res, saidas, linhas)
+            return
         raros = len(rota_limpa._raros(res))
         if raros:
             linhas.append(f"\n{plural(raros, 'arquivo da pasta não está', 'arquivos da pasta não estão')} "
@@ -2117,6 +2145,24 @@ class App:
                 f"{saidas['html']}\n\nAbrir agora?", parent=self.root):
             import webbrowser
             webbrowser.open(saidas["html"].resolve().as_uri())
+
+    def _fim_leitura(self, res, saidas, linhas):
+        """Resultado do botão Ler Meus Arquivos: quantos achou e onde está o log para enviar."""
+        import rota_limpa
+        achados, raros, log = len(res["inventario"]), len(rota_limpa._raros(res)), saidas["inventario"]
+        if not achados:
+            self.log(f"Nenhum instalador encontrado em {res['lido_de']}")
+            self.messagebox.showinfo("Ler meus arquivos", "Não achei nenhum instalador (.dmg, .pkg, "
+                                     f".zip, .iso…) em:\n{res['lido_de']}", parent=self.root)
+            return
+        texto = (f"Li {plural(achados, 'instalador', 'instaladores')}. "
+                 f"{raros} o app ainda não sabe baixar.")
+        self.log(f"{texto} Log: {log}" + "".join(f" | {l}" for l in linhas))
+        if self.messagebox.askyesno(
+                "Ler meus arquivos", f"{texto}\n\n" + "\n".join(linhas) + "\n\nO log para enviar é "
+                f"este arquivo:\n{log}\n\nA ordem de instalação está em {saidas['html'].name}, na "
+                "mesma pasta.\n\nAbrir a pasta agora?", parent=self.root):
+            abrir_pasta(log.parent)
 
     def _confirmar_parar_envio(self) -> bool:
         return not (self.servidor and self.servidor.ativos) or self.messagebox.askyesno(

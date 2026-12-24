@@ -510,6 +510,8 @@ class TestPastaDeVerdade(unittest.TestCase):
 class TestBotaoDaJanela(unittest.TestCase):
     """O botão "Ver o Que Instalar" roda em segundo plano e mostra o resultado."""
 
+    app = None
+
     def setUp(self):
         try:
             import tkinter as tk
@@ -520,7 +522,7 @@ class TestBotaoDaJanela(unittest.TestCase):
             if os.environ.get("EXIGIR_GUI") == "1":
                 raise
             self.skipTest(f"sem interface gráfica: {e}")
-        self.addCleanup(self.root.destroy)
+        self.addCleanup(self.fechar_janela)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)
@@ -537,6 +539,18 @@ class TestBotaoDaJanela(unittest.TestCase):
         self.app = app.App(self.root, tk, ttk, filedialog, self.caixas, font, ScrolledText, queue,
                            app.localizar_catalogo(), {}, itens, self.base)
 
+    def fechar_janela(self):
+        """O Tk só pode ser descartado na thread que o criou: recolhe a janela aqui, antes que o
+        coletor de lixo rode na thread da análise do teste seguinte."""
+        import gc
+        if self.app and self.app.analise:
+            self.app.analise.join(30)
+        for tarefa in self.root.tk.splitlist(self.root.tk.call("after", "info")):
+            self.root.after_cancel(tarefa)
+        self.root.destroy()
+        self.root = self.app = None
+        gc.collect()
+
     def test_analisa_pela_janela(self):
         import time
         self.app.analisar_rota()
@@ -552,6 +566,54 @@ class TestBotaoDaJanela(unittest.TestCase):
         self.assertEqual(self.app.btn_analisar["text"], "Ver o Que Instalar")
         self.assertTrue((self.base / rl.NOME_HTML).is_file())
         self.assertIn("O que instalar", self.app.txt_log.get("1.0", "end"))
+
+    def ler(self, pasta):
+        import time
+        from unittest import mock
+        self.app.filedialog = mock.Mock()
+        self.app.filedialog.askdirectory.return_value = str(pasta)
+        self.app.btn_ler.invoke()
+        fim = time.monotonic() + 60
+        while time.monotonic() < fim and self.app.analise and str(self.app.btn_ler["state"]) == "disabled":
+            self.root.update()
+            time.sleep(0.05)
+        self.assertEqual(str(self.app.btn_ler["state"]), "normal")
+
+    def test_ler_meus_arquivos_em_outra_pasta(self):
+        for v in self.app.var_versoes.values():
+            v.set(False)
+        self.app.var_versoes["10.5"].set(True)  # a leitura ignora a seleção e vê todas as versões
+        with tempfile.TemporaryDirectory() as d:
+            pacote_tar(Path(d) / "sub" / "SecUpdRaro.tar", "R.pkg", {"r": (1, 1, 1)}, PANTHER_CHECK)
+            self.ler(d)
+            self.assertTrue((Path(d) / rl.NOME_INVENTARIO).is_file())
+            self.assertFalse((self.base / rl.NOME_INVENTARIO).exists())
+        texto = self.caixas.askyesno.call_args[0][1]
+        self.assertIn("Li 1 instalador. 1 o app ainda não sabe baixar.", texto)
+        self.assertIn("instalar 1", texto)
+        self.assertEqual(self.app.destino(), self.base)  # o destino dos downloads não muda
+
+    def test_ler_pasta_que_nao_aceita_gravacao(self):
+        from unittest import mock
+        original = rl.gravar_relatorios
+        with tempfile.TemporaryDirectory() as d:
+            pacote_tar(Path(d) / "SecUpdRaro.tar", "R.pkg", {"r": (1, 1, 1)}, PANTHER_CHECK)
+
+            def gravar(res, base):
+                if Path(base) == Path(d):
+                    raise PermissionError("somente leitura")
+                return original(res, base)
+            with mock.patch.object(rl, "gravar_relatorios", gravar):
+                self.ler(d)
+        self.assertTrue((self.base / rl.NOME_INVENTARIO).is_file())
+        self.assertIn(str(self.base), self.caixas.askyesno.call_args[0][1])
+
+    def test_ler_pasta_vazia_ou_desistir(self):
+        self.ler("")  # fechou a janela de escolha
+        self.assertIsNone(self.app.analise)
+        with tempfile.TemporaryDirectory() as d:
+            self.ler(d)
+        self.assertIn("Não achei nenhum instalador", self.caixas.showinfo.call_args[0][1])
 
 
 @unittest.skipUnless(REDE, "defina TESTES_REDE=1")

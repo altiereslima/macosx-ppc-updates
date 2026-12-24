@@ -34,7 +34,7 @@ O aplicativo `app/baixador_macosx_ppc.py` baixa os instaladores listados em `out
 
 Na época, a Atualização de Software da Apple não mandava instalar todos os updates: ela pulava os que já estavam incluídos num update mais novo e mostrava só o que faltava, na ordem certa. O botão **Ver o Que Instalar** faz esse papel com os instaladores que estão na sua pasta.
 
-1. Baixe os updates primeiro. Se você já tem instaladores, copie-os para a pasta de destino, em qualquer subpasta: o app também lê os que não baixou, sem mover nem apagar nada. Se ele não descobrir de qual versão é um arquivo, ponha-o numa pasta com o número no nome (ex.: `10.3`).
+1. Baixe os updates primeiro. **Se você já tem instaladores**, clique em **Ler Meus Arquivos…** e mostre a pasta onde eles estão (pode ser em outro disco): o app lê essa pasta e as subpastas, sem mover nem apagar nada, e vai direto para o passo 3. Se ele não descobrir de qual versão é um arquivo, ponha-o numa pasta com o número no nome (ex.: `10.3`).
 2. Clique em **Ver o Que Instalar**. O app abre cada pacote só para leitura, sem instalar nada, e verifica:
    - que arquivos o pacote instala, e em que versão;
    - em que versão do sistema ele aceita ser instalado;

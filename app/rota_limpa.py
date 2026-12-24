@@ -1642,7 +1642,7 @@ def _hashes(p: Path, cancelar) -> tuple[str, str]:
 
 
 def inventariar(base: Path, itens: list[dict], presentes: list[tuple[dict, Path]], cache: dict,
-                cancelar=lambda: False) -> list[dict]:
+                cancelar=lambda: False, avisar=lambda rel: None) -> list[dict]:
     """Lista todos os instaladores da pasta, para saber o que existe nela e falta no catálogo.
 
     Só caminhos relativos à pasta (nada de nome de usuário). O SHA-1/SHA-256 é calculado só no que
@@ -1678,6 +1678,7 @@ def inventariar(base: Path, itens: list[dict], presentes: list[tuple[dict, Path]
                 if situacao != TEM_LINK:
                     chave = _chave_cache(rel, st)
                     if chave not in cache:
+                        avisar(rel)
                         par = _hashes(p, cancelar)
                         if not par[0]:
                             return linhas
@@ -1776,7 +1777,10 @@ def analisar_pasta(base: Path, itens: list[dict], versoes=None, progresso=lambda
                     continue
                 entrada["item"] = it = item
             entradas_por_versao.setdefault(it["os_codigo"], []).append(entrada)
-    resultado["inventario"] = inventariar(base, itens, presentes, hashes, cancelar)
+    resultado["inventario"] = inventariar(
+        base, itens, presentes, hashes, cancelar,
+        lambda rel: progresso(len(presentes), len(presentes) or 1, {
+            "id": rel, "os_nome": "log da pasta", "arquivo_destino": f"conferindo {rel}"}))
     try:
         guardar = {k: v for k, v in cache.items() if v.get("ficha")}
         guardar.update(novo_cache)
