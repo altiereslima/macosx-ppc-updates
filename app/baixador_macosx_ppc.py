@@ -48,7 +48,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 APP_DIR = Path(__file__).resolve().parent
 REPO_DIR = APP_DIR.parent
-VERSAO_APP = "1.5"
+VERSAO_APP = "1.6"
 TEXTO_LER = "Ler Meus Arquivos…"
 TITULO = "Baixador de Updates Oficiais — Mac OS X 10.0 a 10.5 (PowerPC)"
 USER_AGENT = f"Mozilla/5.0 (compatible; BaixadorMacOSXPPC/{VERSAO_APP})"
@@ -1038,7 +1038,17 @@ def scripts_compartilhaveis(base: Path) -> dict[str, Path]:
     return instalador.scripts_na_pasta(base)
 
 
-def pagina_versao(versao: str, arquivos: dict[str, dict], script: Path | None = None) -> bytes:
+def kit_compartilhavel(base: Path) -> dict[str, Path]:
+    """Os arquivos para compilar o Assistente no Mac antigo, se o app os pôs na pasta."""
+    try:
+        import instalador
+    except ImportError:
+        return {}
+    return instalador.kit_na_pasta(base)
+
+
+def pagina_versao(versao: str, arquivos: dict[str, dict], script: Path | None = None,
+                  kit: dict[str, Path] | None = None) -> bytes:
     nome = next(n for v, n, _ in VERSOES if v == versao)
     partes = ['<p><a href="/">Voltar às versões</a></p>']
     if script is not None:
@@ -1048,6 +1058,11 @@ def pagina_versao(versao: str, arquivos: dict[str, dict], script: Path | None = 
             f"{nome_s}</a> para a <b>mesma pasta</b> dos updates abaixo. Depois abra o Terminal, "
             "digite <code>sh</code> e um espaço, arraste o arquivo para a janela e aperte Enter. "
             "Ele instala tudo na ordem certa e pede a senha uma vez só.</p>")
+        if kit and versao not in ("10.0", "10.1"):
+            links = ", ".join(f'<a href="/{html.escape(quote(n))}">{html.escape(n)}</a>'
+                              for n in kit)
+            partes.append(f"<p><b>Prefere uma janela de Mac?</b> Baixe também {links} para a mesma "
+                          "pasta e dê dois cliques no primeiro (precisa do Xcode desta versão).</p>")
     partes.append("<p>A coluna Ordem é a posição na instalação limpa. Se faltar um número, esse "
                   "item não está nesta pasta.</p>")
 
@@ -1106,11 +1121,13 @@ class ManipuladorLocal(BaseHTTPRequestHandler):
             self._avisar_visita()
             arquivos = arquivos_compartilhaveis(base, srv.itens)
             scripts = scripts_compartilhaveis(base)
+            kit = kit_compartilhavel(base)
             por_nome = {p.name: p for p in scripts.values()}
+            por_nome.update(kit)
             if caminho == "":
                 self._html(200, pagina_inicial(arquivos, (base / NOME_CHECKSUMS).is_file()))
             elif caminho in {v for v, _, _ in VERSOES}:
-                self._html(200, pagina_versao(caminho, arquivos, scripts.get(caminho)))
+                self._html(200, pagina_versao(caminho, arquivos, scripts.get(caminho), kit))
             elif caminho in arquivos:
                 self._arquivo(destino_do_item(base, arquivos[caminho]))
             elif caminho in por_nome:
@@ -1351,6 +1368,8 @@ def executar_analise(args) -> int:
           f"Log da pasta (para enviar): {saidas['inventario']}")
     for v, caminho in (saidas.get("scripts") or {}).items():
         print(f"Instalador para o Mac antigo ({v}): {caminho}")
+    if saidas.get("assistente"):
+        print(f"Janela de Mac para compilar no Mac antigo: {saidas['assistente']}")
     return 0
 
 
