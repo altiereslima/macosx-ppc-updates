@@ -482,7 +482,7 @@ class TestPastaDeVerdade(unittest.TestCase):
             self.assertIn("This update requires Mac OS X version 10.3.", e7["ficha"]["mensagens"])
             saidas = rl.gravar_relatorios(res, base)
             html = saidas["html"].read_text(encoding="utf-8")
-            self.assertIn("Pode pular", html)
+            self.assertIn("Não precisa instalar", html)
             self.assertIn("SU 2007-007", html)
             self.assertIn(rl.PULAR_COBERTO, saidas["csv"].read_text(encoding="utf-8-sig"))
             # 2.ª vez usa o cache (não reabre nada) e dá o mesmo resultado
@@ -562,7 +562,7 @@ class TestBotaoDaJanela(unittest.TestCase):
         self.assertEqual(str(self.app.btn_analisar["state"]), "normal")
         self.assertTrue(self.caixas.askyesno.called)
         texto = self.caixas.askyesno.call_args[0][1]
-        self.assertIn("instalar 1, pode pular 1", texto)
+        self.assertIn("instalar 1, não precisa 1", texto)
         self.assertEqual(self.app.btn_analisar["text"], "Ver o Que Instalar")
         self.assertTrue((self.base / rl.NOME_HTML).is_file())
         self.assertIn("O que instalar", self.app.txt_log.get("1.0", "end"))
@@ -578,6 +578,32 @@ class TestBotaoDaJanela(unittest.TestCase):
             self.root.update()
             time.sleep(0.05)
         self.assertEqual(str(self.app.btn_ler["state"]), "normal")
+
+    def test_balao_diz_o_que_e_o_update(self):
+        self.app.var_escopo.set("acervo")
+        self.app.atualizar_resumo()
+        texto = self.app._texto_dica("10.3-app-qt-7.4.5")
+        self.assertIn("QuickTime 7.4.5, para vídeo e áudio", texto)
+        self.assertIn("Não precisa: use QuickTime 7.5 (Panther)", texto)
+        self.assertIn("Opcional", self.app._texto_dica("10.3-app-isync-1.5"))
+        self.app.dica.mostrar("10.3-app-qt-7.4.5", 100, 100)
+        self.root.update()
+        self.assertEqual(self.app.dica.janela.winfo_children()[0]["text"], texto)
+        self.app.dica.esconder()
+        self.assertIsNone(self.app.dica.janela)
+
+    def test_tela_sem_os_nomes_internos_do_catalogo(self):
+        def textos(w):
+            for f in w.winfo_children():
+                try:
+                    yield str(f["text"])
+                except self.app.tk.TclError:
+                    pass
+                yield from textos(f)
+        tudo = " ".join(textos(self.root)).upper()
+        self.assertNotIn("CONDICIONAL", tudo)
+        self.assertNotIn("PULAR", tudo)
+        self.assertNotIn("decisao", self.app.tree["columns"])
 
     def test_ler_meus_arquivos_em_outra_pasta(self):
         for v in self.app.var_versoes.values():
@@ -614,6 +640,80 @@ class TestBotaoDaJanela(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.ler(d)
         self.assertIn("Não achei nenhum instalador", self.caixas.showinfo.call_args[0][1])
+
+
+class TestReconhecerDescompactados(unittest.TestCase):
+    """O Mac abre sozinho a embalagem de fora: X.tar vira X.pkg.tar, e este vira a pasta X.pkg."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.itens = app.carregar_catalogo(app.localizar_catalogo())[1]
+
+    def pasta_pkg(self, rel, arquivos, check=PANTHER_CHECK, **kw):
+        """Grava um .pkg como pasta, do jeito que o Finder deixa."""
+        tar = self.base / "provisorio.tar"
+        destino = self.base / rel
+        pacote_tar(tar, destino.name, arquivos, check, **kw)
+        with tarfile.open(tar) as tf:
+            tf.extractall(destino.parent)
+        tar.unlink()
+
+    def analisar(self):
+        res = rl.analisar_pasta(self.base, self.itens)
+        return res, {x["arquivo"]: x for x in res["inventario"]}
+
+    def test_reconhece_pelo_nome_e_pelo_tamanho(self):
+        r = rl.Reconhecedor(self.itens)
+        casos = (("Keynote2.0.2.pkg.tar", 22958080, "10.3-swcdn-061-1820-keynote2.0.2"),
+                 ("CompressorUpdate2.0.1.mpkg.tar", 49264640, "10.3-swcdn-061-1857-compressorupdate2.0.1"),
+                 ("iPhoto_606.pkg.tar", 7690240, "10.3-app-iphoto-6.0.6"),
+                 ("DesktopVideoOutUpdate.pkg", None, "10.3-drv-desktop-video-1.2.1"),
+                 ("PMG5FirmwareUpdate.pkg", None, "10.3-fw-pmg5-5.1.8f7"),
+                 ("SafariUpdate1.3.1.pkg", None, "10.3-app-safari-1.3.1"),
+                 ("Java142Update2.pkg", None, "10.3-rt-java-1.4.2-u2"),
+                 ("iCal155.dmg", 6253851, "10.3-app-ical-1.5.5"),
+                 ("SecUpd2005-001Pan.dmg", 6670480, "10.3-sec-2005-001"))
+        for nome, tam, id_ in casos:
+            with self.subTest(nome):
+                self.assertEqual([i["id"] for i in r.candidatos(nome, tam, "10.3")], [id_])
+        self.assertEqual(r.candidatos("Keynote2.0.2.pkg.tar", 123, "10.3"), [])  # outro conteúdo
+
+    def test_pasta_pkg_entra_na_analise_uma_vez_so(self):
+        self.pasta_pkg("Apps/SafariUpdate1.3.1.pkg", {"s": (1, 1, 1)})
+        self.pasta_pkg("SafariUpdate1.3.1.pkg", {"s": (1, 1, 1), "outro": (1, 2, 3)})
+        res, inv = self.analisar()
+        self.assertEqual([e["item"]["id"] for e in res["versoes"]["10.3"]], ["10.3-app-safari-1.3.1"])
+        self.assertEqual({x["id_catalogo"] for x in inv.values()}, {"10.3-app-safari-1.3.1"})
+        self.assertEqual(len(inv), 2)
+        self.assertEqual(res["fora_da_rota"], [])
+
+    def test_so_aceita_uma_versao_intermediaria(self):
+        self.pasta_pkg("Raro.pkg", {"r": (1, 1, 1)}, "", info_extra={"IFRequirementDicts": [
+            {"Level": "requires", "SpecType": "plist", "TestOperator": "eq", "TestObject": "10.3.7",
+             "SpecArgument": "/System/Library/CoreServices/SystemVersion.plist",
+             "SpecProperty": "ProductVersion"}]})
+        res, _ = self.analisar()
+        self.assertEqual([(e["item"]["nome_oficial"], e["decisao"]) for e in res["versoes"]["10.3"]],
+                         [("Raro.pkg", rl.NAO_INSTALA)])
+
+    def test_serve_em_varias_versoes_fica_com_a_da_pasta(self):
+        self.pasta_pkg("Livre.pkg", {"l": (1, 1, 1)}, "", readme=r"{\rtf1 Conserta a impressora.}")
+        res, inv = self.analisar()
+        self.assertEqual(len(res["fora_da_rota"]), 1)  # sozinho, não dá para saber
+        self.assertIn("Conserta a impressora", inv["Livre.pkg"]["o_que_e"])
+        self.pasta_pkg("SafariUpdate1.3.1.pkg", {"s": (1, 1, 1)})
+        res, _ = self.analisar()
+        self.assertEqual(res["fora_da_rota"], [])
+        self.assertEqual({e["item"]["nome_oficial"] for e in res["versoes"]["10.3"]},
+                         {"Livre.pkg", "Safari 1.3.1 Update (10.3.9)"})
+
+    def test_x11_do_panther_nao_vira_o_do_tiger(self):
+        self.pasta_pkg("X11User.pkg", {"x": (1, 1, 1)})
+        res, inv = self.analisar()
+        self.assertEqual([e["item"]["id"] for e in res["versoes"]["10.3"]], ["10.3-app-x11-base"])
+        self.assertEqual(inv["X11User.pkg"]["id_catalogo"], "10.3-app-x11-base")
 
 
 @unittest.skipUnless(REDE, "defina TESTES_REDE=1")
@@ -927,6 +1027,14 @@ class TestPartesDoPacote(unittest.TestCase):
         f = rl._ficha_bundle(raiz.parent, Path(d))
         return {**ficha(), "arquivos": f["arquivos"], "regras": f["regras"], "partes": f["partes"]}
 
+    def test_versao_velha_do_mesmo_programa_sai(self):
+        velho = {**item("qt745", categoria="Aplicativos"), "substituido_por": "qt75"}
+        ents = [{"item": velho, "ficha": ficha({"a": (100, 1), "so_no_velho": (100, 2)})},
+                {"item": item("qt75", categoria="Aplicativos"), "ficha": ficha({"a": (200, 3)})}]
+        rl.calcular_rota(ents, "10.3")
+        self.assertEqual([e["decisao"] for e in ents], [rl.PULAR_COBERTO, rl.INSTALAR])
+        self.assertEqual(ents[0]["coberto_por"], "qt75")
+
     def test_parte_recusada_nao_derruba_o_pacote(self):
         with tempfile.TemporaryDirectory() as d:
             f = self.abrir(d, [("X.pkg", {"a": (100, 1), "b": (100, 2), "comum": (100, 3)}, ""),
@@ -974,12 +1082,13 @@ class TestInstaladoresDaPasta(unittest.TestCase):
             saidas = rl.gravar_relatorios(res, b)
             self.assertTrue(set(antes) <= set(b.rglob("*")))  # nada foi movido nem apagado
             r = {e["item"]["id"]: e for e in res["versoes"]["10.3"]}
-            self.assertEqual(set(r), {"su", "10.3-java-u2", "pasta:meus/SecUpdRaro.tar"})
+            self.assertEqual(set(r), {"su", "10.3-java-u2", "pasta:meus/SecUpdRaro.tar", "pasta:meus/misterio.tar"})
+            self.assertIn("mais de uma versão", " ".join(r["pasta:meus/misterio.tar"]["evidencias"]))
             self.assertEqual({e["decisao"] for e in r.values()}, {rl.INSTALAR})
             self.assertEqual(r["pasta:meus/SecUpdRaro.tar"]["item"]["categoria"], "Segurança")
             self.assertIsNone(r["pasta:meus/SecUpdRaro.tar"]["concorda_catalogo"])
             fora = {x["arquivo"]: x["motivo"] for x in res["fora_da_rota"]}
-            self.assertEqual(set(fora), {"meus/misterio.tar", "disco.tar", "SecUpdSrvr.tar"})
+            self.assertEqual(set(fora), {"disco.tar", "SecUpdSrvr.tar"})
             self.assertIn("disco de instalação", fora["disco.tar"])
             texto = saidas["inventario"].read_text(encoding="utf-8-sig")
             linhas = {l["arquivo"]: l for l in csv.DictReader(io.StringIO(texto), delimiter=";")}

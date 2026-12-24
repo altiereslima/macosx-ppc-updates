@@ -1018,3 +1018,252 @@
   status_auditoria: CONFIRMADO_DOC
   notas: Firmware final desse modelo no Panther (nov/2005; URL Apple 061-2212). No Tiger o
     equivalente é o 10.4-fw-pmg5-10.4 (v1.1).
+- id: 10.3-dev-xcode-1.0
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: Xcode Tools 1.0 (CD do Panther, 7B85)
+  arquivo_esperado: 7B85_Xcode_1.0_CD.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 612428171
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: 10.3-dev-xcode-1.5
+  decisao: HISTÓRICO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Ferramentas de desenvolvimento do CD do Panther. O mesmo SHA-1 consta em docs/etapa2_links_prioridade_historica.md
+    (Macintosh Repository). SHA-1 819faddc921e8e396fce003100c67d8b4e675ab0 (cópia do acervo do Willen,
+    inventário de 24/12/2026).
+- id: 10.3-dev-xcode-1.5
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: Xcode Tools 1.5
+  arquivo_esperado: XcodeTools1.5__CD.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 390483551
+  build_ou_versao: '1.5'
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Último Xcode do Panther (opcional; só para quem programa). O .dmg.bin (MacBinary) documentado
+    em docs/etapa2_links_prioridade_alta.md tem outro SHA-1 porque leva cabeçalho. SHA-1 8791a663a35609f6e991f68f48f47f7ea1409fc7
+    (cópia do acervo do Willen, inventário de 24/12/2026).
+- id: 10.3-drv-ethernet
+  os_version: 10.3 Panther
+  categoria: Driver
+  nome_oficial: Ethernet Update (Panther)
+  arquivo_esperado: EthernetUpdatePan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 241471
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: 10.3-sys-combo-10.3.9
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Os 4 arquivos dele estão no 10.3.9 Combo, em versão igual ou mais nova (conferido no BOM).
+    SHA-1 aa9e2ac276692e1006cd95971c33be4b73079b05 (cópia do acervo do Willen, inventário de 24/12/2026).
+- id: 10.3-rt-java-1.4.2-u1
+  os_version: 10.3 Panther
+  categoria: Runtime
+  nome_oficial: Java 1.4.2 Update 1
+  arquivo_esperado: Java142Update1.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 27272034
+  build_ou_versao: 1.4.2 U1
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 10/08/2004. O Update 2 (23/09/2004) é mais novo; falta comparar os dois pelo BOM. SHA-1
+    cc18142f0eefa61193d20a2f5a30c39e6e811c5e (cópia do acervo do Willen, inventário de 24/12/2026).
+- id: 10.3-rt-java3d-jai
+  os_version: 10.3 Panther
+  categoria: Runtime
+  nome_oficial: Java 3D and Java Advanced Imaging Update
+  arquivo_esperado: Java3D_and_JAI.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 7393987
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 17/12/2003. Exige 10.3.1 e Java 1.4.1 ou mais novos. SHA-1 d388055cad6215812214ac04f1609fe75f310258
+    (cópia do acervo do Willen, inventário de 24/12/2026).
+- id: 10.3-app-qt-7.4.5
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.4.5 (Panther)
+  arquivo_esperado: QuickTime745Panther.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 54364081
+  build_ou_versao: 7.4.5
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: 10.3-app-qt-7.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: O QuickTime 7.5 é mais novo. SHA-1 2b3230fbb4dcd1436bf8856b87281915a654f821 (cópia do acervo
+    do Willen, inventário de 24/12/2026).
+- id: 10.3-sec-2003-10-28
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2003-10-28
+  arquivo_esperado: SecurityUpd2003-10-28.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 269904
+  build_ou_versao: '2003-10-28'
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: QuickTime para Java. Só instala no 10.3 puro, antes do Combo (IFRequirementDicts do pacote).
+    SHA-1 057243959189a3f0fcffca6fa384698f9213cd31 (cópia do acervo do Willen, inventário de 24/12/2026).
+- id: 10.3-sec-2003-11-04
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2003-11-04
+  arquivo_esperado: SecurityUpd2003-11-04.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 399099
+  build_ou_versao: '2003-11-04'
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: 10.3-sys-combo-10.3.9
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Terminal. Já vem no 10.3.9 Combo (conferido no BOM). SHA-1 a0839c67a00c6d2f59b87e30b96ee9ac4dbf147a
+    (cópia do acervo do Willen, inventário de 24/12/2026).
+- id: 10.3-sec-2003-11-19
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2003-11-19 (Panther)
+  arquivo_esperado: SecurityUpd2003-11-19.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1055421
+  build_ou_versao: '2003-11-19'
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: 10.3-sys-combo-10.3.9
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: OpenSSL e biblioteca de impressão. Anterior ao 10.3.9 Combo; falta conferir no BOM. SHA-1
+    0cfb4c9048859a2e8a60424400e081da5ff84b80 (cópia do acervo do Willen, inventário de 24/12/2026).
+- id: 10.3-sec-2003-12-05
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2003-12-05 (Panther)
+  arquivo_esperado: SecurityUpd2003-12-05.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 2066278
+  build_ou_versao: '2003-12-05'
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: 10.3-sys-combo-10.3.9
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cookies do Safari. Anterior ao 10.3.9 Combo; falta conferir no BOM. SHA-1 6d42a8ccb7341f8cf86c751762fdc195b6752734
+    (cópia do acervo do Willen, inventário de 24/12/2026).
+- id: 10.3-sec-2003-12-19
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2003-12-19 (Panther)
+  arquivo_esperado: SecurityUpd2003-12-19.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 3311064
+  build_ou_versao: '2003-12-19'
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: 10.3-sys-combo-10.3.9
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Anterior ao 10.3.9 Combo; falta conferir no BOM. SHA-1 112674677572232f640d03122b25527d84fbbbf8
+    (cópia do acervo do Willen, inventário de 24/12/2026).
+- id: 10.3-sec-2005-001
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2005-001 (Panther Client)
+  arquivo_esperado: SecUpd2005-001Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 6670480
+  build_ou_versao: 2005-001
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: 10.3-sys-combo-10.3.9
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 25/01/2005, para o 10.3.7. Segundo a Apple, o 10.3.8 já inclui todas as correções dele.
+    SHA-1 89aedac4c3824bf7a35c3100894b22fc0db47dd0 (cópia do acervo do Willen, inventário de 24/12/2026).
+- id: 10.3-sec-2005-003
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2005-003 (Panther Client)
+  arquivo_esperado: SecUpd2005-003Pan.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 15652118
+  build_ou_versao: 2005-003
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  substituido_por: 10.3-sys-combo-10.3.9
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 21/03/2005, para o 10.3.8. Anterior ao 10.3.9 Combo; falta conferir no BOM. SHA-1 2f16fc9fc5b378454491ca7b5dfec54f79a283a0
+    (cópia do acervo do Willen, inventário de 24/12/2026).

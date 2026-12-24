@@ -16,7 +16,7 @@ Uso:
   python3 app/baixador_macosx_ppc.py --dry-run --perfil rota --versoes 10.4,10.5 --detalhado
   python3 app/baixador_macosx_ppc.py --dry-run --sem-mirrors   só links oficiais da Apple
   python3 app/baixador_macosx_ppc.py --compartilhar   serve a pasta baixada na rede local
-  python3 app/baixador_macosx_ppc.py --analisar       diz o que instalar (e o que pular) com base no que já foi baixado
+  python3 app/baixador_macosx_ppc.py --analisar       diz o que instalar (e o que não precisa) com base no que já foi baixado
 
 Perfis (--perfil): rota | principal | tudo (padrão do --dry-run: tudo)
 Categorias (--categorias): sistema, seguranca, java, aplicativos, drivers, ilife, impressoras
@@ -48,7 +48,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 APP_DIR = Path(__file__).resolve().parent
 REPO_DIR = APP_DIR.parent
-VERSAO_APP = "1.3"
+VERSAO_APP = "1.4"
 TEXTO_LER = "Ler Meus Arquivos…"
 TITULO = "Baixador de Updates Oficiais — Mac OS X 10.0 a 10.5 (PowerPC)"
 USER_AGENT = f"Mozilla/5.0 (compatible; BaixadorMacOSXPPC/{VERSAO_APP})"
@@ -81,12 +81,18 @@ CATEGORIAS = [
 TODAS_CATEGORIAS = [c for c, _ in CATEGORIAS]
 
 ESCOPOS = {
-    "rota": ("Só o essencial (o que o catálogo marca como INSTALAR)", {"INSTALAR"}),
-    "opcionais": ("Essencial + opcionais (INSTALAR e CONDICIONAL)", {"INSTALAR", "CONDICIONAL"}),
-    "acervo": ("Tudo, inclusive o que pode ser pulado (PULAR e HISTÓRICO)",
+    "rota": ("Essencial", {"INSTALAR"}),
+    "opcionais": ("Essencial + Opcionais", {"INSTALAR", "CONDICIONAL"}),
+    "acervo": ("Tudo",
                {"INSTALAR", "CONDICIONAL", "PULAR — COMBO", "PULAR — SUBSTITUÍDO", "HISTÓRICO"}),
 }
 # "EXCLUIR — SERVER" nunca é baixado, em nenhum escopo.
+
+# Como cada decisão do catálogo aparece na tela.
+ROTULO_DECISAO = {
+    "INSTALAR": "Essencial", "CONDICIONAL": "Opcional", "PULAR — COMBO": "Não precisa",
+    "PULAR — SUBSTITUÍDO": "Não precisa", "HISTÓRICO": "Histórico",
+}
 
 PERFIS = {
     "rota": {
@@ -953,8 +959,8 @@ PORTAS_LOCAIS = (8000, 8080, 8081, 8888, 0)  # 0 = qualquer porta livre
 NOTA_DECISAO = {
     "INSTALAR": "Instalar",
     "CONDICIONAL": "Opcional (só se precisar)",
-    "PULAR — COMBO": "Pode pular: o Combo já inclui",
-    "PULAR — SUBSTITUÍDO": "Pode pular: existe um mais novo",
+    "PULAR — COMBO": "Não precisa: o Combo já inclui",
+    "PULAR — SUBSTITUÍDO": "Não precisa: existe um mais novo",
     "HISTÓRICO": "Histórico",
 }
 
@@ -1290,7 +1296,7 @@ def executar_compartilhar(args) -> int:
 # Modo --dry-run (sem janela e sem baixar nada)
 # ======================================================================================
 def executar_analise(args) -> int:
-    """--analisar: abre os pacotes baixados e diz o que instalar, em que ordem, e o que pular."""
+    """--analisar: abre os pacotes baixados e diz o que instalar, em que ordem, e o que não precisa."""
     try:
         import rota_limpa
     except ImportError as e:
@@ -1425,7 +1431,7 @@ def executar_dry_run(args) -> int:
     r = resumir(selecao, base)
     print(f"Seleção: perfil '{perfil['rotulo']}' | versões: {', '.join(versoes)} | "
           f"categorias: {len(categorias)} de {len(CATEGORIAS)} | decisões: "
-          f"{', '.join(sorted(decisoes))}")
+          f"{', '.join(dict.fromkeys(ROTULO_DECISAO[d] for d in ROTULO_DECISAO if d in decisoes))}")
     print("\nPor versão (seleção atual):")
     for linha in _tabela_versoes(selecao):
         print(linha)
@@ -1451,7 +1457,7 @@ def executar_dry_run(args) -> int:
         sem = [it for it in selecao if not it["_baixavel"]]
         print(f"\nItens da seleção sem download direto ({len(sem)}):")
         for it in sem:
-            print(f"  [{it['status_link']:<19}] {it['os_nome']:<13} {it['decisao']:<20} "
+            print(f"  [{it['status_link']:<19}] {it['os_nome']:<13} {ROTULO_DECISAO.get(it['decisao'], it['decisao']):<11} "
                   f"{it.get('nome_oficial')}")
 
     # Validação de segurança e consistência
@@ -1553,6 +1559,60 @@ def executar_interface(args) -> int:
     return 0
 
 
+class Dica:
+    """Balão que aparece ao parar o mouse sobre uma linha da lista."""
+    ESPERA = 350  # ms
+
+    def __init__(self, tk, lista, texto_de):
+        self.tk, self.lista, self.texto_de = tk, lista, texto_de
+        self.janela = self.linha = self.agendada = None
+        lista.bind("<Motion>", self._moveu, add="+")
+        for evento in ("<Leave>", "<ButtonPress>", "<MouseWheel>", "<Button-4>", "<Button-5>",
+                       "<KeyPress>", "<Unmap>", "<Destroy>"):
+            lista.bind(evento, self.esconder, add="+")
+
+    def _moveu(self, ev):
+        linha = self.lista.identify_row(ev.y)
+        if linha == self.linha:
+            return
+        self.esconder()
+        self.linha = linha
+        if linha:
+            self.agendada = self.lista.after(self.ESPERA, self.mostrar, linha, ev.x_root, ev.y_root)
+
+    def esconder(self, _ev=None):
+        if self.agendada:
+            self.lista.after_cancel(self.agendada)
+        if self.janela:
+            self.janela.destroy()
+        self.janela = self.linha = self.agendada = None
+
+    def mostrar(self, linha: str, x: int, y: int):
+        self.agendada = None
+        texto = self.texto_de(linha)
+        if not texto:
+            return
+        j = self.janela = self.tk.Toplevel(self.lista)
+        j.withdraw()
+        j.wm_overrideredirect(True)
+        try:  # no Mac, janela de ajuda que não rouba o foco (o mesmo recurso que o IDLE usa)
+            j.tk.call("::tk::unsupported::MacWindowStyle", "style", j._w, "help", "noActivates")
+        except self.tk.TclError:
+            pass
+        # Cores fixas: no modo escuro do Mac o texto padrão seria claro sobre fundo claro.
+        self.tk.Label(j, text=texto, justify="left", wraplength=440, background="#fffbe6",
+                      foreground="#1d1d1f", relief="solid", borderwidth=1, padx=10, pady=8).pack()
+        j.update_idletasks()
+        larg, alt = j.winfo_reqwidth(), j.winfo_reqheight()
+        x = min(x + 16, j.winfo_screenwidth() - larg - 8)
+        if y + 20 + alt > j.winfo_screenheight() - 40:  # sem espaço embaixo: abre acima do mouse
+            y -= alt + 32
+        j.wm_geometry(f"+{max(x, 0)}+{max(y + 20, 0)}")
+        j.attributes("-topmost", True)
+        j.deiconify()
+        j.lift()
+
+
 class App:
     def __init__(self, root, tk, ttk, filedialog, messagebox, tkfont, ScrolledText, queue_mod,
                  cat_path: Path, meta: dict, itens: list[dict], destino: Path):
@@ -1597,7 +1657,7 @@ class App:
         self.var_atual = tk.StringVar(value="Arquivo atual: —")
         self.var_atual_det = tk.StringVar(value="")
         self.var_geral = tk.StringVar(value="Progresso geral: —")
-        self.var_detalhe = tk.StringVar(value="Clique em um item da lista para ver os detalhes.")
+        self.var_detalhe = tk.StringVar(value="Passe o mouse em um item para ver o que ele é. Clique para ver o link e os detalhes.")
         self.var_rodape = tk.StringVar()
 
         self._montar()
@@ -1613,11 +1673,8 @@ class App:
 
         ttk.Label(principal, text=TITULO, font=self.fonte_titulo).grid(row=0, column=0, sticky="w")
         ttk.Label(principal, text=(
-            "Instaladores oficiais da Apple (e, para itens que a Apple removeu, mirrors diretos "
-            "verificados), organizados em pastas por versão e categoria. "
-            "1) Escolha a pasta  2) Escolha um perfil ou marque as opções  3) Clique em "
-            "Iniciar Download (dá para pausar e continuar depois). Já tem instaladores guardados? "
-            "Clique em Ler Meus Arquivos e mostre a pasta onde eles estão."),
+            "Escolha a pasta, escolha o que baixar e clique em Iniciar Download. "
+            "Já tem instaladores guardados? Clique em Ler Meus Arquivos."),
             wraplength=1060, justify="left").grid(row=1, column=0, sticky="we", pady=(2, 6))
 
         # 1. Pasta de destino
@@ -1691,15 +1748,15 @@ class App:
             self.controles_selecao.append(rb)
         cb_m = ttk.Checkbutton(
             f_esc, variable=self.var_mirrors, command=self.alternar_mirrors,
-            text="Incluir mirrors diretos verificados (Archive.org / sdfox7)\n"
-                 "para itens removidos pela Apple")
+            text="Incluir cópias conferidas (Archive.org / sdfox7)\n"
+                 "do que a Apple tirou do ar")
         cb_m.grid(row=3, column=0, sticky="w", pady=(6, 0))
         self.controles_selecao.append(cb_m)
-        ttk.Label(f_esc, text="Link oficial da Apple sempre tem prioridade. Server nunca.",
+        ttk.Label(f_esc, text="O link da Apple sempre tem prioridade.",
                   foreground="gray").grid(row=4, column=0, sticky="w", pady=(4, 0))
 
         # Resumo
-        f_res = ttk.LabelFrame(principal, text=" Resumo da seleção ", padding=8)
+        f_res = ttk.Frame(principal)
         f_res.grid(row=5, column=0, sticky="we", pady=(8, 0))
         ttk.Label(f_res, textvariable=self.var_resumo, font=self.fonte_negrito,
                   wraplength=1040, justify="left").pack(anchor="w")
@@ -1707,7 +1764,7 @@ class App:
         # Abas: lista de itens da seleção | registro
         self.abas = ttk.Notebook(principal)
         self.abas.grid(row=8, column=0, sticky="nswe", pady=(8, 0))
-        principal.rowconfigure(8, weight=1, minsize=110)
+        principal.rowconfigure(8, weight=1, minsize=170)
         f_lista = ttk.Frame(self.abas, padding=(4, 4, 4, 2))
         f_log = ttk.Frame(self.abas, padding=4)
         self.abas.add(f_lista, text="Itens da seleção")
@@ -1715,8 +1772,7 @@ class App:
         f_lista.columnconfigure(0, weight=1)
         f_lista.rowconfigure(0, weight=1)
         colunas = (("versao", "Versão", 105), ("categoria", "Categoria", 150),
-                   ("pacote", "Pacote", 300), ("decisao", "Decisão", 140),
-                   ("fonte", "Fonte", 90), ("tamanho", "Tamanho", 85),
+                   ("pacote", "Pacote", 400), ("fonte", "Fonte", 90), ("tamanho", "Tamanho", 85),
                    ("situacao", "Situação", 220))
         self.tree = ttk.Treeview(f_lista, columns=[c for c, _, _ in colunas], show="headings",
                                  height=6, selectmode="browse")
@@ -1733,6 +1789,7 @@ class App:
         self.tree.tag_configure("falha", foreground="#c62828")
         self.tree.tag_configure("ativo", foreground="#1565c0")
         self.tree.bind("<<TreeviewSelect>>", self._mostrar_detalhe)
+        self.dica = Dica(tk, self.tree, self._texto_dica)
         ttk.Label(f_lista, textvariable=self.var_detalhe, wraplength=1040, justify="left",
                   foreground="gray30").grid(row=1, column=0, columnspan=2, sticky="we", pady=(4, 0))
 
@@ -1743,16 +1800,19 @@ class App:
         # Progresso (compacto)
         f_prog = ttk.LabelFrame(principal, text=" Progresso ", padding=(8, 4, 8, 6))
         f_prog.grid(row=7, column=0, sticky="we", pady=(6, 0))
-        f_prog.columnconfigure(0, weight=1)
-        ttk.Label(f_prog, textvariable=self.var_atual).grid(row=0, column=0, sticky="w")
+        f_prog.grid_remove()  # parado, o espaço fica para a lista; aparece ao baixar ou ler
+        self.f_prog = f_prog
+        f_prog.columnconfigure(1, weight=1)
+        # width=1 + sticky: o texto ocupa o espaço que sobra, sem empurrar o que está à direita.
+        ttk.Label(f_prog, textvariable=self.var_atual, width=1).grid(row=0, column=0, columnspan=2,
+                                                                    sticky="we")
         ttk.Label(f_prog, textvariable=self.var_atual_det, foreground="gray30").grid(
-            row=0, column=1, sticky="e")
+            row=0, column=2, sticky="e")
         self.pb_atual = ttk.Progressbar(f_prog, mode="determinate", maximum=1000)
-        self.pb_atual.grid(row=1, column=0, columnspan=2, sticky="we", pady=(2, 4))
-        ttk.Label(f_prog, textvariable=self.var_geral).grid(row=2, column=0, columnspan=2,
-                                                           sticky="w")
+        self.pb_atual.grid(row=1, column=0, columnspan=3, sticky="we", pady=(2, 4))
+        ttk.Label(f_prog, textvariable=self.var_geral).grid(row=2, column=0, sticky="w")
         self.pb_geral = ttk.Progressbar(f_prog, mode="determinate", maximum=1000)
-        self.pb_geral.grid(row=3, column=0, columnspan=2, sticky="we", pady=(2, 0))
+        self.pb_geral.grid(row=2, column=1, columnspan=2, sticky="we", padx=(10, 0))
 
         # Botões
         f_acoes = ttk.Frame(principal)
@@ -1899,7 +1959,22 @@ class App:
             fonte = rotulo_fonte(it) if it["_baixavel"] else "—"
             self.tree.insert("", "end", iid=it["id"], tags=(tag,) if tag else (), values=(
                 it["os_nome"], it["categoria"], it.get("nome_oficial") or it["id"],
-                it["decisao"], fonte, tam, situacao))
+                fonte, tam, situacao))
+
+    def _texto_dica(self, item_id: str) -> str:
+        """O que aparece ao passar o mouse em um item: o que ele é e se precisa dele."""
+        it = next((i for i in self.selecao if i["id"] == item_id), None)
+        if not it:
+            return ""
+        rotulo = ROTULO_DECISAO.get(it["decisao"], it["decisao"])
+        no_lugar = next((i.get("nome_oficial") for i in self.itens if i["id"] == it.get("substituido_por")), None)
+        if rotulo == "Não precisa" and no_lugar:
+            rotulo += f": use {no_lugar}"
+        fim = [rotulo, it["os_nome"]]
+        if it.get("tamanho_bytes"):
+            fim.append(fmt_tam(it["tamanho_bytes"]))
+        return "\n\n".join(x for x in (it.get("nome_oficial") or it["id"], it.get("descricao"),
+                                       "  •  ".join(fim)) if x)
 
     def _mostrar_detalhe(self, _evento=None):
         sel = self.tree.selection()
@@ -1932,6 +2007,8 @@ class App:
 
     def _travar_selecao(self, travar: bool):
         estado = "disabled" if travar else "normal"
+        if travar:
+            self.f_prog.grid()
         for w in self.controles_selecao + self.botoes_perfil + [self.btn_escolher, self.ent_destino]:
             try:
                 w.configure(state=estado)
@@ -2082,6 +2159,7 @@ class App:
         if sys.platform != "darwin" and not rota_limpa.achar_7z():
             self.log("Aviso: fora do macOS os .dmg e .pkg só abrem com o 7-Zip instalado; os que "
                      "não abrirem aparecem como 'não analisado' no relatório.")
+        self.f_prog.grid()
         self.btn_analisar.configure(state="disabled", text="Verificando…")
         self.btn_ler.configure(state="disabled")
         self.log(f"Lendo os instaladores de {base} (nada é movido, alterado nem apagado)…")
@@ -2122,13 +2200,13 @@ class App:
         linhas = []
         for v, entradas in res["versoes"].items():
             rota = sum(1 for e in entradas if e.get("ordem"))
-            pular = sum(1 for e in entradas if e["decisao"] in (
+            dispensa = sum(1 for e in entradas if e["decisao"] in (
                 rota_limpa.PULAR_COBERTO, rota_limpa.PULAR_COMBO, rota_limpa.PULAR_IDENTICO,
                 rota_limpa.NAO_INSTALA))
             falhas = sum(1 for e in entradas if e["decisao"] == rota_limpa.NAO_ANALISADO)
             div = sum(1 for e in entradas if e.get("concorda_catalogo") is False)
             nome = entradas[0]["item"].get("os_nome") if entradas else v
-            linhas.append(f"{nome}: instalar {rota}, pode pular {pular}"
+            linhas.append(f"{nome}: instalar {rota}, não precisa {dispensa}"
                           + (f", não consegui abrir {falhas}" if falhas else "")
                           + (f", {div} diferente(s) do catálogo" if div else ""))
         if res.get("lido_de"):
@@ -2316,7 +2394,7 @@ def main(argv=None) -> int:
                                               "próxima livre)")
     ap.add_argument("--analisar", action="store_true",
                     help="abre os pacotes já baixados (só leitura) e diz o que instalar, em que "
-                         "ordem, e o que pular; grava O_QUE_INSTALAR.html na pasta")
+                         "ordem, e o que não precisa; grava O_QUE_INSTALAR.html na pasta")
     ap.add_argument("--detalhado", action="store_true", help="no --dry-run, lista cada arquivo")
     args = ap.parse_args(argv)
     for fluxo in (sys.stdout, sys.stderr):

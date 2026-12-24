@@ -55,6 +55,7 @@ SWCDN_CSV = ROOT / "output" / "catalogo_swcdn_ppc_10.1_a_10.5_verificado.csv"
 KB_JSON = (ROOT / "docs" / "referencias_willen" / "MacOSX_PPC_Knowledge_Base_10.0-10.3"
            / "BASE-DE-DADOS.json")
 MIRRORS_JSON = ROOT / "catalog" / "mirrors_verificados.json"
+DESCRICOES_YAML = CATALOG_DIR / "descricoes.yaml"
 OFICIAIS_JSON = ROOT / "catalog" / "links_oficiais_verificados.json"
 OUT_JSON = ROOT / "output" / "catalogo_unificado.json"
 OUT_CSV = ROOT / "output" / "catalogo_unificado.csv"
@@ -436,7 +437,7 @@ def registro_base() -> dict:
         "apple_id": None, "link_dist": None, "mirror_colecao": None, "mirror_verificado_em": None,
         "mirror_notas": None, "fonte_url_original": None, "status_link_original": None,
         "link_oficial_referencia": None, "link_oficial_verificado_em": None, "origem": None, "fontes_cruzadas": [], "referencias_kb": [],
-        "status_auditoria": None, "notas": None,
+        "status_auditoria": None, "notas": None, "descricao": None,
     }
 
 
@@ -467,6 +468,21 @@ def carregar_yaml() -> list[dict]:
             p["_idx"] = idx
             itens.append(p)
     return itens
+
+
+def aplicar_descricoes(registros: list[dict]) -> list[str]:
+    """Preenche "descricao" (o que é o update, em português) e devolve os erros do arquivo."""
+    textos = yaml.safe_load(DESCRICOES_YAML.read_text(encoding="utf-8")) or {}
+    usadas, erros = set(), []
+    for r in registros:
+        chaves = [k for k in textos if k == r["id"] or (k.endswith("*") and r["id"].startswith(k[:-1]))]
+        if chaves:
+            chave = max(chaves, key=len)
+            usadas.add(chave)
+            r["descricao"] = textos[chave]
+        elif r["decisao"] != "EXCLUIR — SERVER":
+            erros.append(f"item sem texto em {DESCRICOES_YAML.name}: {r['id']}")
+    return erros + [f"{DESCRICOES_YAML.name}: nenhum item usa a chave {k}" for k in textos if k not in usadas]
 
 
 def carregar_swcdn() -> list[dict]:
@@ -1152,9 +1168,12 @@ def main() -> int:
     reg_mirror, rel_mirror = montar_mirrors(registros, dados_mirrors)
     registros = registros + reg_mirror
     completar_campos(registros)
+    erros_descricao = aplicar_descricoes(registros)
     registros.sort(key=chave_ordenacao)
 
     erros, avisos, checagens = validar(registros, itens_yaml, linhas_swcdn, rel_kb)
+    erros += erros_descricao
+    checagens["itens_sem_descricao"] = len(erros_descricao)
 
     for r in registros:
         r.pop("_ordem_fonte", None)
