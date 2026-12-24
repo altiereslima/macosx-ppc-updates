@@ -8,9 +8,12 @@ pelo hdiutil/pkgutil; fora dele pelo 7-Zip, se houver).
 """
 from __future__ import annotations
 
+import csv
+import hashlib
 import io
 import os
 import plistlib
+import shutil
 import struct
 import sys
 import tarfile
@@ -791,6 +794,159 @@ def cpio_odc(arquivos: dict) -> bytes:
                 + b"%06o" % 1 + b"%06o" % 0 + b"%011o" % 1234 + b"%06o" % len(n) + b"%011o" % len(dados)
                 + n + dados)
     return out
+
+
+class TestOrdemPelosArquivos(unittest.TestCase):
+    """O Instalador grava por cima sem comparar: arquivo antigo tem de vir antes do novo."""
+
+    COMBO = item("combo-10.3.9", categoria="Sistema e Combos", nome="Combo 10.3.9")
+
+    def rota(self, *ents):
+        ents = [{"item": i, "ficha": f} for i, f in ents]
+        rl.calcular_rota(ents, "10.3")
+        checar_invariantes(self, [e for e in ents if e["decisao"] != rl.PULAR_COMBO])
+        return {e["item"]["id"]: e for e in ents}
+
+    def test_opcional_antigo_vem_antes_da_correcao(self):
+        r = self.rota((self.COMBO, ficha({"k": (500, 1)})),
+                      (item("airport", categoria="Aplicativos"), ficha({"wifi": (600, 2), "app": (600, 3)})),
+                      (item("outro", categoria="Aplicativos"), ficha({"o": (550, 8)})),
+                      (item("su-0"), ficha({"z": (510, 9)})),
+                      (item("su-wifi", nome="SU Wi-Fi"), ficha({"wifi": (700, 4)})))
+        self.assertEqual({k: e["ordem"] for k, e in r.items()},
+                         {"combo-10.3.9": 1, "airport": 2, "su-0": 3, "su-wifi": 4, "outro": 5})
+        self.assertIn("SU Wi-Fi (1 arquivo(s))", r["airport"]["motivo"])
+        self.assertFalse(any("atenção" in x for e in r.values() for x in e["evidencias"]))
+        self.assertFalse(rl.na_rota_principal(r["airport"]))
+
+    def test_opcional_mais_novo_continua_no_fim(self):
+        r = self.rota((item("qt", categoria="Aplicativos"), ficha({"qtjava": (800, 1), "q": (100, 2)}, data=100)),
+                      (item("su"), ficha({"qtjava": (300, 3), "s": (700, 4)})))
+        self.assertLess(r["su"]["ordem"], r["qt"]["ordem"])
+
+    def test_conflito_nos_dois_sentidos_nao_trava_e_avisa(self):
+        r = self.rota((item("a"), ficha({"x": (100, 1), "y": (900, 2), "w": (100, 7)})),
+                      (item("b"), ficha({"x": (200, 3), "y": (800, 4), "w": (200, 8)})))
+        self.assertLess(r["a"]["ordem"], r["b"]["ordem"])  # desfaz 1 arquivo em vez de 2
+        self.assertTrue(any("deixa 1 arquivo(s)" in x for x in r["b"]["evidencias"]))
+
+    def test_ciclo_de_datas_nao_trava(self):
+        r = self.rota((item("a"), ficha({"x": (1, 1), "z": (9, 2)})), (item("b"), ficha({"x": (2, 3), "y": (1, 4)})),
+                      (item("c"), ficha({"y": (2, 5), "z": (8, 6)})))
+        self.assertEqual(sorted(e["ordem"] for e in r.values()), [1, 2, 3])
+
+    def test_programa_que_o_combo_ja_traz_mais_novo(self):
+        combo = ficha({"iChat": (500, 1), "lib": (400, 2)})
+        idioma = "iChat.app/Dutch.lproj/a.nib"
+        ichat = lambda extra: ficha({"iChat": (300, 3), "lib": (400, 2), idioma: (300, 4), **extra})
+        r = self.rota((self.COMBO, combo), (item("ichat", categoria="Aplicativos"), ichat({})))
+        self.assertEqual(r["ichat"]["decisao"], rl.PULAR_COMBO)
+        r = self.rota((self.COMBO, combo), (item("ichat", categoria="Aplicativos"), ichat({"novo": (300, 5)})))
+        self.assertEqual(r["ichat"]["decisao"], rl.INSTALAR)  # traz algo além de idioma
+        r = self.rota((self.COMBO, combo), (item("su"), ichat({})))
+        self.assertEqual(r["su"]["decisao"], rl.INSTALAR)  # segurança nunca é pulada por esta regra
+
+
+class TestPartesDoPacote(unittest.TestCase):
+    """O iTunes 7.7.1 instala no 10.3.9; só o suporte ao iPhone, uma parte dele, exige o 10.4."""
+
+    TIGER = 'if(CheckVersion("$SYSTEM_VERS", "10.4", "ProductVersion", "<")) { $EXIT_VALUE = 1; last; }\n'
+
+    def abrir(self, d, partes):
+        raiz = Path(d) / "iTunes.mpkg" / "Contents"
+        for nome, arquivos, check in partes:
+            c = raiz / "Resources" / nome / "Contents"
+            (c / "Resources").mkdir(parents=True)
+            (c / "Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": nome}))
+            (c / "Archive.bom").write_bytes(gerar_bom({p: (*v, 10) for p, v in arquivos.items()}))
+            if check:
+                (c / "Resources" / "VolumeCheck").write_text(check, encoding="utf-8")
+        (raiz / "Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": "mpkg"}))
+        f = rl._ficha_bundle(raiz.parent, Path(d))
+        return {**ficha(), "arquivos": f["arquivos"], "regras": f["regras"], "partes": f["partes"]}
+
+    def test_parte_recusada_nao_derruba_o_pacote(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = self.abrir(d, [("X.pkg", {"a": (100, 1), "b": (100, 2), "comum": (100, 3)}, ""),
+                               ("iPhone.pkg", {"usb": (100, 4), "comum": (100, 3)}, self.TIGER)])
+        ents = [{"item": item("itunes", categoria="Aplicativos"), "ficha": f}]
+        rl.calcular_rota(ents, "10.3")
+        self.assertEqual(ents[0]["decisao"], rl.INSTALAR)
+        nomes = {p.lstrip("./") for p in ents[0]["ficha"]["arquivos"]}
+        self.assertEqual(nomes, {"a", "b", "comum"})  # o que não vai ser instalado não cobre ninguém
+        self.assertTrue(any("iPhone.pkg não instala no 10.3.9" in x for x in ents[0]["evidencias"]))
+
+    def test_parte_principal_recusada_vale_para_o_todo(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = self.abrir(d, [("X.pkg", {"a": (100, 1), "b": (100, 2)}, self.TIGER), ("mini.pkg", {"c": (100, 3)}, "")])
+        ents = [{"item": item("so-tiger", categoria="Aplicativos"), "ficha": f}]
+        rl.calcular_rota(ents, "10.3")
+        self.assertEqual(ents[0]["decisao"], rl.NAO_INSTALA)
+
+
+class TestInstaladoresDaPasta(unittest.TestCase):
+    """Instaladores que o app não baixou, mas já estão na pasta do usuário."""
+
+    def test_acha_reconhece_e_faz_o_log(self):
+        perdido = {**item("10.3-java-u2", categoria="Java e Runtimes", nome="Java 1.4.2 Update 2"),
+                   "arquivo_esperado": "Java142Update2.tar", "arquivo_destino": None,
+                   "caminho_relativo": None, "download_direto": False}
+        baixado = item("su", nome="SU")
+        outro = {**item("10.1-x", os_="10.1"), "os_nome": "10.1 Puma",
+                 "sha1": hashlib.sha1(b"renomeado").hexdigest()}
+        with tempfile.TemporaryDirectory() as d:
+            b = Path(d)
+            bom = lambda n: {n: (100, 1, 10)}
+            pacote_tar(b / baixado["caminho_relativo"], "SU.pkg", bom("s"), PANTHER_CHECK)
+            pacote_tar(b / "meus" / "Java 1.4.2 Update2.tar", "J.pkg", bom("j"), PANTHER_CHECK)
+            pacote_tar(b / "meus" / "SecUpdRaro.tar", "R.pkg", bom("r"), PANTHER_CHECK)
+            pacote_tar(b / "meus" / "misterio.tar", "M.pkg", bom("m"))
+            pacote_tar(b / "disco.tar", "OSInstall.mpkg", bom("d"), PANTHER_CHECK)
+            pacote_tar(b / "SecUpdSrvr.tar", "S.pkg", bom("v"), PANTHER_CHECK)
+            shutil.copy(b / baixado["caminho_relativo"], b / "meus" / "su.tar")  # cópia
+            (b / "Panther CD1.iso").write_bytes(b"x")
+            (b / "outro nome.iso").write_bytes(b"renomeado")
+            (b / "foto.jpg").write_bytes(b"x")
+            antes = sorted(p for p in b.rglob("*"))
+            res = rl.analisar_pasta(b, [perdido, baixado, outro], ["10.3"])
+            saidas = rl.gravar_relatorios(res, b)
+            self.assertTrue(set(antes) <= set(b.rglob("*")))  # nada foi movido nem apagado
+            r = {e["item"]["id"]: e for e in res["versoes"]["10.3"]}
+            self.assertEqual(set(r), {"su", "10.3-java-u2", "pasta:meus/SecUpdRaro.tar"})
+            self.assertEqual({e["decisao"] for e in r.values()}, {rl.INSTALAR})
+            self.assertEqual(r["pasta:meus/SecUpdRaro.tar"]["item"]["categoria"], "Segurança")
+            self.assertIsNone(r["pasta:meus/SecUpdRaro.tar"]["concorda_catalogo"])
+            fora = {x["arquivo"]: x["motivo"] for x in res["fora_da_rota"]}
+            self.assertEqual(set(fora), {"meus/misterio.tar", "disco.tar", "SecUpdSrvr.tar"})
+            self.assertIn("disco de instalação", fora["disco.tar"])
+            texto = saidas["inventario"].read_text(encoding="utf-8-sig")
+            linhas = {l["arquivo"]: l for l in csv.DictReader(io.StringIO(texto), delimiter=";")}
+            self.assertNotIn("foto.jpg", linhas)
+            self.assertNotIn(b.name, texto)  # só caminhos relativos
+            java = linhas["meus/Java 1.4.2 Update2.tar"]
+            self.assertEqual((java["situacao"], java["id_catalogo"]), (rl.FALTA_LINK, "10.3-java-u2"))
+            dados = (b / "meus" / "Java 1.4.2 Update2.tar").read_bytes()
+            self.assertEqual(java["sha1"], hashlib.sha1(dados).hexdigest())
+            self.assertEqual((linhas["outro nome.iso"]["id_catalogo"], linhas["outro nome.iso"]["situacao"]),
+                             ("10.1-x", rl.TEM_LINK))
+            self.assertEqual(linhas["Panther CD1.iso"]["situacao"], rl.FORA_CATALOGO)
+            self.assertEqual(linhas[baixado["caminho_relativo"]]["situacao"], rl.TEM_LINK)
+            self.assertIn(rl.NOME_INVENTARIO, saidas["html"].read_text(encoding="utf-8"))
+
+    def test_nome_ambiguo_nao_e_adivinhado(self):
+        v = [{**item(f"10.3-004-{x}"), "arquivo_esperado": "SecUpd2007-004Pan.tar",
+              "caminho_relativo": None} for x in ("v1.0", "v1.1")]
+        with tempfile.TemporaryDirectory() as d:
+            pacote_tar(Path(d) / "SecUpd2007-004Pan.tar", "S.pkg", {"s": (1, 1, 1)}, PANTHER_CHECK)
+            achados = rl.listar_pacotes(Path(d), v, ["10.3"])
+        self.assertEqual([i.get("avulso") for i, _ in achados], [True])
+
+    def test_cd_do_sistema_nao_aparece_na_lista(self):
+        itens = app.carregar_catalogo(app.localizar_catalogo())[1]
+        sel = app.filtrar(itens, ["10.3"], app.TODAS_CATEGORIAS, {"INSTALAR", "CONDICIONAL"})
+        ids = {i["id"] for i in sel}
+        self.assertFalse({"10.3-sys-base", "10.3-app-x11-base"} & ids)
+        self.assertIn("10.3-sys-combo-10.3.9", ids)
 
 
 class TestScripts(unittest.TestCase):

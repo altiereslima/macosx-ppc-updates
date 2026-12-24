@@ -44,6 +44,7 @@ import tarfile
 import tempfile
 import time
 import zipfile
+from itertools import groupby
 from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent
@@ -52,8 +53,9 @@ REPO_DIR = APP_DIR.parent
 NOME_HTML = "O_QUE_INSTALAR.html"
 NOME_CSV = "o_que_instalar.csv"
 NOME_JSON = "o_que_instalar.json"
+NOME_INVENTARIO = "INVENTARIO_DA_PASTA.csv"
 NOME_CACHE = ".analise_cache.json"
-VERSAO_CACHE = 4  # aumente sempre que a leitura das fichas mudar
+VERSAO_CACHE = 5  # aumente sempre que a leitura das fichas mudar
 
 # Sistema de partida (mídia base) e de chegada (depois do Combo final) de cada versão.
 VERSAO_BASE = {"10.0": "10.0", "10.1": "10.1", "10.2": "10.2", "10.3": "10.3",
@@ -175,6 +177,27 @@ def instala_em(ficha: dict, versao_sistema: str) -> tuple[bool, list[str]]:
         if ok is False:
             motivos.append(r["texto"])
     return (not motivos), motivos
+
+
+def ficha_no_sistema(ficha: dict, versao_sistema: str) -> tuple[dict, list[str]]:
+    """Tira da ficha as partes (subpacotes) que não instalam nesse sistema.
+
+    Num .mpkg, a recusa de um subpacote só desliga aquela parte: o iTunes 7.7.1 instala no
+    10.3.9 sem o suporte ao iPhone, que exige o 10.4. Só quando as partes recusadas levam a
+    maior parte dos arquivos é que o pacote inteiro conta como "não instala" (a recusa delas
+    passa a valer para o todo). Devolve (ficha ajustada, avisos)."""
+    recusadas = [(p, instala_em(p, versao_sistema)[1]) for p in ficha.get("partes") or []]
+    recusadas = [(p, m) for p, m in recusadas if m]
+    if not recusadas:
+        return ficha, []
+    fora = {a for p, _ in recusadas for a in p["arquivos"]}
+    arquivos = {a: v for a, v in ficha["arquivos"].items() if a not in fora}
+    if 2 * len(arquivos) < len(ficha["arquivos"]) or not arquivos:
+        regras = [r for p, _ in recusadas for r in p["regras"]]
+        return {**ficha, "regras": ficha["regras"] + regras}, []
+    return {**ficha, "arquivos": arquivos}, [
+        f"a parte {p['nome']} não instala no {versao_sistema} ({m[0]}); o resto do pacote instala"
+        for p, m in recusadas]
 
 
 # ======================================================================================
@@ -954,7 +977,7 @@ def _ficha_bundle(pkg: Path, raiz: Path) -> dict:
              "versao": info.get("CFBundleShortVersionString") or info.get("CFBundleVersion"),
              "data_build": str(info.get("IFPkgBuildDate") or "") or None,
              "arquivos": {}, "regras": _regras_ifrequirement(info), "recibos_citados": [],
-             "mensagens": [], "readme": "", "subpacotes": [], "scripts": _scripts_bundle(res)}
+             "mensagens": [], "readme": "", "subpacotes": [], "scripts": _scripts_bundle(res), "partes": []}
     for b in [c / "Archive.bom"] + sorted(c.glob("*.bom")) + sorted(res.glob("*.bom")):
         if b.is_file():
             try:
@@ -984,14 +1007,25 @@ def _ficha_bundle(pkg: Path, raiz: Path) -> dict:
                 ficha["readme"] += "\n\n" + ler_texto(s)
     subs = sorted(set(list((c / "Packages").glob("*.pkg")) + list(res.glob("*.pkg")) +
                       list((c / "Packages").glob("*.mpkg"))))
+    donos = [set(ficha["arquivos"])]  # de quem é cada arquivo: o próprio pacote e cada parte
     for sp in subs:
         if sp.is_dir():
             sf = _ficha_bundle(sp, raiz)
+            donos.append(set(sf["arquivos"]))
             ficha["subpacotes"].append({k: sf[k] for k in ("nome", "identificador", "versao")})
             ficha["arquivos"].update(sf["arquivos"])
-            ficha["regras"] += sf["regras"]
+            # A versão de sistema que uma parte exige vale só para ela (ver ficha_no_sistema).
+            do_sistema = [r for r in sf["regras"] if r.get("tipo") == "sistema"]
+            ficha["regras"] += [r for r in sf["regras"] if r.get("tipo") != "sistema"]
+            if do_sistema:
+                ficha["partes"].append({"nome": sp.name, "arquivos": donos[-1], "regras": [
+                    {**r, "texto": f"{sp.name}: {r['texto']}"} for r in do_sistema]})
+            ficha["partes"] += [{**p, "arquivos": set(p["arquivos"])} for p in sf["partes"]]
             ficha["recibos_citados"] += sf["recibos_citados"]
             ficha["scripts"].update({f"{sp.name}/{k}": v for k, v in sf["scripts"].items()})
+    for p in ficha["partes"]:  # arquivo que outra parte também traz não some com esta
+        outros = set().union(*(d for d in donos if not p["arquivos"] <= d))
+        p["arquivos"] = sorted(p["arquivos"] - outros)
     ficha["recibos_citados"] = sorted(set(ficha["recibos_citados"]))
     return ficha
 
@@ -1080,13 +1114,14 @@ def analisar_arquivo(arquivo: Path, trabalho: Path) -> dict:
     ficha = {"pacotes": [{k: p[k] for k in ("nome", "formato", "identificador", "versao",
                                            "data_build", "subpacotes")} for p in pacotes],
              "arquivos": {}, "regras": [], "recibos_citados": [], "mensagens": [], "readme": "",
-             "scripts": {}}
+             "scripts": {}, "partes": []}
     for p in pacotes:
         ficha["arquivos"].update(p["arquivos"])
         ficha["scripts"].update({f"{p['nome']}/{k}": v for k, v in p.get("scripts", {}).items()})
         for r in p["regras"]:
             if r not in ficha["regras"]:
                 ficha["regras"].append(r)
+        ficha["partes"] += p.get("partes", [])
         ficha["recibos_citados"] += p["recibos_citados"]
         ficha["mensagens"] += [m for m in p["mensagens"] if m not in ficha["mensagens"]]
         if p["readme"] and len(ficha["readme"]) < 20000:
@@ -1116,6 +1151,20 @@ def cobertura(a: dict, b: dict) -> tuple[bool, int, int]:
         return False, 0, 0
     ok = sum(1 for p, (mt, ck) in fa.items() if _cobre(mt, ck, fb.get(p)))
     return ok == len(fa), len(fa), ok
+
+
+def _mais_velhos(a: dict, b: dict) -> int:
+    """Quantos arquivos de `a` são versões mais antigas (e diferentes) dos mesmos arquivos em `b`."""
+    fa, fb = a.get("arquivos") or {}, b.get("arquivos") or {}
+    return sum(1 for p in (fa if len(fa) <= len(fb) else fb)
+               if p in fa and p in fb and fa[p][0] < fb[p][0] and fa[p][1] != fb[p][1])
+
+
+def _so_falta_idioma(a: dict, combo: dict) -> bool:
+    """O Combo já traz `a`, em parte mais novo, e só não repete textos de idioma (.lproj)?"""
+    fb = combo.get("arquivos") or {}
+    return _mais_velhos(a, combo) > 0 and all(
+        ".lproj/" in p or _cobre(mt, ck, fb.get(p)) for p, (mt, ck) in a["arquivos"].items())
 
 
 def _eh_combo(item: dict) -> bool:
@@ -1161,7 +1210,12 @@ def calcular_rota(entradas: list[dict], versao: str) -> list[dict]:
       6. pacote que se recusa a instalar quando o recibo de outro existe é pulado em
          favor desse outro;
       7. pacote exigido (por recibo) por outro que fica na rota volta para a rota, se ele
-         instala; e a ordem final é topológica: o exigido vem antes de quem o exige.
+         instala; e a ordem final é topológica: o exigido vem antes de quem o exige;
+      8. quem traz a versão mais antiga de um arquivo vem antes de quem traz a mais nova,
+         mesmo sendo opcional (o AirPort 4.2 antes do Security Update que corrige o AirPort):
+         o Instalador grava por cima sem comparar, e a ordem errada desfaz a correção;
+      9. opcional que o Combo já traz, em parte mais novo, faltando só textos de idioma, é
+         pulado (o iChat AV 2.1 depois do 10.3.9 voltaria o iChat para uma versão antiga).
     """
     base, final = VERSAO_BASE[versao], VERSAO_FINAL[versao]
     ok = []
@@ -1172,8 +1226,10 @@ def calcular_rota(entradas: list[dict], versao: str) -> list[dict]:
         if not e.get("ficha"):
             e["decisao"], e["motivo"] = NAO_ANALISADO, e.get("erro") or "não foi possível abrir"
             continue
-        f = e["ficha"]
         e["combo"] = _eh_combo(e["item"])
+        f, avisos = ficha_no_sistema(e["ficha"], base if e["combo"] else final)
+        e["ficha"] = f
+        e["evidencias"] += avisos
         e["instala_base"], e["motivos_base"] = instala_em(f, base)
         e["instala_final"], e["motivos_final"] = instala_em(f, final)
         e["na_rota_final"] = e["instala_base"] if e["combo"] else e["instala_final"]
@@ -1277,6 +1333,16 @@ def calcular_rota(entradas: list[dict], versao: str) -> list[dict]:
                 e["evidencias"].append(
                     f"atenção: tem script(s) de instalação que o {nome(alvo)} não traz igual "
                     f"({', '.join(nomes_s[:4])}); um pacote cumulativo costuma refazer esse trabalho")
+            continue
+        contido = next((o for o in cobertores if o["combo"] and not da_rota(e)
+                        and _so_falta_idioma(f, o["ficha"])), None)
+        if contido:
+            e["decisao"], e["coberto_por"] = PULAR_COMBO, contido["item"]["id"]
+            e["cobertos_por"] = [contido["item"]["id"]]
+            e["motivo"] = (f"o {nome(contido)} já traz este programa, com "
+                           f"{_mais_velhos(f, contido['ficha'])} arquivo(s) mais novos; só não repete "
+                           "textos de idioma, que vêm do sistema base. Instalar depois do Combo "
+                           "voltaria esses arquivos para uma versão antiga")
             continue
         e["decisao"] = INSTALAR
         e["motivo"] = "nenhum outro pacote baixado traz tudo o que ele instala"
@@ -1390,31 +1456,80 @@ def calcular_rota(entradas: list[dict], versao: str) -> list[dict]:
     for i, x in por_id.items():
         x["exigido_pela_rota"] = i in principal and not da_rota(x)
 
-    # Ordem: antes do Combo → Combo → demais pela data dos arquivos (mais antigos primeiro),
-    # mas sempre com cada pré-requisito antes de quem o exige (ordenação topológica).
+    # Regra 8: entre os que vêm depois do Combo, antes[x] = {quem tem de vir antes: nº de arquivos}.
+    def fase(x):
+        return 0 if x["decisao"] == ANTES_COMBO else (1 if x.get("combo") else 2)
+    antes = {i: {} for i in por_id}
+    depois = [x for x in nos if fase(x) == 2]
+    for n, a in enumerate(depois):
+        for b in depois[n + 1:]:
+            ab, ba = _mais_velhos(a["ficha"], b["ficha"]), _mais_velhos(b["ficha"], a["ficha"])
+            if ab > ba:
+                antes[b["item"]["id"]][a["item"]["id"]] = ab
+            elif ba > ab:
+                antes[a["item"]["id"]][b["item"]["id"]] = ba
+
+    # Opcional que precisa vir antes de algum pacote da rota principal: logo depois do Combo.
+    cedo, fila = set(), list(principal)
+    while fila:
+        i = fila.pop()
+        for j in (deps[i] | set(antes[i])) - principal - cedo:
+            cedo.add(j)
+            fila.append(j)
+
+    # Ordem: antes do Combo → Combo → opcionais que vêm cedo → rota principal → opcionais, cada
+    # grupo pela data dos arquivos, mas sempre com o que vem antes na frente (topológica).
     def chave(x):
-        fase = 0 if x["decisao"] == ANTES_COMBO else (1 if x.get("combo") else 2)
-        return (fase, 0 if na_rota_principal(x) else 1, x["ficha"].get("data_pacote", 0),
-                x["item"]["id"])
+        i = x["item"]["id"]
+        grupo = 0 if i in cedo else (1 if i in principal else 2)
+        return (fase(x), grupo, x["ficha"].get("data_pacote", 0), i)
     feitos, n = set(), 0
     while len(feitos) < len(nos):
-        prontos = [x for x in nos if x["item"]["id"] not in feitos
-                   and not (deps[x["item"]["id"]] - feitos)]
-        if not prontos:  # ciclo de recibos: quebra pela ordem normal e registra
-            x = min((x for x in nos if x["item"]["id"] not in feitos), key=chave)
+        restam = [x for x in nos if x["item"]["id"] not in feitos]
+        livres = [x for x in restam if not (deps[x["item"]["id"]] - feitos)]
+        prontos = [x for x in livres if not (set(antes[x["item"]["id"]]) - feitos)]
+        if not livres:  # ciclo de recibos: quebra pela ordem normal e registra
+            x = min(restam, key=chave)
             outros_ids = sorted(deps[x["item"]["id"]] - feitos)
             x["evidencias"].append("dependência circular de recibos com " + ", ".join(
                 nome(por_id[i]) for i in outros_ids) + ": a ordem segue a data dos pacotes")
-            prontos = [x]
-        x = min(prontos, key=chave)
+        elif not prontos:  # ciclo só de datas de arquivos: o que desfaz menos arquivos primeiro
+            x = min(livres, key=lambda x: (fase(x), sum(
+                v for i, v in antes[x["item"]["id"]].items() if i not in feitos), chave(x)))
+        else:
+            x = min(prontos, key=chave)
         n += 1
         x["ordem"] = n
         feitos.add(x["item"]["id"])
+
+    for x in nos:  # explica por que um opcional vem cedo
+        i = x["item"]["id"]
+        alvos = sorted(((antes[j][i], por_id[j]) for j in principal if i in antes[j]
+                        and x["ordem"] < por_id[j]["ordem"]), key=lambda v: (-v[0], v[1]["ordem"]))
+        if i in cedo and alvos:
+            x["motivo"] += ("; se for usar, instale agora: depois ele poria arquivos antigos por cima de "
+                            + ", ".join(f"{nome(o)} ({q} arquivo(s))" for q, o in alvos[:4]))
+
+    # Confere o resultado: algum arquivo termina mais antigo do que já esteve?
+    novo, ultimo = {}, {}
+    for x in sorted(nos, key=lambda x: x["ordem"]):
+        for p, (mt, ck) in (x["ficha"].get("arquivos") or {}).items():
+            ultimo[p] = (mt, ck, x)
+            if p not in novo or mt > novo[p][0]:
+                novo[p] = (mt, ck, x)
+    perdas = {}
+    for p, (mt, ck, x) in ultimo.items():
+        if mt < novo[p][0] and ck != novo[p][1]:
+            par = (x["item"]["id"], novo[p][2]["item"]["id"])
+            perdas[par] = perdas.get(par, 0) + 1
+    for (i, j), q in sorted(perdas.items()):
+        por_id[i]["evidencias"].append(
+            f"atenção: deixa {q} arquivo(s) em versão mais antiga que a do {nome(por_id[j])}")
     for e in entradas:
         for k in ("_cob", "nomes"):
             e.pop(k, None)
         equivalentes = DECISAO_CATALOGO_EQUIVALENTE.get(e["decisao"])
-        e["concorda_catalogo"] = None if equivalentes is None else (e["item"].get("decisao") in equivalentes)
+        e["concorda_catalogo"] = None if equivalentes is None or e["item"].get("avulso") else (e["item"].get("decisao") in equivalentes)
     return entradas
 
 
@@ -1425,29 +1540,201 @@ def _chave_cache(rel: str, st) -> str:
     return f"{rel}|{st.st_size}|{st.st_mtime_ns}"
 
 
+_EXT_INSTALADOR = (".dmg", ".pkg", ".tar", ".tar.gz", ".tgz", ".zip")
+_LIMITE_AVULSO = 2_000_000_000  # maior que isto é disco de instalação, não update
+_RE_VERSAO_NO_CAMINHO = re.compile(r"(?<![\d.])10\.([0-5])(?!\d)")
+_RE_DISCO = re.compile(r"^(OSInstall|Essentials|EssentialSystemSoftware|BaseSystem)\.m?pkg$", re.I)
+
+
+def _chave_nome(nome: str) -> str:
+    """Nome de arquivo sem maiúsculas, espaços nem pontuação ("Java 1.4.2.dmg" = "java142.dmg")."""
+    return re.sub(r"[^a-z0-9]", "", nome.lower())
+
+
+def _item_avulso(rel: str) -> dict:
+    """Item provisório para um instalador da pasta que o catálogo não conhece."""
+    nome = rel.rsplit("/", 1)[-1]
+    if re.search(r"sec(urity)?[ _-]?upd", nome, re.I):
+        categoria = "Segurança"
+    elif re.search(r"java", nome, re.I):
+        categoria = "Java e Runtimes"
+    elif re.search(r"mac ?os ?x ?upd", nome, re.I):
+        categoria = "Sistema e Combos"
+    else:
+        categoria = "Aplicativos"
+    m = _RE_VERSAO_NO_CAMINHO.search(rel)
+    return {"id": f"pasta:{rel}", "os_codigo": f"10.{m.group(1)}" if m else None,
+            "os_nome": "sua pasta", "categoria": categoria, "decisao": None, "avulso": True,
+            "nome_oficial": nome, "arquivo_destino": nome, "caminho_relativo": rel}
+
+
+def listar_pacotes(base: Path, itens: list[dict], versoes=None) -> list[tuple[dict, Path]]:
+    """Instaladores que já estão na pasta: [(item, caminho)]. Nada é movido nem alterado.
+
+    Entram os baixados pelo app (no caminho do catálogo), os que o app não tem de onde baixar
+    mas estão na pasta com o nome do catálogo, em qualquer subpasta, e os que o catálogo não
+    conhece (item com "avulso": True)."""
+    base, versoes = Path(base), set(versoes or VERSAO_FINAL)
+    achados, no_lugar, usados = [], set(), set()
+    for it in itens:
+        if not it.get("caminho_relativo"):
+            continue
+        p = base.joinpath(*it["caminho_relativo"].split("/"))
+        if p.is_file():
+            no_lugar.add(it["caminho_relativo"].lower())
+            usados.add((_chave_nome(p.name), p.stat().st_size))
+            if it.get("os_codigo") in versoes:
+                achados.append((it, p))
+    com_arquivo = {it["id"] for it, _ in achados}
+    por_nome: dict[str, list] = {}
+    for it in itens:
+        if it["id"] in com_arquivo or it.get("decisao") == "EXCLUIR — SERVER":
+            continue
+        nomes = {_chave_nome(n) for n in (it.get("arquivo_esperado"), it.get("arquivo_destino"))
+                 if n and n.lower().endswith(_EXT_INSTALADOR)}
+        for n in nomes:
+            por_nome.setdefault(n, []).append(it)
+    for raiz, pastas, nomes in os.walk(base):
+        pastas[:] = sorted(p for p in pastas if not p.startswith("."))
+        for nome in sorted(nomes):
+            p = Path(raiz) / nome
+            rel = p.relative_to(base).as_posix()
+            if nome.startswith(".") or not nome.lower().endswith(_EXT_INSTALADOR) \
+                    or rel.lower() in no_lugar:
+                continue
+            try:
+                if p.is_symlink() or not p.is_file():
+                    continue
+                chave = (_chave_nome(nome), p.stat().st_size)
+            except OSError:
+                continue
+            if chave in usados:  # outra cópia do mesmo arquivo
+                continue
+            usados.add(chave)
+            avulso = _item_avulso(rel)
+            cands = [it for it in por_nome.get(chave[0], []) if it["id"] not in com_arquivo
+                     and avulso["os_codigo"] in (None, it.get("os_codigo"))]
+            if len(cands) == 1:  # com dois candidatos (2007-004 v1.0 e v1.1) não dá para saber
+                com_arquivo.add(cands[0]["id"])
+                if cands[0].get("os_codigo") in versoes:
+                    achados.append(({**cands[0], "arquivo_destino": nome, "caminho_relativo": rel}, p))
+            elif avulso["os_codigo"] is None or avulso["os_codigo"] in versoes:
+                achados.append((avulso, p))
+    return achados
+
+
+# Tudo o que pode ser um instalador antigo, mesmo o que o app não sabe abrir.
+_EXT_INVENTARIO = _EXT_INSTALADOR + (".iso", ".cdr", ".toast", ".img", ".smi", ".bin", ".hqx",
+                                     ".sit", ".sitx", ".gz", ".mpkg")
+TEM_LINK, FALTA_LINK, FORA_CATALOGO = ("o app já baixa", "FALTA NO CATÁLOGO: o app não tem de onde baixar",
+                                       "o catálogo não conhece este arquivo")
+
+
+def _hashes(p: Path, cancelar) -> tuple[str, str]:
+    h1, h256 = hashlib.sha1(), hashlib.sha256()
+    with open(p, "rb") as f:
+        while bloco := f.read(4 << 20):
+            if cancelar():
+                return "", ""
+            h1.update(bloco)
+            h256.update(bloco)
+    return h1.hexdigest(), h256.hexdigest()
+
+
+def inventariar(base: Path, itens: list[dict], presentes: list[tuple[dict, Path]], cache: dict,
+                cancelar=lambda: False) -> list[dict]:
+    """Lista todos os instaladores da pasta, para saber o que existe nela e falta no catálogo.
+
+    Só caminhos relativos à pasta (nada de nome de usuário). O SHA-1/SHA-256 é calculado só no que
+    o app não sabe baixar; `cache` ({chave: [sha1, sha256]}) evita repetir a conta."""
+    base = Path(base)
+    de_quem = {p: it for it, p in presentes}
+    por_caminho = {it["caminho_relativo"].lower(): it for it in itens if it.get("caminho_relativo")}
+    por_sha1 = {it["sha1"].lower(): it for it in itens if it.get("sha1")}
+    linhas = []
+    for raiz, pastas, nomes in os.walk(base):
+        pacotes = [p for p in pastas if p.lower().endswith((".pkg", ".mpkg"))]
+        pastas[:] = sorted(p for p in pastas if not p.startswith(".") and p not in pacotes)
+        for nome in sorted(pacotes + nomes):
+            p = Path(raiz) / nome
+            if cancelar():
+                return linhas
+            if nome.startswith(".") or not nome.lower().endswith(_EXT_INVENTARIO) or p.is_symlink():
+                continue
+            rel = p.relative_to(base).as_posix()
+            it = de_quem.get(p) or por_caminho.get(rel.lower()) or {}
+            avulso = not it or it.get("avulso")
+            situacao = FORA_CATALOGO if avulso else TEM_LINK if it.get("download_direto") else FALTA_LINK
+            linha = {"arquivo": rel, "tamanho_bytes": "", "situacao": situacao,
+                     "versao": it.get("os_codigo") or "", "id_catalogo": "" if avulso else it["id"],
+                     "nome_catalogo": "" if avulso else it.get("nome_oficial"), "sha1": "", "sha256": ""}
+            linhas.append(linha)
+            if p.is_dir():
+                linha["situacao"] += " (pasta de pacote, sem SHA)"
+                continue
+            try:
+                st = p.stat()
+                linha["tamanho_bytes"] = st.st_size
+                if situacao != TEM_LINK:
+                    chave = _chave_cache(rel, st)
+                    if chave not in cache:
+                        par = _hashes(p, cancelar)
+                        if not par[0]:
+                            return linhas
+                        cache[chave] = list(par)
+                    linha["sha1"], linha["sha256"] = cache[chave]
+                    igual = por_sha1.get(linha["sha1"])  # conhecido, só que com outro nome
+                    if igual:
+                        linha.update(id_catalogo=igual["id"], nome_catalogo=igual.get("nome_oficial"),
+                                     versao=igual.get("os_codigo") or "",
+                                     situacao=TEM_LINK if igual.get("download_direto") else FALTA_LINK)
+            except OSError as e:
+                linha["situacao"] += f" (não consegui ler: {e.strerror})"
+    return linhas
+
+
+def _recusar_avulso(item: dict, tamanho: int) -> str | None:
+    if re.search(r"srvr|server", item["nome_oficial"], re.I):
+        return "é do Mac OS X Server"
+    if tamanho > _LIMITE_AVULSO:
+        return "é grande demais para ser um update; parece um disco de instalação"
+    return None
+
+
+def _situar_avulso(item: dict, ficha: dict, nomes_so: dict) -> tuple[dict | None, str | None]:
+    """Descobre a versão do sistema do avulso. Devolve (item pronto, None) ou (None, motivo)."""
+    if any(_RE_DISCO.match(n) for p in ficha["pacotes"]
+           for n in [p["nome"] or ""] + [s.get("nome") or "" for s in p.get("subpacotes") or []]):
+        return None, "é um disco de instalação do sistema: ele vem antes de tudo, não é um update"
+    v = item["os_codigo"]
+    if not v:
+        serve = [x for x in VERSAO_FINAL if any(
+            instala_em(ficha_no_sistema(ficha, s)[0], s)[0] for s in (VERSAO_BASE[x], VERSAO_FINAL[x]))]
+        if len(serve) != 1:
+            return None, ("não consegui descobrir de qual versão do Mac OS X ele é; ponha-o numa "
+                          "pasta com o número da versão no nome (ex.: 10.3)")
+        v = serve[0]
+    return {**item, "os_codigo": v, "os_nome": nomes_so.get(v) or v}, None
+
+
 def analisar_pasta(base: Path, itens: list[dict], versoes=None, progresso=lambda *a: None,
                    cancelar=lambda: False) -> dict:
-    """Analisa os arquivos baixados de `itens` que estão em `base`. Devolve o resultado."""
+    """Analisa os instaladores que estão em `base` (ver listar_pacotes). Devolve o resultado."""
     base = Path(base)
     versoes = set(versoes or VERSAO_FINAL)
     cache_path = base / NOME_CACHE
-    cache = {}
+    cache, hashes = {}, {}
     if cache_path.is_file():
         try:
             c = json.loads(cache_path.read_text(encoding="utf-8"))
             if c.get("versao") == VERSAO_CACHE:
-                cache = c.get("fichas", {})
+                cache, hashes = c.get("fichas", {}), c.get("hashes", {})
         except (OSError, ValueError):
-            cache = {}
-    presentes = []
-    for it in itens:
-        if it.get("os_codigo") not in versoes or not it.get("caminho_relativo"):
-            continue
-        p = base.joinpath(*it["caminho_relativo"].split("/"))
-        if p.is_file():
-            presentes.append((it, p))
+            cache, hashes = {}, {}
+    presentes = listar_pacotes(base, itens, versoes)
+    nomes_so = {it.get("os_codigo"): it.get("os_nome") for it in itens}
     resultado = {"base": str(base), "gerado_em": time.strftime("%Y-%m-%d %H:%M"),
-                 "plataforma": sys.platform, "versoes": {}, "nao_baixados": {}}
+                 "plataforma": sys.platform, "versoes": {}, "nao_baixados": {}, "fora_da_rota": []}
     entradas_por_versao: dict[str, list] = {v: [] for v in sorted(versoes, key=vtupla)}
     novo_cache = {}
     with tempfile.TemporaryDirectory(prefix="rota_limpa_") as tmp:
@@ -1456,6 +1743,10 @@ def analisar_pasta(base: Path, itens: list[dict], versoes=None, progresso=lambda
                 break
             progresso(n, len(presentes), it)
             st = p.stat()
+            recusa = _recusar_avulso(it, st.st_size) if it.get("avulso") else None
+            if recusa:
+                resultado["fora_da_rota"].append({"arquivo": it["caminho_relativo"], "motivo": recusa})
+                continue
             chave = _chave_cache(it["caminho_relativo"], st)
             entrada = {"item": it, "ficha": None, "erro": None}
             if cache.get(chave, {}).get("ficha"):  # só sucesso fica no cache
@@ -1474,11 +1765,22 @@ def analisar_pasta(base: Path, itens: list[dict], versoes=None, progresso=lambda
                 # Falhas NÃO entram no cache: podem ser do ambiente (sem 7-Zip, hdiutil
                 # ocupado...) e devem ser tentadas de novo na próxima análise.
                 novo_cache[chave] = {"ficha": entrada["ficha"]}
+            if it.get("avulso"):
+                item, recusa = (None, entrada["erro"]) if not entrada["ficha"] else \
+                    _situar_avulso(it, entrada["ficha"], nomes_so)
+                if item is None:
+                    resultado["fora_da_rota"].append({"arquivo": it["caminho_relativo"],
+                                                      "motivo": recusa})
+                    continue
+                if item["os_codigo"] not in versoes:
+                    continue
+                entrada["item"] = it = item
             entradas_por_versao.setdefault(it["os_codigo"], []).append(entrada)
+    resultado["inventario"] = inventariar(base, itens, presentes, hashes, cancelar)
     try:
         guardar = {k: v for k, v in cache.items() if v.get("ficha")}
         guardar.update(novo_cache)
-        cache_path.write_text(json.dumps({"versao": VERSAO_CACHE, "fichas": guardar}),
+        cache_path.write_text(json.dumps({"versao": VERSAO_CACHE, "fichas": guardar, "hashes": hashes}),
                               encoding="utf-8")
     except OSError:
         pass
@@ -1522,9 +1824,19 @@ def gravar_relatorios(resultado: dict, base: Path) -> dict[str, Path]:
         w.writerow(l)
     caminho_csv = base / NOME_CSV
     caminho_csv.write_text("\ufeff" + buf.getvalue(), encoding="utf-8", newline="")
+    # Inventário: o que existe na pasta, para completar o catálogo
+    buf = io.StringIO()
+    inventario = resultado.get("inventario") or []
+    w = csv.DictWriter(buf, delimiter=";", lineterminator="\n", fieldnames=[
+        "arquivo", "tamanho_bytes", "situacao", "versao", "id_catalogo", "nome_catalogo", "sha1", "sha256"])
+    w.writeheader()
+    w.writerows(inventario)
+    caminho_inv = base / NOME_INVENTARIO
+    caminho_inv.write_text("\ufeff" + buf.getvalue(), encoding="utf-8", newline="")
     # JSON (sem as listas completas de arquivos, para ficar leve)
     leve = {"base": resultado["base"], "gerado_em": resultado["gerado_em"],
             "plataforma": resultado["plataforma"], "nao_baixados": resultado["nao_baixados"],
+            "fora_da_rota": resultado.get("fora_da_rota", []),
             "versoes": {}}
     for v, entradas in resultado["versoes"].items():
         leve["versoes"][v] = []
@@ -1538,7 +1850,12 @@ def gravar_relatorios(resultado: dict, base: Path) -> dict[str, Path]:
     caminho_json.write_text(json.dumps(leve, ensure_ascii=False, indent=1), encoding="utf-8")
     caminho_html = base / NOME_HTML
     caminho_html.write_text(_html(resultado), encoding="utf-8")
-    return {"html": caminho_html, "csv": caminho_csv, "json": caminho_json}
+    return {"html": caminho_html, "csv": caminho_csv, "json": caminho_json,
+            "inventario": caminho_inv}
+
+
+def _raros(resultado: dict) -> list[dict]:
+    return [x for x in resultado.get("inventario") or [] if not x["situacao"].startswith(TEM_LINK)]
 
 
 def _html(resultado: dict) -> str:
@@ -1562,9 +1879,10 @@ def _html(resultado: dict) -> str:
         "abriu cada pacote (sem instalar nada): um pacote pode ser pulado quando <b>todos</b> os "
         "arquivos dele já vêm num pacote mais novo, ou na soma dos pacotes que ficam (e os "
         "scripts de instalação dele também), ou quando ele não aceita ser instalado nessa "
-        "versão do sistema. Um pacote que outro exige vem sempre antes dele. A coluna <i>Catálogo</i> mostra o que o projeto dizia antes; "
-        "<span class='alerta'>diferente</span> marca onde os pacotes mostram outra coisa. Só "
-        "entram os pacotes que estão nesta pasta.</div>",
+        "versão do sistema. Um pacote que outro exige vem sempre antes dele, e quem traz arquivos mais "
+        "antigos vem antes de quem traz os mais novos. A coluna <i>Catálogo</i> mostra o que o projeto dizia antes; "
+        "<span class='alerta'>diferente</span> marca onde os pacotes mostram outra coisa. Entram "
+        "todos os instaladores que estão nesta pasta, inclusive os que o app não baixou.</div>",
     ]
     for v, entradas in resultado["versoes"].items():
         nome = entradas[0]["item"].get("os_nome") if entradas else v
@@ -1580,12 +1898,15 @@ def _html(resultado: dict) -> str:
                       + (f", <span class='alerta'>{len(diverge)} diferente(s) do catálogo</span>"
                          if diverge else "")
                       + f". Ainda não baixados: {resultado['nao_baixados'].get(v, 0)}.</p>")
-        for titulo, grupo in (("Instale nesta ordem — sistema, segurança e Java",
-                               [e for e in rota if na_rota_principal(e)]),
-                              ("Opcionais — só se você usa esses programas ou aparelhos",
-                               [e for e in rota if not na_rota_principal(e)])):
-            if not grupo:
-                continue
+        blocos = [(k, list(g)) for k, g in groupby(rota, key=na_rota_principal)]
+        for n, (da_principal, grupo) in enumerate(blocos):
+            if da_principal:
+                titulo = ("Instale nesta ordem — sistema, segurança e Java"
+                          if not any(k for k, _ in blocos[:n]) else "Continue a instalação")
+            elif n < len(blocos) - 1:
+                titulo = "Opcionais que precisam vir agora — pule os que você não usa"
+            else:
+                titulo = "Opcionais — só se você usa esses programas ou aparelhos"
             partes.append(f"<h3>{esc(titulo)}</h3><table><tr><th>#</th><th>Pacote</th>"
                           "<th>Arquivo</th><th>Por quê</th><th>Catálogo</th></tr>")
             for e in grupo:
@@ -1620,6 +1941,20 @@ def _html(resultado: dict) -> str:
                               f"(<code>{esc(e['item'].get('arquivo_destino') or '')}</code>): "
                               f"{esc(e['motivo'])}</li>")
             partes.append("</ul>")
+    raros = _raros(resultado)
+    if raros:
+        partes.append(f"<h2>Você tem {len(raros)} arquivo(s) que o app não sabe baixar</h2><p>Para "
+                      f"ajudar a completar o catálogo, envie o arquivo <code>{NOME_INVENTARIO}</code>, "
+                      "que está nesta mesma pasta.</p><ul>")
+        partes += [f"<li><code>{esc(x['arquivo'])}</code>"
+                   + (f": {esc(x['nome_catalogo'])}" if x["nome_catalogo"] else "") + "</li>"
+                   for x in raros]
+        partes.append("</ul>")
+    if resultado.get("fora_da_rota"):
+        partes.append("<h2>Outros arquivos da pasta</h2><p>Não entraram na ordem acima:</p><ul>")
+        partes += [f"<li><code>{esc(x['arquivo'])}</code>: {esc(x['motivo'])}</li>"
+                   for x in resultado["fora_da_rota"]]
+        partes.append("</ul>")
     partes.append("</body></html>")
     return "\n".join(partes)
 
@@ -1642,4 +1977,12 @@ def resumo_texto(resultado: dict) -> str:
             linhas.append(f"   pode pular: {e['item'].get('nome_oficial')} — {e['motivo']}")
         for e in falhas:
             linhas.append(f"   não consegui abrir: {e['item'].get('nome_oficial')} — {e['motivo']}")
+    raros = _raros(resultado)
+    if raros:
+        linhas.append(f"== {len(raros)} arquivo(s) da pasta que o app não sabe baixar "
+                      f"(lista em {NOME_INVENTARIO}):")
+        linhas += [f"   {x['arquivo']}" + (f" — {x['nome_catalogo']}" if x["nome_catalogo"] else "")
+                   for x in raros]
+    for x in resultado.get("fora_da_rota", []):
+        linhas.append(f"   fora da ordem: {x['arquivo']} — {x['motivo']}")
     return "\n".join(linhas)

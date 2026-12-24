@@ -270,7 +270,12 @@ def filtrar(itens: list[dict], versoes, categorias, decisoes) -> list[dict]:
     versoes, categorias, decisoes = set(versoes), set(categorias), set(decisoes)
     return [it for it in itens
             if it["os_codigo"] in versoes and it["categoria"] in categorias
-            and it["decisao"] in decisoes]
+            and it["decisao"] in decisoes and not eh_midia_original(it)]
+
+
+def eh_midia_original(item: dict) -> bool:
+    """CD/DVD do sistema (10.3-sys-base) e o que só vem nele (X11): não há o que baixar."""
+    return item["id"].endswith("-base") and not item.get("download_direto")
 
 
 def destino_do_item(base: Path, item: dict) -> Path:
@@ -1309,13 +1314,14 @@ def executar_analise(args) -> int:
         print(f"  [{n}/{total}] {item.get('os_nome')} • {item.get('arquivo_destino')}", flush=True)
 
     resultado = rota_limpa.analisar_pasta(base, itens, versoes, progresso)
-    if not resultado["versoes"]:
-        print("Nenhum pacote do catálogo encontrado nessa pasta.")
+    if not resultado["versoes"] and not resultado["inventario"]:
+        print(rota_limpa.resumo_texto(resultado) or "Nenhum instalador encontrado nessa pasta.")
         return 1
     saidas = rota_limpa.gravar_relatorios(resultado, base)
     print()
     print(rota_limpa.resumo_texto(resultado))
-    print(f"\nRelatório: {saidas['html']}\nPlanilha:  {saidas['csv']}\nDados:     {saidas['json']}")
+    print(f"\nRelatório: {saidas['html']}\nPlanilha:  {saidas['csv']}\nDados:     {saidas['json']}\n"
+          f"Log da pasta (para enviar): {saidas['inventario']}")
     return 0
 
 
@@ -2049,20 +2055,18 @@ class App:
         base = self.destino()
         versoes = [v for v, var in self.var_versoes.items() if var.get()] or \
             [v for v, _, _ in VERSOES]
-        prontos = [it for it in self.itens if it.get("os_codigo") in versoes
-                   and it.get("caminho_relativo")
-                   and base.joinpath(*it["caminho_relativo"].split("/")).is_file()]
+        prontos = rota_limpa.listar_pacotes(base, self.itens, versoes)
         if not prontos:
             self.messagebox.showinfo("Ver o que instalar",
-                                     f"Ainda não há pacotes baixados em:\n{base}\n\nBaixe os "
-                                     "updates primeiro (o ideal é o perfil Tudo Disponível) e "
+                                     f"Ainda não há instaladores em:\n{base}\n\nBaixe os "
+                                     "updates, ou copie para essa pasta os que você já tem, e "
                                      "depois clique em Ver o Que Instalar.", parent=self.root)
             return
         if sys.platform != "darwin" and not rota_limpa.achar_7z():
             self.log("Aviso: fora do macOS os .dmg e .pkg só abrem com o 7-Zip instalado; os que "
                      "não abrirem aparecem como 'não analisado' no relatório.")
         self.btn_analisar.configure(state="disabled", text="Verificando…")
-        self.log(f"Verificando {plural(len(prontos), 'pacote baixado', 'pacotes baixados')} "
+        self.log(f"Verificando {plural(len(prontos), 'pacote da pasta', 'pacotes da pasta')} "
                  "para dizer o que instalar e o que pular…")
 
         def rodar():
@@ -2102,7 +2106,12 @@ class App:
             linhas.append(f"{nome}: instalar {rota}, pode pular {pular}"
                           + (f", não consegui abrir {falhas}" if falhas else "")
                           + (f", {div} diferente(s) do catálogo" if div else ""))
-        self.log("O que instalar — " + " | ".join(linhas))
+        raros = len(rota_limpa._raros(res))
+        if raros:
+            linhas.append(f"\n{plural(raros, 'arquivo da pasta não está', 'arquivos da pasta não estão')} "
+                          f"nos downloads do app. O log {saidas['inventario'].name}, na mesma pasta, "
+                          "traz a lista para enviar.")
+        self.log("O que instalar — " + " | ".join(l.strip() for l in linhas))
         if self.messagebox.askyesno(
                 "O que instalar", "\n".join(linhas) + f"\n\nA lista completa, na ordem, está em:\n"
                 f"{saidas['html']}\n\nAbrir agora?", parent=self.root):
