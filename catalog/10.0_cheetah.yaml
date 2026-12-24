@@ -264,3 +264,137 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Atualizador oficial Apple (KB025176, MacBinary .smi.bin, 280.448 bytes) para Macs PowerPC com placa SCSI Apple no Mac OS X 10.0. Link oficial Apple HTTP 200 direto.
+- id: 10.0-fw-g4-agp-4.2.8
+  os_version: 10.0 Cheetah
+  categoria: Firmware
+  nome_oficial: Power Mac G4 Firmware Update 4.2.8
+  arquivo_esperado: G4_FW_Update_4.2.8.smi.bin
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1293312
+  build_ou_versao: 4.2.8
+  pre_requisitos:
+  - Mac OS 9.1 ou mais novo
+  - Power Mac G4 com gráficos AGP
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Firmware de Mac PowerPC exigido antes do Mac OS X 10.2+. Rodar no Mac OS 9.1 ou
+    mais novo, iniciado de um disco interno (não de CD nem de dentro do Mac OS X), ANTES de
+    instalar o Mac OS X 10.2 ou mais novo; o atualizador confere o modelo. Ref.: Apple HT1395
+    (via Apple Community DOC-2125). Arquivo MacBinary ''G4 FW Update 4.2.8.smi'' (tipo APPL).'
+- id: 10.0-fw-g4-cube-4.1.9
+  os_version: 10.0 Cheetah
+  categoria: Firmware
+  nome_oficial: Power Mac G4 Cube Firmware Update 4.1.9
+  arquivo_esperado: G4_Cube_FWUpdate_4.1.9.smi.bin
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1303424
+  build_ou_versao: 4.1.9
+  pre_requisitos:
+  - Mac OS 9.1 ou mais novo
+  - Power Mac G4 Cube
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Firmware de Mac PowerPC exigido antes do Mac OS X 10.2+. Rodar no Mac OS 9.1 ou
+    mais novo, iniciado de um disco interno (não de CD nem de dentro do Mac OS X), ANTES de
+    instalar o Mac OS X 10.2 ou mais novo; o atualizador confere o modelo. Ref.: Apple HT1395
+    (via Apple Community DOC-2125). Arquivo MacBinary ''G4 Cube FWUpdate 4.1.9.smi'' (tipo
+    APPL).'
+- id: 10.0-fw-imac-slot-4.1.9
+  os_version: 10.0 Cheetah
+  categoria: Firmware
+  nome_oficial: iMac Firmware Update 4.1.9
+  arquivo_esperado: iMac_FWUpdate_4.1.9.smi.bin
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1296640
+  build_ou_versao: 4.1.9
+  pre_requisitos:
+  - Mac OS 9.1 ou mais novo
+  - iMac G3 slot-loading
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Firmware de Mac PowerPC exigido antes do Mac OS X 10.2+. Rodar no Mac OS 9.1 ou
+    mais novo, iniciado de um disco interno (não de CD nem de dentro do Mac OS X), ANTES de
+    instalar o Mac OS X 10.2 ou mais novo; o atualizador confere o modelo. Ref.: Apple HT1395
+    (via Apple Community DOC-2125). Arquivo MacBinary ''iMac FWUpdate 4.1.9.smi'' (tipo APPL).'
+- id: 10.0-fw-imac-tray-1.2
+  os_version: 10.0 Cheetah
+  categoria: Firmware
+  nome_oficial: iMac Firmware Update 1.2
+  arquivo_esperado: iMac_FirmwareUpdate_1.2.smi.bin
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1087488
+  build_ou_versao: '1.2'
+  pre_requisitos:
+  - Mac OS 8.5 ou mais novo
+  - iMac G3 tray-loading
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Firmware de Mac PowerPC exigido antes do Mac OS X. Rodar no Mac OS clássico antes
+    de instalar o Mac OS X; o atualizador confere o modelo. Ref.: Apple HT1395 (via Apple
+    Community DOC-2125). Arquivo MacBinary ''iMac FirmwareUpdate 1.2.smi'' (tipo APPL).'
+- id: 10.0-fw-ibook-4.1.7
+  os_version: 10.0 Cheetah
+  categoria: Firmware
+  nome_oficial: iBook Firmware Update 4.1.7
+  arquivo_esperado: iBook_FWUpdate_4.1.7.smi.bin
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1097216
+  build_ou_versao: 4.1.7
+  pre_requisitos:
+  - Mac OS 9.1 ou mais novo
+  - iBook G3 (o backlog indica o modelo clamshell)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Firmware de Mac PowerPC exigido antes do Mac OS X 10.2+. Rodar no Mac OS 9.1 ou
+    mais novo, iniciado de um disco interno (não de CD nem de dentro do Mac OS X), ANTES de
+    instalar o Mac OS X 10.2 ou mais novo; o atualizador confere o modelo. Ref.: Apple HT1395
+    (via Apple Community DOC-2125). Arquivo MacBinary ''iBook FWUpdate 4.1.7.smi'' (tipo APPL).
+    Modelo exato: conferir no ReadMe do atualizador.'
+- id: 10.0-fw-powerbook-4.2.9
+  os_version: 10.0 Cheetah
+  categoria: Firmware
+  nome_oficial: PowerBook Firmware Update 4.2.9
+  arquivo_esperado: PBook_FWUpdate_4.2.9.smi.bin
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1213824
+  build_ou_versao: 4.2.9
+  pre_requisitos:
+  - Mac OS 9.1 ou mais novo
+  - PowerBook G4 (o backlog indica o Titanium)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Firmware de Mac PowerPC exigido antes do Mac OS X 10.2+. Rodar no Mac OS 9.1 ou
+    mais novo, iniciado de um disco interno (não de CD nem de dentro do Mac OS X), ANTES de
+    instalar o Mac OS X 10.2 ou mais novo; o atualizador confere o modelo. Ref.: Apple HT1395
+    (via Apple Community DOC-2125). Arquivo MacBinary ''PBook_FWUpdate_4.2.9.smi'' (tipo APPL).
+    Modelo exato: conferir no ReadMe do atualizador.'

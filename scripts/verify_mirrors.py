@@ -126,6 +126,24 @@ ARCHIVE = {
         ],
         "pular": {},
     },
+    # Etapa 2 (docs/HANDOFF_ETAPA2.md, seção 2.6): iWork '09 e Xcode para PowerPC.
+    "Macintosh_Garden_Applications_2021_I": {
+        "os": "10.5",
+        "arquivos": [
+            ("iWork9.0.5Update.dmg", "10.5-app-iwork-9.0.5", None),
+            ("iWork_9.0.4_Update.dmg", "10.5-app-iwork-9.0.4", None),
+            ("iWork09_Update3.dmg", "10.5-app-iwork-9.0.3", None),
+        ],
+        "pular": {},
+    },
+    "macoscollectionappsgames": {
+        "os": "10.5",
+        "arquivos": [
+            ("MacOS X Leopard/Apps/Xcode-3.1.4-9M2809.dmg", "10.5-app-xcode-3.1.4", None),
+            ("MacOS X Tiger/Apps/xcode25_8m2558_developerdvd.dmg", "10.4-app-xcode-2.5", None),
+        ],
+        "pular": {},
+    },
 }
 
 SDFOX7 = [

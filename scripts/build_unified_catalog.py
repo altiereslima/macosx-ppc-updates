@@ -135,6 +135,9 @@ YAML_CATEGORIA_POR_ID = {
     "10.3-app-ilife-06": "iLife / iWork / Pro Apps",
     "10.3-app-iphoto-6.0.6": "iLife / iWork / Pro Apps",
     "10.0-drv-epson": "Impressoras",
+    "10.5-app-iwork-9.0.5": "iLife / iWork / Pro Apps",
+    "10.5-app-iwork-9.0.4": "iLife / iWork / Pro Apps",
+    "10.5-app-iwork-9.0.3": "iLife / iWork / Pro Apps",
 }
 
 SWCDN_CATEGORIA = {

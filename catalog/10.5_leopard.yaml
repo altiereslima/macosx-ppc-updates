@@ -375,3 +375,84 @@
   status_auditoria: CONFIRMADO_DOC
   notas: Driver oficial para Apple Magic Mouse / Wireless Mouse no Leopard. Link oficial
     Apple HTTP 200 direto (swcdn.apple.com. 37.844.559 bytes).
+- id: 10.5-app-iwork-9.0.5
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iWork Update 5 (iWork 9.0.5)
+  arquivo_esperado: iWork9.0.5Update.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 69988282
+  build_ou_versao: 9.0.5
+  pre_requisitos:
+  - Mac OS X 10.5
+  - iWork '09 (9.0 ou mais novo)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Último update do iWork '09 para PowerPC (jan/2011). Recomendado para quem tem o iWork
+    9.0 ou mais novo (MacRumors, 05/01/2011), por isso dispensa os anteriores. SHA-1 c85dfb9219f8d15b789e5d0303e30bf9cd21ac62
+    (backlog e Archive.org).
+- id: 10.5-app-iwork-9.0.4
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iWork Update 4 (iWork 9.0.4)
+  arquivo_esperado: iWork_9.0.4_Update.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 66517712
+  build_ou_versao: 9.0.4
+  pre_requisitos:
+  - Mac OS X 10.5
+  - iWork '09
+  substituido_por: 10.5-app-iwork-9.0.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Substituído pelo 9.0.5, que se instala direto sobre o iWork 9.0. SHA-1 2bce877883d7f71902ffc2924dff48008b77ae99
+    (Archive.org).
+- id: 10.5-app-iwork-9.0.3
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iWork Update 3 (iWork 9.0.3)
+  arquivo_esperado: iWork09_Update3.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 62520395
+  build_ou_versao: 9.0.3
+  pre_requisitos:
+  - Mac OS X 10.5
+  - iWork '09
+  substituido_por: 10.5-app-iwork-9.0.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Substituído pelo 9.0.5, que se instala direto sobre o iWork 9.0. SHA-1 cf0559669d637cb407451bd14eab6a6006fe5683
+    (Archive.org).
+- id: 10.5-app-xcode-3.1.4
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Xcode 3.1.4 Developer Tools
+  arquivo_esperado: Xcode-3.1.4-9M2809.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1041278004
+  build_ou_versao: 3.1.4 (9M2809)
+  pre_requisitos:
+  - Mac OS X 10.5.x
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Ferramentas de desenvolvimento (opcional; só para quem programa ou compila programas).
+    Último Xcode para PowerPC: o 3.2 em diante é só Intel. SHA-1 143639af09af993d1f6ea45319ddcca0cf65df72
+    (backlog e Archive.org).'
