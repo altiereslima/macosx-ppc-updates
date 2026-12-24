@@ -75,6 +75,8 @@ Quem preferir uma janela em vez do Terminal pode usar o **Assistente de Updates*
 2. No Mac antigo, dê dois cliques em **`Compilar o Assistente.command`**. Ele cria o **`Assistente de Updates.app`** na mesma pasta e já o abre.
 3. Na janela, marque se quer os opcionais e clique em **Instalar Tudo Agora**. Se houver Combo, ele instala o Combo e pede para reiniciar; depois, abra o Assistente de novo para terminar.
 
+Se a compilação falhar, as mensagens ficam no arquivo **`Erro ao compilar o Assistente.txt`**, na mesma pasta. Basta mandar esse arquivo para quem cuida do projeto, por exemplo pelo WhatsApp ou num *issue* do GitHub aberto no Mac novo (o Safari do Mac antigo não abre o GitHub).
+
 Compilar precisa, uma vez só, das ferramentas de desenvolvedor da Apple daquela versão. O arquivo avisa se faltarem:
 
 | Versão | Ferramentas |

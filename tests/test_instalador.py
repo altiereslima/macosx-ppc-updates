@@ -424,6 +424,48 @@ class TestRelatorioECompartilhamento(unittest.TestCase):
                 self.assertIn("Xcode Tools 1.5", saida)
                 self.assertFalse(binario.exists())
 
+    def test_codigo_compila_com_os_headers_do_panther(self):
+        # O Xcode atual não pega isto: no 10.2/10.3 kAuthorizationRightExecute só existe em
+        # AuthorizationTags.h, e o gcc antigo reclama de tipos que o clang aceita (erro real
+        # do Willen no Panther, 24/12/2026).
+        codigo = (RAIZ / "mac_antigo" / "AssistenteUpdates" / "main.m").read_text(encoding="utf-8")
+        self.assertIn('#define kAuthorizationRightExecute "system.privilege.admin"', codigo)
+        self.assertIn("(NSApplicationTerminateReply)applicationShouldTerminate:", codigo)
+        self.assertNotRegex(codigo, r"\[\[\w+ objectAtIndex:[^\]]+\] length\]")
+
+    @unittest.skipUnless(SH, "sem sh")
+    def test_compilar_grava_o_erro_num_arquivo(self):
+        falha = ('#!/bin/sh\ncase "$1" in --version) echo "gcc falso 3.3"; exit 0;; esac\n'
+                 "echo \"main.m:393: error: \\`kAuthorizationRightExecute' undeclared\" >&2\nexit 1\n")
+        sucesso = ('#!/bin/sh\ncase "$1" in --version) echo "gcc falso 3.3"; exit 0;; esac\n'
+                   'while [ $# -gt 0 ]; do if [ "$1" = "-o" ]; then : > "$2"; fi; shift; done\n'
+                   'echo "main.m:196: warning: so um aviso"\nexit 0\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            cmd = instalador.copiar_assistente(base)
+            relato = base / "Erro ao compilar o Assistente.txt"
+            binario = base / "Assistente de Updates.app" / "Contents" / "MacOS" / "AssistenteUpdates"
+            for nome, script, codigo in (("cc_falha", falha, 1), ("cc_ok", sucesso, 0)):
+                cc = base / nome
+                cc.write_bytes(script.encode("ascii"))
+                cc.chmod(0o755)
+                env = dict(os.environ, COMPILADOR_TESTE=cc.as_posix(), NAO_ABRIR="1")
+                r = subprocess.run([SH, cmd.name], cwd=base, capture_output=True, env=env, timeout=60)
+                saida = r.stdout.decode("utf-8", "replace") + r.stderr.decode("utf-8", "replace")
+                self.assertEqual(r.returncode, codigo, saida)
+                self.assertFalse((base / "Erro ao compilar o Assistente.txt.tmp").exists())
+                if codigo:
+                    texto = relato.read_text(encoding="utf-8", errors="replace")
+                    self.assertIn("kAuthorizationRightExecute", texto)
+                    self.assertIn("Compilador:", texto)
+                    self.assertIn("gcc falso 3.3", texto)
+                    self.assertIn("Erro ao compilar o Assistente.txt", saida)
+                    self.assertFalse(binario.exists())
+                else:
+                    self.assertFalse(relato.exists())  # deu certo: o relato antigo some
+                    self.assertTrue(binario.is_file())
+                    self.assertIn("so um aviso", saida)
+
     def test_pagina_da_rede_aponta_o_script(self):
         import baixador_macosx_ppc as bx
         with tempfile.TemporaryDirectory() as tmp:

@@ -26,7 +26,8 @@ if [ -z "$SRC" ]; then
 fi
 
 CC=''
-for c in /usr/bin/gcc /usr/bin/cc; do
+# COMPILADOR_TESTE so existe para o teste automatico (simula um compilador).
+for c in $COMPILADOR_TESTE /usr/bin/gcc /usr/bin/cc; do
   if [ -x "$c" ]; then CC="$c"; break; fi
 done
 if [ -z "$CC" ]; then
@@ -47,13 +48,30 @@ printf 'APPL????' > "$APP/Contents/PkgInfo"
 # ALVO_MINIMO e NAO_ABRIR so existem para o teste automatico num Mac atual.
 MACOSX_DEPLOYMENT_TARGET="${ALVO_MINIMO:-10.2}"
 export MACOSX_DEPLOYMENT_TARGET
-if "$CC" -O2 -o "$APP/Contents/MacOS/AssistenteUpdates" "$SRC/main.m" -framework Cocoa -framework Security; then
+# As mensagens do compilador ficam tambem num arquivo de texto, para mandar a quem cuida do
+# projeto se der erro (o Safari do Mac antigo nao abre o GitHub; leve o arquivo ao Mac novo).
+RELATO="$AQUI/Erro ao compilar o Assistente.txt"
+rm -f "$RELATO"
+{
+  echo "Compilar o Assistente - `date`"
+  echo "Sistema: Mac OS X `sw_vers -productVersion 2>/dev/null` (build `sw_vers -buildVersion 2>/dev/null`), `uname -p`"
+  echo "Compilador: $CC - `$CC --version 2>&1 | head -1`"
+  echo "Codigo: $SRC"
+  echo ""
+} > "$RELATO.tmp"
+if "$CC" -O2 -o "$APP/Contents/MacOS/AssistenteUpdates" "$SRC/main.m" -framework Cocoa -framework Security >> "$RELATO.tmp" 2>&1; then
+  sed -n '6,$p' "$RELATO.tmp"
+  rm -f "$RELATO.tmp"
   echo ""
   echo "Pronto: \"Assistente de Updates\" foi criado nesta pasta. Abrindo..."
   if [ -z "$NAO_ABRIR" ]; then open "$APP"; fi
   exit 0
 fi
+cat "$RELATO.tmp"
+mv "$RELATO.tmp" "$RELATO"
 rm -rf "$APP"
 echo ""
-echo "A compilacao falhou. Mande as mensagens acima para quem cuida do projeto."
+echo "A compilacao falhou. As mensagens acima foram gravadas no arquivo"
+echo "  \"Erro ao compilar o Assistente.txt\""
+echo "nesta mesma pasta. Mande esse arquivo para quem cuida do projeto."
 exit 1
