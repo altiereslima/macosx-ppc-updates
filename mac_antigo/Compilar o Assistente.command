@@ -45,6 +45,10 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" || exit 1
 cp "$SRC/Info.plist" "$APP/Contents/Info.plist" || exit 1
 printf 'APPL????' > "$APP/Contents/PkgInfo"
+# As listas prontas (ordem de instalacao de cada versao), para o Assistente nao depender do Mac novo.
+for l in "$SRC"/LISTA_10.*.sh; do
+  if [ -f "$l" ]; then cp "$l" "$APP/Contents/Resources/" || exit 1; fi
+done
 # ALVO_MINIMO e NAO_ABRIR so existem para o teste automatico num Mac atual.
 MACOSX_DEPLOYMENT_TARGET="${ALVO_MINIMO:-10.2}"
 export MACOSX_DEPLOYMENT_TARGET

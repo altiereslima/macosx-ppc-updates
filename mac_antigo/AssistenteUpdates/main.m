@@ -2,7 +2,9 @@
  * Assistente de Updates - janela nativa para o Mac antigo (Mac OS X 10.2 a 10.5, PowerPC).
  *
  * A janela so mostra e acompanha. Quem decide a ordem e instala e o INSTALAR_<versao>.command
- * que o app do projeto (no Mac novo) grava junto com os updates, a partir dos proprios pacotes:
+ * que o app do projeto (no Mac novo) grava junto com os updates, a partir dos proprios pacotes,
+ * ou, sem ele, a lista pronta LISTA_<versao>.sh que vai dentro do Assistente (mesmo script, que
+ * aceita qualquer pasta com --pasta=... e baixa da Apple os essenciais que faltam):
  *   sh INSTALAR_10.3_Panther.command --lista        -> o que ha para instalar (uma linha por item)
  *   sh INSTALAR_10.3_Panther.command --automatico   -> instala, com marcas @@ITEM/@@OK/@@FIM
  *
@@ -21,6 +23,7 @@
 #endif
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
 
 #define T(s) [NSString stringWithUTF8String:(s)]
 #define LOG_INSTALACAO @"/Library/Logs/MacOSXUpdatesInstaller.log"
@@ -47,13 +50,16 @@
     NSString *modo;
     NSString *pasta;
     NSString *script;
+    BOOL pronta;            /* script = a lista que vem dentro do Assistente */
     NSString *mensagemFim;
     BOOL instalando;
     int codigoFim;
 }
 - (void)carregarPasta:(NSString *)dir;
-- (void)usarScript:(NSString *)arq;
+- (BOOL)usarListaProntaEm:(NSString *)dir;
+- (void)usarScript:(NSString *)arq pasta:(NSString *)dir;
 - (void)explicarFalta;
+- (NSString *)opcaoPasta;
 - (void)lerLista;
 - (void)escolherPasta:(id)sender;
 - (void)verPassoAPasso:(id)sender;
@@ -258,8 +264,8 @@ static NSString *textoDeDados(NSData *d)
     [lblSistema setFont:[NSFont boldSystemFontOfSize:14]];
     [v addSubview:lblSistema];
     [v addSubview:rotulo(NSMakeRect(20, 476, 760, 20),
-        T("Os updates vêm do Mac novo (pendrive, disco ou Compartilhar na Rede), "
-          "junto com o INSTALAR_….command."))];
+        T("Escolha a pasta onde estão os seus updates. Se faltar um essencial, ele é baixado "
+          "da Apple."))];
 
     campoPasta = [[NSTextField alloc] initWithFrame:NSMakeRect(20, 440, 560, 24)];
     [campoPasta setEditable:NO];
@@ -314,12 +320,16 @@ static NSString *textoDeDados(NSData *d)
     [btnInstalar setKeyEquivalent:@"\r"];
     [v addSubview:btnInstalar];
 
-    /* Pasta inicial: a do proprio Assistente; senao, a ultima usada. */
+    /* Pasta inicial: a do proprio Assistente, se tiver o INSTALAR_; senao, a ultima usada. */
     inicial = [[[NSBundle mainBundle] bundlePath] stringByDeletingLastPathComponent];
     [self carregarPasta:inicial];
-    if (script == nil) {
-        NSString *ultima = [[NSUserDefaults standardUserDefaults] stringForKey:@"pasta"];
-        if (ultima != nil) [self carregarPasta:ultima];
+    if (script == nil || pronta) {
+        NSString *ultima = [[NSUserDefaults standardUserDefaults] stringForKey:@"pastaEscolhida"];
+        BOOL ehDir = NO;
+        if (ultima != nil && [[NSFileManager defaultManager] fileExistsAtPath:ultima
+                                                                  isDirectory:&ehDir] && ehDir) {
+            [self carregarPasta:ultima];
+        }
     }
     [janela makeKeyAndOrderFront:nil];
 }
@@ -349,9 +359,11 @@ static NSString *textoDeDados(NSData *d)
     NSString *achado = resolverEscolha(caminho, versaoCurta, &situacao, &usada, &outro);
 
     if (achado != nil) {
-        [self usarScript:achado];
+        pronta = NO;
+        [self usarScript:achado pasta:usada];
         return;
     }
+    if ([self usarListaProntaEm:usada]) return;
     [usada retain];
     [pasta release];
     pasta = usada;
@@ -383,9 +395,19 @@ static NSString *textoDeDados(NSData *d)
     [tabela reloadData];
 }
 
-- (void)usarScript:(NSString *)arq
+/* Sem o INSTALAR_ do Mac novo: a lista desta versao que vem dentro do Assistente, se houver. */
+- (BOOL)usarListaProntaEm:(NSString *)dir
 {
-    NSString *dir = [arq stringByDeletingLastPathComponent];
+    NSString *lista = [[NSBundle mainBundle] pathForResource:
+                       [NSString stringWithFormat:@"LISTA_%@", versaoCurta] ofType:@"sh"];
+    if (lista == nil) return NO;
+    pronta = YES;
+    [self usarScript:lista pasta:dir];
+    return YES;
+}
+
+- (void)usarScript:(NSString *)arq pasta:(NSString *)dir
+{
     [dir retain];
     [pasta release];
     pasta = dir;
@@ -398,7 +420,6 @@ static NSString *textoDeDados(NSData *d)
     versaoFinal = nil;
     [modo release];
     modo = nil;
-    [[NSUserDefaults standardUserDefaults] setObject:dir forKey:@"pasta"];
     [self lerLista];
 }
 
@@ -423,11 +444,14 @@ static NSString *textoDeDados(NSData *d)
     NSString *texto;
     unsigned i;
     int pendentes = 0;
+    int baixar = 0;
+    int naPasta = 0;
+    double bytes = 0;
     BOOL errada = NO;
 
     [itens removeAllObjects];
     [t setLaunchPath:@"/bin/sh"];
-    [t setArguments:[NSArray arrayWithObjects:script, @"--lista", nil]];
+    [t setArguments:[NSArray arrayWithObjects:script, @"--lista", [self opcaoPasta], nil]];
     [t setStandardOutput:p];
     [t setStandardError:[NSFileHandle fileHandleWithNullDevice]];
     [t launch];
@@ -461,6 +485,13 @@ static NSString *textoDeDados(NSData *d)
                 [d setObject:T("À mão") forKey:@"tipo"];
             } else if (feito) {
                 situacao = T("Já instalado");
+            } else if (!achado && [c count] >= 9 &&
+                       [(NSString *)[c objectAtIndex:8] length] > 0) {
+                double b = [[c objectAtIndex:8] doubleValue];
+                situacao = [NSString stringWithFormat:T("Vai baixar da Apple (%.0f MB)"), b / 1e6];
+                bytes += b;
+                baixar++;
+                pendentes++;
             } else if (!achado) {
                 situacao = T("Falta nesta pasta");
                 pendentes++;
@@ -468,14 +499,20 @@ static NSString *textoDeDados(NSData *d)
                 situacao = T("Pronto para instalar");
                 pendentes++;
             }
+            if (achado) naPasta++;
             [d setObject:situacao forKey:@"situacao"];
             [itens addObject:d];
         }
     }
     [tabela reloadData];
     [barra setDoubleValue:0];
-    [lblDetalhe setStringValue:[NSString stringWithFormat:T("Instalador: %@"),
-                                [script lastPathComponent]]];
+    if (pronta) {
+        [lblDetalhe setStringValue:[NSString stringWithFormat:
+            T("Reconheci %d update(s) do Mac OS X %@ nesta pasta."), naPasta, versaoCurta]];
+    } else {
+        [lblDetalhe setStringValue:[NSString stringWithFormat:T("Instalador: %@"),
+                                    [script lastPathComponent]]];
+    }
     if (errada) {
         [lblStatus setStringValue:T("Este INSTALAR é de outra versão do Mac OS X.")];
         [btnInstalar setEnabled:NO];
@@ -488,10 +525,18 @@ static NSString *textoDeDados(NSData *d)
         [lblStatus setStringValue:T("Tudo desta lista já está instalado.")];
         [btnInstalar setEnabled:NO];
     } else {
-        [lblStatus setStringValue:[NSString stringWithFormat:
-            T("%d pacote(s) para instalar."), pendentes]];
+        [lblStatus setStringValue:(baixar > 0)
+            ? [NSString stringWithFormat:T("%d pacote(s) para instalar; %d a baixar (%.0f MB)."),
+               pendentes, baixar, bytes / 1e6]
+            : [NSString stringWithFormat:T("%d pacote(s) para instalar."), pendentes]];
         [btnInstalar setEnabled:YES];
     }
+}
+
+/* A pasta dos updates, para o script (so a lista pronta precisa: o INSTALAR_ usa a dele). */
+- (NSString *)opcaoPasta
+{
+    return pronta ? [@"--pasta=" stringByAppendingString:pasta] : nil;
 }
 
 - (int)numberOfRowsInTableView:(NSTableView *)tv
@@ -512,6 +557,7 @@ static NSString *textoDeDados(NSData *d)
     [op setAllowsMultipleSelection:NO];
     if ([op runModalForDirectory:pasta file:nil types:nil] == NSOKButton) {
         [self carregarPasta:[[op filenames] objectAtIndex:0]];
+        [[NSUserDefaults standardUserDefaults] setObject:pasta forKey:@"pastaEscolhida"];
         if (script == nil) [self explicarFalta];
     }
 }
@@ -552,7 +598,8 @@ static NSString *textoDeDados(NSData *d)
     AuthorizationFlags opcoes;
     OSStatus st;
     FILE *saida = NULL;
-    char *args[4];
+    char *args[7];
+    int n = 0;
     NSString *aviso;
     int resp;
     BOOL combo = NO;
@@ -577,6 +624,11 @@ static NSString *textoDeDados(NSData *d)
             "Assistente de novo e ele instala o resto, sem reiniciar no meio.\n\n")
         : T("Os pacotes serão instalados em sequência, sem abrir o Instalador e sem reiniciar no "
             "meio.\n\n");
+    if (pronta) {
+        aviso = [aviso stringByAppendingString:
+            T("Os essenciais que faltam são baixados da Apple antes: deixe este Mac na "
+              "internet.\n\n")];
+    }
     aviso = [aviso stringByAppendingString:
         T("Você vai digitar a senha de administrador uma vez. Ao continuar, você aceita os "
           "contratos de licença da Apple de cada pacote. Feche os outros programas antes.")];
@@ -592,11 +644,17 @@ static NSString *textoDeDados(NSData *d)
         if (aut) AuthorizationFree(aut, kAuthorizationFlagDefaults);
         return;
     }
-    args[0] = (char *)[script fileSystemRepresentation];
-    args[1] = "--automatico";
-    args[2] = ([chkOpcionais state] == NSOnState) ? "--com-opcionais" : NULL;
-    args[3] = NULL;
-    st = AuthorizationExecuteWithPrivileges(aut, "/bin/sh", kAuthorizationFlagDefaults, args, &saida);
+    /* Passa pelo proprio Assistente (--como-root): so ele troca o usuario real para root. O
+     * /bin/sh chamado direto pode abrir mao da permissao, que vem so no usuario efetivo. */
+    args[n++] = "--como-root";
+    args[n++] = (char *)[script fileSystemRepresentation];
+    args[n++] = "--automatico";
+    if ([chkOpcionais state] == NSOnState) args[n++] = "--com-opcionais";
+    if (pronta) args[n++] = (char *)[[self opcaoPasta] fileSystemRepresentation];
+    args[n] = NULL;
+    st = AuthorizationExecuteWithPrivileges(aut,
+        [[[NSBundle mainBundle] executablePath] fileSystemRepresentation],
+        kAuthorizationFlagDefaults, args, &saida);
     AuthorizationFree(aut, kAuthorizationFlagDefaults);
     if (st != errAuthorizationSuccess || saida == NULL) {
         [lblStatus setStringValue:T("Não consegui iniciar a instalação.")];
@@ -658,6 +716,17 @@ static NSString *textoDeDados(NSData *d)
                 break;
             }
         }
+    } else if ([tipo isEqualToString:@"@@BAIXANDO"] && [c count] >= 4) {
+        [barra setDoubleValue:0];
+        [lblStatus setStringValue:[NSString stringWithFormat:T("Baixando %@ de %@: %@"),
+                                   [c objectAtIndex:1], [c objectAtIndex:2], [c objectAtIndex:3]]];
+    } else if ([tipo isEqualToString:@"@@PROGRESSO"] && [c count] >= 3) {
+        double total = [[c objectAtIndex:2] doubleValue];
+        double feito = [[c objectAtIndex:1] doubleValue];
+        [barra setMaxValue:(total > 0 ? total : 1)];
+        [barra setDoubleValue:feito];
+        [lblDetalhe setStringValue:[NSString stringWithFormat:T("%.1f de %.1f MB"),
+                                    feito / 1e6, total / 1e6]];
     } else if ([tipo isEqualToString:@"@@OK"] && [c count] >= 2) {
         [[self itemComId:[c objectAtIndex:1]] setObject:T("Concluído") forKey:@"situacao"];
         [barra setDoubleValue:[barra doubleValue] + 1];
@@ -701,6 +770,13 @@ static NSString *textoDeDados(NSData *d)
     } else if (codigoFim == 2) {
         NSRunAlertPanel(T("Nada a fazer"), @"%@", @"OK", nil, nil,
                         T("Tudo desta lista já estava instalado."));
+    } else if (codigoFim == 5) {
+        [lblStatus setStringValue:T("O download parou. Nada foi instalado.")];
+        NSRunAlertPanel(T("Não consegui baixar"), @"%@", @"OK", nil, nil,
+            [NSString stringWithFormat:T("Parou em: %@.\n\nConfira se este Mac está na internet, se "
+                                         "há espaço no disco e se dá para gravar na pasta "
+                                         "escolhida. Depois clique em Instalar de novo: ele "
+                                         "continua de onde parou."), msg]);
     } else if (codigoFim == 4) {
         NSRunAlertPanel(T("Falta o Combo"), @"%@", @"OK", nil, nil,
                         [NSString stringWithFormat:T("O Combo do Mac OS X %@ não está nesta pasta. "
@@ -741,6 +817,23 @@ int main(int argc, const char *argv[])
         else printf("NADA\n");
         [pool release];
         return 0;
+    }
+    /* Chamado por instalar: com a permissao que a senha deu (AuthorizationExecuteWithPrivileges).
+     * Sem essa permissao, o setuid falha e nada roda. */
+    if (argc >= 3 && strcmp(argv[1], "--como-root") == 0) {
+        char *novo[8];
+        int i;
+        int n = 0;
+        novo[n++] = "/bin/sh";
+        for (i = 2; i < argc && n < 7; i++) novo[n++] = (char *)argv[i];
+        novo[n] = NULL;
+        [pool release];
+        if (geteuid() != 0 || setuid(0) != 0) {
+            printf("@@FIM\t1\tsem a permissao de administrador\n");
+            return 1;
+        }
+        execv("/bin/sh", novo);
+        return 1;
     }
     app = [NSApplication sharedApplication];
     a = [[Assistente alloc] init];

@@ -7,6 +7,8 @@ no macOS, onde existe o hdiutil.
 """
 from __future__ import annotations
 
+import hashlib
+import http.server
 import os
 import re
 import shutil
@@ -14,6 +16,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -424,6 +427,169 @@ class TestScriptComInstallerFalso(unittest.TestCase):
         self.assertFalse(Path(linha).exists(), "o volume deveria ter sido desmontado")
 
 
+@unittest.skipUnless(SH and shutil.which("tar") and shutil.which("curl"), "sem sh, tar ou curl")
+class TestListaPronta(unittest.TestCase):
+    """A lista que vai dentro do Assistente: qualquer pasta, e baixa os essenciais que faltam.
+
+    O `curl` e o servidor são de verdade (neste computador); só o `installer` é de mentira."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.raiz = Path(self.tmp.name)
+        self.base = self.raiz / "Meus updates" / "10.4"
+        self.base.mkdir(parents=True)
+        self.site = self.raiz / "site"
+        criar_tar(self.site / "Seg.tar", "Seg.pkg")
+        criar_tar(self.site / "Combo.tar", "Combo.pkg")
+        self.pedidos = pedidos = []
+        site = self.site
+
+        class Servidor(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                dados = (site / self.path.lstrip("/")).read_bytes()
+                inicio = int((self.headers.get("Range") or "bytes=0-")[6:].split("-")[0])
+                pedidos.append((self.path, inicio))
+                self.send_response(206 if inicio else 200)
+                if inicio:
+                    self.send_header("Content-Range", f"bytes {inicio}-{len(dados) - 1}/{len(dados)}")
+                self.send_header("Content-Length", str(len(dados) - inicio))
+                self.end_headers()
+                self.wfile.write(dados[inicio:])
+
+            def log_message(self, *a):
+                pass
+
+        self.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Servidor)
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        falso = self.raiz / "installer_falso"
+        falso.write_bytes(b'#!/bin/sh\necho "$2" >> "$LOG_FALSO"\nexit 0\n')
+        os.chmod(falso, 0o755)
+        self.log = self.raiz / "installer.log"
+        self.env = dict(os.environ, TESTE_INSTALLER=falso.as_posix(), LOG_FALSO=str(self.log),
+                        ARQUIVO_ESTADO=str(self.raiz / "estado.txt"), VERSAO_DE_TESTE="10.4.11",
+                        TESTE_RECIBOS=(self.raiz / "Receipts").as_posix(), no_proxy="127.0.0.1")
+        self.passos = [self.passo("combo", "Combo", baixa=True, fase="combo"),
+                       self.passo("velho", "Velho", se_falta="novo"),
+                       self.passo("novo", "Novo"),
+                       self.passo("seg", "Seg", baixa=True, recibo="Seg.pkg")]
+
+    def tearDown(self):
+        self.srv.shutdown()
+        self.srv.server_close()
+        self.tmp.cleanup()
+
+    def passo(self, id_, nome, baixa=False, fase="depois", se_falta="", recibo=""):
+        arq = self.site / f"{nome}.tar"
+        if not arq.exists():
+            criar_tar(arq, f"{nome}.pkg")
+        return {"fase": fase, "essencial": baixa, "baixa": baixa, "id": id_, "nome": nome,
+                "arquivo": f"05_10.4_Tiger/x/{nome}.tar", "tamanho": arq.stat().st_size,
+                "url": f"http://127.0.0.1:{self.srv.server_address[1]}/{nome}.tar",
+                "sha1": hashlib.sha1(arq.read_bytes()).hexdigest() if baixa else "",
+                "recibo": recibo, "se_falta": se_falta}
+
+    def rodar(self, *opcoes, **env):
+        lista = self.raiz / "Assistente.app" / "LISTA_10.4.sh"  # longe da pasta dos updates
+        lista.parent.mkdir(exist_ok=True)
+        lista.write_bytes(instalador.gerar_script("10.4", "10.4 Tiger", self.passos, "agora",
+                                                  pronta=True).encode("ascii"))
+        r = subprocess.run([SH, lista.as_posix(), *opcoes, "--pasta=" + self.base.as_posix()],
+                           cwd=self.raiz, capture_output=True, stdin=subprocess.DEVNULL,
+                           env=dict(self.env, **env), timeout=90)
+        return r.returncode, r.stdout.decode("utf-8", "replace") + r.stderr.decode("utf-8", "replace")
+
+    def itens(self, **env):
+        cod, saida = self.rodar("--lista", **env)
+        self.assertEqual(cod, 0, saida)
+        return {c[3]: c for c in (l.split("\t") for l in saida.splitlines()) if c[0] == "ITEM"}
+
+    def instalados(self):
+        return [Path(l).name for l in self.log.read_text().split("\n") if l] if self.log.exists() else []
+
+    def test_pasta_vazia_baixa_so_o_essencial(self):
+        itens = self.itens()
+        self.assertEqual(set(itens), {"combo", "seg"})  # opcional que não está na pasta não aparece
+        self.assertEqual(itens["combo"][7:], ["1", ""])  # o Mac já está no 10.4.11
+        self.assertEqual(itens["seg"][8], str(self.passos[3]["tamanho"]))
+        self.assertEqual(self.pedidos, [])  # listar não baixa nada
+        cod, saida = self.rodar("--automatico")
+        self.assertEqual(cod, 0, saida)
+        self.assertIn("@@BAIXANDO\t1\t1\tSeg", saida)
+        self.assertIn("@@OK\tseg", saida)
+        self.assertEqual(self.instalados(), ["Seg.pkg"])
+        self.assertEqual((self.base / "Seg.tar").read_bytes(), (self.site / "Seg.tar").read_bytes())
+        self.assertEqual([p.name for p in self.base.iterdir()], ["Seg.tar"])  # sem restos
+
+    def test_sistema_antigo_baixa_tudo_antes_do_combo(self):
+        cod, saida = self.rodar("--automatico", VERSAO_DE_TESTE="10.4.6")
+        self.assertEqual(cod, 3, saida)
+        self.assertLess(saida.index("@@BAIXANDO\t2\t2\tSeg"), saida.index("@@ITEM"))
+        self.assertEqual(self.instalados(), ["Combo.pkg"])
+        self.assertTrue((self.base / "Seg.tar").is_file())  # depois de reiniciar, já está aqui
+
+    def test_arquivo_adulterado_nao_e_instalado(self):
+        self.passos[3]["sha1"] = "0" * 40
+        cod, saida = self.rodar("--automatico")
+        self.assertEqual(cod, 5, saida)
+        self.assertIn("@@FIM\t5\tSeg", saida)
+        self.assertEqual(self.instalados(), [])
+        self.assertFalse((self.base / "Seg.tar").exists())
+
+    def test_continua_de_onde_parou_e_avisa_sem_internet(self):
+        (self.base / "Seg.tar.baixando").write_bytes((self.site / "Seg.tar").read_bytes()[:3000])
+        cod, saida = self.rodar("--automatico")
+        self.assertEqual(cod, 0, saida)
+        self.assertEqual(self.pedidos, [("/Seg.tar", 3000)])
+        self.passos[3].update(id="outro", nome="Outro", arquivo="Outro.tar", recibo="",
+                              url="http://127.0.0.1:9/Outro.tar")
+        cod, saida = self.rodar("--automatico")
+        self.assertEqual(cod, 5, saida)
+        self.assertIn("Confira se este Mac esta na internet", saida)
+        self.assertEqual(self.instalados(), ["Seg.pkg"])  # nada além do que já tinha entrado
+
+    def test_reconhece_os_arquivos_da_pessoa(self):
+        # Seg inteiro numa subpasta, Novo já aberto pelo Mac (o .tar de dentro) e Velho em pasta.
+        (self.base / "seg").mkdir()
+        shutil.copy(self.site / "Seg.tar", self.base / "seg" / "Seg.tar")
+        with open(self.base / "Novo.pkg.tar", "wb") as f:
+            f.write(b"x" * (self.passos[2]["tamanho"] - 10240))
+        criar_pkg(self.base / "Velho.pkg")
+        itens = self.itens()
+        self.assertEqual(set(itens), {"combo", "novo", "seg"})  # o Novo dispensa o Velho
+        self.assertTrue(itens["seg"][6].endswith("seg/Seg.tar"))
+        self.assertEqual(itens["seg"][8], "")
+        (self.base / "Novo.pkg.tar").write_bytes(b"x")  # outro tamanho: não é ele
+        self.assertEqual(set(self.itens()), {"combo", "velho", "seg"})
+        (self.base / "seg" / "Seg.tar").write_bytes(b"pela metade")
+        self.assertNotEqual(self.itens()["seg"][8], "")  # incompleto: baixa de novo
+
+    def test_recibo_da_apple_conta_como_instalado(self):
+        (self.raiz / "Receipts" / "Seg.pkg").mkdir(parents=True)
+        self.assertEqual(self.itens()["seg"][7:], ["1", ""])
+        cod, saida = self.rodar("--automatico")
+        self.assertIn("@@FIM\t2\tnada a fazer", saida)
+
+    def test_lista_do_tiger(self):
+        arq = RAIZ / "mac_antigo" / "AssistenteUpdates" / "LISTA_10.4.sh"
+        texto = arq.read_bytes().replace(b"\r\n", b"\n").decode("ascii")
+        self.assertIn(instalador._MOTOR, texto, "rode scripts/gerar_lista_pronta.py de novo")
+        passos = re.findall(r"^  passo (\w+) (\d) '([^']*)' '((?:[^']|'\\'')*)' '([^']*)' '([^']*)' "
+                            r"'(\d+)' '([^']*)' '([^']*)' '([^']*)'$", texto, re.M)
+        self.assertEqual(len(passos), texto.count("\n  passo "))
+        baixa = [p for p in passos if p[1] == "2"]
+        self.assertEqual([(p[0], p[2]) for p in baixa],
+                         [("combo", "10.4-sys-combo-10.4.11"), ("depois", "10.4-sec-2009-005")])
+        for p in baixa:
+            self.assertTrue(p[5].startswith("http://swcdn.apple.com/"), p[5])
+            self.assertRegex(p[7], r"^[0-9a-f]{40}$")
+        ids = [p[2] for p in passos]
+        self.assertEqual(ids[0], "10.4-sys-combo-10.4.11")
+        self.assertEqual(len(ids), len(set(ids)))
+        for p in passos:  # quem é dispensado vem antes de quem o dispensa
+            for novo in p[9].split():
+                self.assertLess(ids.index(p[2]), ids.index(novo))
+
+
 class TestRelatorioECompartilhamento(unittest.TestCase):
     def test_relatorio_grava_script_e_avisa_no_html(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -442,6 +608,7 @@ class TestRelatorioECompartilhamento(unittest.TestCase):
             self.assertEqual(saidas["assistente"], base / "Compilar o Assistente.command")
             self.assertTrue((base / "Assistente_codigo" / "main.m").is_file())
             self.assertNotIn(b"\r\n", (base / "Assistente_codigo" / "main.m").read_bytes())
+            self.assertTrue((base / "Assistente_codigo" / "LISTA_10.4.sh").is_file())
             self.assertIn("Prefere uma janela de Mac?", pagina)
             if os.name == "posix":
                 self.assertTrue(os.access(saidas["assistente"], os.X_OK))
@@ -508,6 +675,8 @@ class TestRelatorioECompartilhamento(unittest.TestCase):
                     self.assertFalse(relato.exists())  # deu certo: o relato antigo some
                     self.assertTrue(binario.is_file())
                     self.assertIn("so um aviso", saida)
+                    recursos = binario.parent.parent / "Resources"
+                    self.assertTrue((recursos / "LISTA_10.4.sh").is_file())
 
     def test_codigo_do_assistente_compila_no_gcc_antigo(self):
         codigo = (RAIZ / "mac_antigo" / "AssistenteUpdates" / "main.m").read_text(encoding="utf-8")
@@ -541,6 +710,9 @@ class TestRelatorioECompartilhamento(unittest.TestCase):
             r = subprocess.run([SH, cmd.name], cwd=kit, capture_output=True, env=env, timeout=300)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             binario = kit / "Assistente de Updates.app" / "Contents" / "MacOS" / "AssistenteUpdates"
+            # Sem a senha de administrador, o --como-root não roda nada.
+            r = subprocess.run([str(binario), "--como-root", "/bin/echo"], capture_output=True, timeout=60)
+            self.assertEqual(r.stdout.decode(), "@@FIM\t1\tsem a permissao de administrador\n")
 
             mesa = raiz / "Desktop"
             base = mesa / "Mac_OS_X_PPC_Updates"
@@ -589,7 +761,7 @@ class TestRelatorioECompartilhamento(unittest.TestCase):
             self.assertNotIn("INSTALAR_", bx.pagina_versao("10.4", {}, None).decode("ascii"))
             instalador.copiar_assistente(base)
             kit = bx.kit_compartilhavel(base)
-            self.assertEqual(sorted(kit), ["Compilar o Assistente.command", "Info.plist", "main.m"])
+            self.assertEqual(sorted(kit), ["Compilar o Assistente.command", "Info.plist", "LISTA_10.4.sh", "main.m"])
             pagina = bx.pagina_versao("10.3", {}, scripts["10.3"], kit).decode("ascii")
             self.assertIn('href="/Compilar%20o%20Assistente.command"', pagina)
             self.assertNotIn("Compilar", bx.pagina_versao("10.1", {}, None, kit).decode("ascii"))

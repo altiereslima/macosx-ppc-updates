@@ -1371,8 +1371,10 @@ def calcular_rota(entradas: list[dict], versao: str) -> list[dict]:
 
     def pode_cobrir(a, b):
         # Um opcional (que o usuário talvez não instale) não pode ser a razão de pular um
-        # pacote de sistema, segurança ou Java.
-        return b is not a and (da_rota(b) or not da_rota(a))
+        # pacote de sistema, segurança ou Java. E quem o catálogo diz ser a versão velha de `a`
+        # não o cobre (senão os dois firmwares do Power Mac G5 se dispensavam um ao outro).
+        return (b is not a and (da_rota(b) or not da_rota(a))
+                and b["item"].get("substituido_por") != a["item"]["id"])
 
     def scripts(o):
         return o["ficha"].get("scripts") or {}

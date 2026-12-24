@@ -1082,6 +1082,14 @@ class TestPartesDoPacote(unittest.TestCase):
         self.assertEqual([e["decisao"] for e in ents], [rl.PULAR_COBERTO, rl.INSTALAR])
         self.assertEqual(ents[0]["coberto_por"], "qt75")
 
+    def test_versao_velha_e_nova_nao_se_dispensam(self):
+        # Caso real: os dois firmwares do Power Mac G5 (10.4). O velho traz todos os arquivos do novo.
+        velho = {**item("fw10", categoria="Aplicativos"), "substituido_por": "fw11"}
+        ents = [{"item": velho, "ficha": ficha({"a": (100, 1), "b": (100, 2)})},
+                {"item": item("fw11", categoria="Aplicativos"), "ficha": ficha({"a": (100, 1)})}]
+        rl.calcular_rota(ents, "10.3")
+        self.assertEqual([e["decisao"] for e in ents], [rl.PULAR_COBERTO, rl.INSTALAR])
+
     def test_parte_recusada_nao_derruba_o_pacote(self):
         with tempfile.TemporaryDirectory() as d:
             f = self.abrir(d, [("X.pkg", {"a": (100, 1), "b": (100, 2), "comum": (100, 3)}, ""),

@@ -113,22 +113,25 @@ NOME_SISTEMA={nome_sistema}
 VERSAO_BASE={base}
 VERSAO_FINAL={final}
 MODO={modo}
+LISTA_PRONTA={pronta}
 """
 
 _MOTOR = r"""
-SIMULAR=0; LISTA=0; AUTO=0; COM_OPC=0
+SIMULAR=0; LISTA=0; AUTO=0; COM_OPC=0; PASTA_OUTRA=''
 for o_arg in "$@"; do
   case "$o_arg" in
     --simular) SIMULAR=1 ;;
     --lista) LISTA=1 ;;            # lista para o Assistente (janela): uma linha por item
     --automatico) AUTO=1 ;;        # sem perguntas, com marcas @@ para o Assistente
     --com-opcionais) COM_OPC=1 ;;  # no --automatico, instala tambem os opcionais
+    --pasta=*) PASTA_OUTRA=`echo "$o_arg" | sed 's/^--pasta=//'` ;;  # onde estao os updates
   esac
 done
 
 SCRIPT="$0"
 case "$SCRIPT" in /*) ;; *) SCRIPT="`pwd`/$SCRIPT" ;; esac
 PASTA=`dirname "$SCRIPT"`
+if [ -n "$PASTA_OUTRA" ]; then PASTA="$PASTA_OUTRA"; fi
 cd "$PASTA" || exit 1
 PASTA=`pwd`
 
@@ -150,6 +153,8 @@ VOLUME=''
 # Para os testes automaticos: um "installer" de mentira no lugar do verdadeiro.
 INSTALLER=/usr/sbin/installer
 if [ -n "$TESTE_INSTALLER" ]; then INSTALLER="$TESTE_INSTALLER"; fi
+RECIBOS=/Library/Receipts
+if [ -n "$TESTE_RECIBOS" ] && [ -n "$TESTE_INSTALLER" ]; then RECIBOS="$TESTE_RECIBOS"; fi
 
 diga() {
   echo "$*"
@@ -171,7 +176,8 @@ pergunta() {
 
 # Marcas para o Assistente (so no --automatico): @@ITEM n total nome, @@OK id, @@FALHOU id,
 # @@FIM codigo mensagem. Codigos: 0 concluido, 1 erro, 2 nada a fazer, 3 Combo instalado
-# (reiniciar e abrir de novo), 4 falta o Combo.
+# (reiniciar e abrir de novo), 4 falta o Combo, 5 nao consegui baixar. Ao baixar:
+# @@BAIXANDO n total nome e @@PROGRESSO bytes total.
 marca() {
   if [ $AUTO = 1 ]; then
     m_tipo=$1; shift
@@ -198,6 +204,8 @@ versao_sistema() {
 }
 
 ja_feito() {
+  # O recibo que o Instalador da Apple deixa tambem vale (update feito antes, por outro meio).
+  if [ -n "$s_rec" ] && [ -d "$RECIBOS/$s_rec" ]; then return 0; fi
   grep -x "$1" "$ESTADO" > /dev/null 2>&1
 }
 
@@ -216,12 +224,126 @@ limpar() {
   fi
   rm -rf "$TRAB" 2>/dev/null
 }
-trap limpar 0
-trap 'limpar; exit 1' 1 2 15
+limpar_tudo() {
+  limpar
+  if [ -n "$INDICE" ]; then rm -rf "$TRAB.idx" 2>/dev/null; fi
+}
+INDICE=''
+trap limpar_tudo 0
+trap 'limpar_tudo; exit 1' 1 2 15
+
+# ---- Lista pronta (LISTA_PRONTA=1): a lista vem com o Assistente e a pasta e a que a pessoa
+# escolheu, com os arquivos em qualquer lugar dela. Opcional que nao esta na pasta nao aparece;
+# o que o catalogo manda sempre instalar (Combo e seguranca), se faltar, e baixado da Apple. ACHADOS guarda os ids que estao na pasta.
+ACHADOS=' '
+
+tamanho_de() {
+  ls -ln "$1" 2>/dev/null | awk 'NR == 1 { print $5 }'
+}
+
+fazer_indice() {
+  mkdir "$TRAB.idx" || exit 1
+  INDICE="$TRAB.idx/arquivos"
+  find "$PASTA/" -maxdepth 5 \( -name '*.pkg' -o -name '*.mpkg' \) -prune -print -o \( -name '*.tar' -o -name '*.dmg' \) -print 2>/dev/null > "$INDICE"
+}
+
+# O arquivo do passo atual: com o nome da lista ou o nome original da Apple, inteiro (mesmo
+# tamanho) ou ja aberto pelo Mac (X.tar -> X.pkg.tar, 10240 bytes menor, ou X.pkg).
+achar_no_indice() {
+  n_a=${s_arq##*/}; n_b=${s_url##*/}
+  n_c=${n_a%.tar}; n_d=${n_b%.tar}
+  awk -F/ -v l="$n_a/$n_b/$n_c.pkg.tar/$n_d.pkg.tar/$n_c.mpkg.tar/$n_d.mpkg.tar/$n_c.dmg/$n_d.dmg/$n_c.pkg/$n_d.pkg/$n_c.mpkg/$n_d.mpkg" '
+    BEGIN { n = split(l, v, "/") }
+    { for (i = 1; i <= n; i++) if (v[i] != "" && $NF == v[i]) { print; break } }' "$INDICE" > "$INDICE.1"
+  while read n_x; do
+    case "$n_x" in
+      */.pkg|*/.mpkg|*/.dmg|*/.tar) continue ;;
+      *.pkg.tar|*.mpkg.tar) n_t=`expr "$s_tam" - 10240` ;;
+      */"$n_a"|*/"$n_b") n_t=$s_tam ;;
+      */"$n_c.dmg"|*/"$n_d.dmg") if [ $s_baixa != 1 ]; then continue; fi; n_t='' ;;
+      *) n_t='' ;;
+    esac
+    if [ -z "$s_tam" ] || [ -z "$n_t" ] || [ "`tamanho_de "$n_x"`" = "$n_t" ]; then
+      echo "$n_x"; return 0
+    fi
+  done < "$INDICE.1"
+  return 1
+}
+
+esta_na_pasta() {
+  case "$ACHADOS" in *" $1 "*) return 0 ;; esac
+  return 1
+}
+
+# Falta e da para baixar? (so essenciais; no sistema final o Combo nao faz mais falta)
+vai_baixar() {
+  if [ $LISTA_PRONTA != 1 ] || [ $s_baixa != 1 ]; then return 1; fi
+  if [ "$s_fase" = manual ] || esta_na_pasta "$s_id" || ja_feito "$s_id"; then return 1; fi
+  if [ "$s_fase" != depois ] && [ "$ATUAL" = "$VERSAO_FINAL" ]; then return 1; fi
+  return 0
+}
+
+megas() {
+  expr \( "${1:-0}" + 500000 \) / 1000000
+}
+
+sha1_de() {
+  if [ -x /usr/bin/openssl ]; then
+    /usr/bin/openssl sha1 "$1" | sed 's/^.*= *//'
+  else
+    shasum "$1" 2>/dev/null | awk '{ print $1 }'
+  fi
+}
+
+# Baixa o arquivo do passo atual para a pasta escolhida. O endereco e http simples (o Mac antigo
+# nao conhece o https de hoje), por isso so vale se o tamanho e o SHA-1 forem os da lista.
+baixar_um() {
+  b_dest="$PASTA/${s_arq##*/}"
+  b_parte="$b_dest.baixando"
+  marca BAIXANDO "$BAIXAR_N" "$BAIXAR_TOTAL" "$s_nome"
+  diga "Baixando $BAIXAR_N de $BAIXAR_TOTAL: $s_nome (`megas "$s_tam"` MB)"
+  if touch "$b_parte" 2>/dev/null; then :; else
+    diga "   Nao consigo gravar na pasta $PASTA. Escolha uma pasta do disco deste Mac."
+    return 1
+  fi
+  for b_vez in 1 2 3; do
+    b_tem=`tamanho_de "$b_parte"`
+    if [ "${b_tem:-0}" -gt "$s_tam" ]; then rm -f "$b_parte"; b_tem=0; fi
+    if [ "${b_tem:-0}" -lt "$s_tam" ]; then
+      curl -f -s -S -C "${b_tem:-0}" -o "$b_parte" "$s_url" 2>> "$LOG" &
+      b_pid=$!
+      while kill -0 $b_pid 2>/dev/null; do
+        sleep 2
+        b_tem=`tamanho_de "$b_parte"`
+        marca PROGRESSO "${b_tem:-0}" "$s_tam"
+        if [ $AUTO != 1 ]; then printf '\r   %s de %s MB ' "`megas "$b_tem"`" "`megas "$s_tam"`"; fi
+      done
+      wait $b_pid
+      if [ $AUTO != 1 ]; then echo ""; fi
+    fi
+    if [ "`tamanho_de "$b_parte"`" = "$s_tam" ]; then
+      if [ "`sha1_de "$b_parte"`" = "$s_sha" ]; then
+        mv "$b_parte" "$b_dest" || return 1
+        b_dono=`ls -ldn "$PASTA" | awk '{ print $3 }'`
+        chown "$b_dono" "$b_dest" 2>/dev/null
+        echo "$b_dest" >> "$INDICE"
+        ACHADOS="$ACHADOS$s_id "
+        diga "   Baixado e conferido (SHA-1 certo)."
+        return 0
+      fi
+      diga "   O arquivo veio diferente do original da Apple. Apaguei e vou baixar de novo."
+      rm -f "$b_parte"
+    fi
+  done
+  diga "   Nao consegui baixar. Confira se este Mac esta na internet e tente de novo: ele"
+  diga "   continua de onde parou."
+  return 1
+}
 
 # Acha o arquivo: no caminho original, ou pelo nome em qualquer subpasta (copias "achatadas"),
 # ou ja aberto pelo Mac (X.tar -> X.pkg.tar, X.pkg ou X.mpkg).
 achar_arquivo() {
+  if [ $LISTA_PRONTA = 1 ]; then achar_no_indice; return $?; fi
   if [ -e "$PASTA/$1" ]; then echo "$PASTA/$1"; return 0; fi
   a_b=`basename "$1"`
   a_s=`echo "$a_b" | sed 's/\.tar$//'`
@@ -301,6 +423,10 @@ preparar() {
 # Instala um item. Devolve 0 se instalou, 1 se falhou.
 instalar() {
   i_arq=`achar_arquivo "$3"`
+  if [ -z "$i_arq" ] && [ $SIMULAR = 1 ] && vai_baixar; then
+    diga "   (simulado) baixaria da Apple e instalaria: $s_url"
+    return 0
+  fi
   if [ -z "$i_arq" ]; then
     diga "   Arquivo nao encontrado nesta pasta: $3"
     return 1
@@ -340,8 +466,31 @@ abrir_guiado() {
 N_ANTES=0; N_COMBO=0; N_ESS=0; N_OPC=0; N_MANUAL=0; N_PEND=0
 FEITOS=0; FALHAS=0; PULADOS=0; ATUAL_N=0; TOTAL_N=0; QUER_OPC=0; PAROU=0; PAROU_EM=''
 passo() {
-  s_fase=$1; s_ess=$2; s_id=$3; s_nome=$4; s_arq=$5
+  s_fase=$1; s_ess=$2; s_id=$3; s_nome=$4; s_arq=$5; s_url=$6; s_tam=$7; s_sha=$8; s_rec=$9
+  # Na lista pronta, essencial 2 = o app baixa se faltar. O ${10} (se_falta) sao os pacotes mais
+  # novos que trazem tudo o que este traz: com eles na pasta, este nao precisa.
+  s_baixa=0
+  if [ "$s_ess" = 2 ]; then s_ess=1; s_baixa=1; fi
+  if [ "$ACAO" = indexar ]; then
+    if achar_no_indice > /dev/null; then ACHADOS="$ACHADOS$s_id "; fi
+    return 0
+  fi
+  if [ $LISTA_PRONTA = 1 ]; then
+    if [ $s_baixa != 1 ]; then esta_na_pasta "$s_id" || return 0; fi
+    if [ -n "${10}" ]; then
+      s_dispensa=1
+      for s_x in ${10}; do esta_na_pasta "$s_x" || s_dispensa=0; done
+      if [ $s_dispensa = 1 ]; then return 0; fi
+    fi
+  fi
   case "$ACAO" in
+    contar_baixar)
+      if vai_baixar; then BAIXAR_TOTAL=`soma $BAIXAR_TOTAL`; fi ;;
+    baixar)
+      if [ -z "$PAROU_EM" ] && vai_baixar; then
+        BAIXAR_N=`soma $BAIXAR_N`
+        baixar_um || PAROU_EM="$s_nome"
+      fi ;;
     contar)
       if [ "$s_fase" != manual ]; then
         if ja_feito "$s_id"; then
@@ -361,7 +510,11 @@ passo() {
       if [ "$s_ess" = 1 ]; then s_tipo='essencial'; else s_tipo='opcional '; fi
       if ja_feito "$s_id"; then s_tipo='ja feito '; fi
       if [ "$s_fase" != depois ] && [ "$ATUAL" = "$VERSAO_FINAL" ]; then s_tipo='ja feito '; fi
-      echo "   - [$s_tipo] $s_nome" ;;
+      if vai_baixar; then
+        echo "   - [$s_tipo] $s_nome (vai baixar da Apple, `megas "$s_tam"` MB)"
+      else
+        echo "   - [$s_tipo] $s_nome"
+      fi ;;
     listar_manual)
       if [ "$s_fase" = manual ]; then echo "   - $s_nome ($s_arq)"; fi ;;
     lista_maquina)
@@ -369,7 +522,9 @@ passo() {
       if ja_feito "$s_id"; then s_feito=1; fi
       if [ "$s_fase" != depois ] && [ "$s_fase" != manual ] && [ "$ATUAL" = "$VERSAO_FINAL" ]; then s_feito=1; fi
       s_achado=`achar_arquivo "$s_arq"`
-      printf 'ITEM\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$s_fase" "$s_ess" "$s_id" "$s_nome" "$s_arq" "$s_achado" "$s_feito" ;;
+      s_falta=''
+      if vai_baixar; then s_falta=$s_tam; fi
+      printf 'ITEM\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$s_fase" "$s_ess" "$s_id" "$s_nome" "$s_arq" "$s_achado" "$s_feito" "$s_falta" ;;
     antes|combo|depois)
       if [ "$s_fase" != "$ACAO" ]; then return 0; fi
       if [ $PAROU = 1 ]; then return 0; fi
@@ -391,7 +546,7 @@ passo() {
         diga "   Concluido."
         marcar_feito "$s_id"; FEITOS=`soma $FEITOS`
         marca OK "$s_id"
-      elif [ "$s_ess" = 1 ] && [ "$s_fase" != antes ]; then
+      elif [ "$s_ess" = 1 ] && [ "$s_fase" != antes ] && [ $LISTA_PRONTA$s_baixa != 10 ]; then
         diga "   ERRO: nao consegui instalar $s_nome."
         diga "   Veja o motivo no registro: $LOG"
         diga "   Depois de resolver, rode este arquivo de novo: ele continua deste ponto."
@@ -430,6 +585,7 @@ case "$ATUAL" in
 esac
 
 if [ $LISTA = 1 ]; then
+  if [ $LISTA_PRONTA = 1 ]; then fazer_indice; ACAO=indexar; lista; fi
   printf 'SISTEMA\t%s\t%s\t%s\t%s\n' "$ATUAL" "$VERSAO_ALVO" "$VERSAO_FINAL" "$MODO"
   ACAO=lista_maquina; lista
   exit 0
@@ -449,6 +605,7 @@ if [ "$MODO" = silencioso ] && [ $SIMULAR = 0 ] && [ -z "$TESTE_INSTALLER" ] && 
 fi
 if [ $AUTO = 1 ] && [ $COM_OPC = 1 ]; then QUER_OPC=1; fi
 
+if [ $LISTA_PRONTA = 1 ]; then fazer_indice; ACAO=indexar; lista; fi
 ACAO=contar; lista
 diga "Inicio: Mac OS X $ATUAL, modo $MODO"
 echo ""
@@ -474,6 +631,14 @@ else
   echo "automatico nao os mostra)."
 fi
 pergunta "Comecar? Digite s e Enter:" s || { echo "Nada foi instalado."; terminar 2 "cancelado"; }
+
+# Lista pronta: baixa primeiro tudo o que falta; so depois comeca a instalar.
+BAIXAR_N=0; BAIXAR_TOTAL=0
+ACAO=contar_baixar; lista
+if [ $BAIXAR_TOTAL -gt 0 ] && [ $SIMULAR = 0 ]; then
+  ACAO=baixar; lista
+  if [ -n "$PAROU_EM" ]; then terminar 5 "$PAROU_EM"; fi
+fi
 
 # Etapa 1: o Combo (e o que so instala antes dele), se o sistema ainda nao esta no final.
 if [ "$ATUAL" != "$VERSAO_FINAL" ]; then
@@ -528,18 +693,24 @@ terminar 0 "$FEITOS instalado(s), $FALHAS com problema"
 """
 
 
-def gerar_script(versao: str, nome_so: str, passos: list[dict], gerado_em: str | None = None) -> str:
+def gerar_script(versao: str, nome_so: str, passos: list[dict], gerado_em: str | None = None,
+                 pronta: bool = False) -> str:
+    """`pronta`: a lista que vai dentro do Assistente e serve para qualquer pasta. Os passos dela
+    trazem também baixa, url, tamanho, sha1, recibo e se_falta (ver scripts/gerar_lista_pronta.py)."""
     base, final = rl.VERSAO_BASE[versao], rl.VERSAO_FINAL[versao]
     nome_arquivo = nome_script(versao, nome_so)
     cab = _CABECALHO.format(
         nome_arquivo=nome_arquivo, gerado_em=gerado_em or time.strftime("%Y-%m-%d %H:%M"),
         nome_so=_ascii(nome_so), versao=_q(versao), nome_sistema=_q("Mac OS X " + _ascii(nome_so)),
         base=_q(base), final=_q(final),
-        modo=_q("guiado" if versao in MODO_GUIADO else "silencioso"))
+        modo=_q("guiado" if versao in MODO_GUIADO else "silencioso"), pronta=int(pronta))
     linhas = ["", "# fase  essencial  id  nome  arquivo (relativo a esta pasta)", "lista() {"]
     for p in passos:
-        linhas.append(f"  passo {p['fase']} {1 if p['essencial'] else 0} {_q(p['id'])} "
-                      f"{_q(_ascii(p['nome']))} {_q(p['arquivo'])}")
+        linhas.append(f"  passo {p['fase']} {2 if p.get('baixa') else 1 if p['essencial'] else 0} {_q(p['id'])} "
+                      f"{_q(_ascii(p['nome']))} {_q(p['arquivo'])}"
+                      + (f" {_q(p['url'])} {_q(str(p['tamanho']))} {_q(p['sha1'])} {_q(p['recibo'])} "
+                         f"{_q(p['se_falta'])}"
+                         if pronta else ""))
     linhas.append("  :")
     linhas.append("}")
     return cab + "\n".join(linhas) + "\n" + _MOTOR
@@ -580,6 +751,11 @@ PASTA_CODIGO = "Assistente_codigo"
 ARQUIVOS_CODIGO = ("main.m", "Info.plist")
 
 
+def listas_prontas() -> list[str]:
+    """As listas que vão dentro do Assistente (LISTA_10.4.sh...)."""
+    return sorted(p.name for p in (KIT_ORIGEM / "AssistenteUpdates").glob("LISTA_10.*.sh"))
+
+
 def copiar_assistente(base: Path) -> Path | None:
     """Põe em `base` o "Compilar o Assistente.command" e o código (Assistente_codigo/)."""
     cmd = KIT_ORIGEM / NOME_COMPILAR
@@ -588,7 +764,7 @@ def copiar_assistente(base: Path) -> Path | None:
         return None
     destino = Path(base) / PASTA_CODIGO
     destino.mkdir(exist_ok=True)
-    for n in ARQUIVOS_CODIGO:  # fim de linha do Mac (LF), mesmo vindo de um Windows
+    for n in (*ARQUIVOS_CODIGO, *listas_prontas()):  # fim de linha do Mac (LF), mesmo vindo de um Windows
         (destino / n).write_bytes((src / n).read_bytes().replace(b"\r\n", b"\n"))
     alvo = Path(base) / NOME_COMPILAR
     alvo.write_bytes(cmd.read_bytes().replace(b"\r\n", b"\n"))
@@ -605,7 +781,7 @@ def kit_na_pasta(base: Path) -> dict[str, Path]:
     cmd = Path(base) / NOME_COMPILAR
     if cmd.is_file():
         achados[cmd.name] = cmd
-        for n in ARQUIVOS_CODIGO:
+        for n in (*ARQUIVOS_CODIGO, *listas_prontas()):
             p = Path(base) / PASTA_CODIGO / n
             if p.is_file():
                 achados[n] = p
