@@ -56,7 +56,8 @@ NOME_CSV = "o_que_instalar.csv"
 NOME_JSON = "o_que_instalar.json"
 NOME_INVENTARIO = "INVENTARIO_DA_PASTA.csv"
 NOME_CACHE = ".analise_cache.json"
-VERSAO_CACHE = 6  # aumente sempre que a leitura das fichas mudar
+QUICKTIME = "System/Library/Frameworks/QuickTime.framework/Versions/A/QuickTime"
+VERSAO_CACHE = 7  # aumente sempre que a leitura das fichas mudar
 
 # Sistema de partida (mídia base) e de chegada (depois do Combo final) de cada versão.
 VERSAO_BASE = {"10.0": "10.0", "10.1": "10.1", "10.2": "10.2", "10.3": "10.3",
@@ -1081,6 +1082,16 @@ def _regras_distribution(texto: str) -> list[dict]:
     return regras
 
 
+def _regra_quicktime(textos: list[str], arquivos: dict) -> list[dict]:
+    """O pacote confere a versão do QuickTime antes de instalar (iPhoto 7.1.5, iDVD 7.0.4...)?
+    Então o update do QuickTime vem antes dele. O próprio QuickTime não conta."""
+    if QUICKTIME in arquivos or not any("QuickTime.framework" in t or "QuickTime Player.app" in t
+                                        for t in textos):
+        return []
+    return [{"tipo": "quicktime", "origem": "verificação do pacote",
+             "texto": "confere a versão do QuickTime antes de instalar"}]
+
+
 def _ficha_bundle(pkg: Path, raiz: Path) -> dict:
     c = pkg / "Contents"
     info = carregar_plist(c / "Info.plist") if (c / "Info.plist").exists() else \
@@ -1104,6 +1115,9 @@ def _ficha_bundle(pkg: Path, raiz: Path) -> dict:
             t = ler_texto(s)
             ficha["regras"] += _regras_do_script(t, nome)
             ficha["recibos_citados"] += _RE_RECIBO.findall(t)
+    ficha["regras"] += _regra_quicktime(
+        [ler_texto(s) for s in [*sorted(c.glob("*.dist")), res / "InstallationCheck", res / "VolumeCheck"]
+         if s.is_file() and not s.name.startswith("._")], ficha["arquivos"])
     for lp in _recursos_ingles(res):
         for nome in ("InstallationCheck.strings", "VolumeCheck.strings", "IFRequirement.strings"):
             s = lp / nome
@@ -1593,6 +1607,15 @@ def calcular_rota(entradas: list[dict], versao: str) -> list[dict]:
                 antes[b["item"]["id"]][a["item"]["id"]] = ab
             elif ba > ab:
                 antes[a["item"]["id"]][b["item"]["id"]] = ba
+
+    # O QuickTime vem antes de quem confere a versão dele, a não ser que desfaça arquivos dele.
+    for q in depois:
+        if QUICKTIME in (q["ficha"].get("arquivos") or {}):
+            for x in depois:
+                i, j = x["item"]["id"], q["item"]["id"]
+                if i != j and i not in antes[j] and any(
+                        r.get("tipo") == "quicktime" for r in x["ficha"].get("regras", [])):
+                    deps[i].add(j)
 
     # Opcional que precisa vir antes de algum pacote da rota principal: logo depois do Combo.
     cedo, fila = set(), list(principal)

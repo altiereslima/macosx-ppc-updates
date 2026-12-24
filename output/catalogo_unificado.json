@@ -6,11 +6,11 @@
     "fontes_sha256": {
       "catalog_yaml": {
         "10.0_cheetah.yaml": "76214640aa256c4ca3415509d849f7a0205f52ba2e513435243b54756654663a",
-        "10.1_puma.yaml": "da0585c5d7f22c5301ec41ff48c190970bf80773d20bad337ae970054df3e458",
+        "10.1_puma.yaml": "25d9a7bff8c7da900d0c653cc8e8d0983914a5e1f0ebf6cc6716c2f7a51f46c0",
         "10.2_jaguar.yaml": "7eadbbfddd109f666c6204b1c1addac119ace427080cffc9a8be96b6a1d636cc",
-        "10.3_panther.yaml": "4451c6736903b4dde723a8d12015206058656235e1ec40707e01437d93941bdd",
+        "10.3_panther.yaml": "ca943d0a29c17f4950f6dc9a01b0f3034435dcee480a375fc0720fdbc575258f",
         "10.4_tiger.yaml": "d991ad74e7b4ba0692ad2bef68213f510b2e646ef74cfac4528f6c125e008d05",
-        "10.5_leopard.yaml": "1d153f762963eb379ee9d023481a793350e1ae8cc77447dff193d81e63f35514"
+        "10.5_leopard.yaml": "29324f946e9558b026cd01c99eb63ff316690d570b1060a5473c1d719787a6cf"
       },
       "swcdn_csv": {
         "catalogo_swcdn_ppc_10.1_a_10.5_verificado.csv": "b6b766efcc6c7c00a66fbfab331c39160be7f95857183a6a11a9472e29b34dee"
@@ -19,10 +19,10 @@
         "BASE-DE-DADOS.json": "f8014ab4692d581104bff621b43bb31f50e9483bdfcc2abf54ae81d49944761c"
       },
       "links_oficiais_json": {
-        "links_oficiais_verificados.json": "f13856cfaa9c96bfc553b73dc614cdfe91f8be06c764037e8010cd0d15794bd7"
+        "links_oficiais_verificados.json": "1329147036df4be5400ff461cd3d8f7b1e7a4b26aebf863426fcef48ffaa9feb"
       },
       "mirrors_json": {
-        "mirrors_verificados.json": "d2fa4096443be5e5ca79b395d7f07535f429e470a080da7f440ab5bf8da1de06"
+        "mirrors_verificados.json": "8a7956c1da43227b2613bbfaad8c91fe7ceaef08a6f8e02679c2c382ab110bdb"
       }
     },
     "regras": [
@@ -117,27 +117,27 @@
       "sdfox7.com"
     ],
     "contagens": {
-      "registros": 386,
-      "download_direto": 325,
-      "bytes_download_direto": 15349741389,
+      "registros": 389,
+      "download_direto": 327,
+      "bytes_download_direto": 15364652695,
       "por_tipo_fonte": {
         "apple_oficial": {
           "arquivos": 299,
           "bytes": 12394197486
         },
         "mirror_verificado": {
-          "arquivos": 26,
-          "bytes": 2955543903
+          "arquivos": 28,
+          "bytes": 2970455209
         }
       },
       "por_origem": {
-        "yaml_core": 184,
+        "yaml_core": 187,
         "kb_willen_10_0_10_3": 7,
         "mirror_verificado": 3,
         "swcdn_verificado": 192
       },
       "por_status_link": {
-        "PENDENTE_BUSCA": 79,
+        "PENDENTE_BUSCA": 82,
         "OK_200": 299,
         "ARQUIVO_PRESERVACAO": 8
       },
@@ -145,15 +145,15 @@
         "INSTALAR": 37,
         "PULAR — COMBO": 29,
         "PULAR — SUBSTITUÍDO": 26,
-        "CONDICIONAL": 285,
+        "CONDICIONAL": 288,
         "HISTÓRICO": 5,
         "EXCLUIR — SERVER": 4
       },
       "por_categoria": {
         "Sistema e Combos": 48,
         "Segurança": 64,
-        "Java e Runtimes": 20,
-        "Aplicativos": 50,
+        "Java e Runtimes": 21,
+        "Aplicativos": 52,
         "Drivers e Firmwares": 36,
         "iLife / iWork / Pro Apps": 156,
         "Impressoras": 12
@@ -162,7 +162,7 @@
         "Sistema e Combos": 26,
         "Segurança": 49,
         "Java e Runtimes": 13,
-        "Aplicativos": 41,
+        "Aplicativos": 43,
         "Drivers e Firmwares": 30,
         "iLife / iWork / Pro Apps": 155,
         "Impressoras": 11
@@ -180,13 +180,13 @@
           "sem_download_arquivo_preservacao": 0
         },
         "10.1 Puma": {
-          "registros": 20,
-          "download_direto": 11,
-          "bytes_download_direto": 111216307,
+          "registros": 22,
+          "download_direto": 13,
+          "bytes_download_direto": 126127613,
           "apple_oficial": 8,
           "bytes_apple_oficial": 80610568,
-          "mirror_verificado": 3,
-          "bytes_mirror_verificado": 30605739,
+          "mirror_verificado": 5,
+          "bytes_mirror_verificado": 45517045,
           "sem_download_pendente_busca": 9,
           "sem_download_arquivo_preservacao": 0
         },
@@ -202,14 +202,14 @@
           "sem_download_arquivo_preservacao": 0
         },
         "10.3 Panther": {
-          "registros": 93,
+          "registros": 94,
           "download_direto": 71,
           "bytes_download_direto": 1674114890,
           "apple_oficial": 59,
           "bytes_apple_oficial": 1006219998,
           "mirror_verificado": 12,
           "bytes_mirror_verificado": 667894892,
-          "sem_download_pendente_busca": 19,
+          "sem_download_pendente_busca": 20,
           "sem_download_arquivo_preservacao": 3
         },
         "10.4 Tiger": {
@@ -255,15 +255,15 @@
         "mirrors_sobre_link_apple": 0,
         "downloads_host_nao_permitido": 0,
         "downloads_apple_oficial": 299,
-        "downloads_mirror_verificado": 26,
+        "downloads_mirror_verificado": 28,
         "kb_itens_novos": 7,
         "itens_sem_descricao": 0
       }
     },
     "kb_willen": {
       "pacotes_lidos": 138,
-      "ja_no_yaml": 78,
-      "agregados_no_yaml": 51,
+      "ja_no_yaml": 80,
+      "agregados_no_yaml": 49,
       "itens_novos": [
         {
           "kb": "J2SE 1.3.0 nativo",
@@ -785,8 +785,8 @@
     "mirrors": {
       "arquivo": "catalog/mirrors_verificados.json",
       "verificado_em": "2026-12-24",
-      "entradas": 26,
-      "usados": 26,
+      "entradas": 28,
+      "usados": 28,
       "itens_novos": [
         {
           "id": "10.2-mirror-drv-ethernet-10.2.8",
@@ -2787,14 +2787,14 @@
       "descricao": "O navegador Internet Explorer 5.2.3, o último para o 10.1.5."
     },
     {
-      "id": "10.1-app-itunes-iphoto-dvd",
+      "id": "10.1-app-iphoto-dvd",
       "os_codigo": "10.1",
       "os_nome": "10.1 Puma",
       "pasta_sistema": "02_10.1_Puma",
       "pasta_categoria": "04_Aplicativos",
       "categoria": "Aplicativos",
       "categoria_original": "Aplicativo",
-      "nome_oficial": "iTunes 2.0.4 / 3.0, iPhoto 1.1.1, DVD Player 3.0.1",
+      "nome_oficial": "iPhoto 1.1.1, DVD Player 3.0.1",
       "arquivo_esperado": "iApps_10.1.5.dmg",
       "arquivo_destino": null,
       "caminho_relativo": null,
@@ -2836,14 +2836,12 @@
         "kb_willen_10_0_10_3"
       ],
       "referencias_kb": [
-        "iTunes 2.0.4 [Puma] — KB: CONDICIONAL",
-        "iTunes 3.0 [Puma] — KB: CONDICIONAL",
         "iPhoto 1.1.1 [Puma] — KB: CONDICIONAL",
         "Apple DVD Player 3.0.1 [Puma] — KB: CONDICIONAL"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
       "notas": "Aplicativos Apple compatíveis com 10.1.5.",
-      "descricao": "Programas da época para o 10.1.5: iTunes (música), iPhoto 1.1.1 (fotos) e DVD Player 3.0.1."
+      "descricao": "Programas da época para o 10.1.5: iPhoto 1.1.1 (fotos) e DVD Player 3.0.1."
     },
     {
       "id": "10.1-sys-os922-classic",
@@ -3012,6 +3010,120 @@
       "status_auditoria": "CONFIRMADO_DOC",
       "notas": "Apache e OpenSSH; incorporado pelo Security Update 2002-08-02.",
       "descricao": "Correções do Apache e do OpenSSH de julho de 2002. Já vêm no Security Update 2002-08-02."
+    },
+    {
+      "id": "10.1-app-itunes-2.0.4",
+      "os_codigo": "10.1",
+      "os_nome": "10.1 Puma",
+      "pasta_sistema": "02_10.1_Puma",
+      "pasta_categoria": "04_Aplicativos",
+      "categoria": "Aplicativos",
+      "categoria_original": "Aplicativo",
+      "nome_oficial": "iTunes 2.0.4",
+      "arquivo_esperado": "iTunes 2.0.4 OS X.dmg",
+      "arquivo_destino": "iTunes 2.0.4 OS X.dmg",
+      "caminho_relativo": "02_10.1_Puma/04_Aplicativos/iTunes 2.0.4 OS X.dmg",
+      "versao": "2.0.4",
+      "arquitetura": "PPC",
+      "compat_min": "10.1",
+      "compat_max": "10.1",
+      "decisao": "CONDICIONAL",
+      "ordem_rota_limpa": null,
+      "pre_requisitos": [
+        "Mac OS X 10.1.1 ou mais novo",
+        "Security Update 7-18-02"
+      ],
+      "substituido_por": null,
+      "relacionado_a": null,
+      "fonte_url": null,
+      "host": null,
+      "status_link": "PENDENTE_BUSCA",
+      "tipo_fonte": "mirror_verificado",
+      "url_download": "https://archive.org/download/Complete_iTunes_Archive/iTunes%20for%20Mac/iTunes%202/iTunes%202.0.4%20OS%20X.dmg",
+      "host_download": "archive.org",
+      "download_direto": true,
+      "tamanho_bytes": 9023358,
+      "sha256": null,
+      "sha1": "d8401188f7d597d78777c38738aa33cd58c2f5c5",
+      "sha1_origem": "archive.org_metadados",
+      "apple_id": null,
+      "link_dist": null,
+      "mirror_colecao": "Complete_iTunes_Archive",
+      "mirror_verificado_em": "2026-12-24",
+      "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
+      "origem": "yaml_core",
+      "fontes_cruzadas": [
+        "yaml_core",
+        "kb_willen_10_0_10_3",
+        "mirror_verificado"
+      ],
+      "referencias_kb": [
+        "iTunes 2.0.4 [Puma] — KB: CONDICIONAL"
+      ],
+      "status_auditoria": "CONFIRMADO_DOC",
+      "notas": "Março de 2002. Requisitos na base do Willen (TIL 106713). Cópia do Archive.org (Complete_iTunes_Archive); o pacote ainda não foi aberto pelo projeto.",
+      "descricao": "O tocador de música iTunes 2.0.4, de março de 2002. Pede o 10.1.1 ou mais novo; no 10.1.5, prefira o iTunes 3.0."
+    },
+    {
+      "id": "10.1-app-itunes-3.0",
+      "os_codigo": "10.1",
+      "os_nome": "10.1 Puma",
+      "pasta_sistema": "02_10.1_Puma",
+      "pasta_categoria": "04_Aplicativos",
+      "categoria": "Aplicativos",
+      "categoria_original": "Aplicativo",
+      "nome_oficial": "iTunes 3.0",
+      "arquivo_esperado": "iTunes 3.0.dmg",
+      "arquivo_destino": "iTunes 3.0.dmg",
+      "caminho_relativo": "02_10.1_Puma/04_Aplicativos/iTunes 3.0.dmg",
+      "versao": "3.0",
+      "arquitetura": "PPC",
+      "compat_min": "10.1",
+      "compat_max": "10.1",
+      "decisao": "CONDICIONAL",
+      "ordem_rota_limpa": null,
+      "pre_requisitos": [
+        "Mac OS X 10.1.4 ou mais novo",
+        "Security Update 7-18-02"
+      ],
+      "substituido_por": null,
+      "relacionado_a": null,
+      "fonte_url": null,
+      "host": null,
+      "status_link": "PENDENTE_BUSCA",
+      "tipo_fonte": "mirror_verificado",
+      "url_download": "https://archive.org/download/Complete_iTunes_Archive/iTunes%20for%20Mac/iTunes%203/iTunes%203.0.dmg",
+      "host_download": "archive.org",
+      "download_direto": true,
+      "tamanho_bytes": 5887948,
+      "sha256": null,
+      "sha1": "fa52c36f215280ac4d7a63a9d0e20754fbd8c0a0",
+      "sha1_origem": "archive.org_metadados",
+      "apple_id": null,
+      "link_dist": null,
+      "mirror_colecao": "Complete_iTunes_Archive",
+      "mirror_verificado_em": "2026-12-24",
+      "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
+      "origem": "yaml_core",
+      "fontes_cruzadas": [
+        "yaml_core",
+        "kb_willen_10_0_10_3",
+        "mirror_verificado"
+      ],
+      "referencias_kb": [
+        "iTunes 3.0 [Puma] — KB: CONDICIONAL"
+      ],
+      "status_auditoria": "CONFIRMADO_DOC",
+      "notas": "Julho de 2002. Requisitos na base do Willen (TIL 106713). Cópia do Archive.org (Complete_iTunes_Archive); o pacote ainda não foi aberto pelo projeto.",
+      "descricao": "O tocador de música iTunes 3.0, de julho de 2002. Pede o 10.1.4 ou mais novo."
     },
     {
       "id": "10.1-app-dvdplayer-3.1.1",
@@ -8574,6 +8686,59 @@
       "descricao": "Correção de segurança dos Javas 1.3.1 e 1.4.2 no 10.3.9, de setembro de 2005. Instale antes do Java Update 5."
     },
     {
+      "id": "10.3-rt-java-1.4.1-u1",
+      "os_codigo": "10.3",
+      "os_nome": "10.3 Panther",
+      "pasta_sistema": "04_10.3_Panther",
+      "pasta_categoria": "03_Java_e_Runtimes",
+      "categoria": "Java e Runtimes",
+      "categoria_original": "Runtime",
+      "nome_oficial": "Java 1.4.1 Update (Panther)",
+      "arquivo_esperado": "JavaPantherUpdate.dmg",
+      "arquivo_destino": "JavaPantherUpdate.dmg",
+      "caminho_relativo": "04_10.3_Panther/03_Java_e_Runtimes/JavaPantherUpdate.dmg",
+      "versao": "1.4.1",
+      "arquitetura": "PPC",
+      "compat_min": "10.3",
+      "compat_max": "10.3",
+      "decisao": "CONDICIONAL",
+      "ordem_rota_limpa": null,
+      "pre_requisitos": [
+        "Mac OS X 10.3"
+      ],
+      "substituido_por": null,
+      "relacionado_a": null,
+      "fonte_url": null,
+      "host": null,
+      "status_link": "PENDENTE_BUSCA",
+      "tipo_fonte": "mirror_verificado",
+      "url_download": "https://archive.org/download/osx-panther-updates/JavaPantherUpdate.dmg",
+      "host_download": "archive.org",
+      "download_direto": true,
+      "tamanho_bytes": 42987320,
+      "sha256": null,
+      "sha1": "897678bb85df18b7e7feec8c2aac1aef88bad90c",
+      "sha1_origem": "archive.org_metadados",
+      "apple_id": null,
+      "link_dist": null,
+      "mirror_colecao": "osx-panther-updates",
+      "mirror_verificado_em": "2026-12-24",
+      "mirror_notas": "A coleção o rotula como 'Java 1.4.2 Update 2'; pelo nome e tamanho é o Java 1.4.1 de nov/2003.",
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
+      "origem": "yaml_core",
+      "fontes_cruzadas": [
+        "yaml_core",
+        "mirror_verificado"
+      ],
+      "referencias_kb": [],
+      "status_auditoria": "CONFIRMADO_DOC",
+      "notas": "Saiu em 12/11/2003, com 41 MB (AppleInsider 33823; MacRumors 13/11/2003). O arquivo já esteve no catálogo como Java 1.4.2, mas o Java 1.4.2 de fev/2004 tinha 29,4 MB (TidBITS). Identificado pelo nome, pela data e pelo tamanho; o pacote ainda não foi aberto.",
+      "descricao": "Atualiza o Java 1.4.1 que já vem no Panther. Saiu em novembro de 2003, antes do Java 1.4.2."
+    },
+    {
       "id": "10.3-dev-xcode-1.0",
       "os_codigo": "10.3",
       "os_nome": "10.3 Panther",
@@ -9114,8 +9279,8 @@
       "categoria_original": "Runtime",
       "nome_oficial": "Java 1.4.2",
       "arquivo_esperado": null,
-      "arquivo_destino": "JavaPantherUpdate.dmg",
-      "caminho_relativo": "04_10.3_Panther/03_Java_e_Runtimes/JavaPantherUpdate.dmg",
+      "arquivo_destino": null,
+      "caminho_relativo": null,
       "versao": "10.3.9 Client",
       "arquitetura": "PPC",
       "compat_min": "10.3",
@@ -9130,27 +9295,26 @@
       "fonte_url": null,
       "host": null,
       "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": "mirror_verificado",
-      "url_download": "https://archive.org/download/osx-panther-updates/JavaPantherUpdate.dmg",
-      "host_download": "archive.org",
-      "download_direto": true,
-      "tamanho_bytes": 42987320,
+      "tipo_fonte": null,
+      "url_download": null,
+      "host_download": null,
+      "download_direto": false,
+      "tamanho_bytes": null,
       "sha256": null,
-      "sha1": "897678bb85df18b7e7feec8c2aac1aef88bad90c",
-      "sha1_origem": "archive.org_metadados",
+      "sha1": null,
+      "sha1_origem": null,
       "apple_id": null,
       "link_dist": null,
-      "mirror_colecao": "osx-panther-updates",
-      "mirror_verificado_em": "2026-12-24",
-      "mirror_notas": "A coleção o rotula como 'Java 1.4.2 Update 2'; pelo nome e tamanho é o Java 1.4.2 de fev/2004.",
+      "mirror_colecao": null,
+      "mirror_verificado_em": null,
+      "mirror_notas": null,
       "fonte_url_original": null,
       "status_link_original": null,
       "link_oficial_referencia": null,
       "link_oficial_verificado_em": null,
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
-        "kb_willen_10_0_10_3",
-        "mirror_verificado"
+        "kb_willen_10_0_10_3"
       ],
       "referencias_kb": [
         "Java 1.4.2 [10.3.9 Client] — KB: CONDICIONAL"
@@ -11090,7 +11254,7 @@
       "referencias_kb": [],
       "status_auditoria": "CONFIRMADO_DOC",
       "notas": "Último iTunes oficial no Tiger: 9.2.1 em G4/G5, 9.1.1 em G3. Link oficial Apple HTTP 200 direto (appldnld.apple.com, iTunes9.2.1.dmg, 106.754.220 bytes).",
-      "descricao": "O tocador de música iTunes, na última versão para o Tiger: 9.2.1 em Macs G4 e G5, 9.1.1 em Macs G3."
+      "descricao": "O tocador de música iTunes, na última versão para o Tiger: 9.2.1 em Macs G4 e G5, 9.1.1 em Macs G3. Instale depois do iLife: o DVD dele põe um iTunes antigo por cima."
     },
     {
       "id": "10.4-drv-airport-5.4.2",
@@ -19096,8 +19260,8 @@
       ],
       "referencias_kb": [],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "Substituído pelo 9.0.5, que se instala direto sobre o iWork 9.0. SHA-1 cf0559669d637cb407451bd14eab6a6006fe5683 (Archive.org).",
-      "descricao": "Atualiza o iWork '09 (Pages, Numbers e Keynote) para 9.0.3. O 9.0.5 é mais novo e instala direto."
+      "notas": "Substituído pelo 9.0.5, que se instala direto sobre o iWork 9.0. SHA-1 cf0559669d637cb407451bd14eab6a6006fe5683 (Archive.org). Também instalado num Tiger 10.4.11 em 24/12/2026.",
+      "descricao": "Atualiza o iWork '09 (Pages, Numbers e Keynote) para 9.0.3. Também serve no Tiger 10.4.11. No Leopard, o 9.0.5 é mais novo e instala direto."
     },
     {
       "id": "10.5-swcdn-zzz041-87999-macosxupd10.5.8",

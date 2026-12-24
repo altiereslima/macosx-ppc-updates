@@ -253,10 +253,48 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: Última versão oficial para 10.1.5+.
-- id: 10.1-app-itunes-iphoto-dvd
+- id: 10.1-app-itunes-2.0.4
   os_version: 10.1 Puma
   categoria: Aplicativo
-  nome_oficial: iTunes 2.0.4 / 3.0, iPhoto 1.1.1, DVD Player 3.0.1
+  nome_oficial: iTunes 2.0.4
+  arquivo_esperado: iTunes 2.0.4 OS X.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 9023358
+  build_ou_versao: 2.0.4
+  pre_requisitos:
+  - Mac OS X 10.1.1 ou mais novo
+  - Security Update 7-18-02
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Março de 2002. Requisitos na base do Willen (TIL 106713). Cópia do Archive.org (Complete_iTunes_Archive); o pacote ainda não foi aberto pelo projeto.'
+- id: 10.1-app-itunes-3.0
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iTunes 3.0
+  arquivo_esperado: iTunes 3.0.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 5887948
+  build_ou_versao: '3.0'
+  pre_requisitos:
+  - Mac OS X 10.1.4 ou mais novo
+  - Security Update 7-18-02
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Julho de 2002. Requisitos na base do Willen (TIL 106713). Cópia do Archive.org (Complete_iTunes_Archive); o pacote ainda não foi aberto pelo projeto.'
+- id: 10.1-app-iphoto-dvd
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iPhoto 1.1.1, DVD Player 3.0.1
   arquivo_esperado: iApps_10.1.5.dmg
   arquivo_local: null
   sha256: null

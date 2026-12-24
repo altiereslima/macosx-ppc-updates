@@ -7,9 +7,11 @@ no macOS, onde existe o hdiutil.
 """
 from __future__ import annotations
 
+import datetime
 import hashlib
 import http.server
 import os
+import plistlib
 import re
 import shutil
 import subprocess
@@ -113,6 +115,22 @@ def declaracoes_depois_de_comandos(texto):
 
 
 class TestPassos(unittest.TestCase):
+    def test_registro_da_apple(self):
+        def f(*pacotes):
+            return {"pacotes": [dict(zip(("nome", "versao", "data_build"), p)) for p in pacotes]}
+        reg = instalador.registro_da_apple
+        self.assertEqual(reg(f(("Helium.pkg", "2.1.2", "2008-12-13 04:21:55"))),
+                         ("Helium.pkg", "2.1.2", ""))
+        self.assertEqual(reg(f(("ImageIO.pkg", "1.0", "2008-10-31 23:45:03"))),
+                         ("ImageIO.pkg", "1.0", "20081031234503"))
+        self.assertEqual(reg(f(("Java142.pkg", None, None))), ("Java142.pkg", "", ""))
+        for ruim in (None, f(("Update.pkg", None, None)), f(("a.pkg", "1", None), ("b.pkg", "1", None)),
+                     f(("7z1", "1.0", None))):
+            self.assertEqual(reg(ruim), ("", "", ""))
+        self.assertEqual(instalador.programa_itunes(f(("iTunes.mpkg", "7.7.1", None))),
+                         ("/Applications/iTunes.app", "", "7.7.1", "0"))
+        self.assertEqual(instalador.programa_itunes(f(("Helium.pkg", "2.1", None))), ("",) * 4)
+
     def test_fases_e_firmware(self):
         ent = [
             entrada(item("10.3-sec-a", "Antes", "a.dmg", "Segurança"), rl.ANTES_COMBO, 1),
@@ -353,7 +371,8 @@ class TestScriptComInstallerFalso(unittest.TestCase):
                            env=dict(os.environ, **self.env), timeout=60)
         linhas = [l.split("\t") for l in r.stdout.decode().splitlines()
                   if l.startswith(("SISTEMA\t", "ITEM\t"))]
-        self.assertEqual(linhas[0], ["SISTEMA", "10.4.11", "10.4", "10.4.11", "silencioso"])
+        self.assertEqual(linhas[0], ["SISTEMA", "10.4.11", "10.4", "10.4.11", "silencioso",
+                                      "escolher"])
         itens = {l[3]: l for l in linhas[1:]}
         self.assertEqual(itens["10.4-sys-combo-10.4.11"][7], "1")  # Mac já no 10.4.11
         self.assertTrue(itens["10.4-sec-um"][6].endswith("Seg Um.pkg"))
@@ -467,7 +486,8 @@ class TestListaPronta(unittest.TestCase):
         self.log = self.raiz / "installer.log"
         self.env = dict(os.environ, TESTE_INSTALLER=falso.as_posix(), LOG_FALSO=str(self.log),
                         ARQUIVO_ESTADO=str(self.raiz / "estado.txt"), VERSAO_DE_TESTE="10.4.11",
-                        TESTE_RECIBOS=(self.raiz / "Receipts").as_posix(), no_proxy="127.0.0.1")
+                        TESTE_RECIBOS=(self.raiz / "Receipts").as_posix(), no_proxy="127.0.0.1",
+                        TESTE_RAIZ=(self.raiz / "disco").as_posix())
         self.passos = [self.passo("combo", "Combo", baixa=True, fase="combo"),
                        self.passo("velho", "Velho", se_falta="novo"),
                        self.passo("novo", "Novo"),
@@ -478,7 +498,14 @@ class TestListaPronta(unittest.TestCase):
         self.srv.server_close()
         self.tmp.cleanup()
 
-    def passo(self, id_, nome, baixa=False, fase="depois", se_falta="", recibo=""):
+    def programa(self, caminho, versao):
+        p = self.raiz / "disco" / caminho / "Contents" / "Info.plist"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "wb") as f:
+            plistlib.dump({"CFBundleShortVersionString": versao}, f)
+
+    def passo(self, id_, nome, baixa=False, fase="depois", se_falta="", recibo="", programa=(),
+              registro=None):
         arq = self.site / f"{nome}.tar"
         if not arq.exists():
             criar_tar(arq, f"{nome}.pkg")
@@ -486,7 +513,13 @@ class TestListaPronta(unittest.TestCase):
                 "arquivo": f"05_10.4_Tiger/x/{nome}.tar", "tamanho": arq.stat().st_size,
                 "url": f"http://127.0.0.1:{self.srv.server_address[1]}/{nome}.tar",
                 "sha1": hashlib.sha1(arq.read_bytes()).hexdigest() if baixa else "",
-                "recibo": recibo, "se_falta": se_falta}
+                "registro": registro or (recibo, "", ""), "se_falta": se_falta, "programa": programa}
+
+    def registro(self, nome, versao, data=None):
+        p = self.raiz / "Receipts" / nome / "Contents" / "Info.plist"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "wb") as f:
+            plistlib.dump({"CFBundleShortVersionString": versao, **({"IFPkgBuildDate": data} if data else {})}, f)
 
     def rodar(self, *opcoes, **env):
         lista = self.raiz / "Assistente.app" / "LISTA_10.4.sh"  # longe da pasta dos updates
@@ -563,6 +596,96 @@ class TestListaPronta(unittest.TestCase):
         (self.base / "seg" / "Seg.tar").write_bytes(b"pela metade")
         self.assertNotEqual(self.itens()["seg"][8], "")  # incompleto: baixa de novo
 
+    def test_update_so_aparece_se_o_programa_existir(self):
+        # Relato do Willen (24/12/2026): o update do iPhoto só entra com o iLife instalado.
+        iphoto = "/Applications/iWork '08/iPhoto.app"
+        self.passos += [self.passo("ip6", "iPhoto604", programa=(iphoto, "6", "6.0.4", "1")),
+                        self.passo("ip7", "iPhoto715", programa=(iphoto, "7", "7.1.5", "1"))]
+        for nome in ("iPhoto604", "iPhoto715"):
+            shutil.copy(self.site / f"{nome}.tar", self.base)
+        cod, saida = self.rodar("--lista")
+        self.assertEqual([l.split("\t")[1] for l in saida.splitlines() if l.startswith("FORA")],
+                         ["ip6", "ip7"])
+        self.assertNotIn("ip7", self.itens())
+        self.programa(iphoto[1:], "7.1.4")
+        itens = self.itens()
+        self.assertNotIn("ip6", itens)  # o update do 6 não serve no 7
+        self.assertEqual(itens["ip7"][7], "0")
+        cod, saida = self.rodar("--automatico", "--com-opcionais")
+        self.assertEqual(cod, 0, saida)
+        self.assertEqual(self.instalados(), ["Seg.pkg", "iPhoto715.pkg"])
+        self.programa(iphoto[1:], "7.1.5")
+        self.assertEqual(self.itens()["ip7"][7], "1")
+
+    def test_itunes_trocado_por_um_antigo_volta_para_a_lista(self):
+        # Relato do Willen: o DVD do iLife põe um iTunes antigo por cima do 9.2.1.
+        self.passos.append(self.passo("itunes", "iTunes9.2.1",
+                                      programa=("/Applications/iTunes.app", "", "9.2.1", "0")))
+        shutil.copy(self.site / "iTunes9.2.1.tar", self.base)
+        self.assertEqual(self.itens()["itunes"][7], "0")  # sem iTunes nenhum: instala
+        (self.raiz / "estado.txt").write_text("itunes\n")
+        self.programa("Applications/iTunes.app", "9.2.1")
+        self.assertEqual(self.itens()["itunes"][7], "1")
+        self.programa("Applications/iTunes.app", "7.3")
+        self.assertEqual(self.itens()["itunes"][7], "0")
+        self.programa("Applications/iTunes.app", "10.0")
+        self.assertEqual(self.itens()["itunes"][7], "1")  # mais novo: não volta atrás
+
+    def test_instala_so_os_escolhidos(self):
+        # Pedido do Willen (24/12/2026): uma caixa de seleção em cada update.
+        self.passos.append(self.passo("outro", "Outro"))
+        for nome in ("Novo", "Outro"):
+            shutil.copy(self.site / f"{nome}.tar", self.base)
+        cod, saida = self.rodar("--automatico", "--escolhidos=outro")
+        self.assertEqual(cod, 0, saida)
+        self.assertEqual(self.instalados(), ["Outro.pkg"])  # opcional marcado, sem --com-opcionais
+        self.assertEqual(self.pedidos, [])  # o essencial desmarcado não é baixado
+        self.assertIn("@@ITEM\t1\t1\tOutro", saida)
+        cod, saida = self.rodar("--lista", "--escolhidos=outro")
+        self.assertIn("\tseg\t", saida)  # a lista da janela mostra todos
+        cod, saida = self.rodar("--automatico", "--escolhidos=seg,novo")
+        self.assertEqual(cod, 0, saida)
+        self.assertEqual(self.instalados(), ["Outro.pkg", "Novo.pkg", "Seg.pkg"])  # na ordem da lista
+
+    def test_escolhidos_com_o_combo(self):
+        shutil.copy(self.site / "Novo.tar", self.base)
+        cod, saida = self.rodar("--automatico", "--escolhidos=combo,novo", VERSAO_DE_TESTE="10.4.6")
+        self.assertEqual(cod, 3, saida)
+        self.assertEqual(self.instalados(), ["Combo.pkg"])
+        self.assertEqual([p for p, _ in self.pedidos], ["/Combo.tar"])  # sem o Seg, desmarcado
+
+    def test_reconhece_o_que_foi_instalado_por_outro_meio(self):
+        # Relato do Willen (24/12/2026): estava tudo instalado e ele só viu o Combo e o Security.
+        dia = datetime.datetime
+        for id_, versao, data in (("h20", "2.0.5", "20060515213938"), ("h21", "2.1.2", "20081213042155")):
+            self.passos.append(self.passo(id_, "Pacote_" + id_, registro=("Helium.pkg", versao, data)))
+            shutil.copy(self.site / f"Pacote_{id_}.tar", self.base)
+        feitos = lambda: [i for i, c in self.itens().items() if c[7] == "1" and i != "combo"]
+        self.assertEqual(feitos(), [])
+        self.registro("Helium.pkg", "2.0.5", dia(2006, 5, 15, 21, 39, 38))
+        self.assertEqual(feitos(), ["h20"])
+        self.registro("Helium.pkg", "2.1.2", dia(2007, 1, 1))  # mesma versão, pacote mais antigo
+        self.assertEqual(feitos(), ["h20"])
+        self.registro("Helium.pkg", "2.1.2", dia(2008, 12, 13, 4, 21, 55))
+        self.assertEqual(feitos(), ["h20", "h21"])
+        self.registro("Helium.pkg", "2.1.2")  # registro sem data: vale a versão
+        self.assertEqual(feitos(), ["h20", "h21"])
+        cod, saida = self.rodar("--automatico", "--com-opcionais")
+        self.assertEqual(self.instalados(), ["Seg.pkg"])  # nada por cima do que já estava
+
+    def test_o_que_falhou_aparece_como_falha(self):
+        falso = self.raiz / "installer_falso"
+        bom = falso.read_bytes()
+        falso.write_bytes(b"#!/bin/sh\nexit 1\n")
+        shutil.copy(self.site / "Novo.tar", self.base)
+        cod, saida = self.rodar("--automatico", "--escolhidos=novo")
+        self.assertIn("@@FALHOU\tnovo", saida)
+        self.assertEqual(self.itens()["novo"][7], "2")
+        falso.write_bytes(bom)
+        cod, saida = self.rodar("--automatico", "--escolhidos=novo")
+        self.assertEqual(cod, 0, saida)
+        self.assertEqual(self.itens()["novo"][7], "1")
+
     def test_recibo_da_apple_conta_como_instalado(self):
         (self.raiz / "Receipts" / "Seg.pkg").mkdir(parents=True)
         self.assertEqual(self.itens()["seg"][7:], ["1", ""])
@@ -574,7 +697,9 @@ class TestListaPronta(unittest.TestCase):
         texto = arq.read_bytes().replace(b"\r\n", b"\n").decode("ascii")
         self.assertIn(instalador._MOTOR, texto, "rode scripts/gerar_lista_pronta.py de novo")
         passos = re.findall(r"^  passo (\w+) (\d) '([^']*)' '((?:[^']|'\\'')*)' '([^']*)' '([^']*)' "
-                            r"'(\d+)' '([^']*)' '([^']*)' '([^']*)'$", texto, re.M)
+                            r"'(\d+)' '([^']*)' '([^']*)' '([^']*)'"
+                            r" '((?:[^']|'\\'')*)' '(\d*)' '([\d.]*)' '([01]?)' '([\d.]*)' '(\d*)'$",
+                            texto, re.M)
         self.assertEqual(len(passos), texto.count("\n  passo "))
         baixa = [p for p in passos if p[1] == "2"]
         self.assertEqual([(p[0], p[2]) for p in baixa],
@@ -583,11 +708,29 @@ class TestListaPronta(unittest.TestCase):
             self.assertTrue(p[5].startswith("http://swcdn.apple.com/"), p[5])
             self.assertRegex(p[7], r"^[0-9a-f]{40}$")
         ids = [p[2] for p in passos]
+        for i in ids:  # vão separados por vírgula no --escolhidos
+            self.assertRegex(i, r"^[A-Za-z0-9._+-]+$")
         self.assertEqual(ids[0], "10.4-sys-combo-10.4.11")
         self.assertEqual(len(ids), len(set(ids)))
         for p in passos:  # quem é dispensado vem antes de quem o dispensa
             for novo in p[9].split():
                 self.assertLess(ids.index(p[2]), ids.index(novo))
+        # A ordem que o Willen usou no Tiger dele em 24/12/2026 (registro do Instalador): o que
+        # depende de outro vem depois dele; o iTunes, depois dos updates do iLife.
+        def antes(*nomes):
+            onde = [next(n for n, i in enumerate(ids) if i.endswith(x)) for x in nomes]
+            self.assertEqual(onde, sorted(onde), nomes)
+        antes("combo-10.4.11", "java131and142release2", "j2se50release4", "java-r5", "java-r6",
+              "java-r7", "java-r8", "java-r9")
+        for programa in ("iphoto-714", "iphoto-715", "imovie-714", "idvd-704"):
+            antes("app-qt-7.6.4", programa, "app-itunes-9.2.1")
+        antes("sec-2009-005", "app-safari-4.1.3")
+        por_id = {p[2]: p for p in passos}
+        self.assertEqual(por_id["10.4-swcdn-061-5569-iphoto-715"][10:14],
+                         ("/Applications/iPhoto.app", "7", "7.1.5", "1"))
+        self.assertEqual(por_id["10.4-rt-java-r9"][8], "JavaForMacOSX10.4Release9.pkg")
+        sem_como_saber = [p[2] for p in passos if p[0] == "depois" and not p[8] and not p[12]]
+        self.assertEqual(sem_como_saber, ["10.4-swcdn-041-85059-idvdextracontent"])
 
 
 class TestRelatorioECompartilhamento(unittest.TestCase):

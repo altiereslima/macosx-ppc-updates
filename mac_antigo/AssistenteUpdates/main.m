@@ -7,6 +7,7 @@
  * aceita qualquer pasta com --pasta=... e baixa da Apple os essenciais que faltam):
  *   sh INSTALAR_10.3_Panther.command --lista        -> o que ha para instalar (uma linha por item)
  *   sh INSTALAR_10.3_Panther.command --automatico   -> instala, com marcas @@ITEM/@@OK/@@FIM
+ *   (com --escolhidos=id,id,id: so o que a pessoa marcou nas caixas da lista)
  *
  * Feito para compilar no proprio Mac antigo, com o gcc das ferramentas de desenvolvedor da Apple
  * (Xcode 1.x/2.x/3.x ou Developer Tools de 2002): Objective-C 1.0, sem propriedades, sem "for
@@ -53,6 +54,8 @@
     BOOL pronta;            /* script = a lista que vem dentro do Assistente */
     NSString *mensagemFim;
     BOOL instalando;
+    BOOL escolhe;           /* o script aceita --escolhidos (feito pelo app 1.8 ou mais novo) */
+    BOOL travado;           /* outra versao ou modo guiado: nao da para instalar por aqui */
     int codigoFim;
 }
 - (void)carregarPasta:(NSString *)dir;
@@ -61,6 +64,10 @@
 - (void)explicarFalta;
 - (NSString *)opcaoPasta;
 - (void)lerLista;
+- (BOOL)podeMarcar:(NSDictionary *)d;
+- (void)mostrarResumo;
+- (void)marcarOpcionais:(id)sender;
+- (NSString *)opcaoEscolhidos;
 - (void)escolherPasta:(id)sender;
 - (void)verPassoAPasso:(id)sender;
 - (void)instalar:(id)sender;
@@ -235,6 +242,7 @@ static NSString *textoDeDados(NSData *d)
     NSView *v;
     NSScrollView *rolagem;
     NSTableColumn *c;
+    NSButtonCell *caixa;
     NSString *inicial;
 
     itens = [[NSMutableArray alloc] init];
@@ -278,25 +286,41 @@ static NSString *textoDeDados(NSData *d)
     [rolagem setHasVerticalScroller:YES];
     [rolagem setBorderType:NSBezelBorder];
     tabela = [[NSTableView alloc] initWithFrame:NSMakeRect(0, 0, 742, 285)];
+    c = [[NSTableColumn alloc] initWithIdentifier:@"marca"];
+    [[c headerCell] setStringValue:@""];
+    caixa = [[[NSButtonCell alloc] init] autorelease];
+    [caixa setButtonType:NSSwitchButton];
+    [caixa setControlSize:NSSmallControlSize];
+    [caixa setImagePosition:NSImageOnly];
+    [caixa setTitle:@""];
+    [c setDataCell:caixa];
+    [c setWidth:22];
+    [tabela addTableColumn:c];
     c = [[NSTableColumn alloc] initWithIdentifier:@"nome"];
     [[c headerCell] setStringValue:T("Pacote, na ordem de instalação")];
-    [c setWidth:330];
+    [c setEditable:NO];
+    [c setWidth:320];
     [tabela addTableColumn:c];
     c = [[NSTableColumn alloc] initWithIdentifier:@"tipo"];
     [[c headerCell] setStringValue:@"Tipo"];
-    [c setWidth:90];
+    [c setEditable:NO];
+    [c setWidth:80];
     [tabela addTableColumn:c];
     c = [[NSTableColumn alloc] initWithIdentifier:@"situacao"];
     [[c headerCell] setStringValue:T("Situação")];
-    [c setWidth:300];
+    [c setEditable:NO];
+    [c setWidth:290];
     [tabela addTableColumn:c];
     [tabela setDataSource:self];
+    [tabela setDelegate:self];
     [rolagem setDocumentView:tabela];
     [v addSubview:rolagem];
 
     chkOpcionais = [[NSButton alloc] initWithFrame:NSMakeRect(20, 108, 760, 22)];
     [chkOpcionais setButtonType:NSSwitchButton];
-    [chkOpcionais setTitle:T("Instalar também os opcionais (programas e drivers: só se você os usa)")];
+    [chkOpcionais setTitle:T("Marcar todos os opcionais (programas e drivers: só se você os usa)")];
+    [chkOpcionais setTarget:self];
+    [chkOpcionais setAction:@selector(marcarOpcionais:)];
     [v addSubview:chkOpcionais];
 
     lblStatus = rotulo(NSMakeRect(20, 80, 560, 20), @"");
@@ -315,7 +339,7 @@ static NSString *textoDeDados(NSData *d)
     btnGuia = botao(NSMakeRect(20, 14, 240, 34), T("Ver Passo a Passo"),
                     self, @selector(verPassoAPasso:));
     [v addSubview:btnGuia];
-    btnInstalar = botao(NSMakeRect(500, 14, 282, 34), T("Instalar Tudo Agora"),
+    btnInstalar = botao(NSMakeRect(500, 14, 282, 34), T("Instalar os Marcados"),
                         self, @selector(instalar:));
     [btnInstalar setKeyEquivalent:@"\r"];
     [v addSubview:btnInstalar];
@@ -391,6 +415,8 @@ static NSString *textoDeDados(NSData *d)
         [lblDetalhe setStringValue:T("No Mac novo: baixe os updates, clique em Ver o Que Instalar "
                                      "e traga a pasta Mac_OS_X_PPC_Updates inteira.")];
     }
+    travado = YES;
+    [chkOpcionais setEnabled:NO];
     [btnInstalar setEnabled:NO];
     [tabela reloadData];
 }
@@ -443,12 +469,13 @@ static NSString *textoDeDados(NSData *d)
     NSArray *linhas;
     NSString *texto;
     unsigned i;
-    int pendentes = 0;
-    int baixar = 0;
     int naPasta = 0;
-    double bytes = 0;
+    int fora = 0;
     BOOL errada = NO;
+    NSDictionary *marcas = [[NSUserDefaults standardUserDefaults] dictionaryForKey:
+                            [@"marcas_" stringByAppendingString:versaoCurta]];
 
+    escolhe = NO;
     [itens removeAllObjects];
     [t setLaunchPath:@"/bin/sh"];
     [t setArguments:[NSArray arrayWithObjects:script, @"--lista", [self opcaoPasta], nil]];
@@ -467,15 +494,20 @@ static NSString *textoDeDados(NSData *d)
             versaoFinal = [[c objectAtIndex:3] retain];
             [modo release];
             modo = [[c objectAtIndex:4] retain];
+            escolhe = [c count] >= 6 && [[c objectAtIndex:5] isEqualToString:@"escolher"];
         } else if ([tipo isEqualToString:@"ERRO"]) {
             errada = YES;
+        } else if ([tipo isEqualToString:@"FORA"]) {
+            fora++;
         } else if ([tipo isEqualToString:@"ITEM"] && [c count] >= 8) {
             NSMutableDictionary *d = [NSMutableDictionary dictionary];
             NSString *fase = [c objectAtIndex:1];
             BOOL essencial = [[c objectAtIndex:2] isEqualToString:@"1"];
             BOOL feito = [[c objectAtIndex:7] isEqualToString:@"1"];
+            BOOL falhou = [[c objectAtIndex:7] isEqualToString:@"2"];
             BOOL achado = [(NSString *)[c objectAtIndex:6] length] > 0;
             NSString *situacao;
+            NSString *marca;
             [d setObject:fase forKey:@"fase"];
             [d setObject:[c objectAtIndex:3] forKey:@"id"];
             [d setObject:[c objectAtIndex:4] forKey:@"nome"];
@@ -485,34 +517,45 @@ static NSString *textoDeDados(NSData *d)
                 [d setObject:T("À mão") forKey:@"tipo"];
             } else if (feito) {
                 situacao = T("Já instalado");
+                [d setObject:@"1" forKey:@"feito"];
             } else if (!achado && [c count] >= 9 &&
                        [(NSString *)[c objectAtIndex:8] length] > 0) {
                 double b = [[c objectAtIndex:8] doubleValue];
                 situacao = [NSString stringWithFormat:T("Vai baixar da Apple (%.0f MB)"), b / 1e6];
-                bytes += b;
-                baixar++;
-                pendentes++;
+                [d setObject:[c objectAtIndex:8] forKey:@"baixar"];
             } else if (!achado) {
                 situacao = T("Falta nesta pasta");
-                pendentes++;
+            } else if (falhou) {
+                situacao = T("Não instalou da última vez");
             } else {
                 situacao = T("Pronto para instalar");
-                pendentes++;
             }
+            /* Marcado: o que a pessoa escolheu da ultima vez; senao, so os essenciais. */
+            marca = escolhe ? [marcas objectForKey:[c objectAtIndex:3]] : nil;
+            if (marca == nil) marca = essencial ? @"1" : @"0";
+            if (falhou && !essencial) marca = @"0";  /* quem quiser tentar de novo marca */
+            if (feito || [fase isEqualToString:@"combo"]) marca = @"1";
+            if ([fase isEqualToString:@"manual"]) marca = @"0";
+            [d setObject:marca forKey:@"marca"];
             if (achado) naPasta++;
             [d setObject:situacao forKey:@"situacao"];
             [itens addObject:d];
         }
     }
-    [tabela reloadData];
     [barra setDoubleValue:0];
     if (pronta) {
-        [lblDetalhe setStringValue:[NSString stringWithFormat:
-            T("Reconheci %d update(s) do Mac OS X %@ nesta pasta."), naPasta, versaoCurta]];
+        NSString *lido = [NSString stringWithFormat:
+            T("Reconheci %d update(s) do Mac OS X %@ nesta pasta."), naPasta, versaoCurta];
+        if (fora > 0) {
+            lido = [lido stringByAppendingFormat:
+                T(" Outros %d são de programas que não estão neste Mac."), fora];
+        }
+        [lblDetalhe setStringValue:lido];
     } else {
         [lblDetalhe setStringValue:[NSString stringWithFormat:T("Instalador: %@"),
                                     [script lastPathComponent]]];
     }
+    travado = YES;
     if (errada) {
         [lblStatus setStringValue:T("Este INSTALAR é de outra versão do Mac OS X.")];
         [btnInstalar setEnabled:NO];
@@ -521,16 +564,113 @@ static NSString *textoDeDados(NSData *d)
             T("No Mac OS X %@ não há instalação automática: abra o INSTALAR no Terminal."),
             versaoOS]];
         [btnInstalar setEnabled:NO];
-    } else if (pendentes == 0) {
-        [lblStatus setStringValue:T("Tudo desta lista já está instalado.")];
-        [btnInstalar setEnabled:NO];
     } else {
-        [lblStatus setStringValue:(baixar > 0)
-            ? [NSString stringWithFormat:T("%d pacote(s) para instalar; %d a baixar (%.0f MB)."),
-               pendentes, baixar, bytes / 1e6]
-            : [NSString stringWithFormat:T("%d pacote(s) para instalar."), pendentes]];
-        [btnInstalar setEnabled:YES];
+        travado = NO;
     }
+    [self mostrarResumo];
+}
+
+/* Da para marcar ou desmarcar? O que ja entrou e o que se faz a mao, nao. O Combo tambem nao:
+ * enquanto ele nao entra, quase nada do resto instala. */
+- (BOOL)podeMarcar:(NSDictionary *)d
+{
+    NSString *fase = [d objectForKey:@"fase"];
+    return [d objectForKey:@"feito"] == nil && ![fase isEqualToString:@"manual"] &&
+           ![fase isEqualToString:@"combo"];
+}
+
+/* Quantos estao marcados, quanto falta baixar, e a caixa de todos os opcionais em dia. */
+- (void)mostrarResumo
+{
+    unsigned i;
+    int faltam = 0;
+    int marcados = 0;
+    int baixar = 0;
+    int opcionais = 0;
+    int opcionaisMarcados = 0;
+    double bytes = 0;
+
+    for (i = 0; i < [itens count]; i++) {
+        NSDictionary *d = [itens objectAtIndex:i];
+        BOOL sim = [[d objectForKey:@"marca"] isEqualToString:@"1"];
+        if ([d objectForKey:@"feito"] != nil) continue;
+        if ([[d objectForKey:@"fase"] isEqualToString:@"manual"]) continue;
+        faltam++;
+        if ([[d objectForKey:@"tipo"] isEqualToString:@"Opcional"]) {
+            opcionais++;
+            if (sim) opcionaisMarcados++;
+        }
+        if (!sim) continue;
+        marcados++;
+        if ([d objectForKey:@"baixar"] != nil) {
+            baixar++;
+            bytes += [[d objectForKey:@"baixar"] doubleValue];
+        }
+    }
+    [chkOpcionais setState:(opcionais > 0 && opcionaisMarcados == opcionais) ? NSOnState : NSOffState];
+    [chkOpcionais setEnabled:(opcionais > 0 && !travado)];
+    [tabela reloadData];
+    if (travado) return;
+    [btnInstalar setEnabled:(marcados > 0)];
+    if (faltam == 0) {
+        [lblStatus setStringValue:T("Tudo desta lista já está instalado.")];
+    } else if (marcados == 0) {
+        [lblStatus setStringValue:T("Nada marcado. Marque na lista o que quer instalar.")];
+    } else if (baixar > 0) {
+        [lblStatus setStringValue:[NSString stringWithFormat:
+            T("%d marcado(s) para instalar; %d a baixar (%.0f MB)."), marcados, baixar, bytes / 1e6]];
+    } else {
+        [lblStatus setStringValue:[NSString stringWithFormat:
+            T("%d marcado(s) para instalar."), marcados]];
+    }
+}
+
+/* Guarda as escolhas: depois do Combo o Mac reinicia, e a lista volta como a pessoa deixou. */
+- (void)guardarMarcas
+{
+    NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+    NSString *chave = [@"marcas_" stringByAppendingString:versaoCurta];
+    NSMutableDictionary *m = [NSMutableDictionary dictionary];
+    unsigned i;
+
+    if (!escolhe) return;
+    if ([ud dictionaryForKey:chave] != nil) [m addEntriesFromDictionary:[ud dictionaryForKey:chave]];
+    for (i = 0; i < [itens count]; i++) {
+        NSDictionary *d = [itens objectAtIndex:i];
+        if ([self podeMarcar:d]) [m setObject:[d objectForKey:@"marca"] forKey:[d objectForKey:@"id"]];
+    }
+    [ud setObject:m forKey:chave];
+    [ud synchronize];
+}
+
+/* A caixa de baixo: marca ou desmarca todos os opcionais de uma vez. */
+- (void)marcarOpcionais:(id)sender
+{
+    NSString *marca = ([chkOpcionais state] == NSOnState) ? @"1" : @"0";
+    unsigned i;
+    if (instalando) return;
+    for (i = 0; i < [itens count]; i++) {
+        NSMutableDictionary *d = [itens objectAtIndex:i];
+        if ([self podeMarcar:d] && [[d objectForKey:@"tipo"] isEqualToString:@"Opcional"]) {
+            [d setObject:marca forKey:@"marca"];
+        }
+    }
+    [self guardarMarcas];
+    [self mostrarResumo];
+}
+
+/* Os marcados, para o script: --escolhidos=id,id,id */
+- (NSString *)opcaoEscolhidos
+{
+    NSMutableArray *ids = [NSMutableArray array];
+    unsigned i;
+    for (i = 0; i < [itens count]; i++) {
+        NSDictionary *d = [itens objectAtIndex:i];
+        if ([d objectForKey:@"feito"] == nil && [[d objectForKey:@"marca"] isEqualToString:@"1"]) {
+            [ids addObject:[d objectForKey:@"id"]];
+        }
+    }
+    return [@"--escolhidos=" stringByAppendingString:[ids componentsJoinedByString:@","]];
 }
 
 /* A pasta dos updates, para o script (so a lista pronta precisa: o INSTALAR_ usa a dele). */
@@ -546,7 +686,41 @@ static NSString *textoDeDados(NSData *d)
 
 - (id)tableView:(NSTableView *)tv objectValueForTableColumn:(NSTableColumn *)col row:(int)linha
 {
-    return [[itens objectAtIndex:linha] objectForKey:[col identifier]];
+    NSDictionary *d = [itens objectAtIndex:linha];
+    BOOL sim = [[d objectForKey:@"marca"] isEqualToString:@"1"];
+    if ([[col identifier] isEqualToString:@"marca"]) return [NSNumber numberWithBool:sim];
+    if ([[col identifier] isEqualToString:@"situacao"] && !sim && [self podeMarcar:d] &&
+        ![[d objectForKey:@"situacao"] isEqualToString:T("Não instalou da última vez")]) {
+        return T("Não vai instalar (desmarcado)");
+    }
+    return [d objectForKey:[col identifier]];
+}
+
+- (void)tableView:(NSTableView *)tv willDisplayCell:(id)celula
+   forTableColumn:(NSTableColumn *)col row:(int)linha
+{
+    if ([[col identifier] isEqualToString:@"marca"]) {
+        [celula setEnabled:(!instalando && !travado && [self podeMarcar:[itens objectAtIndex:linha]])];
+    }
+}
+
+/* Clique na caixa de um pacote. */
+- (void)tableView:(NSTableView *)tv setObjectValue:(id)valor
+   forTableColumn:(NSTableColumn *)col row:(int)linha
+{
+    NSMutableDictionary *d;
+    if (![[col identifier] isEqualToString:@"marca"] || instalando || travado) return;
+    d = [itens objectAtIndex:linha];
+    if (![self podeMarcar:d]) return;
+    if (!escolhe) {
+        NSRunAlertPanel(T("Este instalador é de uma versão antiga"), @"%@", @"OK", nil, nil,
+            T("Ele não aceita escolher um por um, só todos os opcionais ou nenhum. No Mac novo, "
+              "atualize o app, clique em Ver o Que Instalar e traga a pasta de novo."));
+        return;
+    }
+    [d setObject:([valor boolValue] ? @"1" : @"0") forKey:@"marca"];
+    [self guardarMarcas];
+    [self mostrarResumo];
 }
 
 - (void)escolherPasta:(id)sender
@@ -588,6 +762,7 @@ static NSString *textoDeDados(NSData *d)
     [btnGuia setEnabled:sim];
     [chkOpcionais setEnabled:sim];
     [btnInstalar setEnabled:sim];
+    [tabela reloadData];
 }
 
 - (void)instalar:(id)sender
@@ -598,7 +773,7 @@ static NSString *textoDeDados(NSData *d)
     AuthorizationFlags opcoes;
     OSStatus st;
     FILE *saida = NULL;
-    char *args[7];
+    char *args[8];
     int n = 0;
     NSString *aviso;
     int resp;
@@ -626,7 +801,7 @@ static NSString *textoDeDados(NSData *d)
             "meio.\n\n");
     if (pronta) {
         aviso = [aviso stringByAppendingString:
-            T("Os essenciais que faltam são baixados da Apple antes: deixe este Mac na "
+            T("Os essenciais marcados que faltam são baixados da Apple antes: deixe este Mac na "
               "internet.\n\n")];
     }
     aviso = [aviso stringByAppendingString:
@@ -649,7 +824,8 @@ static NSString *textoDeDados(NSData *d)
     args[n++] = "--como-root";
     args[n++] = (char *)[script fileSystemRepresentation];
     args[n++] = "--automatico";
-    if ([chkOpcionais state] == NSOnState) args[n++] = "--com-opcionais";
+    if (escolhe) args[n++] = (char *)[[self opcaoEscolhidos] UTF8String];
+    else if ([chkOpcionais state] == NSOnState) args[n++] = "--com-opcionais";
     if (pronta) args[n++] = (char *)[[self opcaoPasta] fileSystemRepresentation];
     args[n] = NULL;
     st = AuthorizationExecuteWithPrivileges(aut,
