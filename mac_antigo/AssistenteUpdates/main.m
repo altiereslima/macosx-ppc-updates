@@ -13,6 +13,12 @@
  */
 #import <Cocoa/Cocoa.h>
 #import <Security/Authorization.h>
+/* No 10.2/10.3 o Authorization.h nao traz kAuthorizationRightExecute (fica em
+ * AuthorizationTags.h; o Xcode atual ja o inclui, por isso o teste do GitHub nao pegava).
+ * Definido aqui, com o valor documentado, para nao depender de outro arquivo existir. */
+#ifndef kAuthorizationRightExecute
+#define kAuthorizationRightExecute "system.privilege.admin"
+#endif
 #include <stdio.h>
 #include <string.h>
 
@@ -192,7 +198,7 @@ static NSString *textoDeDados(NSData *d)
     return YES;
 }
 
-- (int)applicationShouldTerminate:(NSApplication *)app
+- (NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication *)app
 {
     if (instalando) {
         NSRunAlertPanel(T("A instalação está em andamento"),
@@ -282,7 +288,7 @@ static NSString *textoDeDados(NSData *d)
             NSString *fase = [c objectAtIndex:1];
             BOOL essencial = [[c objectAtIndex:2] isEqualToString:@"1"];
             BOOL feito = [[c objectAtIndex:7] isEqualToString:@"1"];
-            BOOL achado = [[c objectAtIndex:6] length] > 0;
+            BOOL achado = [(NSString *)[c objectAtIndex:6] length] > 0;
             NSString *situacao;
             [d setObject:fase forKey:@"fase"];
             [d setObject:[c objectAtIndex:3] forKey:@"id"];
