@@ -20,15 +20,35 @@ O aplicativo `app/baixador_macosx_ppc.py` baixa os instaladores listados em `out
 
       | Perfil | O que baixa | Arquivos (Apple + mirrors) | Tamanho |
       | :--- | :--- | ---: | ---: |
-      | Só Rota Limpa Obrigatória (INSTALAR) | Combos finais e Security Updates obrigatórios | 41 (39 + 2) | 2,08 GB |
+      | Só o Essencial | Combos finais e Security Updates obrigatórios (o que o catálogo marca como `INSTALAR`) | 41 (39 + 2) | 2,08 GB |
       | Sistema + Segurança + Apps Principais | Sistema, segurança, Java e aplicativos (INSTALAR + CONDICIONAL) | 107 (93 + 14) | 5,08 GB |
-      | Tudo Disponível (Todos os OK_200) | Todo o acervo com download direto, inclusive itens PULAR e HISTÓRICO | 296 (278 + 18) | 12,66 GB |
+      | Tudo Disponível | Todo o acervo com download direto, inclusive o que pode ser pulado (`PULAR` e `HISTÓRICO`) | 296 (278 + 18) | 12,66 GB |
 
       A caixa **Incluir mirrors diretos verificados (Archive.org / sdfox7) para itens removidos pela Apple** vem marcada. Desmarcada, o app usa só os links oficiais da Apple (278 arquivos, 12,38 GB). A coluna **Fonte** da lista mostra de onde cada arquivo vem.
 
-   3. Confira o **resumo** (arquivos disponíveis, tamanho total e quantos itens ainda estão sem link `PENDENTE_BUSCA`) e clique em **Iniciar Download**.
+   3. Confira o **resumo** (arquivos disponíveis, tamanho total e quantos itens ainda estão sem link de download) e clique em **Iniciar Download**.
    4. **Pausar** e **Cancelar** guardam o arquivo pela metade (`.part`); ao clicar de novo em **Iniciar Download** ele continua de onde parou. Arquivos que já estão na pasta com o tamanho certo são pulados.
 5. **Ao terminar**, a pasta de destino terá `RELATORIO_DOWNLOADS.csv` (situação, fonte e hashes de cada arquivo) e `CHECKSUMS.sha256`. Quando o catálogo conhece o SHA-1 do arquivo (12 dos 18 mirrors e 3 itens da Apple), o app o confere depois de baixar; se não bater, o arquivo é separado com a extensão `.hash_divergente` e marcado como falha. Para conferir a integridade depois: `cd ~/Downloads/Mac_OS_X_PPC_Updates && shasum -a 256 -c CHECKSUMS.sha256`.
+
+### Ver o que instalar (e o que pular)
+
+Na época, a Atualização de Software da Apple não mandava instalar todos os updates: ela pulava os que já estavam incluídos num update mais novo e mostrava só o que faltava, na ordem certa. O botão **Ver o Que Instalar** faz esse papel com os arquivos que você já baixou.
+
+1. Baixe os updates primeiro. O ideal é o perfil **Tudo Disponível**, para o app ter todos os pacotes para comparar.
+2. Clique em **Ver o Que Instalar**. O app abre cada pacote só para leitura, sem instalar nada, e verifica:
+   - que arquivos o pacote instala, e em que versão;
+   - em que versão do sistema ele aceita ser instalado;
+   - o que o texto da Apple (ReadMe) diz sobre ele.
+3. No fim, ele oferece abrir o **`O_QUE_INSTALAR.html`**, gravado na pasta dos downloads. Para cada versão do Mac OS X, ele mostra:
+   - **Instale nesta ordem:** o Combo e depois os updates que faltam, de cima para baixo;
+   - **Pode pular:** cada pacote dispensável, com o motivo (por exemplo: *"já vem dentro do Security Update 2007-008: os 843 arquivos dele estão lá, em versão igual ou mais nova"*);
+   - **Não consegui abrir:** os pacotes que o app não conseguiu ler, se houver.
+
+A primeira verificação de todo o acervo leva alguns minutos. As seguintes são rápidas, porque o app guarda o que já leu (`.analise_cache.json`). A coluna *Catálogo* mostra o que o projeto dizia antes, e *diferente* marca onde os próprios pacotes apontam outra coisa. Nada no catálogo é alterado automaticamente.
+
+No Mac, a verificação usa as ferramentas do próprio sistema (`hdiutil` e `pkgutil`). No Windows, os `.dmg` e `.pkg` só abrem com o [7-Zip](https://www.7-zip.org/) instalado. Os pacotes de 2001–2002 (10.0 e 10.1) usam um formato de imagem antigo que o sistema atual pode não abrir; nesse caso eles aparecem em *Não consegui abrir*.
+
+Pela linha de comando: `python3 app/baixador_macosx_ppc.py --analisar` (com `--destino` e `--versoes`, se quiser).
 
 ### Levar os arquivos para o Mac antigo pela rede
 
