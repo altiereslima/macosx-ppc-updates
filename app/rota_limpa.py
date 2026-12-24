@@ -321,6 +321,27 @@ def achar_7z() -> str | None:
     return None
 
 
+_RESUMO_7Z = re.compile(r"^(sub items errors|errors|archives with errors|warnings)\s*:\s*\d*$", re.I)
+
+
+def _erros_do_7z(saida: str) -> tuple[list[str], list[str]]:
+    """Separa a saída do 7-Zip em (erros de verdade, atalhos perigosos ignorados).
+
+    As linhas de resumo ("Errors: 2", "Sub items Errors: 2") não contam como erro.
+    """
+    erros, atalhos = [], []
+    for linha in saida.splitlines():
+        l = linha.strip()
+        baixo = l.lower()
+        if not l or _RESUMO_7Z.match(l):
+            continue
+        if "dangerous link path" in baixo:
+            atalhos.append(l)
+        elif "error" in baixo or "can not" in baixo or "cannot" in baixo:
+            erros.append(l)
+    return erros, atalhos
+
+
 def _extrair_tar_seguro(arq: Path, destino: Path) -> None:
     destino.mkdir(parents=True, exist_ok=True)
     total = 0
@@ -435,15 +456,18 @@ class Abridor:
         if so_metadados:
             cmd += [f"-ir!{p}" for p in _PADROES_7Z]
         r = self._rodar(cmd)
-        if r.returncode not in (0, 1):  # 1 = avisos
-            saida = b"\n".join(x for x in (r.stderr, r.stdout) if x).decode("utf-8", "replace")
-            erros = [l.strip() for l in saida.splitlines()
-                     if l.strip() and ("error" in l.lower() or "erro" in l.lower()
-                                       or "can not" in l.lower() or "cannot" in l.lower())]
-            detalhe = "; ".join(dict.fromkeys(erros))[:300]
-            raise ErroAnalise(f"7-Zip não abriu {arq.name} (código {r.returncode})"
-                              + (f": {detalhe}" if detalhe else ""))
-        return destino
+        if r.returncode in (0, 1):  # 1 = avisos
+            return destino
+        saida = b"\n".join(x for x in (r.stderr, r.stdout) if x).decode("utf-8", "replace")
+        erros, atalhos = _erros_do_7z(saida)
+        # O 7-Zip 25+ recusa todo atalho com "..", mesmo os que ficam dentro do pacote (os
+        # bundles antigos da Apple têm Resources/X.bom -> ../Archive.bom). Ele só deixa de
+        # criar o atalho e extrai o resto: o arquivo de verdade continua lá.
+        if r.returncode == 2 and atalhos and not erros and any(destino.iterdir()):
+            return destino
+        detalhe = "; ".join(dict.fromkeys(erros or atalhos))[:300]
+        raise ErroAnalise(f"7-Zip não abriu {arq.name} (código {r.returncode})"
+                          + (f": {detalhe}" if detalhe else ""))
 
     # ---------------------------------------------------------------- geral
     def abrir(self, arq: Path, nivel: int = 0) -> list[Path]:

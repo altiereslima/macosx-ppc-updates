@@ -346,6 +346,28 @@ if (CheckVersion("$SYSTEM_VERS", "10.3.2", "ProductVersion", "<") ||
 """
 
 
+class TestSaidaDo7Zip(unittest.TestCase):
+    # Saída real do 7-Zip 26.06 (GitHub Actions, Windows) ao abrir o SecUpd2006-005Pan.dmg.
+    ATALHOS = (
+        "ERRORS:\n"
+        "ERROR: Dangerous link path was ignored : Security Update 2006-005\\SecUpd2006-005Pan.pkg"
+        "\\Contents\\Resources\\SecUpd2006-005Pan.bom : ..\\Archive.bom\n"
+        "ERROR: Dangerous link path was ignored : Security Update 2006-005\\SecUpd2006-005Pan.pkg"
+        "\\Contents\\Resources\\SecUpd2006-005Pan.pax.gz : ..\\Archive.pax.gz\n"
+        "\nSub items Errors: 2\n\nArchives with Errors: 1\n")
+
+    def test_atalho_perigoso_ignorado_nao_e_erro(self):
+        erros, atalhos = rl._erros_do_7z(self.ATALHOS)
+        self.assertEqual(erros, [])
+        self.assertEqual(len(atalhos), 2)
+
+    def test_erro_de_verdade_continua_erro(self):
+        saida = self.ATALHOS + "ERROR: Data Error : x.hfs\nCan not open the file as archive\n"
+        erros, atalhos = rl._erros_do_7z(saida)
+        self.assertEqual(len(erros), 2)
+        self.assertEqual(len(atalhos), 2)
+
+
 class TestRegrasDoInstaller(unittest.TestCase):
     """Leitura conservadora de Distribution/.dist e InstallationCheck (Perl)."""
 
