@@ -63,6 +63,33 @@ def eh_firmware(item: dict) -> bool:
     return "-fw-" in texto or "firmware" in texto
 
 
+def registro_da_apple(ficha: dict | None) -> tuple[str, str, str]:
+    """(recibo, versão, data) para saber se o pacote já está no Mac, mesmo instalado por outro meio.
+
+    O Instalador da Apple deixa em /Library/Receipts uma cópia do pacote sem os arquivos. O nome
+    só não basta: Helium.pkg serve a três updates, por isso vale também a versão. A data só entra
+    quando nem o nome nem a versão distinguem (vários pacotes se dizem "1.0")."""
+    pacotes = (ficha or {}).get("pacotes") or []
+    if len(pacotes) != 1 or not str(pacotes[0].get("nome")).endswith((".pkg", ".mpkg")):
+        return "", "", ""
+    versao = re.match(r"[\d.]*", str(pacotes[0].get("versao") or "")).group(0).strip(".")
+    data = re.sub(r"\D", "", str(pacotes[0].get("data_build") or ""))[:14]
+    if re.search(r"\d", pacotes[0]["nome"]) or versao not in ("1", "1.0", "1.0.0"):
+        data = ""
+    if not versao and not re.search(r"\d", pacotes[0]["nome"]):
+        return "", "", ""  # nome genérico e nenhuma versão para comparar
+    return pacotes[0]["nome"], versao, data
+
+
+def programa_itunes(ficha: dict | None) -> tuple[str, str, str, str]:
+    """O iTunes diz a própria versão, e o DVD do iLife põe um antigo por cima: vale a do disco."""
+    pacotes = (ficha or {}).get("pacotes") or []
+    versao = str(pacotes[0].get("versao") or "") if len(pacotes) == 1 else ""
+    if re.fullmatch(r"\d+(\.\d+)+", versao) and pacotes[0].get("nome") == "iTunes.mpkg":
+        return ("/Applications/iTunes.app", "", versao, "0")
+    return ("", "", "", "")
+
+
 def passos_da_versao(entradas: list[dict], versao: str | None = None) -> list[dict]:
     """Os pacotes que a rota manda instalar, na ordem dela, com a fase de cada um.
 
@@ -84,7 +111,8 @@ def passos_da_versao(entradas: list[dict], versao: str | None = None) -> list[di
             "fase": "manual" if manual and fase == "depois" else fase,
             "essencial": fase in ("antes", "combo") or rl.na_rota_principal(e),
             "id": it["id"], "nome": it.get("nome_oficial") or Path(rel).name, "arquivo": rel,
-            "firmware": eh_firmware(it),
+            "firmware": eh_firmware(it), "programa": programa_itunes(e.get("ficha")),
+            "registro": registro_da_apple(e.get("ficha")) if fase != "combo" else ("", "", ""),
         })
     return passos
 
@@ -117,13 +145,14 @@ LISTA_PRONTA={pronta}
 """
 
 _MOTOR = r"""
-SIMULAR=0; LISTA=0; AUTO=0; COM_OPC=0; PASTA_OUTRA=''
+SIMULAR=0; LISTA=0; AUTO=0; COM_OPC=0; PASTA_OUTRA=''; ESCOLHIDOS=''
 for o_arg in "$@"; do
   case "$o_arg" in
     --simular) SIMULAR=1 ;;
     --lista) LISTA=1 ;;            # lista para o Assistente (janela): uma linha por item
     --automatico) AUTO=1 ;;        # sem perguntas, com marcas @@ para o Assistente
     --com-opcionais) COM_OPC=1 ;;  # no --automatico, instala tambem os opcionais
+    --escolhidos=*) ESCOLHIDOS=`echo "$o_arg" | sed 's/^--escolhidos=//'` ;;  # so estes: id,id,id
     --pasta=*) PASTA_OUTRA=`echo "$o_arg" | sed 's/^--pasta=//'` ;;  # onde estao os updates
   esac
 done
@@ -155,6 +184,8 @@ INSTALLER=/usr/sbin/installer
 if [ -n "$TESTE_INSTALLER" ]; then INSTALLER="$TESTE_INSTALLER"; fi
 RECIBOS=/Library/Receipts
 if [ -n "$TESTE_RECIBOS" ] && [ -n "$TESTE_INSTALLER" ]; then RECIBOS="$TESTE_RECIBOS"; fi
+RAIZ=''
+if [ -n "$TESTE_RAIZ" ] && [ -n "$TESTE_INSTALLER" ]; then RAIZ="$TESTE_RAIZ"; fi
 
 diga() {
   echo "$*"
@@ -203,10 +234,76 @@ versao_sistema() {
   echo "$v_v"
 }
 
+# O texto da chave $1 no arquivo de propriedades $2.
+valor_do_plist() {
+  sed -n "/<key>$1<\\/key>/{n;s/.*<[a-z]*>\\(.*\\)<\\/[a-z]*>.*/\\1/p;}" "$2" 2>/dev/null
+}
+
+# A versao do programa em $1 (vazio se nao da para saber).
+versao_do_programa() {
+  p_v=`valor_do_plist CFBundleShortVersionString "$1/Contents/Info.plist"`
+  if [ -z "$p_v" ]; then
+    p_v=`defaults read "$1/Contents/Info" CFBundleShortVersionString 2>/dev/null`
+  fi
+  if [ -z "$p_v" ]; then
+    p_v=`valor_do_plist CFBundleVersion "$1/Contents/Info.plist"`
+  fi
+  echo "$p_v" | sed 's/[^0-9.].*$//'
+}
+
+# A versao $1 e igual ou mais nova que a $2?
+versao_serve() {
+  echo "$1 $2" | awk '{ split($1, a, "."); split($2, b, ".")
+    for (i = 1; i <= 4; i++) { if (a[i] + 0 > b[i] + 0) exit 0; if (a[i] + 0 < b[i] + 0) exit 1 }
+    exit 0 }'
+}
+
+# O programa que este update atualiza esta neste Mac? Na mesma familia: o update do iPhoto 7 nao
+# serve no 6. (O proprio instalador do iTunes traz o programa inteiro: s_exige=0.)
+programa_serve() {
+  if [ -z "$s_prog" ] || [ "$s_exige" != 1 ]; then return 0; fi
+  if [ ! -d "$RAIZ$s_prog" ]; then return 1; fi
+  if [ -z "$s_familia" ]; then return 0; fi
+  p_f=`versao_do_programa "$RAIZ$s_prog"`
+  if [ -z "$p_f" ] || [ "${p_f%%.*}" = "$s_familia" ]; then return 0; fi
+  return 1
+}
+
+# O registro que o Instalador da Apple deixou ($1) e deste pacote ou de um mais novo?
+# Mesma versao com data mais antiga (varios pacotes se dizem "1.0") nao serve.
+registro_serve() {
+  if [ -z "$1" ] || [ ! -d "$RECIBOS/$1" ]; then return 1; fi
+  if [ -z "$2" ]; then return 0; fi
+  r_v=`versao_do_programa "$RECIBOS/$1"`
+  if [ -z "$r_v" ]; then return 1; fi
+  versao_serve "$r_v" "$2" || return 1
+  if versao_serve "$2" "$r_v" && [ -n "$3" ]; then
+    r_d=`valor_do_plist IFPkgBuildDate "$RECIBOS/$1/Contents/Info.plist" | sed 's/[^0-9]//g' | cut -c1-14`
+    if [ -n "$r_d" ]; then versao_serve "$r_d" "$3"; return $?; fi
+  fi
+  return 0
+}
+
 ja_feito() {
+  # Com programa conhecido, quem manda e a versao que esta no disco: o DVD do iLife, por
+  # exemplo, poe um iTunes antigo por cima do novo.
+  if [ -n "$s_final" ]; then
+    f_v=`versao_do_programa "$RAIZ$s_prog"`
+    if [ -n "$f_v" ]; then versao_serve "$f_v" "$s_final"; return $?; fi
+    if [ ! -d "$RAIZ$s_prog" ]; then return 1; fi
+  fi
   # O recibo que o Instalador da Apple deixa tambem vale (update feito antes, por outro meio).
-  if [ -n "$s_rec" ] && [ -d "$RECIBOS/$s_rec" ]; then return 0; fi
+  if registro_serve "$s_rec" "$s_rver" "$s_rdata"; then return 0; fi
   grep -x "$1" "$ESTADO" > /dev/null 2>&1
+}
+
+# Os que o pacote recusou: a janela mostra isso, em vez de oferecer de novo como se nada fosse.
+falhou_antes() {
+  grep -x "$1" "$ESTADO.falhas" > /dev/null 2>&1
+}
+
+marcar_falha() {
+  falhou_antes "$1" || echo "$1" >> "$ESTADO.falhas" 2>/dev/null
 }
 
 marcar_feito() {
@@ -462,6 +559,13 @@ abrir_guiado() {
   pergunta "   Terminou? Digite s e Enter (ou so Enter para pular este):" n
 }
 
+# Com --escolhidos (as caixas marcadas no Assistente), so entra o que esta nela.
+foi_escolhido() {
+  if [ -z "$ESCOLHIDOS" ]; then return 0; fi
+  case ",$ESCOLHIDOS," in *",$1,"*) return 0 ;; esac
+  return 1
+}
+
 # A lista e percorrida varias vezes; ACAO diz o que fazer com cada passo.
 N_ANTES=0; N_COMBO=0; N_ESS=0; N_OPC=0; N_MANUAL=0; N_PEND=0
 FEITOS=0; FALHAS=0; PULADOS=0; ATUAL_N=0; TOTAL_N=0; QUER_OPC=0; PAROU=0; PAROU_EM=''
@@ -469,6 +573,9 @@ passo() {
   s_fase=$1; s_ess=$2; s_id=$3; s_nome=$4; s_arq=$5; s_url=$6; s_tam=$7; s_sha=$8; s_rec=$9
   # Na lista pronta, essencial 2 = o app baixa se faltar. O ${10} (se_falta) sao os pacotes mais
   # novos que trazem tudo o que este traz: com eles na pasta, este nao precisa.
+  # ${11} a ${14}: o programa que ele atualiza, a familia, a versao em que fica e se o exige.
+  # ${15} e ${16}: a versao e a data do pacote, para comparar com o registro da Apple ($9).
+  s_prog=${11}; s_familia=${12}; s_final=${13}; s_exige=${14}; s_rver=${15}; s_rdata=${16}
   s_baixa=0
   if [ "$s_ess" = 2 ]; then s_ess=1; s_baixa=1; fi
   if [ "$ACAO" = indexar ]; then
@@ -482,7 +589,15 @@ passo() {
       for s_x in ${10}; do esta_na_pasta "$s_x" || s_dispensa=0; done
       if [ $s_dispensa = 1 ]; then return 0; fi
     fi
+    if programa_serve; then :; else
+      case "$ACAO" in
+        listar) echo "   - [fora     ] $s_nome (o programa dele nao esta neste Mac)" ;;
+        lista_maquina) printf 'FORA\t%s\t%s\t%s\n' "$s_id" "$s_nome" "$s_prog" ;;
+      esac
+      return 0
+    fi
   fi
+  if [ "$ACAO" != lista_maquina ]; then foi_escolhido "$s_id" || return 0; fi
   case "$ACAO" in
     contar_baixar)
       if vai_baixar; then BAIXAR_TOTAL=`soma $BAIXAR_TOTAL`; fi ;;
@@ -521,6 +636,7 @@ passo() {
       s_feito=0
       if ja_feito "$s_id"; then s_feito=1; fi
       if [ "$s_fase" != depois ] && [ "$s_fase" != manual ] && [ "$ATUAL" = "$VERSAO_FINAL" ]; then s_feito=1; fi
+      if [ $s_feito = 0 ] && falhou_antes "$s_id"; then s_feito=2; fi
       s_achado=`achar_arquivo "$s_arq"`
       s_falta=''
       if vai_baixar; then s_falta=$s_tam; fi
@@ -550,10 +666,12 @@ passo() {
         diga "   ERRO: nao consegui instalar $s_nome."
         diga "   Veja o motivo no registro: $LOG"
         diga "   Depois de resolver, rode este arquivo de novo: ele continua deste ponto."
+        marcar_falha "$s_id"
         FALHAS=`soma $FALHAS`; PAROU=1; PAROU_EM="$s_nome"
         marca FALHOU "$s_id"
       else
         diga "   Nao instalou (talvez nao sirva para este Mac, ou o programa nao esteja instalado). Sigo com os proximos."
+        marcar_falha "$s_id"
         FALHAS=`soma $FALHAS`
         marca FALHOU "$s_id"
       fi ;;
@@ -586,7 +704,8 @@ esac
 
 if [ $LISTA = 1 ]; then
   if [ $LISTA_PRONTA = 1 ]; then fazer_indice; ACAO=indexar; lista; fi
-  printf 'SISTEMA\t%s\t%s\t%s\t%s\n' "$ATUAL" "$VERSAO_ALVO" "$VERSAO_FINAL" "$MODO"
+  # "escolher": este script aceita --escolhidos (os gravados ate a versao 1.7 do app, nao).
+  printf 'SISTEMA\t%s\t%s\t%s\t%s\tescolher\n' "$ATUAL" "$VERSAO_ALVO" "$VERSAO_FINAL" "$MODO"
   ACAO=lista_maquina; lista
   exit 0
 fi
@@ -604,6 +723,7 @@ if [ "$MODO" = silencioso ] && [ $SIMULAR = 0 ] && [ -z "$TESTE_INSTALLER" ] && 
   exit 1
 fi
 if [ $AUTO = 1 ] && [ $COM_OPC = 1 ]; then QUER_OPC=1; fi
+if [ -n "$ESCOLHIDOS" ]; then QUER_OPC=1; fi
 
 if [ $LISTA_PRONTA = 1 ]; then fazer_indice; ACAO=indexar; lista; fi
 ACAO=contar; lista
@@ -663,7 +783,7 @@ fi
 # Etapa 2: todo o resto, em sequencia.
 if [ $N_OPC -gt 0 ]; then
   echo ""
-  if [ $AUTO = 1 ]; then
+  if [ $AUTO = 1 ] || [ -n "$ESCOLHIDOS" ]; then
     :
   elif pergunta "Instalar tambem os opcionais da lista ($N_OPC: programas e drivers, so servem se voce os usa)? Digite s e Enter:" n; then
     QUER_OPC=1
@@ -696,7 +816,7 @@ terminar 0 "$FEITOS instalado(s), $FALHAS com problema"
 def gerar_script(versao: str, nome_so: str, passos: list[dict], gerado_em: str | None = None,
                  pronta: bool = False) -> str:
     """`pronta`: a lista que vai dentro do Assistente e serve para qualquer pasta. Os passos dela
-    trazem também baixa, url, tamanho, sha1, recibo e se_falta (ver scripts/gerar_lista_pronta.py)."""
+    trazem também baixa, url, tamanho, sha1 e se_falta (ver scripts/gerar_lista_pronta.py)."""
     base, final = rl.VERSAO_BASE[versao], rl.VERSAO_FINAL[versao]
     nome_arquivo = nome_script(versao, nome_so)
     cab = _CABECALHO.format(
@@ -708,9 +828,11 @@ def gerar_script(versao: str, nome_so: str, passos: list[dict], gerado_em: str |
     for p in passos:
         linhas.append(f"  passo {p['fase']} {2 if p.get('baixa') else 1 if p['essencial'] else 0} {_q(p['id'])} "
                       f"{_q(_ascii(p['nome']))} {_q(p['arquivo'])}"
-                      + (f" {_q(p['url'])} {_q(str(p['tamanho']))} {_q(p['sha1'])} {_q(p['recibo'])} "
-                         f"{_q(p['se_falta'])}"
-                         if pronta else ""))
+                      + "".join(f" {_q(str(x))}" for x in (
+                          p.get("url", ""), p.get("tamanho", 0), p.get("sha1", ""),
+                          (p.get("registro") or ("", "", ""))[0], p.get("se_falta", ""),
+                          *(p.get("programa") or ("", "", "", "")),
+                          *(p.get("registro") or ("", "", ""))[1:])))
     linhas.append("  :")
     linhas.append("}")
     return cab + "\n".join(linhas) + "\n" + _MOTOR

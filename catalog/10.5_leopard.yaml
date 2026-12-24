@@ -435,7 +435,7 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: Substituído pelo 9.0.5, que se instala direto sobre o iWork 9.0. SHA-1 cf0559669d637cb407451bd14eab6a6006fe5683
-    (Archive.org).
+    (Archive.org). Também instalado num Tiger 10.4.11 em 24/12/2026.
 - id: 10.5-app-xcode-3.1.4
   os_version: 10.5 Leopard
   categoria: Aplicativo

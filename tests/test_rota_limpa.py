@@ -1082,6 +1082,19 @@ class TestPartesDoPacote(unittest.TestCase):
         self.assertEqual([e["decisao"] for e in ents], [rl.PULAR_COBERTO, rl.INSTALAR])
         self.assertEqual(ents[0]["coberto_por"], "qt75")
 
+    def test_quicktime_vem_antes_de_quem_confere_a_versao_dele(self):
+        # Caso real: o iDVD 7.0.4 pede o QuickTime 7.5; o iPhoto 7.1.5 também.
+        confere = [{"tipo": "quicktime", "texto": "confere o QuickTime"}]
+        ents = [{"item": item("idvd", categoria="Aplicativos"), "ficha": ficha({"d": (100, 1)}, confere)},
+                {"item": item("qt", categoria="Aplicativos"), "ficha": ficha({rl.QUICKTIME: (300, 1)})},
+                {"item": item("outro", categoria="Aplicativos"), "ficha": ficha({"o": (200, 1)})}]
+        rl.calcular_rota(ents, "10.4")
+        self.assertEqual([e["item"]["id"] for e in sorted(ents, key=lambda e: e["ordem"])],
+                         ["outro", "qt", "idvd"])
+        t = ['system.files.bundleAtPath("/System/Library/Frameworks/QuickTime.framework")']
+        self.assertEqual([r["tipo"] for r in rl._regra_quicktime(t, {})], ["quicktime"])
+        self.assertEqual(rl._regra_quicktime(t, {rl.QUICKTIME: (1, 1)}), [])
+
     def test_versao_velha_e_nova_nao_se_dispensam(self):
         # Caso real: os dois firmwares do Power Mac G5 (10.4). O velho traz todos os arquivos do novo.
         velho = {**item("fw10", categoria="Aplicativos"), "substituido_por": "fw11"}

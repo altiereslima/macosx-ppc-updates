@@ -68,9 +68,9 @@ ARCHIVE = {
             ("SecUpd2007-007Pan.dmg", "10.3-sec-2007-007", None),
             ("JavaUpdateMacOSXv10.3.9.dmg", "10.3-rt-java-10.3.9-fix", None),
             # A coleção chama este arquivo de "Java 1.4.2 Update 2", mas esse é o Java142Update2
-            # (27,27 MB). Este é a "Java Update for Panther" de fev/2004, que instalou o 1.4.2.
-            ("JavaPantherUpdate.dmg", "10.3-kb-rt-java-1.4.2",
-             "A coleção o rotula como 'Java 1.4.2 Update 2'; pelo nome e tamanho é o Java 1.4.2 de fev/2004."),
+            # (27,27 MB). O Java 1.4.2 de fev/2004 tinha 29,4 MB; o 1.4.1 de nov/2003, 41 MB, como este.
+            ("JavaPantherUpdate.dmg", "10.3-rt-java-1.4.1-u1",
+             "A coleção o rotula como 'Java 1.4.2 Update 2'; pelo nome e tamanho é o Java 1.4.1 de nov/2003."),
             ("QuickTime745Panther.dmg", "10.3-app-qt-7.4.5", None),
             ("JavaSecurityUpdate4.dmg", "10.3-rt-java-security-update-4.0",
              "Descrito na coleção como 'Java update 4 (Java Security Update v1.3.1 and 1.4.2)'."),
@@ -133,6 +133,14 @@ ARCHIVE = {
         "os": "10.1",
         "arquivos": [
             ("QuickTime631.dmg", "10.1-app-qt-6.3.1", None),
+        ],
+        "pular": {},
+    },
+    "Complete_iTunes_Archive": {
+        "os": "10.1",
+        "arquivos": [
+            ("iTunes for Mac/iTunes 2/iTunes 2.0.4 OS X.dmg", "10.1-app-itunes-2.0.4", None),
+            ("iTunes for Mac/iTunes 3/iTunes 3.0.dmg", "10.1-app-itunes-3.0", None),
         ],
         "pular": {},
     },

@@ -29,6 +29,63 @@ import baixador_macosx_ppc as app  # noqa: E402
 import instalador  # noqa: E402
 import rota_limpa as rl  # noqa: E402
 
+# O programa que cada update atualiza: (caminho, família, versão em que fica, exige o programa?).
+# Lido da verificação do próprio pacote (.dist, InstallationCheck) ou, nos que não conferem, do
+# programa que os arquivos dele alteram. Sem o programa, o update não aparece na lista; com a
+# versão final já no disco, conta como feito. O iTunes não exige nada, mas o DVD do iLife põe uma
+# versão antiga por cima: por isso vale a versão que está no disco.
+_A = "/Applications/"
+PROGRAMAS = {
+    "10.4-sys-x11-1.1.3": ("/Library/Receipts/X11User.pkg", "10", "", 1),
+    "10.4-swcdn-061-3508-frontrowupdate1.3.1":
+        ("/System/Library/CoreServices/Front Row.app", "1", "1.3.1", 1),
+    "10.4-app-itunes-9.2.1": (_A + "iTunes.app", "", "9.2.1", 0),
+}
+for _app, _familia, _updates in (
+        ("iPhoto", 6, "061-2543-iphoto-604=6.0.4 061-2700-iphoto-605=6.0.5"),
+        ("iPhoto", 7, "061-3866-iphoto-710=7.1.0 061-4492-iphoto-714=7.1.4 061-5569-iphoto-715=7.1.5"),
+        ("iMovie HD", 6, "061-2459-imovie-602=6.0.2 061-2433-imovie-602combo=6.0.2 061-2748-imovie-603=6.0.3"),
+        ("iMovie", 7, "061-3845-imovie-710=7.1.0 061-4953-imovie-714=7.1.4"),
+        ("iDVD", 6, "061-3759-idvd-604=6.0.4"),
+        ("iDVD", 7, "061-6152-idvd-704=7.0.4"),
+        ("iDVD", "", "041-85059-idvdextracontent="),
+        ("iWeb", 1, "061-2549-iweb-111=1.1.1 061-2577-iweb-112=1.1.2"),
+        ("iWeb", 2, "061-4285-iweb-203=2.0.3 061-4806-iweb-204=2.0.4"),
+        ("GarageBand", 3, "061-2386-garageband-302=3.0.2 061-2753-garageband-304=3.0.4"),
+        ("GarageBand", 4, "061-4088-garageband-411=4.1.1 061-4293-garageband-412=4.1.2"),
+        ("GarageBand", "", "061-5890-garagebandextracontent="),
+        ("iWork '06/Keynote", 3, "061-2508-keynote3.0.1v2=3.0.1 061-2746-keynote3.0.2=3.0.2"),
+        ("iWork '08/Keynote", 4, "061-5110-keynote-404=4.0.4"),
+        ("iWork '06/Pages", 2, "061-2510-pages2.0.1v2=2.0.1 061-2744-pages2.0.2=2.0.2"),
+        ("iWork '08/Pages", 3, "061-5112-pages-303=3.0.3"),
+        ("Logic Pro", 7, "061-2087-logicpro711updater=7.1.1 061-2418-logicpro7.2.1=7.2.1 "
+                         "061-2732-logicpro7.2.3=7.2.3"),
+        ("Logic Pro", 8, "022-3851-logicpro8.0.2update=8.0.2 022-3851-logicstudio1contentupdate="),
+        ("Logic Express", 7, "061-2089-logicexpress711updater=7.1.1 061-2420-logicexpress7.2.1=7.2.1 "
+                             "061-2734-logicexpress7.2.3=7.2.3"),
+        ("Logic Express", 8, "022-3856-logicexpress8.0.2update=8.0.2 022-3856-logicexpress8contentupdate="),
+        ("Logic Node", 8, "022-3851-logicnode8.0.2update=8.0.2"),
+        ("MainStage", 1, "061-4006-mainstageupdate1.0.2=1.0.2"),
+        ("WaveBurner", 1, "022-3851-waveburner1.5.2update=1.5.2"),
+        ("Final Cut Pro", 5, "022-3271-finalcutproupdate5.1.4=5.1.4"),
+        ("Final Cut Pro", 6, "061-5825-finalcutpro6.0.5update=6.0.5"),
+        ("Motion", 2, "061-2492-motionupdate2.1.2=2.1.2 061-2492-motionincentives="),
+        ("Motion", 3, "061-3606-motion302update=3.0.2 061-5825-motion302presets="),
+        ("Compressor", 2, "061-2638-compressorupdate2.3=2.3"),
+        ("Compressor", 3, "061-5825-compressor3.0.5update=3.0.5"),
+        ("Apple Qmaster", 2, "061-2640-qmasterupdate2.3=2.3"),
+        ("Cinema Tools", 3, "061-2559-cinematoolsupdate3.1.2=3.1.2"),
+        ("Cinema Tools", 4, "061-3767-cinematoolsupdate4.0.1=4.0.1"),
+        ("DVD Studio Pro", 4, "061-2585-dvdstudiopro4.1.2update=4.1.2 061-3646-dvdstudiopro4.2.1update=4.2.1"),
+        ("Soundtrack Pro", 1, "061-2528-soundtrackpropresets="),
+        ("Soundtrack Pro", 2, "061-3772-soundtrackpro202update=2.0.2"),
+        ("Color", 1, "061-5825-color1.0.4update=1.0.4"),
+        ("Shake/shake", 4, "061-5825-shake4.1.1update=4.1.1"),
+        ("Aperture", 1, "022-3732-aperture1.5.6update=1.5.6")):
+    for _u in _updates.split():
+        _id, _final = _u.split("=")
+        PROGRAMAS["10.4-swcdn-" + _id] = (f"{_A}{_app}.app", str(_familia), _final, 1)
+
 DISPENSADOS = (rl.PULAR_COBERTO, rl.PULAR_IDENTICO)
 
 
@@ -79,7 +136,7 @@ def montar_passos(entradas: list[dict], versao: str, base: Path) -> list[dict]:
     iguais = {i: e["item"] for e in entradas if e["decisao"] == rl.PULAR_IDENTICO
               for i in e.get("cobertos_por") or [] if _http(e["item"])}
     for p in passos:
-        it, ficha = p.pop("_item"), p.pop("_ficha")
+        it = p.pop("_item")
         p["baixa"] = it.get("decisao") == "INSTALAR"
         if p["baixa"] and not _http(it):  # o Combo: há uma cópia idêntica no servidor http da Apple
             it = iguais.get(it["id"], it)
@@ -88,7 +145,7 @@ def montar_passos(entradas: list[dict], versao: str, base: Path) -> list[dict]:
         arq = base / it["caminho_relativo"]
         p.update(url=it.get("url_download") or "", tamanho=arq.stat().st_size,
                  sha1=app.hashes_arquivo(arq)[1] if p["baixa"] else "",
-                 recibo=ficha["pacotes"][0]["nome"] if p["baixa"] and p["fase"] == "depois" else "")
+                 programa=tuple(str(x) for x in PROGRAMAS.get(p["id"], p["programa"])))
     return passos
 
 
@@ -111,6 +168,10 @@ def main(argv: list[str]) -> int:
         print("ERRO: não consegui abrir:", ", ".join(ilegiveis))
         return 1
     passos = montar_passos(entradas, versao, base)
+    perdidos = [i for i in PROGRAMAS if i.startswith(versao + "-") and i not in {p["id"] for p in passos}]
+    if perdidos:
+        print("ERRO: PROGRAMAS cita updates que não estão na lista:", ", ".join(perdidos))
+        return 1
     nome_so = next(e["item"]["os_nome"] for e in entradas if e["item"].get("os_nome"))
     alvo.write_bytes(instalador.gerar_script(versao, nome_so, passos, pronta=True).encode("ascii"))
     print(f"OK: {alvo.name} com {len(passos)} pacotes; baixa se faltar: "
