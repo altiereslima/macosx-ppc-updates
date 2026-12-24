@@ -436,7 +436,13 @@ class Abridor:
             cmd += [f"-ir!{p}" for p in _PADROES_7Z]
         r = self._rodar(cmd)
         if r.returncode not in (0, 1):  # 1 = avisos
-            raise ErroAnalise(f"7-Zip não abriu {arq.name} (código {r.returncode})")
+            saida = b"\n".join(x for x in (r.stderr, r.stdout) if x).decode("utf-8", "replace")
+            erros = [l.strip() for l in saida.splitlines()
+                     if l.strip() and ("error" in l.lower() or "erro" in l.lower()
+                                       or "can not" in l.lower() or "cannot" in l.lower())]
+            detalhe = "; ".join(dict.fromkeys(erros))[:300]
+            raise ErroAnalise(f"7-Zip não abriu {arq.name} (código {r.returncode})"
+                              + (f": {detalhe}" if detalhe else ""))
         return destino
 
     # ---------------------------------------------------------------- geral
