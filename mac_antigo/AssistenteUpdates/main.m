@@ -52,11 +52,142 @@
     int codigoFim;
 }
 - (void)carregarPasta:(NSString *)dir;
+- (void)usarScript:(NSString *)arq;
+- (void)explicarFalta;
 - (void)lerLista;
 - (void)escolherPasta:(id)sender;
 - (void)verPassoAPasso:(id)sender;
 - (void)instalar:(id)sender;
 @end
+
+/* ---------------------------------------------------------------- busca do instalador
+ * O Assistente precisa do INSTALAR_<versao>_....command que o app do Mac novo grava junto com
+ * os updates. A pessoa pode escolher a pasta certa, uma subpasta dela, a pasta de cima (ex.: a
+ * Mesa) ou o proprio arquivo: a busca acha nos quatro casos. Funcoes C simples, sem estado, para
+ * o teste automatico (main --procurar) rodar exatamente o mesmo codigo da janela. */
+enum { SIT_ACHOU = 0, SIT_OUTRA_VERSAO = 1, SIT_CODIGO = 2, SIT_NADA = 3 };
+#define LIMITE_PASTAS 300
+
+static BOOL ehInstaladorDaVersao(NSString *nome, NSString *versao)
+{
+    NSString *com_ = [NSString stringWithFormat:@"INSTALAR_%@_", versao];
+    NSString *exato = [NSString stringWithFormat:@"INSTALAR_%@.command", versao];
+    return [nome hasSuffix:@".command"] && ([nome hasPrefix:com_] || [nome isEqualToString:exato]);
+}
+
+/* O INSTALAR_ que esta direto em dir (o primeiro em ordem alfabetica), ou nil. */
+static NSString *instaladorEm(NSString *dir, NSString *versao, BOOL qualquerVersao)
+{
+    NSArray *nomes = [[[NSFileManager defaultManager] directoryContentsAtPath:dir]
+                      sortedArrayUsingSelector:@selector(compare:)];
+    unsigned i;
+    for (i = 0; i < [nomes count]; i++) {
+        NSString *nome = [nomes objectAtIndex:i];
+        BOOL serve = qualquerVersao
+            ? ([nome hasPrefix:@"INSTALAR_"] && [nome hasSuffix:@".command"])
+            : ehInstaladorDaVersao(nome, versao);
+        if (serve) return [dir stringByAppendingPathComponent:nome];
+    }
+    return nil;
+}
+
+/* Pastas que nao vale abrir na busca: ocultas, programas e pacotes. */
+static BOOL pastaComum(NSString *nome)
+{
+    NSString *ext = [[nome pathExtension] lowercaseString];
+    if ([nome hasPrefix:@"."]) return NO;
+    if ([ext isEqualToString:@"app"] || [ext isEqualToString:@"pkg"] ||
+        [ext isEqualToString:@"mpkg"] || [ext isEqualToString:@"lproj"] ||
+        [ext isEqualToString:@"framework"] || [ext isEqualToString:@"bundle"]) return NO;
+    return YES;
+}
+
+/* Procura na pasta, em ate 2 niveis de subpastas e em ate 2 pastas acima. */
+static NSString *procurarInstalador(NSString *dir, NSString *versao, BOOL qualquerVersao)
+{
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSMutableArray *nivel = [NSMutableArray arrayWithObject:dir];
+    NSMutableArray *proximo;
+    NSString *achado;
+    NSString *acima;
+    unsigned i, j;
+    int profundidade;
+    int vistas = 0;
+
+    for (profundidade = 0; profundidade <= 2; profundidade++) {
+        proximo = [NSMutableArray array];
+        for (i = 0; i < [nivel count]; i++) {
+            NSString *d = [nivel objectAtIndex:i];
+            NSArray *nomes;
+            achado = instaladorEm(d, versao, qualquerVersao);
+            if (achado != nil) return achado;
+            if (profundidade == 2) continue;
+            nomes = [[fm directoryContentsAtPath:d] sortedArrayUsingSelector:@selector(compare:)];
+            for (j = 0; j < [nomes count] && vistas < LIMITE_PASTAS; j++) {
+                NSString *nome = [nomes objectAtIndex:j];
+                NSString *sub = [d stringByAppendingPathComponent:nome];
+                BOOL ehDir = NO;
+                if (pastaComum(nome) && [fm fileExistsAtPath:sub isDirectory:&ehDir] && ehDir) {
+                    [proximo addObject:sub];
+                    vistas++;
+                }
+            }
+        }
+        nivel = proximo;
+    }
+    acima = dir;
+    for (i = 0; i < 2; i++) {
+        NSString *pai = [acima stringByDeletingLastPathComponent];
+        if ([pai length] <= 1 || [pai isEqualToString:acima]) break;
+        achado = instaladorEm(pai, versao, qualquerVersao);
+        if (achado != nil) return achado;
+        acima = pai;
+    }
+    return nil;
+}
+
+/* A pasta do codigo do Assistente (a mac_antigo do ZIP do GitHub, ou a do main.m)? */
+static BOOL pastaDoCodigo(NSString *dir)
+{
+    NSFileManager *fm = [NSFileManager defaultManager];
+    return ([fm fileExistsAtPath:[dir stringByAppendingPathComponent:@"main.m"]] &&
+            [fm fileExistsAtPath:[dir stringByAppendingPathComponent:@"Info.plist"]]) ||
+           [fm fileExistsAtPath:[dir stringByAppendingPathComponent:@"AssistenteUpdates/main.m"]];
+}
+
+/* O que a pessoa escolheu (pasta ou arquivo) -> o INSTALAR_ desta versao, ou nil.
+ * Em *situacao, SIT_ACHOU ou por que nao achou; em *pastaUsada, a pasta a mostrar; em *outro,
+ * o INSTALAR_ de outra versao, se houver. */
+static NSString *resolverEscolha(NSString *caminho, NSString *versao, int *situacao,
+                                 NSString **pastaUsada, NSString **outro)
+{
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSString *dir = caminho;
+    NSString *achado;
+    BOOL ehDir = NO;
+
+    *outro = nil;
+    if ([fm fileExistsAtPath:caminho isDirectory:&ehDir] && !ehDir) {
+        if (ehInstaladorDaVersao([caminho lastPathComponent], versao)) {
+            *situacao = SIT_ACHOU;
+            *pastaUsada = [caminho stringByDeletingLastPathComponent];
+            return caminho;
+        }
+        dir = [caminho stringByDeletingLastPathComponent];
+    }
+    achado = procurarInstalador(dir, versao, NO);
+    if (achado != nil) {
+        *situacao = SIT_ACHOU;
+        *pastaUsada = [achado stringByDeletingLastPathComponent];
+        return achado;
+    }
+    *pastaUsada = dir;
+    *outro = procurarInstalador(dir, versao, YES);
+    if (*outro != nil) *situacao = SIT_OUTRA_VERSAO;
+    else if (pastaDoCodigo(dir)) *situacao = SIT_CODIGO;
+    else *situacao = SIT_NADA;
+    return nil;
+}
 
 static NSTextField *rotulo(NSRect r, NSString *texto)
 {
@@ -209,48 +340,79 @@ static NSString *textoDeDados(NSData *d)
     return NSTerminateNow;
 }
 
-/* INSTALAR_<versao curta>_*.command na pasta (ou INSTALAR_<versao>.command). */
-- (NSString *)acharScriptEm:(NSString *)dir
+/* Pasta ou arquivo escolhido: acha o INSTALAR_ desta versao (ali, nas subpastas ou acima). */
+- (void)carregarPasta:(NSString *)caminho
 {
-    NSArray *nomes = [[NSFileManager defaultManager] directoryContentsAtPath:dir];
-    NSString *com_ = [NSString stringWithFormat:@"INSTALAR_%@_", versaoCurta];
-    NSString *exato = [NSString stringWithFormat:@"INSTALAR_%@.command", versaoCurta];
-    unsigned i;
-    for (i = 0; i < [nomes count]; i++) {
-        NSString *nome = [nomes objectAtIndex:i];
-        if (([nome hasPrefix:com_] && [nome hasSuffix:@".command"]) || [nome isEqualToString:exato]) {
-            return [dir stringByAppendingPathComponent:nome];
-        }
+    int situacao = SIT_NADA;
+    NSString *usada = nil;
+    NSString *outro = nil;
+    NSString *achado = resolverEscolha(caminho, versaoCurta, &situacao, &usada, &outro);
+
+    if (achado != nil) {
+        [self usarScript:achado];
+        return;
     }
-    return nil;
+    [usada retain];
+    [pasta release];
+    pasta = usada;
+    [script release];
+    script = nil;
+    [campoPasta setStringValue:usada];
+    [itens removeAllObjects];
+    [versaoFinal release];
+    versaoFinal = nil;
+    [modo release];
+    modo = nil;
+    if (situacao == SIT_OUTRA_VERSAO) {
+        [lblStatus setStringValue:[NSString stringWithFormat:
+            T("Aqui só tem o instalador de outra versão: %@"), [outro lastPathComponent]]];
+        [lblDetalhe setStringValue:[NSString stringWithFormat:
+            T("Este Mac é o %@. No Mac novo, clique em Ver o Que Instalar com os updates do %@."),
+            versaoOS, versaoCurta]];
+    } else if (situacao == SIT_CODIGO) {
+        [lblStatus setStringValue:T("Esta é a pasta do código do Assistente, não a dos updates.")];
+        [lblDetalhe setStringValue:T("Escolha a pasta Mac_OS_X_PPC_Updates, que o app do Mac novo "
+                                     "prepara em Ver o Que Instalar.")];
+    } else {
+        [lblStatus setStringValue:[NSString stringWithFormat:
+            T("Não achei o INSTALAR_%@_….command nesta pasta nem perto dela."), versaoCurta]];
+        [lblDetalhe setStringValue:T("No Mac novo: baixe os updates, clique em Ver o Que Instalar "
+                                     "e traga a pasta Mac_OS_X_PPC_Updates inteira.")];
+    }
+    [btnInstalar setEnabled:NO];
+    [tabela reloadData];
 }
 
-- (void)carregarPasta:(NSString *)dir
+- (void)usarScript:(NSString *)arq
 {
-    NSString *achado = [self acharScriptEm:dir];
+    NSString *dir = [arq stringByDeletingLastPathComponent];
     [dir retain];
     [pasta release];
     pasta = dir;
-    [achado retain];
+    [arq retain];
     [script release];
-    script = achado;
+    script = arq;
     [campoPasta setStringValue:dir];
     [itens removeAllObjects];
     [versaoFinal release];
     versaoFinal = nil;
     [modo release];
     modo = nil;
-    if (script == nil) {
-        [lblStatus setStringValue:[NSString stringWithFormat:
-            T("Esta pasta não tem o INSTALAR_%@_….command."), versaoCurta]];
-        [lblDetalhe setStringValue:T("No Mac novo, clique em Ver o Que Instalar e traga a pasta "
-                                     "inteira; ou clique em Escolher Pasta.")];
-        [btnInstalar setEnabled:NO];
-        [tabela reloadData];
-        return;
-    }
     [[NSUserDefaults standardUserDefaults] setObject:dir forKey:@"pasta"];
     [self lerLista];
+}
+
+/* Depois de Escolher Pasta sem achar o instalador: os 3 passos, numa janela. */
+- (void)explicarFalta
+{
+    NSString *texto = [NSString stringWithFormat:
+        T("O Assistente precisa do INSTALAR_%@_….command, que o app do Mac novo cria:\n\n"
+          "1. No Mac novo, baixe os updates do Mac OS X %@ e clique em Ver o Que Instalar.\n"
+          "2. Traga a pasta Mac_OS_X_PPC_Updates inteira para este Mac (pendrive, disco ou "
+          "Compartilhar na Rede).\n"
+          "3. Aqui, clique em Escolher Pasta e escolha essa pasta (ou o próprio "
+          "INSTALAR_….command)."), versaoCurta, versaoCurta];
+    NSRunAlertPanel(T("Falta o instalador desta versão"), @"%@", @"OK", nil, nil, texto);
 }
 
 - (void)lerLista
@@ -345,11 +507,12 @@ static NSString *textoDeDados(NSData *d)
 - (void)escolherPasta:(id)sender
 {
     NSOpenPanel *op = [NSOpenPanel openPanel];
-    [op setCanChooseFiles:NO];
+    [op setCanChooseFiles:YES];        /* a pasta dos updates ou o proprio INSTALAR_....command */
     [op setCanChooseDirectories:YES];
     [op setAllowsMultipleSelection:NO];
     if ([op runModalForDirectory:pasta file:nil types:nil] == NSOKButton) {
         [self carregarPasta:[[op filenames] objectAtIndex:0]];
+        if (script == nil) [self explicarFalta];
     }
 }
 
@@ -560,8 +723,27 @@ static NSString *textoDeDados(NSData *d)
 int main(int argc, const char *argv[])
 {
     NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
-    NSApplication *app = [NSApplication sharedApplication];
-    Assistente *a = [[Assistente alloc] init];
+    NSApplication *app;
+    Assistente *a;
+
+    /* So para o teste automatico: AssistenteUpdates --procurar <pasta ou arquivo> <versao>
+     * mostra o que a janela faria com essa escolha (ACHEI/OUTRA/CODIGO/NADA), sem abri-la. */
+    if (argc == 4 && strcmp(argv[1], "--procurar") == 0) {
+        int situacao = SIT_NADA;
+        NSString *usada = nil;
+        NSString *outro = nil;
+        NSString *achado = resolverEscolha([NSString stringWithUTF8String:argv[2]],
+                                           [NSString stringWithUTF8String:argv[3]],
+                                           &situacao, &usada, &outro);
+        if (situacao == SIT_ACHOU) printf("ACHEI %s\n", [achado fileSystemRepresentation]);
+        else if (situacao == SIT_OUTRA_VERSAO) printf("OUTRA %s\n", [outro fileSystemRepresentation]);
+        else if (situacao == SIT_CODIGO) printf("CODIGO\n");
+        else printf("NADA\n");
+        [pool release];
+        return 0;
+    }
+    app = [NSApplication sharedApplication];
+    a = [[Assistente alloc] init];
     [app setDelegate:a];
     [app run];
     [pool release];
