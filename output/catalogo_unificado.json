@@ -19,10 +19,10 @@
         "BASE-DE-DADOS.json": "ff6ec6c618ca41b799753f3906ed9e6b94ac8582497b4de1e2c4e4469feb45b1"
       },
       "links_oficiais_json": {
-        "links_oficiais_verificados.json": "5576a24c36482b9189a133a2e695d658d0eddbee614f836bf60c3a6220976c24"
+        "links_oficiais_verificados.json": "bba2b3b0ec42a922528108a85933cb88c0da167e8805734a70995b24182d470f"
       },
       "mirrors_json": {
-        "mirrors_verificados.json": "b86bc99a8da652ad9334e607452620d0b5a06a40cfd1f7073b4831ffcab476c8"
+        "mirrors_verificados.json": "ef3ea3e65cb9b2fb92e964f144b66c463213381f07becbad80782cf64af5e795"
       }
     },
     "regras": [
@@ -118,16 +118,16 @@
     ],
     "contagens": {
       "registros": 352,
-      "download_direto": 295,
-      "bytes_download_direto": 12633964397,
+      "download_direto": 296,
+      "bytes_download_direto": 12656195318,
       "por_tipo_fonte": {
         "apple_oficial": {
           "arquivos": 278,
           "bytes": 12375559413
         },
         "mirror_verificado": {
-          "arquivos": 17,
-          "bytes": 258404984
+          "arquivos": 18,
+          "bytes": 280635905
         }
       },
       "por_origem": {
@@ -162,7 +162,7 @@
         "Sistema e Combos": 26,
         "Segurança": 45,
         "Java e Runtimes": 12,
-        "Aplicativos": 33,
+        "Aplicativos": 34,
         "Drivers e Firmwares": 15,
         "iLife / iWork / Pro Apps": 153,
         "Impressoras": 11
@@ -192,13 +192,13 @@
         },
         "10.2 Jaguar": {
           "registros": 36,
-          "download_direto": 27,
-          "bytes_download_direto": 401236083,
+          "download_direto": 28,
+          "bytes_download_direto": 423467004,
           "apple_oficial": 22,
           "bytes_apple_oficial": 353496617,
-          "mirror_verificado": 5,
-          "bytes_mirror_verificado": 47739466,
-          "sem_download_pendente_busca": 9,
+          "mirror_verificado": 6,
+          "bytes_mirror_verificado": 69970387,
+          "sem_download_pendente_busca": 8,
           "sem_download_arquivo_preservacao": 0
         },
         "10.3 Panther": {
@@ -255,7 +255,7 @@
         "mirrors_sobre_link_apple": 0,
         "downloads_host_nao_permitido": 0,
         "downloads_apple_oficial": 278,
-        "downloads_mirror_verificado": 17,
+        "downloads_mirror_verificado": 18,
         "kb_itens_novos": 11
       }
     },
@@ -592,22 +592,17 @@
       "recusados_no_build": [],
       "recusados_na_verificacao": [
         {
-          "alvo_id": "10.3-sys-combo-10.3.9",
-          "url": "https://download.info.apple.com/Mac_OS_X/061-1570.20050415.39CbC/MacOSXUpdateCombo10.3.9.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 no YAML"
-        },
-        {
-          "alvo_id": "10.3-rt-java-10.3-u5",
-          "url": "https://download.info.apple.com/Mac_OS_X/061-2512.20070215.jAu5P/JavaForMacOSX10.3Update5.dmg",
-          "motivo": "o item já tem link oficial Apple OK_200 no YAML"
+          "alvo_id": "10.2-sys-combo-10.2.8-6R50",
+          "url": "http://download.info.apple.com/Mac_OS_X/061-0677.20030922.PkN45/2Z/MacOSXUpdateCombo10.2.8.dmg",
+          "motivo": "HTTP 404"
         }
       ]
     },
     "mirrors": {
       "arquivo": "catalog/mirrors_verificados.json",
       "verificado_em": "2026-12-23",
-      "entradas": 17,
-      "usados": 17,
+      "entradas": 18,
+      "usados": 18,
       "itens_novos": [
         {
           "id": "10.2-mirror-drv-ethernet-10.2.8",
@@ -2178,16 +2173,16 @@
       "host": null,
       "status_link": "PENDENTE_BUSCA",
       "tipo_fonte": "mirror_verificado",
-      "url_download": "http://sdfox7.com/macppc/10.1/QuickTime631.dmg",
-      "host_download": "sdfox7.com",
+      "url_download": "https://archive.org/download/Macintosh_Garden_Apps_Q_2020/QuickTime631.dmg",
+      "host_download": "archive.org",
       "download_direto": true,
       "tamanho_bytes": 18306060,
       "sha256": null,
-      "sha1": null,
-      "sha1_origem": null,
+      "sha1": "f64842c7f291605c9b289bdfba358cade1a91a64",
+      "sha1_origem": "archive.org_metadados",
       "apple_id": null,
       "link_dist": null,
-      "mirror_colecao": "macppc/10.1",
+      "mirror_colecao": "Macintosh_Garden_Apps_Q_2020",
       "mirror_verificado_em": "2026-12-23",
       "mirror_notas": null,
       "fonte_url_original": null,
@@ -3854,8 +3849,8 @@
       "categoria_original": "Aplicativo/runtime/driver",
       "nome_oficial": "CHUD Tools 3.5.2",
       "arquivo_esperado": null,
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "CHUD_3.5.2.zip",
+      "caminho_relativo": "03_10.2_Jaguar/04_Aplicativos/CHUD_3.5.2.zip",
       "versao": "10.2.8",
       "arquitetura": "PPC",
       "compat_min": "10.2",
@@ -3870,26 +3865,27 @@
       "fonte_url": null,
       "host": null,
       "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
+      "tipo_fonte": "mirror_verificado",
+      "url_download": "https://archive.org/download/Macintosh_Garden_Apps_C_2020/CHUD_3.5.2.zip",
+      "host_download": "archive.org",
+      "download_direto": true,
+      "tamanho_bytes": 22230921,
       "sha256": null,
-      "sha1": null,
-      "sha1_origem": null,
+      "sha1": "07a8a59d29bc4b3a8d612431034699e6b7091df0",
+      "sha1_origem": "archive.org_metadados",
       "apple_id": null,
       "link_dist": null,
-      "mirror_colecao": null,
-      "mirror_verificado_em": null,
-      "mirror_notas": null,
+      "mirror_colecao": "Macintosh_Garden_Apps_C_2020",
+      "mirror_verificado_em": "2026-12-23",
+      "mirror_notas": "Pacote ZIP do CHUD Tools 3.5.2 preservado na coleção Macintosh Garden Apps C 2020.",
       "fonte_url_original": null,
       "status_link_original": null,
       "link_oficial_referencia": null,
       "link_oficial_verificado_em": null,
       "origem": "kb_willen_10_0_10_3",
       "fontes_cruzadas": [
-        "kb_willen_10_0_10_3"
+        "kb_willen_10_0_10_3",
+        "mirror_verificado"
       ],
       "referencias_kb": [
         "CHUD Tools 3.5.2 [10.2.8] — KB: CONDICIONAL"

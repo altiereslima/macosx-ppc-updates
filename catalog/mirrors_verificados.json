@@ -24,6 +24,16 @@
         "titulo": " Macintosh Garden Apps I 2016",
         "url_metadados": "https://archive.org/metadata/Macintosh_Garden_Apps_I_2016",
         "arquivos_na_colecao": 72
+      },
+      "Macintosh_Garden_Apps_C_2020": {
+        "titulo": " Macintosh Garden Apps C 2020",
+        "url_metadados": "https://archive.org/metadata/Macintosh_Garden_Apps_C_2020",
+        "arquivos_na_colecao": 191
+      },
+      "Macintosh_Garden_Apps_Q_2020": {
+        "titulo": " Macintosh Garden Apps Q 2020",
+        "url_metadados": "https://archive.org/metadata/Macintosh_Garden_Apps_Q_2020",
+        "arquivos_na_colecao": 69
       }
     },
     "sdfox7.com": {
@@ -258,6 +268,54 @@
       "notas": null
     },
     {
+      "arquivo": "CHUD_3.5.2.zip",
+      "url": "https://archive.org/download/Macintosh_Garden_Apps_C_2020/CHUD_3.5.2.zip",
+      "host": "archive.org",
+      "fonte": "archive.org",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "tipo_fonte": "mirror_verificado",
+      "alvo_id": "10.2-kb-app-chud-tools-3.5.2",
+      "novo_item": null,
+      "http_status": 200,
+      "content_type": "application/zip",
+      "host_final": "dn710203.ca.archive.org",
+      "tamanho_bytes": 22230921,
+      "aceita_range": true,
+      "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
+      "sha1": "07a8a59d29bc4b3a8d612431034699e6b7091df0",
+      "sha1_origem": "archive.org_metadados",
+      "md5": "f30ddf23543dafd9a0c8917454d09063",
+      "sha1_referencia": null,
+      "sha1_referencia_fonte": null,
+      "sha1_confere_referencia": null,
+      "verificado_em": "2026-12-23",
+      "notas": "Pacote ZIP do CHUD Tools 3.5.2 preservado na coleção Macintosh Garden Apps C 2020."
+    },
+    {
+      "arquivo": "QuickTime631.dmg",
+      "url": "https://archive.org/download/Macintosh_Garden_Apps_Q_2020/QuickTime631.dmg",
+      "host": "archive.org",
+      "fonte": "archive.org",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "tipo_fonte": "mirror_verificado",
+      "alvo_id": "10.1-app-qt-6.3.1",
+      "novo_item": null,
+      "http_status": 200,
+      "content_type": "application/x-apple-diskimage",
+      "host_final": "dn710201.ca.archive.org",
+      "tamanho_bytes": 18306060,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "sha1": "f64842c7f291605c9b289bdfba358cade1a91a64",
+      "sha1_origem": "archive.org_metadados",
+      "md5": "3c394e75c05d43424d7f0609e73a2ed3",
+      "sha1_referencia": "f64842c7f291605c9b289bdfba358cade1a91a64",
+      "sha1_referencia_fonte": "Macintosh Repository",
+      "sha1_confere_referencia": true,
+      "verificado_em": "2026-12-23",
+      "notas": null
+    },
+    {
       "arquivo": "IE5_2_3.dmg",
       "url": "http://sdfox7.com/macppc/10.1.5/IE5_2_3.dmg",
       "host": "sdfox7.com",
@@ -305,30 +363,6 @@
       "tamanho_bytes": 5236444,
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
-      "sha1": null,
-      "sha1_origem": null,
-      "md5": null,
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-23",
-      "notas": null
-    },
-    {
-      "arquivo": "QuickTime631.dmg",
-      "url": "http://sdfox7.com/macppc/10.1/QuickTime631.dmg",
-      "host": "sdfox7.com",
-      "fonte": "sdfox7.com",
-      "colecao": "macppc/10.1",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.1-app-qt-6.3.1",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "sdfox7.com",
-      "tamanho_bytes": 18306060,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
       "sha1": null,
       "sha1_origem": null,
       "md5": null,
@@ -969,6 +1003,1256 @@
     {
       "arquivo": "itext_317e_mac_x_dmg.zip",
       "colecao": "Macintosh_Garden_Apps_I_2016",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "C-Scan_Plus.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "C.A.T._2.0.img_.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "C2BW-v201-pro.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CADintosh_3.5.1US_FAT.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CADintosh_4.4US_PPC.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CADintosh_4.4US_PPC_Carb.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CBWP128.ZIP",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CBWP128W.ZIP",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CBWP200W.ZIP",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CBWP3.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CDIRip_0.6.2.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CDIconKiller_1.3.3.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CDIconKiller_1.4.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CDIconKiller_1.4_0.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CDIconKiller_1.5.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CD_EHM_99.iso_.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CD_Menu_1.0.1.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CD_Menu_1.3.2.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CD_SAMPLER.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CINEMA4DR11.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CImpact1SV.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CNNTC94_FinalEd.iso_.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CPC_680x0_1.3.1.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CPC_PowerPc_1.3.1.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CPU_Monitor.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CRT_Display_Utilities.img__0.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CS_MAC_1995-02.iso",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CU-SeeMe-1.0b10.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CU-SeeMeWin.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CU-SeeMe_1.0b9.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CU-SeeMe_3.1_Installer.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CW5_to_AppleWorks503_NL.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CWKS1WIN.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CWKS3ENG.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CWPro4Pascal.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CW_PALM_R6.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CWks-Office-5-FR.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "C_MacOS_PPC_Pro7.2.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "C_MacOS_x86_Pro7.2.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cabos-0.7.10-MacOS.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cabos-0.7.10-MacOSX.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cafe.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cafe_Studio_Update.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cal302.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CalComp_TabletWorks_v5.0.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Calendar-Menu-v1.0.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CalendarMaker_3.0.img",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Campfirez_1.0_1.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Campfirez_1.1_0.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Campus_Software_Set.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Campus_Software_Set_0.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Camtasia.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CanaryExecutable.sea_.hqx_.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Canis_Disks.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Canoma1.0.1_Updater.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Canvas_Art.sit_.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Canvas_PPDs_Folder.sit_.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CaptainFTP6.2.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Captain_FTP_1.31.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Captain_FTP_1.4.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Capturetm_4.0.img_.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CarbonLib_160_languages_0.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Carbon_Copy_Cloner_3.4.7.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Carrara_Studio_1.1.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cdraw1.0Bv1Cimpact2.0Bv1.ISO",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cdraw1.0Bv1Cimpact2.0Bv1_1.ISO",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CellSynth17ReWire.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CellSynth17Tutorial.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CellSynth_-_cool1.5.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cezanne.iso_.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Chameleon.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ChangeDesktop2.4.2.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CharisMac_Discribe_2_26.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CharisMac_Discribe_4_PPC.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Checksum_1.3r.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Checksum_Validator.app_.sitx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ChemDraw.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ChineseInput.iso_.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ChoiceStick_1.5.2.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ChristmasSongsHD.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ChromaTuner_4.0_Folder.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CineStream3.0_Installer.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cinebench_2000.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cinepak.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ClamXav.app_.sitx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Claris-MacWrite-II.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ClarisDraw_eng-UK.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ClarisImpact_2.0v3_Updater.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ClarisWorks-4-for-Teachers.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ClarisWorks_20v1_NL.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ClarisWorks_21v4_Update_NL.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ClarisWorks_3.0v1_NL_Pre.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ClarisWorks_4.0_EU_CD_toast.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ClarisWorks_5_NL_toast.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Claris_Organizer_1.0_800k.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Claris_Resolve_1.1_disks.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Classic-Menus-Folder.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CleanMyMac_1.9.4.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cleaner_5.iso_.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ClickArtr_Sampler.img__0.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ClickChange2.5.2.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ClickChangetm2.5.img",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Clip_Art.iso_.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Clock_0.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CoSA_1.1_Samples_2.img_.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CoSA_After_Effects_1.1.img_.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CoSA_QT_Utilities.img_.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CoStar.dsk",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CoStar202.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CodeWarrior_5_Gold.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CodeWarrior_5_Reference.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CodeWarrior_5_Tools.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CodeWarrior_Mac_v8.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Code_Master_2.0.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Coela10b15.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ColEm_enhanced.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Collage_Deluxe.iso_.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Color-It-4-Install-Set_.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ColorFall_v1.11.sea_.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ColorMaster.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ColorStudio_Application.bin",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ColorStudio_Drivers.bin",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ColorStudio_Help.bin",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ColorStudio_Print_Table.bin",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ColorStudio_Sample_Images_1.bin",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ColorStudio_Sample_Images_2.bin",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ColorStudio_Settings.bin",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ColorStudio_System_Disk.bin",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Color_It_3.2.4_Updater.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Color_SW_2200.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Comic_Life_Magiq.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Composers_Mosaic_CD-ROM.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Comptons.iso_.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ConcertWare_Midi_Player.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Connect360_v3.36.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Conversions_Plus.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Convertips-Pro.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CorelPainterX-trial-iso.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "CorelPainterXInstallerTBYBEN.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Corel_PainterIX.toast",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Corel_Print_House.toast_.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Correct_Quotes.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cotton-Original.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cotton-Original_0.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cotton_Original.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cotton_Original_0.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cotton_Original_1.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cotton_Original_2.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Course_Builder.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Crack_0.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Crack_Files-rev-2.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cricket_ColorPaint.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Croatian_Layouts_Fonts.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cruncher_v12_dsk.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cubase-251r3-f.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cubase-251r3-folder.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cubase-SE.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cubase_2.5.1r3.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Cubase_Lite_1.0.2r2_68k.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Curvus_Pro_1.3.1_FAT.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Laser Lemon 2020 Macintosh GARDEN Apps, C-100.jpg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cabos-0.8.2-macosx.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cabos-tags_0.8.2-r97.tar_.gz",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cabos-tags_0.8.2-r97.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cacophony-131.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "campfirez_1.2.1.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cccloner-2.3.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cd-sunrise-22c.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cdirip-0.6.1.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ce_install_v147.hqx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "ce_install_v203.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "chromivncserver.340a5_sit.bin",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cinebench_2003.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cinebench_2003_g5.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "classix1.0.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "classix1.0_0.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cocktail_classics.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "coconutBattery_2.6.6.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "codebookx451.sitx",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "comiclifemagiq.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "components_accounting.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cronaid.dmg",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cronaid105.dmg_.tgz",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "csm217_OS9_only.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cue_v305_requires_multidisk.zip",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "cue_v309.sit",
+      "colecao": "Macintosh_Garden_Apps_C_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Laser Lemon 2020 Macintosh GARDEN Apps, Q-100.jpg",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QEMU.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QPict_1.0.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QPict_2.0b2.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QPict_2.1.1.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QPict_2.2.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QPict_2.3.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QPict_3.0.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QPict_4.0.1_68K.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QPict_4.0_PPC.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QPict_4.5_PPC.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QPict_v.4.5.3.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QTMusic_OMS_Driver.hqx",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QUARK3_1.SIT",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QUARK_3_0.SIT",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Q_91-922.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuarkXPress-311-US-Updater.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuarkXPress_3.31.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuarkXPress_4_Upgrade.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuarkXPress_US_3.11_Update.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuarkXpress-311-Update.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Quark_3.1.1_Update_for_USA.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuartzExtremeCheck-1.1-src.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Quartz_Debug-213ub.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickBench20.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickClips.iso",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickDraw_3D.iso_.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickDraw_3D_Xtras.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickMail_v201.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickPop_v2.11.sea_.hqx",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickScrap_v1.21.sea_.hqx",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime-OWPlugin-19990621-MXS-P.gnutar.gz",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime603_installer_esp.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime603installer_ita.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime720.dmg",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime741_Panther.dmg",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime755_Leopard.dmg",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime764_Tiger.dmg",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime764_Tiger.dmg_.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime76_Tiger.dmg",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime770Leopard.dmg",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "cópia de item com link oficial Apple (10.5-app-qt-7.7)"
+    },
+    {
+      "arquivo": "QuickTimePlayer7.6.6_SnowLeopard.dmg",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime_1.5.img_.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime_Installer_6.0.3_cn.smi_.bin",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime_Installer_6.0.3_ta.smi_.bin",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime_Installer_712.dmg",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime_Player_7.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime_Starter_Kit.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTime_VR_2.0_Authoring_Tools_Suite.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTrace_1.3_Complete.sea__0.hqx",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTrace_v1.3.sea_.hqx",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "QuickTrace_v1.3.sea__1.hqx",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Quicken1.5.image_.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Quicken_2002.iso_.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Quicken_5.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "Quickeys_3.0.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "quick-link-ii.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "quickeys12_0.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "quickeys_2.1.2_0.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "quickmail_v2_client.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "quickmail_v2_server.sit",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "quickmail_v30_client.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "quickmail_v30_server.zip",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
+      "motivo": "não solicitado nesta rodada"
+    },
+    {
+      "arquivo": "quicktime731.dmg",
+      "colecao": "Macintosh_Garden_Apps_Q_2020",
       "motivo": "não solicitado nesta rodada"
     }
   ]

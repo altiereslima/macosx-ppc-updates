@@ -522,14 +522,9 @@
   ],
   "recusados": [
     {
-      "alvo_id": "10.3-sys-combo-10.3.9",
-      "url": "https://download.info.apple.com/Mac_OS_X/061-1570.20050415.39CbC/MacOSXUpdateCombo10.3.9.dmg",
-      "motivo": "o item já tem link oficial Apple OK_200 no YAML"
-    },
-    {
-      "alvo_id": "10.3-rt-java-10.3-u5",
-      "url": "https://download.info.apple.com/Mac_OS_X/061-2512.20070215.jAu5P/JavaForMacOSX10.3Update5.dmg",
-      "motivo": "o item já tem link oficial Apple OK_200 no YAML"
+      "alvo_id": "10.2-sys-combo-10.2.8-6R50",
+      "url": "http://download.info.apple.com/Mac_OS_X/061-0677.20030922.PkN45/2Z/MacOSXUpdateCombo10.2.8.dmg",
+      "motivo": "HTTP 404"
     }
   ]
 }

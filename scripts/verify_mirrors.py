@@ -111,6 +111,21 @@ ARCHIVE = {
         ],
         "pular": {},
     },
+    "Macintosh_Garden_Apps_C_2020": {
+        "os": "10.2",
+        "arquivos": [
+            ("CHUD_3.5.2.zip", "10.2-kb-app-chud-tools-3.5.2",
+             "Pacote ZIP do CHUD Tools 3.5.2 preservado na coleção Macintosh Garden Apps C 2020."),
+        ],
+        "pular": {},
+    },
+    "Macintosh_Garden_Apps_Q_2020": {
+        "os": "10.1",
+        "arquivos": [
+            ("QuickTime631.dmg", "10.1-app-qt-6.3.1", None),
+        ],
+        "pular": {},
+    },
 }
 
 SDFOX7 = [
@@ -127,7 +142,6 @@ SDFOX7 = [
                  "para 10.1.5, enquanto o projeto documenta o AirPort 2.0.4 "
                  "(10.1-drv-airport-2.0.4). Versão e requisitos a confirmar no pacote."},
      None, None),
-    ("10.1", "QuickTime631.dmg", "10.1-app-qt-6.3.1", None, None),
     ("10.2", "QuickTime_Installer_6.5.3_1.dmg", "10.2-app-qt-6.5.3", None, None),
     ("10.2", "Safari 1.0 (latest for 10.2 Jaguar).dmg", "10.2-app-safari-1.0.3", None,
      "O nome do arquivo não diz se o pacote é o Safari 1.0 ou o 1.0.3; conferir a versão "
@@ -147,6 +161,7 @@ SDFOX7 = [
 # SHA-1 de referência informados fora do catálogo (os do YAML são lidos das notas).
 SHA1_REFERENCIA_EXTRA = {
     "AirPortSW42.dmg": ("bf2876b1873392e64b2e1061b835d35bfb67c3a6", "informado pelo usuário"),
+    "QuickTime631.dmg": ("f64842c7f291605c9b289bdfba358cade1a91a64", "Macintosh Repository"),
 }
 
 
