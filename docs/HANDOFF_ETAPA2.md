@@ -4,7 +4,7 @@ Este arquivo é para quem continuar o projeto em outra sessão ou outra conta. L
 
 ## 1. Estado do repositório
 
-Nada desta rodada foi commitado. Sobre `main` (`2326c1f`), a pasta tem:
+Tudo desta rodada está na branch **`ver-o-que-instalar`**, no pull request nº 2 (<https://github.com/altiereslima/macosx-ppc-updates/pull/2>), ainda **não mesclado** no `main`. Para continuar, use essa branch (`git fetch origin && git switch ver-o-que-instalar`). Sobre `main` (`2326c1f`), ela traz:
 
 | Arquivo | O que é |
 | :--- | :--- |
@@ -20,7 +20,7 @@ Validação feita no fim desta rodada (Windows, Python 3.12):
 - `TESTES_REDE=1 python -B -m unittest discover -s tests -p "test_rota_limpa.py" -k TestPacotesReais`: OK.
 - `python app/baixador_macosx_ppc.py --dry-run`: 41 / 107 / 296 arquivos nos três perfis (2,08 / 5,08 / 12,66 GB).
 
-Ainda não testado num Mac de verdade: o caminho `hdiutil`/`pkgutil` da função Ver o Que Instalar. O CI do GitHub (macOS) roda os testes quando houver push.
+Ainda não testado num Mac de verdade: o caminho `hdiutil`/`pkgutil` da função Ver o Que Instalar. Os testes do GitHub (macOS e Windows) só rodam no `main` e em pull requests: confira o resultado na aba *Checks* do pull request nº 2. É o primeiro teste da função no Mac.
 
 ## 2. Etapa 2 — o que já foi conferido ao vivo
 
@@ -99,7 +99,7 @@ Proposta: o iWork 9.0.5 entra como `CONDICIONAL` (só para quem tem o iWork '09)
 ## 4. Decisões que ficaram com o dono do projeto
 
 - **Escopo:** firmwares que rodam no Mac OS 9 e o Xcode (cerca de 1 GB cada) entram no catálogo? A proposta acima diz que sim, como `CONDICIONAL`.
-- **Commit:** nada desta rodada foi commitado nem enviado ao GitHub.
+- **Mesclar o pull request nº 2:** só depois de os testes do GitHub passarem no macOS e no Windows.
 
 ## 5. Próximos passos sugeridos
 
