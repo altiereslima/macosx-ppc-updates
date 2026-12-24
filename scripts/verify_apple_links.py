@@ -36,6 +36,7 @@ SAIDA = buc.OFICIAIS_JSON
 APPLE_WIKI = "https://theapplewiki.com/wiki/Mac_Security_Updates"
 ETAPA2_MEDIA = "docs/etapa2_links_prioridade_media.md"
 ACERVO_2412 = "docs/acervo_rodada_2026-12-24.md"
+MUSE_2412 = "docs/links_faltantes_muse_2026-12-24.md"
 
 # (id do item, URL oficial Apple, página onde a URL foi encontrada)
 LINKS = [
@@ -202,6 +203,21 @@ LINKS = [
     ("10.5-drv-airport-5.3.2",
      "https://download.info.apple.com/Mac_OS_X/061-4614.20080611.vbh98/AirPortUtility_Leopard.dmg",
      ACERVO_2412),
+    # docs/links_faltantes_muse_2026-12-24.md, conferidos ao vivo: tamanho igual ao documento.
+    ("10.3-app-ical-1.5.5",
+     "https://download.info.apple.com/Mac_OS_X/061-1576.20041210.Cal55/iCal155.dmg", MUSE_2412),
+    ("10.2-drv-bluetooth-1.3.3",
+     "https://download.info.apple.com/Mac_OS_X/061-0889.20031113.Vby87/2Z/BluetoothUpdate133.dmg",
+     MUSE_2412),
+    ("10.2-drv-bluetooth-1.3.4",
+     "https://download.info.apple.com/Mac_OS_X/061-1065.20040216.Btth4/2Z/BluetoothUpdate134.dmg",
+     MUSE_2412),
+    ("10.2-drv-graphics-1.0",
+     "https://download.info.apple.com/Mac_OS_X/061-1058.20040209.GDUte/GraphicsDriverUpd.dmg",
+     MUSE_2412),
+    ("10.2-fw-nvidia-fcode-1.1",
+     "https://download.info.apple.com/Mac_OS_X/061-1139.20040308.pPmjy/2Z/NVidiaROMUpdate.dmg",
+     MUSE_2412),
 ]
 
 

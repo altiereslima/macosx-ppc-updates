@@ -267,14 +267,14 @@ KB_MAPA = {
     ("10.2", "Java 1.4.1 Update 1"): ("yaml", "10.2-rt-java-1.4.1-u1"),
     ("10.2", "QuickTime 6.5.3"): ("yaml", "10.2-app-qt-6.5.3"),
     ("10.2", "Safari 1.0.3 Update"): ("yaml", "10.2-app-safari-1.0.3"),
-    ("10.2", "Bluetooth Software 1.3.3 + Update 1.3.4"): _novo(
-        "10.2-kb-drv-bluetooth-1.3.3-1.3.4", "Drivers e Firmwares", "CONDICIONAL"),
+    # O 1.3.3 e o 1.3.4 são arquivos diferentes: dois itens no YAML; a entrada fica no 1.3.3.
+    ("10.2", "Bluetooth Software 1.3.3 + Update 1.3.4"): ("yaml", "10.2-drv-bluetooth-1.3.3"),
     ("10.2", "iCal 1.5.5 / iSync 1.5"): ("yaml", "10.2-app-ical-isync"),
     ("10.2", "iSync Security Update 2005-004"): ("agregado", "10.2-app-ical-isync"),
     ("10.2", "Apple Remote Desktop Client 1.2.4"): _novo(
         "10.2-kb-app-ard-client-1.2.4", "Aplicativos", "CONDICIONAL"),
-    ("10.2", "Graphics Driver Update 1.0 / NVIDIA FCode Flasher 1.1"): _novo(
-        "10.2-kb-drv-graphics-1.0-nvidia-fcode-1.1", "Drivers e Firmwares", "CONDICIONAL"),
+    # Dois updates diferentes: o driver e o firmware da NVIDIA são itens à parte no YAML.
+    ("10.2", "Graphics Driver Update 1.0 / NVIDIA FCode Flasher 1.1"): ("yaml", "10.2-drv-graphics-1.0"),
     ("10.2", "CHUD Tools 3.5.2"): _novo(
         "10.2-kb-app-chud-tools-3.5.2", "Aplicativos", "CONDICIONAL"),
     ("10.2", "iPod Driver 3.1 / Updaters 2006"): _novo(
@@ -310,8 +310,8 @@ KB_MAPA = {
     ("10.3", "Security Update 2005-006"): ("yaml", "10.3-sec-2005-006"),
     ("10.3", "Security Update 2005-007"): ("yaml", "10.3-sec-2005-007"),
     ("10.3", "Security Update 2005-008"): ("yaml", "10.3-sec-2005-008"),
-    ("10.3", "Java Security Update 2005-09-13"): _novo(
-        "10.3-kb-sec-java-2005-09-13", "Segurança", "CONDICIONAL"),
+    # Mesmo update que o "Java Security Update (4.0)" (APPLE-SA-2005-09-13 e TN2110: 1.4.2_09).
+    ("10.3", "Java Security Update 2005-09-13"): ("agregado", "10.3-rt-java-security-update-4.0"),
     ("10.3", "Security Update 2005-009"): ("yaml", "10.3-sec-2005-009"),
     ("10.3", "Security Update 2006-001"): ("yaml", "10.3-sec-2006-001"),
     ("10.3", "Security Update 2006-002"): ("yaml", "10.3-sec-2006-002"),
@@ -338,8 +338,7 @@ KB_MAPA = {
     ("10.3", "Java 1.4.2 Update 1"): ("agregado", "10.3-rt-java-1.4.2-u2"),
     ("10.3", "Java 1.4.2 Update 2"): ("yaml", "10.3-rt-java-1.4.2-u2"),
     ("10.3", "Security Update 2005-002 (Java)"): ("yaml", "10.3-sec-2005-002-java"),
-    ("10.3", "Java Security Update (4.0)"): _novo(
-        "10.3-kb-rt-java-security-update-4.0", "Java e Runtimes", "CONDICIONAL"),
+    ("10.3", "Java Security Update (4.0)"): ("yaml", "10.3-rt-java-security-update-4.0"),
     ("10.3", "Java for Mac OS X 10.3 Update 5"): ("yaml", "10.3-rt-java-10.3-u5"),
     ("10.3", "Safari 1.3.1"): ("yaml", "10.3-app-safari-1.3.1"),
     ("10.3", "Safari 1.3.2 Update"): ("yaml", "10.3-app-safari-1.3.2"),

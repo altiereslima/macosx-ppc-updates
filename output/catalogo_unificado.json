@@ -7,8 +7,8 @@
       "catalog_yaml": {
         "10.0_cheetah.yaml": "76214640aa256c4ca3415509d849f7a0205f52ba2e513435243b54756654663a",
         "10.1_puma.yaml": "da0585c5d7f22c5301ec41ff48c190970bf80773d20bad337ae970054df3e458",
-        "10.2_jaguar.yaml": "d48e0bbf76cf2cb16c1f309c4f78708891fcd45266d8781825777b0e4c28a7bd",
-        "10.3_panther.yaml": "6f471674f549f77e431f5c0e2bb687f3e7e7bc560eeef07ef5c9bf2adc031127",
+        "10.2_jaguar.yaml": "7eadbbfddd109f666c6204b1c1addac119ace427080cffc9a8be96b6a1d636cc",
+        "10.3_panther.yaml": "4451c6736903b4dde723a8d12015206058656235e1ec40707e01437d93941bdd",
         "10.4_tiger.yaml": "d991ad74e7b4ba0692ad2bef68213f510b2e646ef74cfac4528f6c125e008d05",
         "10.5_leopard.yaml": "1d153f762963eb379ee9d023481a793350e1ae8cc77447dff193d81e63f35514"
       },
@@ -19,10 +19,10 @@
         "BASE-DE-DADOS.json": "f8014ab4692d581104bff621b43bb31f50e9483bdfcc2abf54ae81d49944761c"
       },
       "links_oficiais_json": {
-        "links_oficiais_verificados.json": "d53f7909b4f75feb76852f7da3c17f2130f4f9ba6878649f3eef03152222a383"
+        "links_oficiais_verificados.json": "f13856cfaa9c96bfc553b73dc614cdfe91f8be06c764037e8010cd0d15794bd7"
       },
       "mirrors_json": {
-        "mirrors_verificados.json": "44b6acbdb9fe3c04319d8658b412e743710aacc16efc46fc6ff885f2054d88cc"
+        "mirrors_verificados.json": "d2fa4096443be5e5ca79b395d7f07535f429e470a080da7f440ab5bf8da1de06"
       }
     },
     "regras": [
@@ -117,44 +117,44 @@
       "sdfox7.com"
     ],
     "contagens": {
-      "registros": 385,
-      "download_direto": 319,
-      "bytes_download_direto": 14950276003,
+      "registros": 386,
+      "download_direto": 325,
+      "bytes_download_direto": 15349741389,
       "por_tipo_fonte": {
         "apple_oficial": {
-          "arquivos": 294,
-          "bytes": 12385215812
+          "arquivos": 299,
+          "bytes": 12394197486
         },
         "mirror_verificado": {
-          "arquivos": 25,
-          "bytes": 2565060191
+          "arquivos": 26,
+          "bytes": 2955543903
         }
       },
       "por_origem": {
-        "yaml_core": 179,
-        "kb_willen_10_0_10_3": 11,
+        "yaml_core": 184,
+        "kb_willen_10_0_10_3": 7,
         "mirror_verificado": 3,
         "swcdn_verificado": 192
       },
       "por_status_link": {
-        "PENDENTE_BUSCA": 83,
-        "OK_200": 294,
+        "PENDENTE_BUSCA": 79,
+        "OK_200": 299,
         "ARQUIVO_PRESERVACAO": 8
       },
       "por_decisao": {
         "INSTALAR": 37,
         "PULAR — COMBO": 29,
         "PULAR — SUBSTITUÍDO": 26,
-        "CONDICIONAL": 284,
+        "CONDICIONAL": 285,
         "HISTÓRICO": 5,
         "EXCLUIR — SERVER": 4
       },
       "por_categoria": {
         "Sistema e Combos": 48,
-        "Segurança": 65,
+        "Segurança": 64,
         "Java e Runtimes": 20,
         "Aplicativos": 50,
-        "Drivers e Firmwares": 34,
+        "Drivers e Firmwares": 36,
         "iLife / iWork / Pro Apps": 156,
         "Impressoras": 12
       },
@@ -162,8 +162,8 @@
         "Sistema e Combos": 26,
         "Segurança": 49,
         "Java e Runtimes": 13,
-        "Aplicativos": 39,
-        "Drivers e Firmwares": 26,
+        "Aplicativos": 41,
+        "Drivers e Firmwares": 30,
         "iLife / iWork / Pro Apps": 155,
         "Impressoras": 11
       },
@@ -191,25 +191,25 @@
           "sem_download_arquivo_preservacao": 0
         },
         "10.2 Jaguar": {
-          "registros": 40,
-          "download_direto": 32,
-          "bytes_download_direto": 432095367,
-          "apple_oficial": 26,
-          "bytes_apple_oficial": 362124980,
+          "registros": 42,
+          "download_direto": 36,
+          "bytes_download_direto": 434823190,
+          "apple_oficial": 30,
+          "bytes_apple_oficial": 364852803,
           "mirror_verificado": 6,
           "bytes_mirror_verificado": 69970387,
-          "sem_download_pendente_busca": 8,
+          "sem_download_pendente_busca": 6,
           "sem_download_arquivo_preservacao": 0
         },
         "10.3 Panther": {
-          "registros": 94,
-          "download_direto": 69,
-          "bytes_download_direto": 1277377327,
-          "apple_oficial": 58,
-          "bytes_apple_oficial": 999966147,
-          "mirror_verificado": 11,
-          "bytes_mirror_verificado": 277411180,
-          "sem_download_pendente_busca": 22,
+          "registros": 93,
+          "download_direto": 71,
+          "bytes_download_direto": 1674114890,
+          "apple_oficial": 59,
+          "bytes_apple_oficial": 1006219998,
+          "mirror_verificado": 12,
+          "bytes_mirror_verificado": 667894892,
+          "sem_download_pendente_busca": 19,
           "sem_download_arquivo_preservacao": 3
         },
         "10.4 Tiger": {
@@ -246,7 +246,7 @@
         "caminhos_destino_duplicados": 0,
         "yaml_ok200_preservados": "51/51",
         "links_oficiais_sobre_ok200_yaml": 0,
-        "links_oficiais_adicionados": 51,
+        "links_oficiais_adicionados": 56,
         "swcdn_preservados": "227/228 (+1 fora do escopo, de propósito)",
         "intel_only": 0,
         "server_com_download": 0,
@@ -254,16 +254,16 @@
         "security_update_july_2002": "PULAR — SUBSTITUÍDO",
         "mirrors_sobre_link_apple": 0,
         "downloads_host_nao_permitido": 0,
-        "downloads_apple_oficial": 294,
-        "downloads_mirror_verificado": 25,
-        "kb_itens_novos": 11,
+        "downloads_apple_oficial": 299,
+        "downloads_mirror_verificado": 26,
+        "kb_itens_novos": 7,
         "itens_sem_descricao": 0
       }
     },
     "kb_willen": {
       "pacotes_lidos": 138,
-      "ja_no_yaml": 75,
-      "agregados_no_yaml": 50,
+      "ja_no_yaml": 78,
+      "agregados_no_yaml": 51,
       "itens_novos": [
         {
           "kb": "J2SE 1.3.0 nativo",
@@ -281,19 +281,9 @@
           "id": "10.2-kb-sec-2004-05-24jag"
         },
         {
-          "kb": "Bluetooth Software 1.3.3 + Update 1.3.4",
-          "os": "10.2",
-          "id": "10.2-kb-drv-bluetooth-1.3.3-1.3.4"
-        },
-        {
           "kb": "Apple Remote Desktop Client 1.2.4",
           "os": "10.2",
           "id": "10.2-kb-app-ard-client-1.2.4"
-        },
-        {
-          "kb": "Graphics Driver Update 1.0 / NVIDIA FCode Flasher 1.1",
-          "os": "10.2",
-          "id": "10.2-kb-drv-graphics-1.0-nvidia-fcode-1.1"
         },
         {
           "kb": "CHUD Tools 3.5.2",
@@ -306,19 +296,9 @@
           "id": "10.2-kb-drv-ipod-3.1"
         },
         {
-          "kb": "Java Security Update 2005-09-13",
-          "os": "10.3",
-          "id": "10.3-kb-sec-java-2005-09-13"
-        },
-        {
           "kb": "Java 1.4.2",
           "os": "10.3",
           "id": "10.3-kb-rt-java-1.4.2"
-        },
-        {
-          "kb": "Java Security Update (4.0)",
-          "os": "10.3",
-          "id": "10.3-kb-rt-java-security-update-4.0"
         }
       ],
       "fora_escopo": [
@@ -516,7 +496,7 @@
     "links_oficiais_extras": {
       "arquivo": "catalog/links_oficiais_verificados.json",
       "verificado_em": "2026-12-24",
-      "entradas": 51,
+      "entradas": 56,
       "aplicados": [
         {
           "id": "10.1-sec-7-18-02-v10.1",
@@ -772,6 +752,31 @@
           "id": "10.5-drv-airport-5.3.2",
           "arquivo": "AirPortUtility_Leopard.dmg",
           "tamanho_bytes": 9211880
+        },
+        {
+          "id": "10.3-app-ical-1.5.5",
+          "arquivo": "iCal155.dmg",
+          "tamanho_bytes": 6253851
+        },
+        {
+          "id": "10.2-drv-bluetooth-1.3.3",
+          "arquivo": "BluetoothUpdate133.dmg",
+          "tamanho_bytes": 1616978
+        },
+        {
+          "id": "10.2-drv-bluetooth-1.3.4",
+          "arquivo": "BluetoothUpdate134.dmg",
+          "tamanho_bytes": 271616
+        },
+        {
+          "id": "10.2-drv-graphics-1.0",
+          "arquivo": "GraphicsDriverUpd.dmg",
+          "tamanho_bytes": 262637
+        },
+        {
+          "id": "10.2-fw-nvidia-fcode-1.1",
+          "arquivo": "NVidiaROMUpdate.dmg",
+          "tamanho_bytes": 576592
         }
       ],
       "recusados_no_build": [],
@@ -780,8 +785,8 @@
     "mirrors": {
       "arquivo": "catalog/mirrors_verificados.json",
       "verificado_em": "2026-12-24",
-      "entradas": 25,
-      "usados": 25,
+      "entradas": 26,
+      "usados": 26,
       "itens_novos": [
         {
           "id": "10.2-mirror-drv-ethernet-10.2.8",
@@ -4605,6 +4610,228 @@
       "descricao": "Correção de segurança de julho de 2003 para o 10.2.6. Já vem no Combo 10.2.8: não precisa instalar."
     },
     {
+      "id": "10.2-drv-bluetooth-1.3.3",
+      "os_codigo": "10.2",
+      "os_nome": "10.2 Jaguar",
+      "pasta_sistema": "03_10.2_Jaguar",
+      "pasta_categoria": "05_Drivers_e_Firmwares",
+      "categoria": "Drivers e Firmwares",
+      "categoria_original": "Driver",
+      "nome_oficial": "Bluetooth Software 1.3.3",
+      "arquivo_esperado": "BluetoothUpdate133.dmg",
+      "arquivo_destino": "BluetoothUpdate133.dmg",
+      "caminho_relativo": "03_10.2_Jaguar/05_Drivers_e_Firmwares/BluetoothUpdate133.dmg",
+      "versao": "1.3.3",
+      "arquitetura": "PPC",
+      "compat_min": "10.2",
+      "compat_max": "10.2",
+      "decisao": "CONDICIONAL",
+      "ordem_rota_limpa": null,
+      "pre_requisitos": [
+        "Mac OS X 10.2.8",
+        "Mac com Bluetooth (interno ou adaptador USB)"
+      ],
+      "substituido_por": null,
+      "relacionado_a": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-0889.20031113.Vby87/2Z/BluetoothUpdate133.dmg",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-0889.20031113.Vby87/2Z/BluetoothUpdate133.dmg",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 1616978,
+      "sha256": null,
+      "sha1": null,
+      "sha1_origem": null,
+      "apple_id": "061-0889",
+      "link_dist": null,
+      "mirror_colecao": null,
+      "mirror_verificado_em": null,
+      "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "docs/links_faltantes_muse_2026-12-24.md",
+      "link_oficial_verificado_em": "2026-12-24",
+      "origem": "yaml_core",
+      "fontes_cruzadas": [
+        "yaml_core",
+        "kb_willen_10_0_10_3",
+        "apple_oficial_verificado"
+      ],
+      "referencias_kb": [
+        "Bluetooth Software 1.3.3 + Update 1.3.4 [10.2.8] — KB: CONDICIONAL"
+      ],
+      "status_auditoria": "CONFIRMADO_DOC",
+      "notas": "Software Bluetooth 1.3.3 para o Jaguar (nov/2003; URL Apple 061-0889). Instale antes do Update 1.3.4. A base do Willen trazia os dois juntos (Bluetooth Software 1.3.3 + Update 1.3.4); agora cada um tem o seu arquivo. Link achado em docs/links_faltantes_muse_2026-12-24.md.",
+      "descricao": "Software Bluetooth 1.3.3 para o Jaguar. Só serve para quem tem Bluetooth no Mac; instale antes do 1.3.4."
+    },
+    {
+      "id": "10.2-drv-bluetooth-1.3.4",
+      "os_codigo": "10.2",
+      "os_nome": "10.2 Jaguar",
+      "pasta_sistema": "03_10.2_Jaguar",
+      "pasta_categoria": "05_Drivers_e_Firmwares",
+      "categoria": "Drivers e Firmwares",
+      "categoria_original": "Driver",
+      "nome_oficial": "Bluetooth Update 1.3.4",
+      "arquivo_esperado": "BluetoothUpdate134.dmg",
+      "arquivo_destino": "BluetoothUpdate134.dmg",
+      "caminho_relativo": "03_10.2_Jaguar/05_Drivers_e_Firmwares/BluetoothUpdate134.dmg",
+      "versao": "1.3.4",
+      "arquitetura": "PPC",
+      "compat_min": "10.2",
+      "compat_max": "10.2",
+      "decisao": "CONDICIONAL",
+      "ordem_rota_limpa": null,
+      "pre_requisitos": [
+        "Mac OS X 10.2.8",
+        "Bluetooth Software 1.3.3"
+      ],
+      "substituido_por": null,
+      "relacionado_a": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-1065.20040216.Btth4/2Z/BluetoothUpdate134.dmg",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-1065.20040216.Btth4/2Z/BluetoothUpdate134.dmg",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 271616,
+      "sha256": null,
+      "sha1": null,
+      "sha1_origem": null,
+      "apple_id": "061-1065",
+      "link_dist": null,
+      "mirror_colecao": null,
+      "mirror_verificado_em": null,
+      "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "docs/links_faltantes_muse_2026-12-24.md",
+      "link_oficial_verificado_em": "2026-12-24",
+      "origem": "yaml_core",
+      "fontes_cruzadas": [
+        "yaml_core",
+        "apple_oficial_verificado"
+      ],
+      "referencias_kb": [],
+      "status_auditoria": "CONFIRMADO_DOC",
+      "notas": "Atualização pequena sobre o Bluetooth 1.3.3 (fev/2004; URL Apple 061-1065). Link achado em docs/links_faltantes_muse_2026-12-24.md.",
+      "descricao": "Pequena atualização sobre o Bluetooth 1.3.3. Só serve para quem tem Bluetooth no Mac."
+    },
+    {
+      "id": "10.2-drv-graphics-1.0",
+      "os_codigo": "10.2",
+      "os_nome": "10.2 Jaguar",
+      "pasta_sistema": "03_10.2_Jaguar",
+      "pasta_categoria": "05_Drivers_e_Firmwares",
+      "categoria": "Drivers e Firmwares",
+      "categoria_original": "Driver",
+      "nome_oficial": "Graphics Driver Update 1.0",
+      "arquivo_esperado": "GraphicsDriverUpd.dmg",
+      "arquivo_destino": "GraphicsDriverUpd.dmg",
+      "caminho_relativo": "03_10.2_Jaguar/05_Drivers_e_Firmwares/GraphicsDriverUpd.dmg",
+      "versao": "1.0",
+      "arquitetura": "PPC",
+      "compat_min": "10.2",
+      "compat_max": "10.2",
+      "decisao": "CONDICIONAL",
+      "ordem_rota_limpa": null,
+      "pre_requisitos": [
+        "Mac OS X 10.2.8",
+        "Placa de vídeo atendida pela Apple"
+      ],
+      "substituido_por": null,
+      "relacionado_a": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-1058.20040209.GDUte/GraphicsDriverUpd.dmg",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-1058.20040209.GDUte/GraphicsDriverUpd.dmg",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 262637,
+      "sha256": null,
+      "sha1": null,
+      "sha1_origem": null,
+      "apple_id": "061-1058",
+      "link_dist": null,
+      "mirror_colecao": null,
+      "mirror_verificado_em": null,
+      "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "docs/links_faltantes_muse_2026-12-24.md",
+      "link_oficial_verificado_em": "2026-12-24",
+      "origem": "yaml_core",
+      "fontes_cruzadas": [
+        "yaml_core",
+        "kb_willen_10_0_10_3",
+        "apple_oficial_verificado"
+      ],
+      "referencias_kb": [
+        "Graphics Driver Update 1.0 / NVIDIA FCode Flasher 1.1 [10.2.8] — KB: CONDICIONAL"
+      ],
+      "status_auditoria": "CONFIRMADO_DOC",
+      "notas": "Driver de vídeo para o Jaguar (fev/2004; URL Apple 061-1058). Só para os modelos de placa que a Apple indicou. A base do Willen o trazia junto com o NVIDIA FCode Flasher 1.1, que agora é um item à parte (10.2-fw-nvidia-fcode-1.1). Link achado em docs/links_faltantes_muse_2026-12-24.md.",
+      "descricao": "Driver de vídeo de 2004 para o Jaguar. Só para os modelos de placa de vídeo atendidos."
+    },
+    {
+      "id": "10.2-fw-nvidia-fcode-1.1",
+      "os_codigo": "10.2",
+      "os_nome": "10.2 Jaguar",
+      "pasta_sistema": "03_10.2_Jaguar",
+      "pasta_categoria": "05_Drivers_e_Firmwares",
+      "categoria": "Drivers e Firmwares",
+      "categoria_original": "Firmware",
+      "nome_oficial": "NVIDIA FCode Flasher 1.1",
+      "arquivo_esperado": "NVidiaROMUpdate.dmg",
+      "arquivo_destino": "NVidiaROMUpdate.dmg",
+      "caminho_relativo": "03_10.2_Jaguar/05_Drivers_e_Firmwares/NVidiaROMUpdate.dmg",
+      "versao": "1.1",
+      "arquitetura": "PPC",
+      "compat_min": "10.2",
+      "compat_max": "10.2",
+      "decisao": "CONDICIONAL",
+      "ordem_rota_limpa": null,
+      "pre_requisitos": [
+        "Mac OS X 10.2.8",
+        "Placa de vídeo NVIDIA atendida pela Apple"
+      ],
+      "substituido_por": null,
+      "relacionado_a": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-1139.20040308.pPmjy/2Z/NVidiaROMUpdate.dmg",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-1139.20040308.pPmjy/2Z/NVidiaROMUpdate.dmg",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 576592,
+      "sha256": null,
+      "sha1": null,
+      "sha1_origem": null,
+      "apple_id": "061-1139",
+      "link_dist": null,
+      "mirror_colecao": null,
+      "mirror_verificado_em": null,
+      "mirror_notas": null,
+      "fonte_url_original": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "docs/links_faltantes_muse_2026-12-24.md",
+      "link_oficial_verificado_em": "2026-12-24",
+      "origem": "yaml_core",
+      "fontes_cruzadas": [
+        "yaml_core",
+        "apple_oficial_verificado"
+      ],
+      "referencias_kb": [],
+      "status_auditoria": "CONFIRMADO_DOC",
+      "notas": "Atualiza o firmware (ROM) de placas de vídeo NVIDIA (mar/2004; URL Apple 061-1139). Firmware: sempre à mão, seguindo as instruções da Apple. Link achado em docs/links_faltantes_muse_2026-12-24.md.",
+      "descricao": "Atualiza o firmware de algumas placas de vídeo NVIDIA. Só para os modelos atendidos; faça à mão."
+    },
+    {
       "id": "10.2-kb-app-ard-client-1.2.4",
       "os_codigo": "10.2",
       "os_nome": "10.2 Jaguar",
@@ -4713,114 +4940,6 @@
       "status_auditoria": "CONFIRMADO_DOC",
       "notas": "Ferramentas de desenvolvedor/performance. Item documental da base do Willen (sem link de download); decisão original: 'CONDICIONAL'. Evidência: Histórico consolidado; fontes: Apple Downloads / projeto.",
       "descricao": "Ferramentas da Apple para medir o desempenho do Mac. Só para programadores."
-    },
-    {
-      "id": "10.2-kb-drv-bluetooth-1.3.3-1.3.4",
-      "os_codigo": "10.2",
-      "os_nome": "10.2 Jaguar",
-      "pasta_sistema": "03_10.2_Jaguar",
-      "pasta_categoria": "05_Drivers_e_Firmwares",
-      "categoria": "Drivers e Firmwares",
-      "categoria_original": "Aplicativo/runtime/driver",
-      "nome_oficial": "Bluetooth Software 1.3.3 + Update 1.3.4",
-      "arquivo_esperado": null,
-      "arquivo_destino": null,
-      "caminho_relativo": null,
-      "versao": "10.2.8",
-      "arquitetura": "PPC",
-      "compat_min": "10.2",
-      "compat_max": "10.2",
-      "decisao": "CONDICIONAL",
-      "ordem_rota_limpa": null,
-      "pre_requisitos": [
-        "Conforme o pacote e hardware"
-      ],
-      "substituido_por": null,
-      "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
-      "sha256": null,
-      "sha1": null,
-      "sha1_origem": null,
-      "apple_id": null,
-      "link_dist": null,
-      "mirror_colecao": null,
-      "mirror_verificado_em": null,
-      "mirror_notas": null,
-      "fonte_url_original": null,
-      "status_link_original": null,
-      "link_oficial_referencia": null,
-      "link_oficial_verificado_em": null,
-      "origem": "kb_willen_10_0_10_3",
-      "fontes_cruzadas": [
-        "kb_willen_10_0_10_3"
-      ],
-      "referencias_kb": [
-        "Bluetooth Software 1.3.3 + Update 1.3.4 [10.2.8] — KB: CONDICIONAL"
-      ],
-      "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "Hardware Bluetooth compatível; Update sobre base. Item documental da base do Willen (sem link de download); decisão original: 'CONDICIONAL'. Evidência: Histórico consolidado; fontes: Apple Downloads / projeto.",
-      "descricao": "Atualiza o suporte a Bluetooth. Só serve para quem tem Bluetooth no Mac."
-    },
-    {
-      "id": "10.2-kb-drv-graphics-1.0-nvidia-fcode-1.1",
-      "os_codigo": "10.2",
-      "os_nome": "10.2 Jaguar",
-      "pasta_sistema": "03_10.2_Jaguar",
-      "pasta_categoria": "05_Drivers_e_Firmwares",
-      "categoria": "Drivers e Firmwares",
-      "categoria_original": "Aplicativo/runtime/driver",
-      "nome_oficial": "Graphics Driver Update 1.0 / NVIDIA FCode Flasher 1.1",
-      "arquivo_esperado": null,
-      "arquivo_destino": null,
-      "caminho_relativo": null,
-      "versao": "10.2.8",
-      "arquitetura": "PPC",
-      "compat_min": "10.2",
-      "compat_max": "10.2",
-      "decisao": "CONDICIONAL",
-      "ordem_rota_limpa": null,
-      "pre_requisitos": [
-        "Conforme o pacote e hardware"
-      ],
-      "substituido_por": null,
-      "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
-      "sha256": null,
-      "sha1": null,
-      "sha1_origem": null,
-      "apple_id": null,
-      "link_dist": null,
-      "mirror_colecao": null,
-      "mirror_verificado_em": null,
-      "mirror_notas": null,
-      "fonte_url_original": null,
-      "status_link_original": null,
-      "link_oficial_referencia": null,
-      "link_oficial_verificado_em": null,
-      "origem": "kb_willen_10_0_10_3",
-      "fontes_cruzadas": [
-        "kb_willen_10_0_10_3"
-      ],
-      "referencias_kb": [
-        "Graphics Driver Update 1.0 / NVIDIA FCode Flasher 1.1 [10.2.8] — KB: CONDICIONAL"
-      ],
-      "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "Somente modelos de GPU identificados. Item documental da base do Willen (sem link de download); decisão original: 'CONDICIONAL'. Evidência: Histórico consolidado; fontes: Apple Downloads / projeto.",
-      "descricao": "Atualiza o driver e o firmware de algumas placas de vídeo NVIDIA. Só para os modelos atendidos."
     },
     {
       "id": "10.2-kb-drv-ipod-3.1",
@@ -7322,8 +7441,8 @@
       "categoria_original": "Aplicativo",
       "nome_oficial": "iCal 1.5.5",
       "arquivo_esperado": "iCal1.5.5.dmg",
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "iCal155.dmg",
+      "caminho_relativo": "04_10.3_Panther/04_Aplicativos/iCal155.dmg",
       "versao": "1.5.5",
       "arquitetura": "PPC",
       "compat_min": "10.3",
@@ -7335,29 +7454,30 @@
       ],
       "substituido_por": null,
       "relacionado_a": null,
-      "fonte_url": "https://support.apple.com/en-us/106543",
-      "host": "support.apple.com",
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/061-1576.20041210.Cal55/iCal155.dmg",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/061-1576.20041210.Cal55/iCal155.dmg",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 6253851,
       "sha256": null,
       "sha1": null,
       "sha1_origem": null,
-      "apple_id": null,
+      "apple_id": "061-1576",
       "link_dist": null,
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
-      "fonte_url_original": null,
-      "status_link_original": null,
-      "link_oficial_referencia": null,
-      "link_oficial_verificado_em": null,
+      "fonte_url_original": "https://support.apple.com/en-us/106543",
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "docs/links_faltantes_muse_2026-12-24.md",
+      "link_oficial_verificado_em": "2026-12-24",
       "origem": "yaml_core",
       "fontes_cruzadas": [
-        "yaml_core"
+        "yaml_core",
+        "apple_oficial_verificado"
       ],
       "referencias_kb": [],
       "status_auditoria": "CONFIRMADO_DOC",
@@ -8397,6 +8517,63 @@
       "descricao": "Acrescenta ao Java os recursos de 3D (Java3D) e de tratamento de imagens (JAI). Só para programas que pedem isso."
     },
     {
+      "id": "10.3-rt-java-security-update-4.0",
+      "os_codigo": "10.3",
+      "os_nome": "10.3 Panther",
+      "pasta_sistema": "04_10.3_Panther",
+      "pasta_categoria": "03_Java_e_Runtimes",
+      "categoria": "Java e Runtimes",
+      "categoria_original": "Runtime",
+      "nome_oficial": "Java Security Update (4.0) — 2005-09-13",
+      "arquivo_esperado": "JavaSecurityUpdate4.dmg",
+      "arquivo_destino": "JavaSecurityUpdate4.dmg",
+      "caminho_relativo": "04_10.3_Panther/03_Java_e_Runtimes/JavaSecurityUpdate4.dmg",
+      "versao": "1.3.1_16 / 1.4.2_09",
+      "arquitetura": "PPC",
+      "compat_min": "10.3",
+      "compat_max": "10.3",
+      "decisao": "CONDICIONAL",
+      "ordem_rota_limpa": null,
+      "pre_requisitos": [
+        "Mac OS X 10.3.9"
+      ],
+      "substituido_por": null,
+      "relacionado_a": null,
+      "fonte_url": null,
+      "host": null,
+      "status_link": "PENDENTE_BUSCA",
+      "tipo_fonte": "mirror_verificado",
+      "url_download": "https://archive.org/download/osx-panther-updates/JavaSecurityUpdate4.dmg",
+      "host_download": "archive.org",
+      "download_direto": true,
+      "tamanho_bytes": 42998016,
+      "sha256": null,
+      "sha1": "b6babb98a98c20bdc7d2ca9b14c56b93ff3813a7",
+      "sha1_origem": "archive.org_metadados",
+      "apple_id": null,
+      "link_dist": null,
+      "mirror_colecao": "osx-panther-updates",
+      "mirror_verificado_em": "2026-12-24",
+      "mirror_notas": "Descrito na coleção como 'Java update 4 (Java Security Update v1.3.1 and 1.4.2)'.",
+      "fonte_url_original": null,
+      "status_link_original": null,
+      "link_oficial_referencia": null,
+      "link_oficial_verificado_em": null,
+      "origem": "yaml_core",
+      "fontes_cruzadas": [
+        "yaml_core",
+        "kb_willen_10_0_10_3",
+        "mirror_verificado"
+      ],
+      "referencias_kb": [
+        "Java Security Update 2005-09-13 [10.3.9 Client] — KB: CONDICIONAL — JAVA",
+        "Java Security Update (4.0) [10.3.9 Client] — KB: CONDICIONAL / SEQUENCIAL"
+      ],
+      "status_auditoria": "CONFIRMADO_DOC",
+      "notas": "Correção de segurança do Java no 10.3.9, de setembro de 2005: o comunicado APPLE-SA-2005-09-13 diz que leva o Java 1.4.2 ao 1.4.2_09, e a nota técnica TN2110 da Apple diz 1.3.1_16 e 1.4.2_09. A base do Willen tinha duas entradas para este mesmo update (Java Security Update 2005-09-13 e Java Security Update (4.0)); as duas agora apontam para este item. Cópia no Archive.org (osx-panther-updates). Repetição apontada em docs/links_faltantes_muse_2026-12-24.md.",
+      "descricao": "Correção de segurança dos Javas 1.3.1 e 1.4.2 no 10.3.9, de setembro de 2005. Instale antes do Java Update 5."
+    },
+    {
       "id": "10.3-dev-xcode-1.0",
       "os_codigo": "10.3",
       "os_nome": "10.3 Panther",
@@ -8458,8 +8635,8 @@
       "categoria_original": "Aplicativo",
       "nome_oficial": "Xcode Tools 1.5",
       "arquivo_esperado": "XcodeTools1.5__CD.dmg",
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_destino": "xcode_tools_1.5_cd.dmg.bin",
+      "caminho_relativo": "04_10.3_Panther/04_Aplicativos/xcode_tools_1.5_cd.dmg.bin",
       "versao": "1.5",
       "arquitetura": "PPC",
       "compat_min": "10.3",
@@ -8474,30 +8651,31 @@
       "fonte_url": null,
       "host": null,
       "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": 390483551,
+      "tipo_fonte": "mirror_verificado",
+      "url_download": "https://archive.org/download/xcode_tools_1.5_cd.dmg/xcode_tools_1.5_cd.dmg.bin",
+      "host_download": "archive.org",
+      "download_direto": true,
+      "tamanho_bytes": 390483712,
       "sha256": null,
-      "sha1": "8791a663a35609f6e991f68f48f47f7ea1409fc7",
-      "sha1_origem": "notas_yaml",
+      "sha1": "79c838683bf8473383c0f6224d2f85922e09a11c",
+      "sha1_origem": "archive.org_metadados",
       "apple_id": null,
       "link_dist": null,
-      "mirror_colecao": null,
-      "mirror_verificado_em": null,
-      "mirror_notas": null,
+      "mirror_colecao": "xcode_tools_1.5_cd.dmg",
+      "mirror_verificado_em": "2026-12-24",
+      "mirror_notas": "MacBinary com o XcodeTools1.5__CD.dmg dentro (o mesmo nome do arquivo do Willen).",
       "fonte_url_original": null,
       "status_link_original": null,
       "link_oficial_referencia": null,
       "link_oficial_verificado_em": null,
       "origem": "yaml_core",
       "fontes_cruzadas": [
-        "yaml_core"
+        "yaml_core",
+        "mirror_verificado"
       ],
       "referencias_kb": [],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "Último Xcode do Panther (opcional; só para quem programa). O .dmg.bin (MacBinary) documentado em docs/etapa2_links_prioridade_alta.md tem outro SHA-1 porque leva cabeçalho. SHA-1 8791a663a35609f6e991f68f48f47f7ea1409fc7 (cópia do acervo do Willen, inventário de 24/12/2026).",
+      "notas": "Último Xcode do Panther (opcional; só para quem programa; é o que compila o Assistente de Updates no Panther). O download é o .dmg.bin (MacBinary) do Archive.org, de 390.483.712 bytes, com o XcodeTools1.5__CD.dmg dentro. O .dmg de dentro (cópia do acervo do Willen, inventário de 24/12/2026) tem 390.483.551 bytes e sha1 8791a663a35609f6e991f68f48f47f7ea1409fc7.",
       "descricao": "Ferramentas de programação da Apple, as últimas para o Panther. Só para quem programa ou compila programas."
     },
     {
@@ -8927,60 +9105,6 @@
       "descricao": "Corrige o driver da rede por cabo (Ethernet). O 10.3.9 Combo já inclui."
     },
     {
-      "id": "10.3-kb-sec-java-2005-09-13",
-      "os_codigo": "10.3",
-      "os_nome": "10.3 Panther",
-      "pasta_sistema": "04_10.3_Panther",
-      "pasta_categoria": "02_Seguranca",
-      "categoria": "Segurança",
-      "categoria_original": "Security Update",
-      "nome_oficial": "Java Security Update 2005-09-13",
-      "arquivo_esperado": null,
-      "arquivo_destino": null,
-      "caminho_relativo": null,
-      "versao": "10.3.9 Client",
-      "arquitetura": "PPC",
-      "compat_min": "10.3",
-      "compat_max": "10.3",
-      "decisao": "CONDICIONAL",
-      "ordem_rota_limpa": null,
-      "pre_requisitos": [
-        "Após Combo 10.3.9; Client PPC; verificar pré-requisitos específicos"
-      ],
-      "substituido_por": null,
-      "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
-      "sha256": null,
-      "sha1": null,
-      "sha1_origem": null,
-      "apple_id": null,
-      "link_dist": null,
-      "mirror_colecao": null,
-      "mirror_verificado_em": null,
-      "mirror_notas": null,
-      "fonte_url_original": null,
-      "status_link_original": null,
-      "link_oficial_referencia": null,
-      "link_oficial_verificado_em": null,
-      "origem": "kb_willen_10_0_10_3",
-      "fontes_cruzadas": [
-        "kb_willen_10_0_10_3"
-      ],
-      "referencias_kb": [
-        "Java Security Update 2005-09-13 [10.3.9 Client] — KB: CONDICIONAL — JAVA"
-      ],
-      "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "Java no 10.3.9. Item documental da base do Willen (sem link de download); decisão original: 'CONDICIONAL — JAVA'. Evidência: Apple Security Updates / decisão consolidada; fontes: Apple 104190 / Apple 102496.",
-      "descricao": "Correção de segurança do Java, de setembro de 2005."
-    },
-    {
       "id": "10.3-kb-rt-java-1.4.2",
       "os_codigo": "10.3",
       "os_nome": "10.3 Panther",
@@ -9034,61 +9158,6 @@
       "status_auditoria": "CONFIRMADO_DOC",
       "notas": "Base de J2SE 1.4.2: 1.4.2_03. Item documental da base do Willen (sem link de download); decisão original: 'CONDICIONAL'. Evidência: TN2110 / Apple / contemporâneo; fontes: TN2110.",
       "descricao": "Instala o Java 1.4.2 no Panther. Saiu em fevereiro de 2004 e é a base dos outros updates do Java 1.4.2."
-    },
-    {
-      "id": "10.3-kb-rt-java-security-update-4.0",
-      "os_codigo": "10.3",
-      "os_nome": "10.3 Panther",
-      "pasta_sistema": "04_10.3_Panther",
-      "pasta_categoria": "03_Java_e_Runtimes",
-      "categoria": "Java e Runtimes",
-      "categoria_original": "Segurança/runtime Java",
-      "nome_oficial": "Java Security Update (4.0)",
-      "arquivo_esperado": null,
-      "arquivo_destino": "JavaSecurityUpdate4.dmg",
-      "caminho_relativo": "04_10.3_Panther/03_Java_e_Runtimes/JavaSecurityUpdate4.dmg",
-      "versao": "10.3.9 Client",
-      "arquitetura": "PPC",
-      "compat_min": "10.3",
-      "compat_max": "10.3",
-      "decisao": "CONDICIONAL",
-      "ordem_rota_limpa": null,
-      "pre_requisitos": [
-        "Panther 10.3.9"
-      ],
-      "substituido_por": null,
-      "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": "mirror_verificado",
-      "url_download": "https://archive.org/download/osx-panther-updates/JavaSecurityUpdate4.dmg",
-      "host_download": "archive.org",
-      "download_direto": true,
-      "tamanho_bytes": 42998016,
-      "sha256": null,
-      "sha1": "b6babb98a98c20bdc7d2ca9b14c56b93ff3813a7",
-      "sha1_origem": "archive.org_metadados",
-      "apple_id": null,
-      "link_dist": null,
-      "mirror_colecao": "osx-panther-updates",
-      "mirror_verificado_em": "2026-12-24",
-      "mirror_notas": "Descrito na coleção como 'Java update 4 (Java Security Update v1.3.1 and 1.4.2)'.",
-      "fonte_url_original": null,
-      "status_link_original": null,
-      "link_oficial_referencia": null,
-      "link_oficial_verificado_em": null,
-      "origem": "kb_willen_10_0_10_3",
-      "fontes_cruzadas": [
-        "kb_willen_10_0_10_3",
-        "mirror_verificado"
-      ],
-      "referencias_kb": [
-        "Java Security Update (4.0) [10.3.9 Client] — KB: CONDICIONAL / SEQUENCIAL"
-      ],
-      "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "Atualiza Java 1.3.1_16 e 1.4.2_09, segundo TN2110. Item documental da base do Willen (sem link de download); decisão original: 'CONDICIONAL / SEQUENCIAL'. Evidência: TN2110 / Apple / contemporâneo; fontes: TN2110.",
-      "descricao": "Correção de segurança dos Javas 1.3.1 e 1.4.2 no 10.3.9. Instale antes do Java Update 5."
     },
     {
       "id": "10.3-swcdn-061-1774-appleintermediatecodec",

@@ -72,7 +72,7 @@ ARCHIVE = {
             ("JavaPantherUpdate.dmg", "10.3-kb-rt-java-1.4.2",
              "A coleção o rotula como 'Java 1.4.2 Update 2'; pelo nome e tamanho é o Java 1.4.2 de fev/2004."),
             ("QuickTime745Panther.dmg", "10.3-app-qt-7.4.5", None),
-            ("JavaSecurityUpdate4.dmg", "10.3-kb-rt-java-security-update-4.0",
+            ("JavaSecurityUpdate4.dmg", "10.3-rt-java-security-update-4.0",
              "Descrito na coleção como 'Java update 4 (Java Security Update v1.3.1 and 1.4.2)'."),
         ],
         "pular": {"RemoteDesktopClient.dmg": "excluído a pedido (não usar este arquivo)"},
@@ -117,6 +117,15 @@ ARCHIVE = {
         "arquivos": [
             ("CHUD_3.5.2.zip", "10.2-kb-app-chud-tools-3.5.2",
              "Pacote ZIP do CHUD Tools 3.5.2 preservado na coleção Macintosh Garden Apps C 2020."),
+        ],
+        "pular": {},
+    },
+    # docs/links_faltantes_muse_2026-12-24.md: Xcode Tools 1.5 (7K571), o último do Panther.
+    "xcode_tools_1.5_cd.dmg": {
+        "os": "10.3",
+        "arquivos": [
+            ("xcode_tools_1.5_cd.dmg.bin", "10.3-dev-xcode-1.5",
+             "MacBinary com o XcodeTools1.5__CD.dmg dentro (o mesmo nome do arquivo do Willen)."),
         ],
         "pular": {},
     },
@@ -181,6 +190,8 @@ SDFOX7 = [
 SHA1_REFERENCIA_EXTRA = {
     "AirPortSW42.dmg": ("bf2876b1873392e64b2e1061b835d35bfb67c3a6", "informado pelo usuário"),
     "QuickTime631.dmg": ("f64842c7f291605c9b289bdfba358cade1a91a64", "Macintosh Repository"),
+    "xcode_tools_1.5_cd.dmg.bin": ("79c838683bf8473383c0f6224d2f85922e09a11c",
+                                   "docs/etapa2_links_prioridade_alta.md"),
 }
 
 
