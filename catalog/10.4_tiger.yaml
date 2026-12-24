@@ -362,7 +362,7 @@
 - id: 10.4-app-voiceover-1.4
   os_version: 10.4 Tiger
   categoria: Aplicativo
-  nome_oficial: VoiceOver 1.4 (PowerPC)
+  nome_oficial: VoiceOver Kit for iPod 1.4 (PowerPC)
   arquivo_esperado: VoiceOverMacPPC.tar
   arquivo_local: null
   sha256: null
@@ -381,7 +381,7 @@
 - id: 10.4-sys-voices-1.0.1
   os_version: 10.4 Tiger
   categoria: Sistema
-  nome_oficial: Mac OS X Voices Update 1.0.1
+  nome_oficial: GarageBand Jam Pack Voices Update 1.0.1
   arquivo_esperado: Voices_101.tar
   arquivo_local: null
   sha256: null
