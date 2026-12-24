@@ -309,12 +309,15 @@ def tipo_arquivo(caminho: Path) -> str:
 
 
 def achar_7z() -> str | None:
-    candidatos = [shutil.which("7z"), shutil.which("7za"), shutil.which("7zz")]
-    if os.name == "nt":
-        for base in (os.environ.get("ProgramFiles", r"C:\Program Files"),
-                     os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")):
-            candidatos += [os.path.join(base, "7-Zip", "7z.exe"),
-                           os.path.join(base, "Universal Extractor", "bin", "7z.exe")]
+    # O 7-Zip instalado vem antes do PATH: outros programas (ex.: Universal Extractor) põem no
+    # PATH cópias antigas do 7z, como a 9.13 de 2010, que abrem os pacotes de outro jeito.
+    candidatos = []
+    bases = (os.environ.get("ProgramFiles", r"C:\Program Files"),
+             os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")) \
+        if os.name == "nt" else ()
+    candidatos += [os.path.join(b, "7-Zip", "7z.exe") for b in bases]
+    candidatos += [shutil.which("7z"), shutil.which("7za"), shutil.which("7zz")]
+    candidatos += [os.path.join(b, "Universal Extractor", "bin", "7z.exe") for b in bases]
     for c in candidatos:
         if c and os.path.isfile(c):
             return c
@@ -448,11 +451,15 @@ class Abridor:
         return destino
 
     # ---------------------------------------------------------------- 7-Zip
-    def _7z(self, arq: Path, so_metadados: bool) -> Path:
+    def _7z(self, arq: Path, so_metadados: bool, formato: str | None = None) -> Path:
         if not self.sete:
             raise ErroAnalise("fora do macOS a análise precisa do 7-Zip instalado")
         destino = self._novo_dir("7z")
         cmd = [self.sete, "x", "-y", f"-o{destino}", str(arq)]
+        if formato:
+            # Sem -t o 7-Zip moderno entra sozinho no item principal: num .pkg "flat" ele
+            # entrega só o Payload descomprimido, sem Distribution, PackageInfo e Bom.
+            cmd.insert(3, f"-t{formato}")
         if so_metadados:
             cmd += [f"-ir!{p}" for p in _PADROES_7Z]
         r = self._rodar(cmd)
@@ -490,7 +497,7 @@ class Abridor:
         if tipo == "xar":
             if self.mac:
                 return [self._pkgutil(arq)]
-            return [self._7z(arq, so_metadados=False)]
+            return [self._7z(arq, so_metadados=False, formato="xar")]
         if tipo in ("tar", "zip"):
             d = self._novo_dir(tipo)
             (_extrair_tar_seguro if tipo == "tar" else _extrair_zip_seguro)(arq, d)
