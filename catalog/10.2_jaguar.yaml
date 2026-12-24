@@ -358,3 +358,75 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: Aplicativos PIM finais compatíveis com Jaguar.
+- id: 10.2-sec-2003-03-03
+  os_version: 10.2 Jaguar
+  categoria: Security Update
+  nome_oficial: Security Update 2003-03-03 (Jaguar)
+  arquivo_esperado: 1024SecUpd2003-03-03.dmg.bin
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1394048
+  build_ou_versao: '2003-03-03'
+  pre_requisitos:
+  - Mac OS X 10.2.4
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Security Update de 03/03/2003 para o 10.2.4 (URL Apple 061-0481; Sendmail (comunicado da Apple, seclists.org/bugtraq/2003/Mar/50)). Já vem no Combo 10.2.8: fica só para preservação, não instalar depois dele. O hash publicado pela Apple é o do .dmg de dentro do .bin (sha1 2eb722f340d4e57aa79bb5422b94d556888cbf38), não o do arquivo baixado. Achado em docs/acervo_rodada_2026-12-24.md.'
+- id: 10.2-sec-2003-03-24
+  os_version: 10.2 Jaguar
+  categoria: Security Update
+  nome_oficial: Security Update 2003-03-24 (Jaguar)
+  arquivo_esperado: SecurityUpd2003-03-24.dmg.bin
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 4800000
+  build_ou_versao: '2003-03-24'
+  pre_requisitos:
+  - Mac OS X 10.2.4
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Security Update de 24/03/2003 para o 10.2.4 (URL Apple 061-0523; comunicado da Apple preservado pelo CERT (kb.cert.org/vuls/vendor/VU%23298233)). Já vem no Combo 10.2.8: fica só para preservação, não instalar depois dele. O hash publicado pela Apple é o do .dmg de dentro do .bin (sha1 0a80081453bca85493fcbaccd6adad222b41809e), não o do arquivo baixado. Achado em docs/acervo_rodada_2026-12-24.md.'
+- id: 10.2-sec-2003-06-09
+  os_version: 10.2 Jaguar
+  categoria: Security Update
+  nome_oficial: Security Update 2003-06-09 v2.0 (Jaguar)
+  arquivo_esperado: SecurityUpd2003-06-09.dmg.bin
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1059584
+  build_ou_versao: '2003-06-09'
+  pre_requisitos:
+  - Mac OS X 10.2.6
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Security Update de 09/06/2003 para o 10.2.6 (URL Apple 061-0641; versão 2.0 (URL Apple de 13/06/2003; support.apple.com/104191)). Já vem no Combo 10.2.8: fica só para preservação, não instalar depois dele. O .dmg de dentro do .bin, medido na pesquisa, tem sha1 e477afae561de83fe47928ca4aefd4f1e723e7c4. Achado em docs/acervo_rodada_2026-12-24.md.'
+- id: 10.2-sec-2003-07-14
+  os_version: 10.2 Jaguar
+  categoria: Security Update
+  nome_oficial: Security Update 2003-07-14 (Jaguar)
+  arquivo_esperado: SecurityUpd2003-07-14.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 1374731
+  build_ou_versao: '2003-07-14'
+  pre_requisitos:
+  - Mac OS X 10.2.6
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Security Update de 14/07/2003 para o 10.2.6 (URL Apple 061-0687; support.apple.com/104191). Já vem no Combo 10.2.8: fica só para preservação, não instalar depois dele. Achado em docs/acervo_rodada_2026-12-24.md.'

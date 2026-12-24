@@ -154,6 +154,15 @@ SWCDN_CATEGORIA = {
 
 # Extras SWCDN que são deltas de sistema já cobertos pelo Combo final do YAML.
 # (nome do arquivo no CSV, os) -> id do Combo no YAML
+# Linhas do CSV SWCDN que a própria Apple recusa em todo o Mac OS X 10.0–10.5. O CSV fica
+# intacto; o build as deixa de fora do catálogo e registra o motivo em meta.swcdn.
+SWCDN_FORA_ESCOPO = {
+    "http://swcdn.apple.com/content/downloads/34/11/041-85092-A_AUTH73JCC8/"
+    "e0io7rbjd1t5w8he6e45o8b0i2kx7zf651/iDVD7.1.2Update.pkg":
+        "iDVD 7.1.2: a Distribution da Apple (041-85092) recusa abaixo do Mac OS X 10.6.7, e a "
+        "ficha da Apple (support.apple.com/106536) pede 10.6.7.",
+}
+
 SWCDN_DELTAS = {
     ("MacOSXUpd10.4.11PPC.tar", "10.4"): "10.4-sys-combo-10.4.11",
     ("MacOSXUpd10.4.11PPCPatch.tar", "10.4"): "10.4-sys-combo-10.4.11",
@@ -557,6 +566,10 @@ def montar_swcdn(linhas: list[dict], urls_yaml: set, ids_yaml: dict) -> tuple[li
     for s in linhas:
         url = s["Link"]
         chave = (s["ID"], s["Nome"])
+        if url in SWCDN_FORA_ESCOPO:
+            ignorados.append({"motivo": "fora_do_escopo", "id": s["ID"], "nome": s["Nome"],
+                              "detalhe": SWCDN_FORA_ESCOPO[url]})
+            continue
         if url in urls_yaml:
             ignorados.append({"motivo": "url_ja_no_yaml", "id": s["ID"], "nome": s["Nome"]})
             continue
@@ -976,11 +989,17 @@ def validar(registros, itens_yaml, linhas_swcdn, relatorio_kb) -> tuple[list, li
                                                   if r["status_link_original"] is not None)
 
     # 2) Nenhum link do CSV SWCDN perdido: cada URL aparece exatamente uma vez.
+    #    As linhas de SWCDN_FORA_ESCOPO são a exceção documentada: não podem aparecer.
     sw_urls = [s["Link"] for s in linhas_swcdn]
-    faltando = [u for u in sw_urls if urls.get(u, 0) != 1]
+    fora = [u for u in sw_urls if u in SWCDN_FORA_ESCOPO]
+    faltando = [u for u in sw_urls if u not in SWCDN_FORA_ESCOPO and urls.get(u, 0) != 1]
     if faltando:
         erros.append(f"links do CSV SWCDN perdidos/duplicados: {faltando}")
-    checagens["swcdn_preservados"] = f"{len(sw_urls) - len(faltando)}/{len(sw_urls)}"
+    voltaram = [u for u in fora if urls.get(u, 0)]
+    if voltaram:
+        erros.append(f"links do SWCDN fora do escopo voltaram ao catálogo: {voltaram}")
+    checagens["swcdn_preservados"] = (f"{len(sw_urls) - len(faltando) - len(fora)}/{len(sw_urls)}"
+                                      + (f" (+{len(fora)} fora do escopo, de propósito)" if fora else ""))
     if len(sw_urls) != ESPERADO_SWCDN:
         avisos.append(f"o CSV SWCDN tem {len(sw_urls)} linhas (briefing: {ESPERADO_SWCDN})")
 
@@ -1233,7 +1252,8 @@ def main() -> int:
             "linhas_lidas": len(linhas_swcdn),
             "ja_no_yaml": sum(1 for i in sw_ignorados if i["motivo"] == "url_ja_no_yaml"),
             "extras_adicionados": len(reg_swcdn),
-            "duplicados_ignorados": [i for i in sw_ignorados if i["motivo"] != "url_ja_no_yaml"],
+            "duplicados_ignorados": [i for i in sw_ignorados if i["motivo"] == "duplicado_no_csv"],
+            "fora_do_escopo": [i for i in sw_ignorados if i["motivo"] == "fora_do_escopo"],
         },
         "links_oficiais_extras": {
             "arquivo": str(OFICIAIS_JSON.relative_to(ROOT)).replace("\\", "/")

@@ -20,11 +20,11 @@ O aplicativo `app/baixador_macosx_ppc.py` baixa os instaladores listados em `out
 
       | Perfil | O que baixa | Arquivos (Apple + mirrors) | Tamanho |
       | :--- | :--- | ---: | ---: |
-      | Só o Essencial | Combos finais e Security Updates obrigatórios | 28 (27 + 1) | 1,84 GB |
-      | Sistema + Segurança + Apps Principais | Sistema, segurança, Java e aplicativos: essenciais e opcionais | 95 (80 + 15) | 6,86 GB |
-      | Tudo Disponível | Todo o acervo com download direto, inclusive o que não precisa ser instalado | 312 (287 + 25) | 14,95 GB |
+      | Só o Essencial | Combos finais e Security Updates obrigatórios | 29 (28 + 1) | 1,84 GB |
+      | Sistema + Segurança + Apps Principais | Sistema, segurança, Java e aplicativos: essenciais e opcionais | 97 (82 + 15) | 6,87 GB |
+      | Tudo Disponível | Todo o acervo com download direto, inclusive o que não precisa ser instalado | 319 (294 + 25) | 14,95 GB |
 
-      A caixa **Incluir cópias conferidas (Archive.org / sdfox7) do que a Apple tirou do ar** vem marcada. Desmarcada, o app usa só os links oficiais da Apple (287 arquivos, 12,39 GB). A coluna **Fonte** da lista mostra de onde cada arquivo vem. **Pare o mouse em cima de um item** para ver o que ele é e se você precisa dele (textos em `catalog/descricoes.yaml`).
+      A caixa **Incluir cópias conferidas (Archive.org / sdfox7) do que a Apple tirou do ar** vem marcada. Desmarcada, o app usa só os links oficiais da Apple (294 arquivos, 12,39 GB). A coluna **Fonte** da lista mostra de onde cada arquivo vem. **Pare o mouse em cima de um item** para ver o que ele é e se você precisa dele (textos em `catalog/descricoes.yaml`).
 
    3. Confira o **resumo** (arquivos disponíveis, tamanho total e quantos itens ainda estão sem link de download) e clique em **Iniciar Download**.
    4. **Pausar** e **Cancelar** guardam o arquivo pela metade (`.part`); ao clicar de novo em **Iniciar Download** ele continua de onde parou. Arquivos que já estão na pasta com o tamanho certo são pulados.
@@ -125,11 +125,11 @@ Nenhum arquivo é baixado por inteiro nessa verificação. Nesta rodada foram 25
 
 | Origem | Registros | Download Apple oficial | Download por mirror |
 | :--- | ---: | ---: | ---: |
-| `yaml_core` (catálogos YAML) | 172 | 92 (51 dos YAMLs + 41 links oficiais extras) | 19 |
-| `swcdn_verificado` (extras SWCDN, sem repetir os 35 já nos YAMLs) | 193 | 193 | 0 |
+| `yaml_core` (catálogos YAML) | 179 | 100 (51 dos YAMLs + 49 links oficiais extras) | 19 |
+| `swcdn_verificado` (extras SWCDN, sem repetir os 35 já nos YAMLs e sem o iDVD 7.1.2, que exige o 10.6.7) | 192 | 192 | 0 |
 | `kb_willen_10_0_10_3` (itens documentais faltantes) | 11 | 2 (links oficiais extras) | 3 |
 | `mirror_verificado` (itens que só existem no mirror) | 3 | 0 | 3 |
-| **Total** | **379** | **287 (12,39 GB)** | **25 (2,57 GB)** |
+| **Total** | **385** | **294 (12,39 GB)** | **25 (2,57 GB)** |
 
 ---
 
