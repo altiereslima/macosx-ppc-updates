@@ -20,15 +20,15 @@ O aplicativo `app/baixador_macosx_ppc.py` baixa os instaladores listados em `out
 
       | Perfil | O que baixa | Arquivos (Apple + mirrors) | Tamanho |
       | :--- | :--- | ---: | ---: |
-      | Só Rota Limpa Obrigatória (INSTALAR) | Combos finais e Security Updates obrigatórios | 41 (23 + 18) | 2,08 GB |
-      | Sistema + Segurança + Apps Principais | Sistema, segurança, Java e aplicativos (INSTALAR + CONDICIONAL) | 100 (71 + 29) | 5,03 GB |
-      | Tudo Disponível (Todos os OK_200) | Todo o acervo com download direto, inclusive itens PULAR e HISTÓRICO | 289 (254 + 35) | 12,61 GB |
+      | Só Rota Limpa Obrigatória (INSTALAR) | Combos finais e Security Updates obrigatórios | 41 (39 + 2) | 2,08 GB |
+      | Sistema + Segurança + Apps Principais | Sistema, segurança, Java e aplicativos (INSTALAR + CONDICIONAL) | 107 (93 + 14) | 5,08 GB |
+      | Tudo Disponível (Todos os OK_200) | Todo o acervo com download direto, inclusive itens PULAR e HISTÓRICO | 296 (278 + 18) | 12,66 GB |
 
-      A caixa **Incluir mirrors diretos verificados (Archive.org / sdfox7) para itens removidos pela Apple** vem marcada. Desmarcada, o app usa só os links oficiais da Apple (254 arquivos, 12,02 GB). A coluna **Fonte** da lista mostra de onde cada arquivo vem.
+      A caixa **Incluir mirrors diretos verificados (Archive.org / sdfox7) para itens removidos pela Apple** vem marcada. Desmarcada, o app usa só os links oficiais da Apple (278 arquivos, 12,38 GB). A coluna **Fonte** da lista mostra de onde cada arquivo vem.
 
    3. Confira o **resumo** (arquivos disponíveis, tamanho total e quantos itens ainda estão sem link `PENDENTE_BUSCA`) e clique em **Iniciar Download**.
    4. **Pausar** e **Cancelar** guardam o arquivo pela metade (`.part`); ao clicar de novo em **Iniciar Download** ele continua de onde parou. Arquivos que já estão na pasta com o tamanho certo são pulados.
-5. **Ao terminar**, a pasta de destino terá `RELATORIO_DOWNLOADS.csv` (situação, fonte e hashes de cada arquivo) e `CHECKSUMS.sha256`. Quando o catálogo conhece o SHA-1 do arquivo (28 dos 35 mirrors e 3 itens da Apple), o app o confere depois de baixar; se não bater, o arquivo é separado com a extensão `.hash_divergente` e marcado como falha. Para conferir a integridade depois: `cd ~/Downloads/Mac_OS_X_PPC_Updates && shasum -a 256 -c CHECKSUMS.sha256`.
+5. **Ao terminar**, a pasta de destino terá `RELATORIO_DOWNLOADS.csv` (situação, fonte e hashes de cada arquivo) e `CHECKSUMS.sha256`. Quando o catálogo conhece o SHA-1 do arquivo (12 dos 18 mirrors e 3 itens da Apple), o app o confere depois de baixar; se não bater, o arquivo é separado com a extensão `.hash_divergente` e marcado como falha. Para conferir a integridade depois: `cd ~/Downloads/Mac_OS_X_PPC_Updates && shasum -a 256 -c CHECKSUMS.sha256`.
 
 ### Levar os arquivos para o Mac antigo pela rede
 
@@ -77,24 +77,24 @@ Gerado por `scripts/build_unified_catalog.py` a partir das fontes, sem alterá-l
 
 Cada registro informa `tipo_fonte`: `apple_oficial` ou `mirror_verificado`. O link usado para baixar fica em `url_download`. O campo `fonte_url` vem exatamente como estava na fonte, com uma exceção. Quando o YAML não tinha link oficial e um link da Apple foi encontrado e verificado, `fonte_url` passa a ser esse link, e o valor antigo do YAML fica guardado em `fonte_url_original` e `status_link_original`.
 
-`catalog/links_oficiais_verificados.json` é gerado por `scripts/verify_apple_links.py`. Ele contém 10 URLs originais de `download.info.apple.com` tiradas da [The Apple Wiki](https://theapplewiki.com/wiki/Mac_Security_Updates), para Security Updates do 10.1 e do 10.2 que os YAMLs davam como sem link. Cada URL foi conferida: HTTP 200, conteúdo binário, servidor final da Apple e tamanho. Os 51 links OK_200 dos YAMLs nunca são alterados.
+`catalog/links_oficiais_verificados.json` é gerado por `scripts/verify_apple_links.py`. Ele contém 34 URLs originais de `download.info.apple.com` (principalmente Security Updates de 10.1 a 10.3 da [The Apple Wiki](https://theapplewiki.com/wiki/Mac_Security_Updates) e `ARDClient124Update.dmg` do 10.2) para itens que os YAMLs davam como sem link. Cada URL foi conferida ao vivo: HTTP 200, conteúdo binário, servidor final da Apple e tamanho. Os 51 links OK_200 dos YAMLs nunca são alterados.
 
 `catalog/mirrors_verificados.json` é gerado por `scripts/verify_mirrors.py`, que só aceita o mirror se:
 - responder HTTP 200 sem devolver HTML;
 - tiver o mesmo tamanho dos metadados do Archive.org, do tamanho informado e do catálogo;
-- tiver o mesmo SHA-1 documentado nos YAMLs, quando houver.
+- tiver o mesmo SHA-1 documentado nos YAMLs ou em referência verificada, quando houver.
 
-Nenhum arquivo é baixado por inteiro nessa verificação. Nesta rodada foram 35 mirrors aprovados e 2 recusados:
-- o `JavaPantherUpdate.dmg` tem SHA-1 e tamanho diferentes do `Java 1.4.2 Update 2` documentado;
-- o `SecurityUpdate7-18-02` do sdfox7 saiu porque o item agora tem link oficial da Apple.
+Nenhum arquivo é baixado por inteiro nessa verificação. Nesta rodada foram 18 mirrors aprovados e 21 recusados:
+- o `JavaPantherUpdate.dmg` foi recusado por ter SHA-1 e tamanho diferentes do `Java 1.4.2 Update 2` documentado;
+- 20 mirrors antigos (19 Security Updates de 10.2/10.3 no Archive.org + `SecurityUpdate7-18-02` no sdfox7) foram recusados automaticamente porque os itens passaram a ter link oficial da Apple (`OK_200`).
 
 | Origem | Registros | Download Apple oficial | Download por mirror |
 | :--- | ---: | ---: | ---: |
-| `yaml_core` (catálogos YAML) | 145 | 60 (51 dos YAMLs + 9 links oficiais extras) | 31 |
+| `yaml_core` (catálogos YAML) | 145 | 83 (51 dos YAMLs + 32 links oficiais extras) | 13 |
 | `swcdn_verificado` (extras SWCDN, sem repetir os 35 já nos YAMLs) | 193 | 193 | 0 |
-| `kb_willen_10_0_10_3` (itens documentais faltantes) | 11 | 1 (link oficial extra) | 1 |
+| `kb_willen_10_0_10_3` (itens documentais faltantes) | 11 | 2 (links oficiais extras) | 2 |
 | `mirror_verificado` (itens que só existem no mirror) | 3 | 0 | 3 |
-| **Total** | **352** | **254 (12,02 GB)** | **35 (584 MB)** |
+| **Total** | **352** | **278 (12,38 GB)** | **18 (280,6 MB)** |
 
 ---
 
@@ -109,6 +109,7 @@ E:\MAC\
 ├── inventory\         # Relatórios JSON gerados pelo scanner local (hashes SHA-256 e metadados)
 ├── output\            # Planilha Master, CSV SWCDN verificado e catalogo_unificado.json/.csv
 ├── Baixar_Updates_MacOSX.command  # Lançador de duplo-clique do baixador no macOS
+├── Baixar_Updates_MacOSX.bat      # Lançador de duplo-clique do baixador no Windows
 ├── raw_downloads\     # Acervo local de instaladores originais (ignorado pelo Git — somente leitura)
 └── work\              # Área temporária de extração durante auditorias (ignorado pelo Git)
 ```
