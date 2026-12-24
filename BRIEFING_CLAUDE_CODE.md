@@ -103,3 +103,16 @@ Antes de concluir:
 2. Rode `python app/baixador_macosx_ppc.py --dry-run` e valide a contagem de arquivos, pastas de destino e tamanho total.
 3. Atualize o `README.md` com instruções curtas em português de como o Willen abre o app no Mac.
 4. Deixe o repositório limpo (sem arquivos temporários fora de `raw_downloads/`) e informe um resumo objetivo do que foi criado/validado para a auditoria final.
+
+---
+
+## 5. Próxima Etapa — Backlog de Nomes Descobertos (Auditoria Rodadas 1–3)
+
+Foi adicionada a auditoria consolidada de nomes oficiais de updates PowerPC (`10.0` a `10.5`) ainda ausentes do catálogo de 352 itens (incluindo pré-requisitos críticos de 10.0–10.1, Classic/CarbonLib, Xcode 1.0–3.1.4, CHUD até 4.6.2, SDKs, iWork '09 até 9.0.5, AppleWorks 6.2.9, QuickTime Broadcaster/Reinstallers, Boot ROMs PPC, Impressoras Leopard, Camera RAW 1.0.1–2.7, ProKit 5.1 e alertas de escopo):
+
+- **Arquivos de referência para a Etapa 2:**
+  - `docs/auditoria_nomes_descobertos.md` (auditoria consolidada das Rodadas 1–3 + alertas de escopo)
+  - `docs/etapa2_links_prioridade_alta.md` (links verbatim, IDs oficiais, correções, mirrors e checksums dos 17 itens de Prioridade Alta)
+  - `docs/etapa2_links_prioridade_media.md` (12 links Apple CDN de Boot ROMs PPC, 7 páginas Apple Support de periféricos/impressoras 1.1 e mirrors verificados)
+  - `docs/etapa2_links_prioridade_historica.md` (QuickTime Broadcaster/Reinstallers/ProRes, `DL355`, iPod Updaters `106624`/`106553`, iWork '09 `9.0.1`–`9.0.4` com alerta do `DL1097`, Dev Tools/Xcode históricos, CHUD `3.0.1` e FireWire SDK `26`)
+- **Atenção:** Não adicionar itens sem verificação ao vivo de URL (`OK_200` + checagem anti-HTML + tamanho real), mantendo intactos os 352 registros atuais e os testes em `tests/`.
