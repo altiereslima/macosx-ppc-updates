@@ -456,3 +456,23 @@
   notas: 'Ferramentas de desenvolvimento (opcional; só para quem programa ou compila programas).
     Último Xcode para PowerPC: o 3.2 em diante é só Intel. SHA-1 143639af09af993d1f6ea45319ddcca0cf65df72
     (backlog e Archive.org).'
+- id: 10.5-drv-airport-5.3.2
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: AirPort Utility 5.3.2 (Leopard)
+  arquivo_esperado: AirPortUtility_Leopard.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 9211880
+  build_ou_versao: 5.3.2
+  pre_requisitos:
+  - Mac OS X 10.5 (Leopard)
+  substituido_por: 10.5-drv-airport-5.6.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Versão antiga do AirPort Utility para o Leopard (jun/2008; URL Apple 061-4614; ficha
+    support.apple.com/106896). A 5.6.1 do catálogo a substitui; fica para preservação. Achado
+    em docs/acervo_rodada_2026-12-24.md.'

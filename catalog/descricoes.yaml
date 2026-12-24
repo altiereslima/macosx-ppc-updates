@@ -27,6 +27,7 @@
 "10.0-kb-rt-j2se-1.3.0-nativo": "O Java 1.3.0 que já vem dentro do Mac OS X 10.0. Não há nada para instalar."
 
 # --- 10.1 Puma
+"10.1-app-dvdplayer-3.1.1": "Atualiza o DVD Player para 3.1.1. Só para o Power Mac G3 azul e branco e o Power Mac G4 com vídeo PCI."
 "10.1-sys-base": "O sistema Mac OS X 10.1 completo, no disco de instalação. É o ponto de partida: não é um update."
 "10.1-sec-7-18-02-v10.1": "Correção de segurança de julho de 2002 para o 10.1 puro. Instale antes do 10.1.5 Combo."
 "10.1-sys-combo-10.1.5": "Leva qualquer Mac OS X 10.1 direto para o 10.1.5, a versão final do Puma. Já inclui do 10.1.1 ao 10.1.4."
@@ -48,6 +49,10 @@
 "10.1-swcdn-061-1732-imovieupdater3.0.3": "Atualiza o iMovie 3 (edição de vídeo) para 3.0.3: mais rápido e estável, principalmente em Macs G3, e melhora o efeito Ken Burns."
 
 # --- 10.2 Jaguar
+"10.2-sec-2003-03-03": "Correção de segurança de março de 2003 para o 10.2.4 (Sendmail). Já vem no Combo 10.2.8: não precisa instalar."
+"10.2-sec-2003-03-24": "Correção de segurança de março de 2003 para o 10.2.4. Já vem no Combo 10.2.8: não precisa instalar."
+"10.2-sec-2003-06-09": "Correção de segurança de junho de 2003 para o 10.2.6. Já vem no Combo 10.2.8: não precisa instalar."
+"10.2-sec-2003-07-14": "Correção de segurança de julho de 2003 para o 10.2.6. Já vem no Combo 10.2.8: não precisa instalar."
 "10.2-sys-base": "O sistema Mac OS X 10.2 completo, no disco de instalação. É o ponto de partida: não é um update. O Power Mac G5 usa o 10.2.7."
 "10.2-sys-combo-10.2.8": "Leva qualquer Mac OS X 10.2 direto para o 10.2.8, a versão final do Jaguar."
 "10.2-sec-2003-11-19": "Correção de segurança de novembro de 2003: OpenSSL, Mail e QuickTime para Java."
@@ -71,8 +76,10 @@
 "10.2-sec-2003-12-19-a-2004-04-05": "Correções de segurança de dezembro de 2003 a abril de 2004. Já vêm todas no Security Update 2004-05-03."
 "10.2-kb-app-ard-client-1.2.4": "Permite que outro Mac controle este à distância, pelo Apple Remote Desktop. Só interessa a quem usa esse programa."
 "10.2-kb-app-chud-tools-3.5.2": "Ferramentas da Apple para medir o desempenho do Mac. Só para programadores."
-"10.2-kb-drv-bluetooth-1.3.3-1.3.4": "Atualiza o suporte a Bluetooth. Só serve para quem tem Bluetooth no Mac."
-"10.2-kb-drv-graphics-1.0-nvidia-fcode-1.1": "Atualiza o driver e o firmware de algumas placas de vídeo NVIDIA. Só para os modelos atendidos."
+"10.2-drv-bluetooth-1.3.3": "Software Bluetooth 1.3.3 para o Jaguar. Só serve para quem tem Bluetooth no Mac; instale antes do 1.3.4."
+"10.2-drv-bluetooth-1.3.4": "Pequena atualização sobre o Bluetooth 1.3.3. Só serve para quem tem Bluetooth no Mac."
+"10.2-drv-graphics-1.0": "Driver de vídeo de 2004 para o Jaguar. Só para os modelos de placa de vídeo atendidos."
+"10.2-fw-nvidia-fcode-1.1": "Atualiza o firmware de algumas placas de vídeo NVIDIA. Só para os modelos atendidos; faça à mão."
 "10.2-kb-drv-ipod-3.1": "Faz o Mac reconhecer e atualizar o iPod. Só interessa a quem tem iPod."
 "10.2-mirror-app-itunes-6.0.5": "O tocador de música iTunes 6.0.5. A cópia estava numa pasta do 10.2, mas a Apple não confirma que ele roda no Jaguar."
 "10.2-mirror-drv-ethernet-10.2.8": "Corrige o driver da rede por cabo (Ethernet) no 10.2.8."
@@ -138,9 +145,8 @@
 "10.3-drv-desktop-video-1.2.1": "Conserta a saída de vídeo em tela cheia do Final Cut Pro HD 4.5 e do Final Cut Express HD 3.0."
 "10.3-fw-pmg5-5.1.4": "Atualiza o firmware (programa gravado na placa) do Power Mac G5 de 2003."
 "10.3-fw-pmg5-late2004-1.0": "Atualiza o firmware do Power Mac G5 do fim de 2004, para quem está no 10.3.9."
-"10.3-kb-sec-java-2005-09-13": "Correção de segurança do Java, de setembro de 2005."
 "10.3-kb-rt-java-1.4.2": "Instala o Java 1.4.2 no Panther. Saiu em fevereiro de 2004 e é a base dos outros updates do Java 1.4.2."
-"10.3-kb-rt-java-security-update-4.0": "Correção de segurança dos Javas 1.3.1 e 1.4.2 no 10.3.9. Instale antes do Java Update 5."
+"10.3-rt-java-security-update-4.0": "Correção de segurança dos Javas 1.3.1 e 1.4.2 no 10.3.9, de setembro de 2005. Instale antes do Java Update 5."
 "10.3-rt-java-1.4.2-u1": "Primeira atualização do Java 1.4.2, de agosto de 2004. O Update 2, de setembro, é mais novo."
 "10.3-rt-java3d-jai": "Acrescenta ao Java os recursos de 3D (Java3D) e de tratamento de imagens (JAI). Só para programas que pedem isso."
 "10.3-drv-ethernet": "Corrige o driver da rede por cabo (Ethernet). O 10.3.9 Combo já inclui."
@@ -181,6 +187,7 @@
 "10.3-swcdn-061-2139-*": "Atualiza o WaveBurner 1.1 (gravação de CDs de áudio) para 1.1.2. Precisa do WaveBurner 1.1 já instalado."
 
 # --- 10.4 Tiger
+"10.4-drv-airport-5.3.2": "Programa que configura as bases Wi-Fi AirPort, versão 5.3.2. A 5.4.2 é mais nova, mas ainda não tem link."
 "10.4-sys-base": "O sistema Mac OS X 10.4 completo, no disco de instalação. É o ponto de partida: não é um update."
 "10.4-app-x11-base": "O X11 roda programas gráficos feitos para Unix. Vem no disco do Tiger. Instale antes do 10.4.11 Combo."
 "10.4-sys-combo-10.4.11": "Leva qualquer Mac OS X 10.4 direto para o 10.4.11, a versão final do Tiger. Inclui o Safari 3."
@@ -271,6 +278,7 @@
 "10.4-swcdn-061-2528-*": "Instala efeitos de áudio prontos que faltavam no Soundtrack Pro 1.0.2 e 1.0.3."
 
 # --- 10.5 Leopard
+"10.5-drv-airport-5.3.2": "Versão antiga (5.3.2) do programa que configura as bases Wi-Fi AirPort. A 5.6.1 a substitui."
 "10.5-sys-base": "O sistema Mac OS X 10.5 completo, no disco de instalação. É o ponto de partida: não é um update. Pede G4 de 867 MHz ou G5."
 "10.5-sys-combo-10.5.8": "Leva qualquer Mac OS X 10.5 direto para o 10.5.8, a versão final do Leopard. Inclui o Safari 4."
 "10.5-sec-2011-004": "A última correção geral de segurança do Leopard, de junho de 2011. Já inclui todas as anteriores."
@@ -307,7 +315,6 @@
 "10.5-swcdn-061-3887-*": "Atualiza o Compressor e o Qmaster 2.3 para 2.3.1: passam a funcionar bem no 10.5."
 "10.5-swcdn-041-85061-*": "Atualiza o GarageBand '09 (música) para 5.1: mais estável, com melhorias nas pistas de guitarra."
 "10.5-swcdn-061-3963-*": "Atualiza o GarageBand 3 (música) para 3.0.5: passa a funcionar bem no 10.5."
-"10.5-swcdn-041-85092-*": "Atualiza o iDVD 7 (criação de DVDs) para 7.1.2: melhora a importação de apresentações do iPhoto '11."
 "10.5-swcdn-041-88099-*": "Peça do iLife Support 9.0.4, usada pelos programas do iLife: melhora o navegador de mídia e as apresentações de fotos."
 "10.5-swcdn-041-85068-*": "Atualiza o iMovie '09 (edição de vídeo) para 8.0.6: trabalha melhor com vídeos do Aperture."
 "10.5-swcdn-041-85069-*": "Atualiza o iPhoto '09 (fotos) para 8.1, com novos tamanhos e temas de livros para encomendar."

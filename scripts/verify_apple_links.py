@@ -35,6 +35,8 @@ import verify_mirrors as vm  # noqa: E402
 SAIDA = buc.OFICIAIS_JSON
 APPLE_WIKI = "https://theapplewiki.com/wiki/Mac_Security_Updates"
 ETAPA2_MEDIA = "docs/etapa2_links_prioridade_media.md"
+ACERVO_2412 = "docs/acervo_rodada_2026-12-24.md"
+MUSE_2412 = "docs/links_faltantes_muse_2026-12-24.md"
 
 # (id do item, URL oficial Apple, página onde a URL foi encontrada)
 LINKS = [
@@ -175,6 +177,47 @@ LINKS = [
      "http://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/"
      "English-North_American/Macintosh/PowerBook/PBook_FWUpdate_4.2.9.smi.bin",
      ETAPA2_MEDIA),
+    # Rodada de 24/12/2026 (docs/acervo_rodada_2026-12-24.md), conferida ao vivo: tamanho
+    # igual ao do documento e, nos .dmg.bin, o nome no cabeçalho MacBinary.
+    ("10.3-app-safari-1.3.1",
+     "https://download.info.apple.com/Mac_OS_X/061-2039.20050829.SAfPth/SafariUpdate1.3.1.dmg",
+     ACERVO_2412),
+    ("10.1-app-dvdplayer-3.1.1",
+     "https://download.info.apple.com/Mac_OS_X/062-9567.20020307/2z/DVDPlayerUpdate.dmg.bin",
+     ACERVO_2412),
+    ("10.2-sec-2003-03-03",
+     "https://download.info.apple.com/Mac_OS_X/061-0481.20030303.SRty3/2Z/1024SecUpd2003-03-03.dmg.bin",
+     ACERVO_2412),
+    ("10.2-sec-2003-03-24",
+     "https://download.info.apple.com/Mac_OS_X/061-0523.20030324.SrTy4/2Z/SecurityUpd2003-03-24.dmg.bin",
+     ACERVO_2412),
+    ("10.2-sec-2003-06-09",
+     "https://download.info.apple.com/Mac_OS_X/061-0641.20030613.cj29t/2Z/SecurityUpd2003-06-09.dmg.bin",
+     ACERVO_2412),
+    ("10.2-sec-2003-07-14",
+     "https://download.info.apple.com/Mac_OS_X/061-0687.20030714.j2dj4/2Z/SecurityUpd2003-07-14.dmg",
+     ACERVO_2412),
+    ("10.4-drv-airport-5.3.2",
+     "https://download.info.apple.com/Mac_OS_X/061-4606.20080611.derfg/AirPortUtility.dmg",
+     ACERVO_2412),
+    ("10.5-drv-airport-5.3.2",
+     "https://download.info.apple.com/Mac_OS_X/061-4614.20080611.vbh98/AirPortUtility_Leopard.dmg",
+     ACERVO_2412),
+    # docs/links_faltantes_muse_2026-12-24.md, conferidos ao vivo: tamanho igual ao documento.
+    ("10.3-app-ical-1.5.5",
+     "https://download.info.apple.com/Mac_OS_X/061-1576.20041210.Cal55/iCal155.dmg", MUSE_2412),
+    ("10.2-drv-bluetooth-1.3.3",
+     "https://download.info.apple.com/Mac_OS_X/061-0889.20031113.Vby87/2Z/BluetoothUpdate133.dmg",
+     MUSE_2412),
+    ("10.2-drv-bluetooth-1.3.4",
+     "https://download.info.apple.com/Mac_OS_X/061-1065.20040216.Btth4/2Z/BluetoothUpdate134.dmg",
+     MUSE_2412),
+    ("10.2-drv-graphics-1.0",
+     "https://download.info.apple.com/Mac_OS_X/061-1058.20040209.GDUte/GraphicsDriverUpd.dmg",
+     MUSE_2412),
+    ("10.2-fw-nvidia-fcode-1.1",
+     "https://download.info.apple.com/Mac_OS_X/061-1139.20040308.pPmjy/2Z/NVidiaROMUpdate.dmg",
+     MUSE_2412),
 ]
 
 

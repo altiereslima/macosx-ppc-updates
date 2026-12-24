@@ -290,3 +290,25 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: Atualiza apenas o ambiente Classic.
+- id: 10.1-app-dvdplayer-3.1.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: DVD Player Update 3.1.1
+  arquivo_esperado: DVDPlayerUpdate.dmg.bin
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 5270656
+  build_ou_versao: 3.1.1
+  pre_requisitos:
+  - Mac OS X 10.1.2 ou mais novo
+  - Power Mac G3 (azul e branco) ou Power Mac G4 com vídeo PCI
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DVD Player 3.1.1 (mar/2002; data 20020307 na URL Apple 062-9567). Só para os modelos
+    da ficha da Apple (support.apple.com/106920). Arquivo MacBinary com o DVDPlayerUpdate.dmg
+    dentro. Achado em docs/acervo_rodada_2026-12-24.md; o hash SHA-256 do arquivo publicado
+    citado lá não foi conferido pelo projeto.'

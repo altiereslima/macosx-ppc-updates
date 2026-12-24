@@ -398,6 +398,53 @@ class TestRegrasDoInstaller(unittest.TestCase):
         self.assertFalse(rl.instala_em(f, "10.5")[0])
         self.assertFalse(rl.instala_em(f, "10.4")[0])
 
+    def test_recusa_dentro_de_outro_bloco_vale_so_para_aquele_sistema(self):
+        # Como o "Pro Applications Update 2008-05": atende o Tiger (10.4.11+) e o Leopard
+        # (10.5.5+); o "exige 10.5.5" está dentro do bloco do Leopard.
+        dist = ("<volume-check script=\"volumeCheck()\"/><script>"
+                "function isTiger() { if ((system.compareVersions(my.target.systemVersion.ProductVersion, '10.4') &gt;= 0) "
+                "&amp;&amp; (system.compareVersions(my.target.systemVersion.ProductVersion, '10.5') &lt; 0)) { return true; } return false; }"
+                "function isLeopard() { if ((system.compareVersions(my.target.systemVersion.ProductVersion, '10.5') &gt;= 0) "
+                "&amp;&amp; (system.compareVersions(my.target.systemVersion.ProductVersion, '10.6') &lt; 0)) { return true; } return false; }"
+                "function volumeCheck() {"
+                " if (system.compareVersions(my.target.systemVersion.ProductVersion, '10.4') == -1) { my.result.type = 'Fatal'; return false; }"
+                " if (isTiger()) { if (system.compareVersions(my.target.systemVersion.ProductVersion, '10.4.11') == -1) { return false; } }"
+                " if (isLeopard()) { if (system.compareVersions(my.target.systemVersion.ProductVersion, '10.5.5') == -1) { return false; } }"
+                " return true; }</script>")
+        regras = rl._regras_distribution(dist)
+        sistema = [(r["op"], r["valor"]) for r in regras if r["tipo"] == "sistema"]
+        self.assertEqual(sistema, [("<", "10.4")])
+        f = {"regras": regras}
+        self.assertTrue(rl.instala_em(f, "10.4.11")[0])
+        self.assertTrue(rl.instala_em(f, "10.5.8")[0])
+        self.assertFalse(rl.instala_em(f, "10.3.9")[0])
+        self.assertTrue(any(r["tipo"] == "outro" for r in regras))  # as de dentro viram evidência
+
+    def test_recusa_depois_de_um_aceite_antecipado_nao_conta(self):
+        # Como o "Aluminum Keyboard Software Update 2.0": serve do 10.5.8 ao 10.6, e só depois
+        # recusa abaixo do 10.6.2 (para quem já está no 10.6).
+        dist = ("<installation-check script='InstallationCheck()'/><script>"
+                "function InstallationCheck() { return rootVolumeOSGood(); }"
+                "function rootVolumeOSGood() {"
+                " if (-1 == system.compareVersions(system.version.ProductVersion, '10.5.8')) { return false; }"
+                " if (-1 == system.compareVersions(system.version.ProductVersion, '10.6')) { return true; }"
+                " if (-1 == system.compareVersions(system.version.ProductVersion, '10.6.2')) { return false; }"
+                " return false; }</script>")
+        regras = rl._regras_distribution(dist)
+        self.assertEqual([(r["op"], r["valor"]) for r in regras if r["tipo"] == "sistema"],
+                         [("<", "10.5.8")])
+        self.assertTrue(rl.instala_em({"regras": regras}, "10.5.8")[0])
+
+    def test_funcao_chamada_dentro_de_um_if_nao_vira_recusa_geral(self):
+        dist = ("<volume-check script='vc()'/><script>"
+                "function vc() { if (isSnow()) { return checaSnow(); } return true; }"
+                "function isSnow() { return true; }"
+                "function checaSnow() { if (system.compareVersions(system.version.ProductVersion, '10.6.2') &lt; 0) "
+                "{ return false; } return true; }</script>")
+        regras = rl._regras_distribution(dist)
+        self.assertFalse([r for r in regras if r["tipo"] == "sistema"])
+        self.assertTrue(rl.instala_em({"regras": regras}, "10.5.8")[0])
+
     def test_condicao_nao_entendida_nao_tira_o_pacote_da_rota(self):
         dist = ("<installation-check script='ic()'/><script>function ic() {"
                 "if (system.compareVersions(system.version.ProductVersion, '10.5') &lt; 0 &amp;&amp; x()) "

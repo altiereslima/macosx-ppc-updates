@@ -1045,7 +1045,7 @@
   arquivo_esperado: XcodeTools1.5__CD.dmg
   arquivo_local: null
   sha256: null
-  tamanho_bytes: 390483551
+  tamanho_bytes: 390483712
   build_ou_versao: '1.5'
   pre_requisitos:
   - Mac OS X 10.3.x
@@ -1055,9 +1055,10 @@
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: Último Xcode do Panther (opcional; só para quem programa). O .dmg.bin (MacBinary) documentado
-    em docs/etapa2_links_prioridade_alta.md tem outro SHA-1 porque leva cabeçalho. SHA-1 8791a663a35609f6e991f68f48f47f7ea1409fc7
-    (cópia do acervo do Willen, inventário de 24/12/2026).
+  notas: Último Xcode do Panther (opcional; só para quem programa; é o que compila o Assistente
+    de Updates no Panther). O download é o .dmg.bin (MacBinary) do Archive.org, de 390.483.712 bytes,
+    com o XcodeTools1.5__CD.dmg dentro. O .dmg de dentro (cópia do acervo do Willen, inventário de
+    24/12/2026) tem 390.483.551 bytes e sha1 8791a663a35609f6e991f68f48f47f7ea1409fc7.
 - id: 10.3-drv-ethernet
   os_version: 10.3 Panther
   categoria: Driver
@@ -1267,3 +1268,21 @@
   status_auditoria: CONFIRMADO_DOC
   notas: 21/03/2005, para o 10.3.8. Anterior ao 10.3.9 Combo; falta conferir no BOM. SHA-1 2f16fc9fc5b378454491ca7b5dfec54f79a283a0
     (cópia do acervo do Willen, inventário de 24/12/2026).
+- id: 10.3-rt-java-security-update-4.0
+  os_version: 10.3 Panther
+  categoria: Runtime
+  nome_oficial: Java Security Update (4.0) — 2005-09-13
+  arquivo_esperado: JavaSecurityUpdate4.dmg
+  arquivo_local: null
+  sha256: null
+  tamanho_bytes: 42998016
+  build_ou_versao: '1.3.1_16 / 1.4.2_09'
+  pre_requisitos:
+  - Mac OS X 10.3.9
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Correção de segurança do Java no 10.3.9, de setembro de 2005: o comunicado APPLE-SA-2005-09-13 diz que leva o Java 1.4.2 ao 1.4.2_09, e a nota técnica TN2110 da Apple diz 1.3.1_16 e 1.4.2_09. A base do Willen tinha duas entradas para este mesmo update (Java Security Update 2005-09-13 e Java Security Update (4.0)); as duas agora apontam para este item. Cópia no Archive.org (osx-panther-updates). Repetição apontada em docs/links_faltantes_muse_2026-12-24.md.'

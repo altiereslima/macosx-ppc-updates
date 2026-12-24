@@ -154,6 +154,15 @@ SWCDN_CATEGORIA = {
 
 # Extras SWCDN que são deltas de sistema já cobertos pelo Combo final do YAML.
 # (nome do arquivo no CSV, os) -> id do Combo no YAML
+# Linhas do CSV SWCDN que a própria Apple recusa em todo o Mac OS X 10.0–10.5. O CSV fica
+# intacto; o build as deixa de fora do catálogo e registra o motivo em meta.swcdn.
+SWCDN_FORA_ESCOPO = {
+    "http://swcdn.apple.com/content/downloads/34/11/041-85092-A_AUTH73JCC8/"
+    "e0io7rbjd1t5w8he6e45o8b0i2kx7zf651/iDVD7.1.2Update.pkg":
+        "iDVD 7.1.2: a Distribution da Apple (041-85092) recusa abaixo do Mac OS X 10.6.7, e a "
+        "ficha da Apple (support.apple.com/106536) pede 10.6.7.",
+}
+
 SWCDN_DELTAS = {
     ("MacOSXUpd10.4.11PPC.tar", "10.4"): "10.4-sys-combo-10.4.11",
     ("MacOSXUpd10.4.11PPCPatch.tar", "10.4"): "10.4-sys-combo-10.4.11",
@@ -258,14 +267,14 @@ KB_MAPA = {
     ("10.2", "Java 1.4.1 Update 1"): ("yaml", "10.2-rt-java-1.4.1-u1"),
     ("10.2", "QuickTime 6.5.3"): ("yaml", "10.2-app-qt-6.5.3"),
     ("10.2", "Safari 1.0.3 Update"): ("yaml", "10.2-app-safari-1.0.3"),
-    ("10.2", "Bluetooth Software 1.3.3 + Update 1.3.4"): _novo(
-        "10.2-kb-drv-bluetooth-1.3.3-1.3.4", "Drivers e Firmwares", "CONDICIONAL"),
+    # O 1.3.3 e o 1.3.4 são arquivos diferentes: dois itens no YAML; a entrada fica no 1.3.3.
+    ("10.2", "Bluetooth Software 1.3.3 + Update 1.3.4"): ("yaml", "10.2-drv-bluetooth-1.3.3"),
     ("10.2", "iCal 1.5.5 / iSync 1.5"): ("yaml", "10.2-app-ical-isync"),
     ("10.2", "iSync Security Update 2005-004"): ("agregado", "10.2-app-ical-isync"),
     ("10.2", "Apple Remote Desktop Client 1.2.4"): _novo(
         "10.2-kb-app-ard-client-1.2.4", "Aplicativos", "CONDICIONAL"),
-    ("10.2", "Graphics Driver Update 1.0 / NVIDIA FCode Flasher 1.1"): _novo(
-        "10.2-kb-drv-graphics-1.0-nvidia-fcode-1.1", "Drivers e Firmwares", "CONDICIONAL"),
+    # Dois updates diferentes: o driver e o firmware da NVIDIA são itens à parte no YAML.
+    ("10.2", "Graphics Driver Update 1.0 / NVIDIA FCode Flasher 1.1"): ("yaml", "10.2-drv-graphics-1.0"),
     ("10.2", "CHUD Tools 3.5.2"): _novo(
         "10.2-kb-app-chud-tools-3.5.2", "Aplicativos", "CONDICIONAL"),
     ("10.2", "iPod Driver 3.1 / Updaters 2006"): _novo(
@@ -301,8 +310,8 @@ KB_MAPA = {
     ("10.3", "Security Update 2005-006"): ("yaml", "10.3-sec-2005-006"),
     ("10.3", "Security Update 2005-007"): ("yaml", "10.3-sec-2005-007"),
     ("10.3", "Security Update 2005-008"): ("yaml", "10.3-sec-2005-008"),
-    ("10.3", "Java Security Update 2005-09-13"): _novo(
-        "10.3-kb-sec-java-2005-09-13", "Segurança", "CONDICIONAL"),
+    # Mesmo update que o "Java Security Update (4.0)" (APPLE-SA-2005-09-13 e TN2110: 1.4.2_09).
+    ("10.3", "Java Security Update 2005-09-13"): ("agregado", "10.3-rt-java-security-update-4.0"),
     ("10.3", "Security Update 2005-009"): ("yaml", "10.3-sec-2005-009"),
     ("10.3", "Security Update 2006-001"): ("yaml", "10.3-sec-2006-001"),
     ("10.3", "Security Update 2006-002"): ("yaml", "10.3-sec-2006-002"),
@@ -329,8 +338,7 @@ KB_MAPA = {
     ("10.3", "Java 1.4.2 Update 1"): ("agregado", "10.3-rt-java-1.4.2-u2"),
     ("10.3", "Java 1.4.2 Update 2"): ("yaml", "10.3-rt-java-1.4.2-u2"),
     ("10.3", "Security Update 2005-002 (Java)"): ("yaml", "10.3-sec-2005-002-java"),
-    ("10.3", "Java Security Update (4.0)"): _novo(
-        "10.3-kb-rt-java-security-update-4.0", "Java e Runtimes", "CONDICIONAL"),
+    ("10.3", "Java Security Update (4.0)"): ("yaml", "10.3-rt-java-security-update-4.0"),
     ("10.3", "Java for Mac OS X 10.3 Update 5"): ("yaml", "10.3-rt-java-10.3-u5"),
     ("10.3", "Safari 1.3.1"): ("yaml", "10.3-app-safari-1.3.1"),
     ("10.3", "Safari 1.3.2 Update"): ("yaml", "10.3-app-safari-1.3.2"),
@@ -557,6 +565,10 @@ def montar_swcdn(linhas: list[dict], urls_yaml: set, ids_yaml: dict) -> tuple[li
     for s in linhas:
         url = s["Link"]
         chave = (s["ID"], s["Nome"])
+        if url in SWCDN_FORA_ESCOPO:
+            ignorados.append({"motivo": "fora_do_escopo", "id": s["ID"], "nome": s["Nome"],
+                              "detalhe": SWCDN_FORA_ESCOPO[url]})
+            continue
         if url in urls_yaml:
             ignorados.append({"motivo": "url_ja_no_yaml", "id": s["ID"], "nome": s["Nome"]})
             continue
@@ -976,11 +988,17 @@ def validar(registros, itens_yaml, linhas_swcdn, relatorio_kb) -> tuple[list, li
                                                   if r["status_link_original"] is not None)
 
     # 2) Nenhum link do CSV SWCDN perdido: cada URL aparece exatamente uma vez.
+    #    As linhas de SWCDN_FORA_ESCOPO são a exceção documentada: não podem aparecer.
     sw_urls = [s["Link"] for s in linhas_swcdn]
-    faltando = [u for u in sw_urls if urls.get(u, 0) != 1]
+    fora = [u for u in sw_urls if u in SWCDN_FORA_ESCOPO]
+    faltando = [u for u in sw_urls if u not in SWCDN_FORA_ESCOPO and urls.get(u, 0) != 1]
     if faltando:
         erros.append(f"links do CSV SWCDN perdidos/duplicados: {faltando}")
-    checagens["swcdn_preservados"] = f"{len(sw_urls) - len(faltando)}/{len(sw_urls)}"
+    voltaram = [u for u in fora if urls.get(u, 0)]
+    if voltaram:
+        erros.append(f"links do SWCDN fora do escopo voltaram ao catálogo: {voltaram}")
+    checagens["swcdn_preservados"] = (f"{len(sw_urls) - len(faltando) - len(fora)}/{len(sw_urls)}"
+                                      + (f" (+{len(fora)} fora do escopo, de propósito)" if fora else ""))
     if len(sw_urls) != ESPERADO_SWCDN:
         avisos.append(f"o CSV SWCDN tem {len(sw_urls)} linhas (briefing: {ESPERADO_SWCDN})")
 
@@ -1233,7 +1251,8 @@ def main() -> int:
             "linhas_lidas": len(linhas_swcdn),
             "ja_no_yaml": sum(1 for i in sw_ignorados if i["motivo"] == "url_ja_no_yaml"),
             "extras_adicionados": len(reg_swcdn),
-            "duplicados_ignorados": [i for i in sw_ignorados if i["motivo"] != "url_ja_no_yaml"],
+            "duplicados_ignorados": [i for i in sw_ignorados if i["motivo"] == "duplicado_no_csv"],
+            "fora_do_escopo": [i for i in sw_ignorados if i["motivo"] == "fora_do_escopo"],
         },
         "links_oficiais_extras": {
             "arquivo": str(OFICIAIS_JSON.relative_to(ROOT)).replace("\\", "/")
