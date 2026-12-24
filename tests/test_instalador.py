@@ -8,6 +8,7 @@ no macOS, onde existe o hdiutil.
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -64,6 +65,48 @@ def rodar(pasta: Path, script: str, respostas: str, env_extra: dict, simular=Tru
     r = subprocess.run(args, cwd=pasta, input=respostas.encode(), capture_output=True,
                        env=env, timeout=120)
     return r.returncode, r.stdout.decode("utf-8", "replace") + r.stderr.decode("utf-8", "replace")
+
+
+# --------------------------------------------------------------------------------------
+# O Assistente compila no PRÓPRIO Mac antigo (gcc 3.3 do Panther, Objective-C 1.0). O Mac do
+# GitHub só tem o compilador atual, que aceita coisas que o antigo recusa; estas checagens
+# pegam essas coisas aqui mesmo, em qualquer sistema.
+# --------------------------------------------------------------------------------------
+_TIPOS_C = (r"(?:const\s+)?(?:unsigned|int|char|BOOL|float|double|long|short|id|SEL|FILE|OSStatus|"
+            r"Authorization\w+|NS[A-Z]\w*|CF\w+)")
+_DECL_C = re.compile(r"^\s*" + _TIPOS_C + r"\b[\s\*]*\w+\s*(?:\[[^\]]*\])?\s*(?:=|;|,)")
+
+
+def _sem_comentarios_e_textos(texto):
+    texto = re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n"), texto, flags=re.S)
+    texto = re.sub(r"//[^\n]*", "", texto)
+    texto = re.sub(r'@?"(?:[^"\\\n]|\\.)*"', '""', texto)
+    return re.sub(r"'(?:[^'\\\n]|\\.)*'", "''", texto)
+
+
+def declaracoes_depois_de_comandos(texto):
+    """Linhas com declaração depois de um comando no mesmo bloco (o gcc 3.3 recusa em C89)."""
+    pilha, achadas, continua = [], [], False
+    for n, bruta in enumerate(_sem_comentarios_e_textos(texto).split("\n"), 1):
+        l = bruta.strip()
+        if not l or l.startswith("#"):
+            continue
+        if pilha and not continua and l not in ("{", "}") and not l.startswith("}"):
+            if _DECL_C.match(l):
+                if pilha[-1]:
+                    achadas.append((n, l))
+            else:
+                pilha[-1] = True
+        for c in l:
+            if c == "{":
+                pilha.append(False)
+            elif c == "}" and pilha:
+                pilha.pop()
+                if pilha:
+                    pilha[-1] = True
+        rotulo = re.match(r"^(?:case\b.*|default|\w+)\s*:$", l)
+        continua = not (l.endswith((";", "{", "}")) or rotulo) and not l.startswith(("-", "+", "@"))
+    return achadas
 
 
 class TestPassos(unittest.TestCase):
@@ -465,6 +508,73 @@ class TestRelatorioECompartilhamento(unittest.TestCase):
                     self.assertFalse(relato.exists())  # deu certo: o relato antigo some
                     self.assertTrue(binario.is_file())
                     self.assertIn("so um aviso", saida)
+
+    def test_codigo_do_assistente_compila_no_gcc_antigo(self):
+        codigo = (RAIZ / "mac_antigo" / "AssistenteUpdates" / "main.m").read_text(encoding="utf-8")
+        self.assertEqual(declaracoes_depois_de_comandos(codigo), [])
+        # Objective-C 1.0 e só o que existe no 10.2
+        for proibido in (r"\bNSU?Integer\b", r"@property", r"@synthesize", r"@autoreleasepool",
+                         r"\binstancetype\b", r"@\[", r"@\{", r"\^\s*\{", r"for\s*\([^;]*\bin\b",
+                         r"for\s*\(\s*(?:unsigned|int|NSString|BOOL|id)\b"):
+            self.assertIsNone(re.search(proibido, _sem_comentarios_e_textos(codigo)), proibido)
+        acento = [m.group(0) for m in re.finditer(r'@"(?:[^"\\]|\\.)*"', codigo)
+                  if any(ord(c) > 127 for c in m.group(0))]
+        self.assertEqual(acento, [], "texto com acento vai em T(\"...\"), não em @\"...\"")
+
+    def test_verificador_de_declaracoes_pega_o_erro(self):
+        ruim = "void f()\n{\n    int a = 1;\n    a++;\n    int b = 2;\n}\n"
+        bom = ("void f()\n{\n    NSString *s = [x metodo:\n        @\"/um/caminho\"];\n    int b;\n"
+               "    b = 2;\n    if (b) {\n        int c = b;\n        c++;\n    }\n}\n")
+        self.assertEqual(declaracoes_depois_de_comandos(ruim), [(5, "int b = 2;")])
+        self.assertEqual(declaracoes_depois_de_comandos(bom), [])
+
+    @unittest.skipUnless(sys.platform == "darwin" and shutil.which("cc") and SH,
+                         "compila e roda o Assistente: só num Mac")
+    def test_assistente_acha_o_instalador(self):
+        # Compila o Assistente de verdade e roda a MESMA busca da janela (--procurar).
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp).resolve()
+            kit = raiz / "kit"
+            kit.mkdir()
+            cmd = instalador.copiar_assistente(kit)
+            env = dict(os.environ, ALVO_MINIMO="11.0", NAO_ABRIR="1")
+            r = subprocess.run([SH, cmd.name], cwd=kit, capture_output=True, env=env, timeout=300)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            binario = kit / "Assistente de Updates.app" / "Contents" / "MacOS" / "AssistenteUpdates"
+
+            mesa = raiz / "Desktop"
+            base = mesa / "Mac_OS_X_PPC_Updates"
+            sub = base / "05_10.4_Tiger" / "02_Seguranca"
+            sub.mkdir(parents=True)
+            tiger = base / "INSTALAR_10.4_Tiger.command"
+            panther = base / "INSTALAR_10.3_Panther.command"
+            for f in (tiger, panther):
+                f.write_text("#!/bin/sh\n", encoding="utf-8")
+            codigo = mesa / "mac" / "mac_antigo"
+            (codigo / "AssistenteUpdates").mkdir(parents=True)
+            (codigo / "AssistenteUpdates" / "main.m").write_text("// código", encoding="utf-8")
+            (codigo / "Compilar o Assistente.command").write_text("#!/bin/sh\n", encoding="utf-8")
+            vazia = raiz / "vazia"
+            vazia.mkdir()
+            so_panther = raiz / "so_panther"
+            so_panther.mkdir()
+            (so_panther / "INSTALAR_10.3_Panther.command").write_text("#!/bin/sh\n", encoding="utf-8")
+
+            def procurar(caminho, versao="10.4"):
+                r = subprocess.run([str(binario), "--procurar", str(caminho), versao],
+                                   capture_output=True, timeout=60)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                return r.stdout.decode("utf-8").strip()
+
+            self.assertEqual(procurar(base), f"ACHEI {tiger}")       # a pasta certa
+            self.assertEqual(procurar(mesa), f"ACHEI {tiger}")       # a pasta de cima (a Mesa)
+            self.assertEqual(procurar(sub), f"ACHEI {tiger}")        # uma subpasta dos updates
+            self.assertEqual(procurar(tiger), f"ACHEI {tiger}")      # o próprio arquivo
+            self.assertEqual(procurar(panther), f"ACHEI {tiger}")    # o arquivo errado, mas o certo está ao lado
+            self.assertEqual(procurar(base, "10.3"), f"ACHEI {panther}")
+            self.assertEqual(procurar(so_panther), f"OUTRA {so_panther / 'INSTALAR_10.3_Panther.command'}")
+            self.assertEqual(procurar(codigo), "CODIGO")             # a mac_antigo do ZIP do GitHub
+            self.assertEqual(procurar(vazia), "NADA")
 
     def test_pagina_da_rede_aponta_o_script(self):
         import baixador_macosx_ppc as bx

@@ -73,6 +73,7 @@ Quem preferir uma janela em vez do Terminal pode usar o **Assistente de Updates*
 
 1. O **Ver o Que Instalar** põe na pasta, junto com o instalador, o arquivo **`Compilar o Assistente.command`** e o código, na subpasta `Assistente_codigo`.
 2. No Mac antigo, dê dois cliques em **`Compilar o Assistente.command`**. Ele cria o **`Assistente de Updates.app`** na mesma pasta e já o abre.
+   Se o Assistente não mostrar a lista, clique em **Escolher Pasta…** e escolha a pasta `Mac_OS_X_PPC_Updates`. Também serve a pasta de cima (por exemplo, a Mesa), uma subpasta dela ou o próprio `INSTALAR_….command`: ele procura o instalador da versão do Mac. A pasta `mac_antigo` do ZIP do GitHub é só o código do Assistente, sem os updates nem o instalador.
 3. Na janela, marque se quer os opcionais e clique em **Instalar Tudo Agora**. Se houver Combo, ele instala o Combo e pede para reiniciar; depois, abra o Assistente de novo para terminar.
 
 Se a compilação falhar, as mensagens ficam no arquivo **`Erro ao compilar o Assistente.txt`**, na mesma pasta. Basta mandar esse arquivo para quem cuida do projeto, por exemplo pelo WhatsApp ou num *issue* do GitHub aberto no Mac novo (o Safari do Mac antigo não abre o GitHub).
