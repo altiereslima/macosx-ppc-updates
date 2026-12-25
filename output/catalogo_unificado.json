@@ -5,12 +5,12 @@
     "gerado_por": "scripts/build_unified_catalog.py",
     "fontes_sha256": {
       "catalog_yaml": {
-        "10.0_cheetah.yaml": "5ebcb2cd84f8d822446a3929e63c7316cc0c983dc85d8a412ceedfc8e5f68de9",
-        "10.1_puma.yaml": "f72f253bdc7427918a128a180e5bf1ee7f405ead50d6916e8eee27eac12b3d67",
-        "10.2_jaguar.yaml": "a4df6b599adddd2bc55117c7581707714486ed196679cc18c5e44bf302fc0640",
-        "10.3_panther.yaml": "71484330b2cdf1481353252ca6541a9c48aa91a8379fec1d3a5a7762bd0dbd94",
-        "10.4_tiger.yaml": "af594beb1c83e06760642633ea0b0a795bc0979821f15075bdfba67079450028",
-        "10.5_leopard.yaml": "eda67ceccebc97d1aa3fd0e2b3076172056205d24f9f482bec5aa166a1d13d38"
+        "10.0_cheetah.yaml": "ac5911438a155c73961ad23d7a9b57bd15f0f6d4c8bd72f523fce2435c3135a4",
+        "10.1_puma.yaml": "05dd6059a8ae1bc699718154acaf76c7ee385ee387cfca4e31815616f14563ae",
+        "10.2_jaguar.yaml": "c0fc17019004f2d1096a8fbdb29a9e5ee334699dc477bf80819223e33ba7991e",
+        "10.3_panther.yaml": "a20e23c1bf928f464c0869981f5e16e63516ba89debc538ebb338f64ce8b07d9",
+        "10.4_tiger.yaml": "79cb2cb44e8b112166ede1dcfffe861902ffc95c0d1c7c19d2ccddfb36340f4b",
+        "10.5_leopard.yaml": "d262891226472022c6b4f06a6838c56098b574ca775cf24b434971e3788496a2"
       },
       "swcdn_csv": {
         "catalogo_swcdn_ppc_10.1_a_10.5_verificado.csv": "b6b766efcc6c7c00a66fbfab331c39160be7f95857183a6a11a9472e29b34dee"
@@ -19,10 +19,10 @@
         "BASE-DE-DADOS.json": "f8014ab4692d581104bff621b43bb31f50e9483bdfcc2abf54ae81d49944761c"
       },
       "links_oficiais_json": {
-        "links_oficiais_verificados.json": "c17c5bbfd1f88c385ddc5681d253d695187454e3d727dec9f75f2a5792dad68c"
+        "links_oficiais_verificados.json": "0168b188290e1d4bc8190c61bf8f0fb279393522ef7f783026f5978d0d845632"
       },
       "mirrors_json": {
-        "mirrors_verificados.json": "ec47ac2fa63c3e23bba8cf59d2d4704287c8b80c6f30428523b968a2ed2ab1c7"
+        "mirrors_verificados.json": "6af90d39c8b7ab805131d3666c10091aee0be3b69a6cddcb78da90ccdc81b9fa"
       }
     },
     "regras": [
@@ -119,12 +119,12 @@
     ],
     "contagens": {
       "registros": 700,
-      "download_direto": 660,
-      "bytes_download_direto": 35012872721,
+      "download_direto": 661,
+      "bytes_download_direto": 35013535633,
       "por_tipo_fonte": {
         "apple_oficial": {
-          "arquivos": 607,
-          "bytes": 31605453582
+          "arquivos": 608,
+          "bytes": 31606116494
         },
         "mirror_verificado": {
           "arquivos": 53,
@@ -138,8 +138,8 @@
         "swcdn_verificado": 192
       },
       "por_status_link": {
-        "PENDENTE_BUSCA": 87,
-        "OK_200": 607,
+        "PENDENTE_BUSCA": 86,
+        "OK_200": 608,
         "ARQUIVO_PRESERVACAO": 6
       },
       "por_decisao": {
@@ -163,7 +163,7 @@
         "Sistema e Combos": 99,
         "Segurança": 68,
         "Java e Runtimes": 21,
-        "Aplicativos": 207,
+        "Aplicativos": 208,
         "Drivers e Firmwares": 56,
         "iLife / iWork / Pro Apps": 190,
         "Impressoras": 19
@@ -171,13 +171,13 @@
       "por_versao": {
         "10.0 Cheetah": {
           "registros": 24,
-          "download_direto": 14,
-          "bytes_download_direto": 70639543,
-          "apple_oficial": 12,
-          "bytes_apple_oficial": 64437888,
+          "download_direto": 15,
+          "bytes_download_direto": 71302455,
+          "apple_oficial": 13,
+          "bytes_apple_oficial": 65100800,
           "mirror_verificado": 2,
           "bytes_mirror_verificado": 6201655,
-          "sem_download_pendente_busca": 10,
+          "sem_download_pendente_busca": 9,
           "sem_download_arquivo_preservacao": 0
         },
         "10.1 Puma": {
@@ -247,7 +247,7 @@
         "caminhos_destino_duplicados": 0,
         "yaml_ok200_preservados": "343/343",
         "links_oficiais_sobre_ok200_yaml": 0,
-        "links_oficiais_adicionados": 72,
+        "links_oficiais_adicionados": 73,
         "swcdn_preservados": "227/228 (+1 fora do escopo, de propósito)",
         "intel_only": 0,
         "server_com_download": 0,
@@ -255,7 +255,7 @@
         "security_update_july_2002": "PULAR — SUBSTITUÍDO",
         "mirrors_sobre_link_apple": 0,
         "downloads_host_nao_permitido": 0,
-        "downloads_apple_oficial": 607,
+        "downloads_apple_oficial": 608,
         "downloads_mirror_verificado": 53,
         "kb_itens_novos": 7,
         "itens_sem_descricao": 0
@@ -504,7 +504,7 @@
     "links_oficiais_extras": {
       "arquivo": "catalog/links_oficiais_verificados.json",
       "verificado_em": "2026-12-25",
-      "entradas": 72,
+      "entradas": 73,
       "aplicados": [
         {
           "id": "10.1-sec-7-18-02-v10.1",
@@ -865,6 +865,11 @@
           "id": "10.1-app-qt-6.3.1",
           "arquivo": "QuickTime631.dmg",
           "tamanho_bytes": 18306060
+        },
+        {
+          "id": "10.0-app-swupdate-1.3.1",
+          "arquivo": "SoftwareUpdate131.dmg.bin",
+          "tamanho_bytes": 662912
         }
       ],
       "recusados_no_build": [],
@@ -1678,9 +1683,9 @@
       "categoria": "Aplicativos",
       "categoria_original": "Aplicativo",
       "nome_oficial": "Software Update 1.3.1",
-      "arquivo_esperado": "SoftwareUpdate1.3.1.dmg",
-      "arquivo_destino": null,
-      "caminho_relativo": null,
+      "arquivo_esperado": "SoftwareUpdate131.dmg.bin",
+      "arquivo_destino": "SoftwareUpdate131.dmg.bin",
+      "caminho_relativo": "01_10.0_Cheetah/04_Aplicativos/SoftwareUpdate131.dmg.bin",
       "versao": "1.3.1",
       "arquitetura": "PPC",
       "compat_min": "10.0",
@@ -1692,36 +1697,37 @@
       ],
       "substituido_por": "10.0-sys-combo-10.0.4",
       "relacionado_a": null,
-      "fonte_url": null,
-      "host": null,
-      "status_link": "PENDENTE_BUSCA",
-      "tipo_fonte": null,
-      "url_download": null,
-      "host_download": null,
-      "download_direto": false,
-      "tamanho_bytes": null,
-      "sha256": null,
+      "fonte_url": "https://download.info.apple.com/Mac_OS_X/062-7962.20010416/1z/SoftwareUpdate131.dmg.bin",
+      "host": "download.info.apple.com",
+      "status_link": "OK_200",
+      "tipo_fonte": "apple_oficial",
+      "url_download": "https://download.info.apple.com/Mac_OS_X/062-7962.20010416/1z/SoftwareUpdate131.dmg.bin",
+      "host_download": "download.info.apple.com",
+      "download_direto": true,
+      "tamanho_bytes": 662912,
+      "sha256": "bef5447f23dd2ea6ba36d79ff1222d3b196088e1b0528598911307da49e736e7",
       "sha1": null,
       "sha1_origem": null,
-      "apple_id": null,
+      "apple_id": "062-7962",
       "link_dist": null,
       "mirror_colecao": null,
       "mirror_verificado_em": null,
       "mirror_notas": null,
       "fonte_url_original": null,
-      "status_link_original": null,
-      "link_oficial_referencia": null,
-      "link_oficial_verificado_em": null,
+      "status_link_original": "PENDENTE_BUSCA",
+      "link_oficial_referencia": "docs/acervo_rodada_2026-12-25.md",
+      "link_oficial_verificado_em": "2026-12-25",
       "origem": "yaml_core",
       "fontes_cruzadas": [
         "yaml_core",
-        "kb_willen_10_0_10_3"
+        "kb_willen_10_0_10_3",
+        "apple_oficial_verificado"
       ],
       "referencias_kb": [
         "Software Update 1.3.1 [10.0.1 incremental] — KB: CONDICIONAL — NÃO NECESSÁRIO NA ROTA COMBO DIRETA"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "Pré-requisito apenas da rota incremental 10.0.1.",
+      "notas": "Pré-requisito apenas da rota incremental 10.0.1. Arquivo baixado do servidor da Apple e aberto em 25/12/2026 (pacote SoftwareUpdate131.pkg, versão 1.3.1; não pede para reiniciar).",
       "descricao": "Atualiza o próprio programa Atualização de Software. Só era necessário para quem ia passo a passo pelo 10.0.1."
     },
     {
