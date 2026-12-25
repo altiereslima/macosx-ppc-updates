@@ -48,6 +48,7 @@ def nome_script(versao: str, nome_so: str) -> str:
 
 def _ascii(texto: str) -> str:
     texto = (texto or "").replace("—", "-").replace("–", "-").replace("’", "'").replace("…", "...")
+    texto = texto.replace("→", "->")
     texto = unicodedata.normalize("NFKD", texto)
     texto = "".join(c for c in texto if not unicodedata.combining(c))
     return texto.encode("ascii", "replace").decode("ascii").replace("\n", " ")
@@ -70,6 +71,9 @@ def registro_da_apple(ficha: dict | None) -> tuple[str, str, str]:
     só não basta: Helium.pkg serve a três updates, por isso vale também a versão. A data só entra
     quando nem o nome nem a versão distinguem (vários pacotes se dizem "1.0")."""
     pacotes = (ficha or {}).get("pacotes") or []
+    if len(pacotes) == 1 and pacotes[0].get("formato") == "flat" \
+            and str(pacotes[0].get("identificador")).startswith("com.apple."):
+        return pacotes[0]["identificador"], "", ""  # 10.5: pergunta-se ao pkgutil, pelo nome
     if len(pacotes) != 1 or not str(pacotes[0].get("nome")).endswith((".pkg", ".mpkg")):
         return "", "", ""
     versao = re.match(r"[\d.]*", str(pacotes[0].get("versao") or "")).group(0).strip(".")
@@ -90,6 +94,15 @@ def programa_itunes(ficha: dict | None) -> tuple[str, str, str, str]:
     return ("", "", "", "")
 
 
+def atropela(e: dict, depois: list[dict]) -> str:
+    """Os ids da rota que vêm depois de `e` e trazem versão mais nova de algum arquivo dele. Se um
+    deles já estava no Mac quando `e` entrou, ele precisa ir de novo: senão fica o arquivo antigo."""
+    meus = (e.get("ficha") or {}).get("arquivos") or {}
+    return " ".join(o["item"]["id"] for o in depois if not eh_firmware(o["item"]) and not o.get("combo")
+                    and any(p in meus and dados[0] > meus[p][0] and dados[1] != meus[p][1]
+                            for p, dados in ((o.get("ficha") or {}).get("arquivos") or {}).items()))
+
+
 def passos_da_versao(entradas: list[dict], versao: str | None = None) -> list[dict]:
     """Os pacotes que a rota manda instalar, na ordem dela, com a fase de cada um.
 
@@ -97,7 +110,8 @@ def passos_da_versao(entradas: list[dict], versao: str | None = None) -> list[di
     `hdiutil` não as abre, mas no modo guiado (10.0/10.1) o Finder abre."""
     passos = []
     guiado = versao in MODO_GUIADO
-    for e in sorted((e for e in entradas if e.get("ordem")), key=lambda e: e["ordem"]):
+    rota = sorted((e for e in entradas if e.get("ordem")), key=lambda e: e["ordem"])
+    for n, e in enumerate(rota):
         it = e["item"]
         rel = it.get("caminho_relativo") or ""
         if e["decisao"] == rl.ANTES_COMBO:
@@ -113,6 +127,7 @@ def passos_da_versao(entradas: list[dict], versao: str | None = None) -> list[di
             "id": it["id"], "nome": it.get("nome_oficial") or Path(rel).name, "arquivo": rel,
             "firmware": eh_firmware(it), "programa": programa_itunes(e.get("ficha")),
             "registro": registro_da_apple(e.get("ficha")) if fase != "combo" else ("", "", ""),
+            "depois_dele": atropela(e, rota[n + 1:]) if fase == "depois" and not eh_firmware(it) else "",
         })
     return passos
 
@@ -207,7 +222,7 @@ pergunta() {
 
 # Marcas para o Assistente (so no --automatico): @@ITEM n total nome, @@OK id, @@FALHOU id,
 # @@FIM codigo mensagem. Codigos: 0 concluido, 1 erro, 2 nada a fazer, 3 Combo instalado
-# (reiniciar e abrir de novo), 4 falta o Combo, 5 nao consegui baixar. Ao baixar:
+# (reiniciar e abrir de novo), 4 falta o Combo, 5 nao consegui baixar, 6 sem espaco. Ao baixar:
 # @@BAIXANDO n total nome e @@PROGRESSO bytes total.
 marca() {
   if [ $AUTO = 1 ]; then
@@ -239,7 +254,8 @@ valor_do_plist() {
   sed -n "/<key>$1<\\/key>/{n;s/.*<[a-z]*>\\(.*\\)<\\/[a-z]*>.*/\\1/p;}" "$2" 2>/dev/null
 }
 
-# A versao do programa em $1 (vazio se nao da para saber).
+# A versao do programa em $1 (vazio se nao da para saber). O GarageBand 1 escreve
+# "GarageBand 1.1.0 (26)": vale so o numero.
 versao_do_programa() {
   p_v=`valor_do_plist CFBundleShortVersionString "$1/Contents/Info.plist"`
   if [ -z "$p_v" ]; then
@@ -248,7 +264,7 @@ versao_do_programa() {
   if [ -z "$p_v" ]; then
     p_v=`valor_do_plist CFBundleVersion "$1/Contents/Info.plist"`
   fi
-  echo "$p_v" | sed 's/[^0-9.].*$//'
+  echo "$p_v" | sed -e 's/^[^0-9]*//' -e 's/[^0-9.].*$//'
 }
 
 # A versao $1 e igual ou mais nova que a $2?
@@ -259,23 +275,39 @@ versao_serve() {
 }
 
 # O programa que este update atualiza esta neste Mac? Na mesma familia: o update do iPhoto 7 nao
-# serve no 6. (O proprio instalador do iTunes traz o programa inteiro: s_exige=0.)
+# serve no 6, e o iPhoto 6.0.6 pede ao menos o 6.0.5 (familia "6.0.5"). Varios caminhos separados
+# por | : basta um. (O proprio instalador do iTunes traz o programa inteiro: s_exige=0.)
 programa_serve() {
   if [ -z "$s_prog" ] || [ "$s_exige" != 1 ]; then return 0; fi
-  if [ ! -d "$RAIZ$s_prog" ]; then return 1; fi
-  if [ -z "$s_familia" ]; then return 0; fi
-  p_f=`versao_do_programa "$RAIZ$s_prog"`
-  if [ -z "$p_f" ] || [ "${p_f%%.*}" = "$s_familia" ]; then return 0; fi
+  p_resto="$s_prog"
+  while [ -n "$p_resto" ]; do
+    p_um=${p_resto%%|*}
+    case "$p_resto" in *"|"*) p_resto=${p_resto#*|} ;; *) p_resto='' ;; esac
+    if [ ! -d "$RAIZ$p_um" ]; then continue; fi
+    if [ -z "$s_familia" ]; then return 0; fi
+    p_f=`versao_do_programa "$RAIZ$p_um"`
+    if [ -z "$p_f" ]; then return 0; fi
+    if [ "${p_f%%.*}" = "${s_familia%%.*}" ] && versao_serve "$p_f" "$s_familia"; then return 0; fi
+  done
   return 1
 }
 
 # O registro que o Instalador da Apple deixou ($1) e deste pacote ou de um mais novo?
 # Mesma versao com data mais antiga (varios pacotes se dizem "1.0") nao serve.
 registro_serve() {
+  case "$1" in
+    com.apple.*)  # pacote do 10.5 em arquivo unico: o registro fica no banco do pkgutil
+      if [ -n "$TESTE_RECIBOS" ] && [ -n "$TESTE_INSTALLER" ]; then test -f "$RECIBOS/$1"; return $?; fi
+      /usr/sbin/pkgutil --pkg-info "$1" > /dev/null 2>&1; return $? ;;
+  esac
   if [ -z "$1" ] || [ ! -d "$RECIBOS/$1" ]; then return 1; fi
   if [ -z "$2" ]; then return 0; fi
   r_v=`versao_do_programa "$RECIBOS/$1"`
-  if [ -z "$r_v" ]; then return 1; fi
+  if [ -z "$r_v" ]; then
+    # Registro sem versao legivel: o nome so basta quando traz numeros (SecUpd2004-09-07Jag.pkg).
+    case "$1" in *[0-9]*) return 0 ;; esac
+    return 1
+  fi
   versao_serve "$r_v" "$2" || return 1
   if versao_serve "$2" "$r_v" && [ -n "$3" ]; then
     r_d=`valor_do_plist IFPkgBuildDate "$RECIBOS/$1/Contents/Info.plist" | sed 's/[^0-9]//g' | cut -c1-14`
@@ -331,8 +363,10 @@ trap 'limpar_tudo; exit 1' 1 2 15
 
 # ---- Lista pronta (LISTA_PRONTA=1): a lista vem com o Assistente e a pasta e a que a pessoa
 # escolheu, com os arquivos em qualquer lugar dela. Opcional que nao esta na pasta nao aparece;
-# o que o catalogo manda sempre instalar (Combo e seguranca), se faltar, e baixado da Apple. ACHADOS guarda os ids que estao na pasta.
-ACHADOS=' '
+# o que o catalogo manda sempre instalar (Combo e seguranca), se faltar, e baixado; o opcional que
+# da para baixar e oferecido, e so vem se a pessoa marcar.
+# ACHADOS guarda os ids que estao na pasta; JA_ESTAVAM, os que ja estavam instalados no comeco.
+ACHADOS=' '; JA_ESTAVAM=' '; REFAZER=' '
 
 tamanho_de() {
   ls -ln "$1" 2>/dev/null | awk 'NR == 1 { print $5 }'
@@ -357,7 +391,7 @@ achar_no_indice() {
       */.pkg|*/.mpkg|*/.dmg|*/.tar) continue ;;
       *.pkg.tar|*.mpkg.tar) n_t=`expr "$s_tam" - 10240` ;;
       */"$n_a"|*/"$n_b") n_t=$s_tam ;;
-      */"$n_c.dmg"|*/"$n_d.dmg") if [ $s_baixa != 1 ]; then continue; fi; n_t='' ;;
+      */"$n_c.dmg"|*/"$n_d.dmg") if [ $s_ess$s_baixa != 11 ]; then continue; fi; n_t='' ;;
       *) n_t='' ;;
     esac
     if [ -z "$s_tam" ] || [ -z "$n_t" ] || [ "`tamanho_de "$n_x"`" = "$n_t" ]; then
@@ -372,7 +406,18 @@ esta_na_pasta() {
   return 1
 }
 
-# Falta e da para baixar? (so essenciais; no sistema final o Combo nao faz mais falta)
+ja_estava() {
+  case "$JA_ESTAVAM" in *" $1 "*) return 0 ;; esac
+  return 1
+}
+
+# Este ja estava instalado, mas um que entrou agora trouxe arquivos mais antigos por cima?
+precisa_refazer() {
+  case "$REFAZER" in *" $1 "*) return 0 ;; esac
+  return 1
+}
+
+# Falta e da para baixar? (no sistema final o Combo nao faz mais falta)
 vai_baixar() {
   if [ $LISTA_PRONTA != 1 ] || [ $s_baixa != 1 ]; then return 1; fi
   if [ "$s_fase" = manual ] || esta_na_pasta "$s_id" || ja_feito "$s_id"; then return 1; fi
@@ -392,9 +437,42 @@ sha1_de() {
   fi
 }
 
-# Baixa o arquivo do passo atual para a pasta escolhida. O endereco e http simples (o Mac antigo
-# nao conhece o https de hoje), por isso so vale se o tamanho e o SHA-1 forem os da lista.
+# Quantos MB livres ha no disco da pasta (vazio se nao da para saber).
+megas_livres() {
+  df -k "$PASTA" 2>/dev/null | tail -1 | awk '{
+    for (i = NF; i > 1; i--) if ($i ~ /^[0-9]+%$/) { printf "%d\n", $(i - 1) / 1000; exit } }'
+}
+
+# O endereco do passo atual, na tentativa $1. O archive.org as vezes manda para um servidor que so
+# fala o https de hoje: pergunta a ele quais guardam o arquivo (d1 e d2) e vai direto num deles.
+endereco() {
+  case "$s_url" in
+    http://archive.org/download/*)
+      e_resto=${s_url#http://archive.org/download/}
+      e_item=${e_resto%%/*}
+      e_pasta=`resposta_do_archive "$e_item/dir"`
+      if [ "$1" = 2 ]; then e_no=`resposta_do_archive "$e_item/d2"`; else e_no=`resposta_do_archive "$e_item/d1"`; fi
+      if [ -n "$e_pasta" ] && [ -n "$e_no" ]; then
+        echo "http://$e_no$e_pasta/${e_resto#*/}"; return
+      fi ;;
+  esac
+  echo "$s_url"
+}
+
+resposta_do_archive() {
+  curl -f -s "http://archive.org/metadata/$1" 2>> "$LOG" | sed -e 's/\\//g' -e 's/.*"result" *: *"//' -e 's/".*//' | head -1
+}
+
+# Baixa o arquivo do passo atual para a pasta escolhida. A conexao do Mac antigo nao garante quem
+# esta do outro lado, por isso so vale se o tamanho e o SHA-1 forem os da lista.
 baixar_um() {
+  b_opc=''
+  case "$s_url" in
+    https:*)
+      # O servidor de downloads da Apple ainda fala a criptografia do 10.2, mas o Mac antigo nao
+      # conhece os certificados de hoje: -k nao os confere. Quem garante o arquivo e o SHA-1.
+      if curl --help 2>&1 | grep insecure > /dev/null; then b_opc=-k; fi ;;
+  esac
   b_dest="$PASTA/${s_arq##*/}"
   b_parte="$b_dest.baixando"
   marca BAIXANDO "$BAIXAR_N" "$BAIXAR_TOTAL" "$s_nome"
@@ -407,7 +485,8 @@ baixar_um() {
     b_tem=`tamanho_de "$b_parte"`
     if [ "${b_tem:-0}" -gt "$s_tam" ]; then rm -f "$b_parte"; b_tem=0; fi
     if [ "${b_tem:-0}" -lt "$s_tam" ]; then
-      curl -f -s -S -C "${b_tem:-0}" -o "$b_parte" "$s_url" 2>> "$LOG" &
+      b_url=`endereco $b_vez`
+      curl $b_opc -f -s -S -L -C "${b_tem:-0}" -o "$b_parte" "$b_url" 2>> "$LOG" &
       b_pid=$!
       while kill -0 $b_pid 2>/dev/null; do
         sleep 2
@@ -521,7 +600,7 @@ preparar() {
 instalar() {
   i_arq=`achar_arquivo "$3"`
   if [ -z "$i_arq" ] && [ $SIMULAR = 1 ] && vai_baixar; then
-    diga "   (simulado) baixaria da Apple e instalaria: $s_url"
+    diga "   (simulado) baixaria e instalaria: $s_url"
     return 0
   fi
   if [ -z "$i_arq" ]; then
@@ -571,22 +650,38 @@ N_ANTES=0; N_COMBO=0; N_ESS=0; N_OPC=0; N_MANUAL=0; N_PEND=0
 FEITOS=0; FALHAS=0; PULADOS=0; ATUAL_N=0; TOTAL_N=0; QUER_OPC=0; PAROU=0; PAROU_EM=''
 passo() {
   s_fase=$1; s_ess=$2; s_id=$3; s_nome=$4; s_arq=$5; s_url=$6; s_tam=$7; s_sha=$8; s_rec=$9
-  # Na lista pronta, essencial 2 = o app baixa se faltar. O ${10} (se_falta) sao os pacotes mais
+  # Na lista pronta: 1 = essencial, 2 = essencial que o app baixa se faltar, 0 = opcional,
+  # 3 = opcional que da para baixar. O ${10} (se_falta) sao os pacotes mais
   # novos que trazem tudo o que este traz: com eles na pasta, este nao precisa.
   # ${11} a ${14}: o programa que ele atualiza, a familia, a versao em que fica e se o exige.
   # ${15} e ${16}: a versao e a data do pacote, para comparar com o registro da Apple ($9).
+  # ${17}: os que vem depois e trazem versoes mais novas dos mesmos arquivos.
   s_prog=${11}; s_familia=${12}; s_final=${13}; s_exige=${14}; s_rver=${15}; s_rdata=${16}
-  s_baixa=0
-  if [ "$s_ess" = 2 ]; then s_ess=1; s_baixa=1; fi
+  # ${18}: de quem ele e so um pedaco (os do iTunes no 10.5): vai junto, sem aparecer na lista.
+  s_depois=${17}; s_junto=${18}; s_baixa=0
+  case "$s_ess" in
+    2) s_ess=1; s_baixa=1 ;;
+    3) s_ess=0; s_baixa=1 ;;
+  esac
   if [ "$ACAO" = indexar ]; then
-    if achar_no_indice > /dev/null; then ACHADOS="$ACHADOS$s_id "; fi
+    if [ $LISTA_PRONTA = 1 ] && achar_no_indice > /dev/null; then ACHADOS="$ACHADOS$s_id "; fi
+    if ja_feito "$s_id"; then JA_ESTAVAM="$JA_ESTAVAM$s_id "; fi
     return 0
   fi
   if [ $LISTA_PRONTA = 1 ]; then
-    if [ $s_baixa != 1 ]; then esta_na_pasta "$s_id" || return 0; fi
+    if esta_na_pasta "$s_id"; then
+      :
+    elif [ $s_baixa = 1 ]; then
+      # Opcional so e baixado se a pessoa marcou; sem marcar, so aparece na lista.
+      if [ "$s_ess" != 1 ] && [ -z "$ESCOLHIDOS" ]; then
+        case "$ACAO" in lista_maquina) ;; *) return 0 ;; esac
+      fi
+    else
+      return 0
+    fi
     if [ -n "${10}" ]; then
       s_dispensa=1
-      for s_x in ${10}; do esta_na_pasta "$s_x" || s_dispensa=0; done
+      for s_x in ${10}; do esta_na_pasta "$s_x" || ja_estava "$s_x" || s_dispensa=0; done
       if [ $s_dispensa = 1 ]; then return 0; fi
     fi
     if programa_serve; then :; else
@@ -597,14 +692,24 @@ passo() {
       return 0
     fi
   fi
-  if [ "$ACAO" != lista_maquina ]; then foi_escolhido "$s_id" || return 0; fi
+  if [ "$ACAO" = lista_maquina ]; then
+    if [ -n "$s_junto" ]; then return 0; fi
+  else
+    foi_escolhido "${s_junto:-$s_id}" || precisa_refazer "$s_id" || return 0
+  fi
   case "$ACAO" in
     contar_baixar)
-      if vai_baixar; then BAIXAR_TOTAL=`soma $BAIXAR_TOTAL`; fi ;;
+      if vai_baixar; then
+        BAIXAR_TOTAL=`soma $BAIXAR_TOTAL`
+        s_mb=`megas "$s_tam"`
+        BAIXAR_MB=`expr $BAIXAR_MB + $s_mb + 1`
+      fi ;;
     baixar)
       if [ -z "$PAROU_EM" ] && vai_baixar; then
         BAIXAR_N=`soma $BAIXAR_N`
-        baixar_um || PAROU_EM="$s_nome"
+        if baixar_um; then :
+        elif [ "$s_ess" = 1 ]; then PAROU_EM="$s_nome"
+        else diga "   E opcional: sigo sem ele."; fi
       fi ;;
     contar)
       if [ "$s_fase" != manual ]; then
@@ -626,7 +731,7 @@ passo() {
       if ja_feito "$s_id"; then s_tipo='ja feito '; fi
       if [ "$s_fase" != depois ] && [ "$ATUAL" = "$VERSAO_FINAL" ]; then s_tipo='ja feito '; fi
       if vai_baixar; then
-        echo "   - [$s_tipo] $s_nome (vai baixar da Apple, `megas "$s_tam"` MB)"
+        echo "   - [$s_tipo] $s_nome (vai baixar, `megas "$s_tam"` MB)"
       else
         echo "   - [$s_tipo] $s_nome"
       fi ;;
@@ -644,8 +749,19 @@ passo() {
     antes|combo|depois)
       if [ "$s_fase" != "$ACAO" ]; then return 0; fi
       if [ $PAROU = 1 ]; then return 0; fi
-      if [ "$s_ess" != 1 ] && [ $QUER_OPC != 1 ]; then return 0; fi
-      if ja_feito "$s_id"; then return 0; fi
+      if precisa_refazer "$s_id"; then
+        if achar_arquivo "$s_arq" > /dev/null; then :; else
+          diga "   ATENCAO: instale de novo o $s_nome, que nao esta nesta pasta: um dos que entraram"
+          diga "   agora trouxe arquivos mais antigos que os dele."
+          return 0
+        fi
+        TOTAL_N=`soma $TOTAL_N`
+        diga ""
+        diga "O proximo ja estava instalado. Vai de novo, para as versoes mais novas ficarem por cima."
+      else
+        if [ "$s_ess" != 1 ] && [ $QUER_OPC != 1 ]; then return 0; fi
+        if ja_feito "$s_id"; then return 0; fi
+      fi
       ATUAL_N=`soma $ATUAL_N`
       diga ""
       marca ITEM "$ATUAL_N" "$TOTAL_N" "$s_nome"
@@ -661,6 +777,9 @@ passo() {
       if instalar "$s_fase" "$s_nome" "$s_arq"; then
         diga "   Concluido."
         marcar_feito "$s_id"; FEITOS=`soma $FEITOS`
+        for s_x in $s_depois; do
+          if ja_estava "$s_x"; then REFAZER="$REFAZER$s_x "; fi
+        done
         marca OK "$s_id"
       elif [ "$s_ess" = 1 ] && [ "$s_fase" != antes ] && [ $LISTA_PRONTA$s_baixa != 10 ]; then
         diga "   ERRO: nao consegui instalar $s_nome."
@@ -725,7 +844,8 @@ fi
 if [ $AUTO = 1 ] && [ $COM_OPC = 1 ]; then QUER_OPC=1; fi
 if [ -n "$ESCOLHIDOS" ]; then QUER_OPC=1; fi
 
-if [ $LISTA_PRONTA = 1 ]; then fazer_indice; ACAO=indexar; lista; fi
+if [ $LISTA_PRONTA = 1 ]; then fazer_indice; fi
+ACAO=indexar; lista
 ACAO=contar; lista
 diga "Inicio: Mac OS X $ATUAL, modo $MODO"
 echo ""
@@ -753,9 +873,14 @@ fi
 pergunta "Comecar? Digite s e Enter:" s || { echo "Nada foi instalado."; terminar 2 "cancelado"; }
 
 # Lista pronta: baixa primeiro tudo o que falta; so depois comeca a instalar.
-BAIXAR_N=0; BAIXAR_TOTAL=0
+BAIXAR_N=0; BAIXAR_TOTAL=0; BAIXAR_MB=0
 ACAO=contar_baixar; lista
 if [ $BAIXAR_TOTAL -gt 0 ] && [ $SIMULAR = 0 ]; then
+  LIVRES=`megas_livres`
+  if [ -n "$LIVRES" ] && [ "$LIVRES" -lt "$BAIXAR_MB" ]; then
+    diga "Faltam uns $BAIXAR_MB MB para baixar, e o disco desta pasta so tem $LIVRES MB livres."
+    terminar 6 "$BAIXAR_MB MB (livres: $LIVRES MB)"
+  fi
   ACAO=baixar; lista
   if [ -n "$PAROU_EM" ]; then terminar 5 "$PAROU_EM"; fi
 fi
@@ -826,13 +951,15 @@ def gerar_script(versao: str, nome_so: str, passos: list[dict], gerado_em: str |
         modo=_q("guiado" if versao in MODO_GUIADO else "silencioso"), pronta=int(pronta))
     linhas = ["", "# fase  essencial  id  nome  arquivo (relativo a esta pasta)", "lista() {"]
     for p in passos:
-        linhas.append(f"  passo {p['fase']} {2 if p.get('baixa') else 1 if p['essencial'] else 0} {_q(p['id'])} "
+        nivel = (2 if p["essencial"] else 3) if p.get("baixa") else int(bool(p["essencial"]))
+        linhas.append(f"  passo {p['fase']} {nivel} {_q(p['id'])} "
                       f"{_q(_ascii(p['nome']))} {_q(p['arquivo'])}"
                       + "".join(f" {_q(str(x))}" for x in (
                           p.get("url", ""), p.get("tamanho", 0), p.get("sha1", ""),
                           (p.get("registro") or ("", "", ""))[0], p.get("se_falta", ""),
                           *(p.get("programa") or ("", "", "", "")),
-                          *(p.get("registro") or ("", "", ""))[1:])))
+                          *(p.get("registro") or ("", "", ""))[1:], p.get("depois_dele", ""),
+                          p.get("junto", ""))))
     linhas.append("  :")
     linhas.append("}")
     return cab + "\n".join(linhas) + "\n" + _MOTOR

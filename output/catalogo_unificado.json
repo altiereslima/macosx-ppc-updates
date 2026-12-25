@@ -7,8 +7,8 @@
       "catalog_yaml": {
         "10.0_cheetah.yaml": "76214640aa256c4ca3415509d849f7a0205f52ba2e513435243b54756654663a",
         "10.1_puma.yaml": "25d9a7bff8c7da900d0c653cc8e8d0983914a5e1f0ebf6cc6716c2f7a51f46c0",
-        "10.2_jaguar.yaml": "7eadbbfddd109f666c6204b1c1addac119ace427080cffc9a8be96b6a1d636cc",
-        "10.3_panther.yaml": "ca943d0a29c17f4950f6dc9a01b0f3034435dcee480a375fc0720fdbc575258f",
+        "10.2_jaguar.yaml": "6a82dec870cbdf9b64adfa3cc281596da8defdf1d7b89c83d0279991d1b5b839",
+        "10.3_panther.yaml": "926a320ff140b424305d78ca39e912bb8d217397dafcbec994fabba362547b74",
         "10.4_tiger.yaml": "d991ad74e7b4ba0692ad2bef68213f510b2e646ef74cfac4528f6c125e008d05",
         "10.5_leopard.yaml": "29324f946e9558b026cd01c99eb63ff316690d570b1060a5473c1d719787a6cf"
       },
@@ -22,7 +22,7 @@
         "links_oficiais_verificados.json": "1329147036df4be5400ff461cd3d8f7b1e7a4b26aebf863426fcef48ffaa9feb"
       },
       "mirrors_json": {
-        "mirrors_verificados.json": "8a7956c1da43227b2613bbfaad8c91fe7ceaef08a6f8e02679c2c382ab110bdb"
+        "mirrors_verificados.json": "4bec43ad06828f8e5fd9597380374ef1bfbfcba130228e669860b49f6afdec74"
       }
     },
     "regras": [
@@ -4147,8 +4147,8 @@
       "download_direto": true,
       "tamanho_bytes": 19068337,
       "sha256": null,
-      "sha1": null,
-      "sha1_origem": null,
+      "sha1": "9f775c7af0313e0ea0fe699c1b38b54eb017fdcf",
+      "sha1_origem": "referencia_extra",
       "apple_id": null,
       "link_dist": null,
       "mirror_colecao": "macppc/10.2",
@@ -4179,11 +4179,11 @@
       "pasta_categoria": "04_Aplicativos",
       "categoria": "Aplicativos",
       "categoria_original": "Aplicativo",
-      "nome_oficial": "Safari 1.0 → Safari 1.0.3",
-      "arquivo_esperado": "Safari1.0.3.dmg",
+      "nome_oficial": "Safari 1.0 (build 85)",
+      "arquivo_esperado": "Safari 1.0 (latest for 10.2 Jaguar).dmg",
       "arquivo_destino": "Safari 1.0 (latest for 10.2 Jaguar).dmg",
       "caminho_relativo": "03_10.2_Jaguar/04_Aplicativos/Safari 1.0 (latest for 10.2 Jaguar).dmg",
-      "versao": "1.0.3",
+      "versao": "1.0 (85)",
       "arquitetura": "PPC",
       "compat_min": "10.2",
       "compat_max": "10.2",
@@ -4203,13 +4203,13 @@
       "download_direto": true,
       "tamanho_bytes": 6516843,
       "sha256": null,
-      "sha1": null,
-      "sha1_origem": null,
+      "sha1": "0b1a59349a5e282606ff0153e1196e44e22a07c8",
+      "sha1_origem": "referencia_extra",
       "apple_id": null,
       "link_dist": null,
       "mirror_colecao": "macppc/10.2",
       "mirror_verificado_em": "2026-12-24",
-      "mirror_notas": "O nome do arquivo não diz se o pacote é o Safari 1.0 ou o 1.0.3; conferir a versão dentro do pacote.",
+      "mirror_notas": "É o Safari 1.0 build 85 (jun/2003): o Info.plist de dentro do pacote diz 1.0 / 85; não é o 1.0.3 (conferido em 24/12/2026).",
       "fonte_url_original": null,
       "status_link_original": null,
       "link_oficial_referencia": null,
@@ -4224,8 +4224,8 @@
         "Safari 1.0.3 Update [10.2.8] — KB: INSTALAR APÓS SAFARI 1.0"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "Último Safari oficial do Jaguar.",
-      "descricao": "O navegador Safari 1.0.3, o último para o Jaguar."
+      "notas": "O arquivo que existe (sdfox7, \"Safari 1.0 (latest for 10.2 Jaguar).dmg\") é o Safari 1.0 build 85, de junho de 2003: o Info.plist de dentro do pacote diz 1.0 / 85. O Combo 10.2.8 já traz um Safari, mas não todos os arquivos deste, por isso ele continua opcional; o Assistente não o instala por cima de um Safari mais novo. O Safari 1.0.3 (o último do Jaguar, ago/2004) segue sem link. O id ficou o mesmo para não mudar caminhos.",
+      "descricao": "O navegador Safari 1.0, de junho de 2003. O Safari 1.0.3, o último do Jaguar, ainda não tem link."
     },
     {
       "id": "10.2-rt-java-1.4.1-u1",
@@ -5137,8 +5137,8 @@
       "download_direto": true,
       "tamanho_bytes": 20801955,
       "sha256": null,
-      "sha1": null,
-      "sha1_origem": null,
+      "sha1": "668d53a8ca8126a852a470e4b9f7b13c0ecd3db3",
+      "sha1_origem": "referencia_extra",
       "apple_id": null,
       "link_dist": null,
       "mirror_colecao": "macppc/10.2",
@@ -6022,8 +6022,8 @@
       "download_direto": true,
       "tamanho_bytes": 3868424,
       "sha256": null,
-      "sha1": null,
-      "sha1_origem": null,
+      "sha1": "d7b57d639e2e72d2a7b0224244a0cfaf290c1300",
+      "sha1_origem": "referencia_extra",
       "apple_id": null,
       "link_dist": null,
       "mirror_colecao": "macppc/10.3",
@@ -7246,7 +7246,7 @@
       "download_direto": true,
       "tamanho_bytes": 53882647,
       "sha256": null,
-      "sha1": "a034443943d98e0e45e867a863103bc7c39fc1fb",
+      "sha1": "92dd692563e685ae535b9272c1ef4f3c5bdd0eef",
       "sha1_origem": "notas_yaml",
       "apple_id": null,
       "link_dist": null,
@@ -7267,7 +7267,7 @@
         "QuickTime 7.5 for Panther [10.3.9 Client] — KB: INSTALAR SE DESEJADO — VERSÃO FINAL"
       ],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "09/06/2008 (53.88 MB, KB DL54, SHA-1 a034443943d98e0e45e867a863103bc7c39fc1fb). Último QuickTime oficial do Panther (7.5.5 exige 10.4.9+). Dispensa 2007-001.",
+      "notas": "09/06/2008 (53.88 MB, KB DL54, SHA-1 92dd692563e685ae535b9272c1ef4f3c5bdd0eef). O SHA-1 é o do arquivo baixado em 24/12/2026, e a soma interna do DMG confere; o anotado antes (a0344439…) não era o deste arquivo e fazia o app recusá-lo. Último QuickTime oficial do Panther (7.5.5 exige 10.4.9+). Dispensa 2007-001.",
       "descricao": "QuickTime 7.5, para vídeo e áudio. É o último para o Panther. Instale depois dos Security Updates."
     },
     {

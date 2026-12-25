@@ -307,12 +307,12 @@
 - id: 10.2-app-safari-1.0.3
   os_version: 10.2 Jaguar
   categoria: Aplicativo
-  nome_oficial: Safari 1.0 → Safari 1.0.3
-  arquivo_esperado: Safari1.0.3.dmg
+  nome_oficial: Safari 1.0 (build 85)
+  arquivo_esperado: Safari 1.0 (latest for 10.2 Jaguar).dmg
   arquivo_local: null
   sha256: null
   tamanho_bytes: null
-  build_ou_versao: 1.0.3
+  build_ou_versao: 1.0 (85)
   pre_requisitos:
   - Mac OS X 10.2.8
   substituido_por: null
@@ -321,7 +321,11 @@
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: Último Safari oficial do Jaguar.
+  notas: 'O arquivo que existe (sdfox7, "Safari 1.0 (latest for 10.2 Jaguar).dmg") é o Safari 1.0
+    build 85, de junho de 2003: o Info.plist de dentro do pacote diz 1.0 / 85. O Combo 10.2.8 já traz
+    um Safari, mas não todos os arquivos deste, por isso ele continua opcional; o Assistente não o
+    instala por cima de um Safari mais novo. O Safari 1.0.3 (o último do Jaguar, ago/2004) segue sem
+    link. O id ficou o mesmo para não mudar caminhos.'
 - id: 10.2-rt-java-1.4.1-u1
   os_version: 10.2 Jaguar
   categoria: Runtime

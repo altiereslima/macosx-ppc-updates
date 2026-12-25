@@ -4,7 +4,8 @@
  * A janela so mostra e acompanha. Quem decide a ordem e instala e o INSTALAR_<versao>.command
  * que o app do projeto (no Mac novo) grava junto com os updates, a partir dos proprios pacotes,
  * ou, sem ele, a lista pronta LISTA_<versao>.sh que vai dentro do Assistente (mesmo script, que
- * aceita qualquer pasta com --pasta=... e baixa da Apple os essenciais que faltam):
+ * aceita qualquer pasta com --pasta=... e baixa o que falta: os essenciais e os
+ * opcionais que a pessoa marcar). Ha listas prontas do 10.2 ao 10.5:
  *   sh INSTALAR_10.3_Panther.command --lista        -> o que ha para instalar (uma linha por item)
  *   sh INSTALAR_10.3_Panther.command --automatico   -> instala, com marcas @@ITEM/@@OK/@@FIM
  *   (com --escolhidos=id,id,id: so o que a pessoa marcou nas caixas da lista)
@@ -471,6 +472,7 @@ static NSString *textoDeDados(NSData *d)
     unsigned i;
     int naPasta = 0;
     int fora = 0;
+    int ofertas = 0;
     BOOL errada = NO;
     NSDictionary *marcas = [[NSUserDefaults standardUserDefaults] dictionaryForKey:
                             [@"marcas_" stringByAppendingString:versaoCurta]];
@@ -521,8 +523,10 @@ static NSString *textoDeDados(NSData *d)
             } else if (!achado && [c count] >= 9 &&
                        [(NSString *)[c objectAtIndex:8] length] > 0) {
                 double b = [[c objectAtIndex:8] doubleValue];
-                situacao = [NSString stringWithFormat:T("Vai baixar da Apple (%.0f MB)"), b / 1e6];
+                situacao = [NSString stringWithFormat:T("Vai baixar (%.0f MB)"),
+                            b < 1e6 ? 1.0 : b / 1e6];
                 [d setObject:[c objectAtIndex:8] forKey:@"baixar"];
+                if (!essencial) ofertas++;
             } else if (!achado) {
                 situacao = T("Falta nesta pasta");
             } else if (falhou) {
@@ -546,6 +550,10 @@ static NSString *textoDeDados(NSData *d)
     if (pronta) {
         NSString *lido = [NSString stringWithFormat:
             T("Reconheci %d update(s) do Mac OS X %@ nesta pasta."), naPasta, versaoCurta];
+        if (ofertas > 0) {
+            lido = [lido stringByAppendingFormat:
+                T(" Mais %d opcionais podem ser baixados: marque os que quiser."), ofertas];
+        }
         if (fora > 0) {
             lido = [lido stringByAppendingFormat:
                 T(" Outros %d são de programas que não estão neste Mac."), fora];
@@ -691,6 +699,10 @@ static NSString *textoDeDados(NSData *d)
     if ([[col identifier] isEqualToString:@"marca"]) return [NSNumber numberWithBool:sim];
     if ([[col identifier] isEqualToString:@"situacao"] && !sim && [self podeMarcar:d] &&
         ![[d objectForKey:@"situacao"] isEqualToString:T("Não instalou da última vez")]) {
+        if ([[d objectForKey:@"situacao"] hasPrefix:T("Vai baixar")]) {
+            double b = [[d objectForKey:@"baixar"] doubleValue];
+            return [NSString stringWithFormat:T("Dá para baixar (%.0f MB)"), b < 1e6 ? 1.0 : b / 1e6];
+        }
         return T("Não vai instalar (desmarcado)");
     }
     return [d objectForKey:[col identifier]];
@@ -801,7 +813,7 @@ static NSString *textoDeDados(NSData *d)
             "meio.\n\n");
     if (pronta) {
         aviso = [aviso stringByAppendingString:
-            T("Os essenciais marcados que faltam são baixados da Apple antes: deixe este Mac na "
+            T("Os marcados que faltam nesta pasta são baixados antes: deixe este Mac na "
               "internet.\n\n")];
     }
     aviso = [aviso stringByAppendingString:
@@ -953,6 +965,11 @@ static NSString *textoDeDados(NSData *d)
                                          "há espaço no disco e se dá para gravar na pasta "
                                          "escolhida. Depois clique em Instalar de novo: ele "
                                          "continua de onde parou."), msg]);
+    } else if (codigoFim == 6) {
+        [lblStatus setStringValue:T("Falta espaço no disco. Nada foi instalado.")];
+        NSRunAlertPanel(T("Falta espaço no disco"), @"%@", @"OK", nil, nil,
+            [NSString stringWithFormat:T("Para baixar os marcados: %@.\n\nLibere espaço, desmarque "
+                                         "alguns ou escolha uma pasta de outro disco."), msg]);
     } else if (codigoFim == 4) {
         NSRunAlertPanel(T("Falta o Combo"), @"%@", @"OK", nil, nil,
                         [NSString stringWithFormat:T("O Combo do Mac OS X %@ não está nesta pasta. "

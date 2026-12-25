@@ -680,8 +680,9 @@
   fonte_url: https://www.macintoshrepository.org/87095-quicktime-7-5-panther-
   status_link: ARQUIVO_PRESERVACAO
   status_auditoria: CONFIRMADO_DOC
-  notas: 09/06/2008 (53.88 MB, KB DL54, SHA-1 a034443943d98e0e45e867a863103bc7c39fc1fb).
-    Último QuickTime oficial do Panther (7.5.5 exige 10.4.9+). Dispensa 2007-001.
+  notas: 09/06/2008 (53.88 MB, KB DL54, SHA-1 92dd692563e685ae535b9272c1ef4f3c5bdd0eef).
+    O SHA-1 é o do arquivo baixado em 24/12/2026, e a soma interna do DMG confere; o anotado antes
+    (a0344439…) não era o deste arquivo e fazia o app recusá-lo. Último QuickTime oficial do Panther (7.5.5 exige 10.4.9+). Dispensa 2007-001.
 - id: 10.3-rt-java-10.3-u5
   os_version: 10.3 Panther
   categoria: Runtime

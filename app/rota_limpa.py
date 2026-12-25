@@ -57,7 +57,15 @@ NOME_JSON = "o_que_instalar.json"
 NOME_INVENTARIO = "INVENTARIO_DA_PASTA.csv"
 NOME_CACHE = ".analise_cache.json"
 QUICKTIME = "System/Library/Frameworks/QuickTime.framework/Versions/A/QuickTime"
-VERSAO_CACHE = 7  # aumente sempre que a leitura das fichas mudar
+# O que outros pacotes conferem antes de instalar: tipo da regra -> (arquivo de quem traz a versão
+# nova, textos que aparecem na verificação de quem confere, nome).
+CONFERIDOS = {
+    "quicktime": (QUICKTIME, ("QuickTime.framework", "QuickTime Player.app"), "do QuickTime"),
+    # O iSync 1.5 (10.3) recusa sem o CALCore 1.5, que vem no iCal 1.5.5.
+    "calcore": ("System/Library/PrivateFrameworks/CALCore.framework/Versions/A/CALCore",
+                ("CALCore.framework",), "do iCal"),
+}
+VERSAO_CACHE = 8  # aumente sempre que a leitura das fichas mudar
 
 # Sistema de partida (mídia base) e de chegada (depois do Combo final) de cada versão.
 VERSAO_BASE = {"10.0": "10.0", "10.1": "10.1", "10.2": "10.2", "10.3": "10.3",
@@ -926,12 +934,41 @@ _RE_RECIBO_JS = re.compile(
     r"""^(!?)\s*(?:my\.target\.|system\.)?receiptForIdentifier\(\s*['"]([^'"]+)['"]\s*\)$""")
 
 
+def _sem_blocos(texto: str) -> str:
+    """O texto sem o que está dentro de { }: só os comandos do próprio nível."""
+    saida, i = [], 0
+    while True:
+        a = texto.find("{", i)
+        b = _fecha(texto, a, "{", "}") if a >= 0 else -1
+        if b < 0:
+            return "".join(saida) + texto[i:]
+        saida.append(texto[i:a] + ";")
+        i = b + 1
+
+
+def _recibos_por_extenso(texto: str) -> str:
+    """Prepara o Perl da Apple para a leitura das regras: tira as linhas comentadas, troca
+    `$X` pelo caminho do recibo que ela guarda (`my $X = "...". "/Library/Receipts/A.pkg";`) e
+    escreve `unless (-e ...)` como `if (! -e ...)`. Caso real: o Compressor 2.0.1 e o Qmaster 2.0.1
+    recusam a instalação sem o recibo do ProAppsUpdate2005-01."""
+    texto = re.sub(r"(?m)^[ \t]*#.*$", "", texto)
+    for nome, recibo in re.findall(r'\$(\w+)\s*=[^;\n]*"([^";\n]*/Library/Receipts/[^";\n/]+\.m?pkg)"\s*;',
+                                   texto):
+        if len(re.findall(r"\$%s\s*=[^=~]" % nome, texto)) == 1:
+            texto = re.sub(r'-e\s*"?\$%s\b"?' % nome, lambda m, r=recibo: f'-e "{r}"', texto)
+    return re.sub(r'\bunless\s*\(\s*-e\s*("[^"]*/Library/Receipts/[^"]*")\s*\)', r"if (! -e \1)", texto)
+
+
 def _regras_do_script(texto: str, origem: str) -> list[dict]:
     """InstallationCheck/VolumeCheck (Perl). Só vira regra o `if (CheckVersion(...))` cujo
-    bloco encerra com erro (EXIT_VALUE / exit); o resto fica como evidência."""
+    bloco encerra com erro (EXIT_VALUE / exit); o resto fica como evidência. Erro que só vem de um
+    `if` lá dentro não conta: no QuickTime 6.5.3, o "se for menor que 10.3" só envolve outra
+    pergunta, e o pacote é justamente para o 10.2.8."""
     regras = []
+    texto = _recibos_por_extenso(texto)
     for cond, corpo in _ifs(texto):
-        sai_com_erro = bool(re.search(r"EXIT_VALUE\s*=|\bexit\s*\(\s*[1-9]|\bexit\s+[1-9]", corpo))
+        sai_com_erro = bool(re.search(r"EXIT_VALUE\s*=|\bexit\s*\(\s*[1-9]|\bexit\s+[1-9]",
+                                      _sem_blocos(corpo)))
         if "/Library/Receipts/" in cond:
             regras += _regras_recibo_perl(cond, sai_com_erro, origem)
             continue
@@ -1083,13 +1120,12 @@ def _regras_distribution(texto: str) -> list[dict]:
 
 
 def _regra_quicktime(textos: list[str], arquivos: dict) -> list[dict]:
-    """O pacote confere a versão do QuickTime antes de instalar (iPhoto 7.1.5, iDVD 7.0.4...)?
-    Então o update do QuickTime vem antes dele. O próprio QuickTime não conta."""
-    if QUICKTIME in arquivos or not any("QuickTime.framework" in t or "QuickTime Player.app" in t
-                                        for t in textos):
-        return []
-    return [{"tipo": "quicktime", "origem": "verificação do pacote",
-             "texto": "confere a versão do QuickTime antes de instalar"}]
+    """O pacote confere a versão do QuickTime (iPhoto 7.1.5, iDVD 7.0.4...) ou do iCal antes de
+    instalar? Então o update dele vem antes. O próprio QuickTime não conta."""
+    return [{"tipo": tipo, "origem": "verificação do pacote",
+             "texto": f"confere a versão {nome} antes de instalar"}
+            for tipo, (arquivo, marcas, nome) in CONFERIDOS.items()
+            if arquivo not in arquivos and any(m in t for t in textos for m in marcas)]
 
 
 def _ficha_bundle(pkg: Path, raiz: Path) -> dict:
@@ -1608,13 +1644,16 @@ def calcular_rota(entradas: list[dict], versao: str) -> list[dict]:
             elif ba > ab:
                 antes[a["item"]["id"]][b["item"]["id"]] = ba
 
-    # O QuickTime vem antes de quem confere a versão dele, a não ser que desfaça arquivos dele.
+    # O QuickTime vem antes de quem confere a versão dele, a não ser que desfaça arquivos dele
+    # (e o iCal, idem).
     for q in depois:
-        if QUICKTIME in (q["ficha"].get("arquivos") or {}):
+        for tipo, (arquivo, _, _) in CONFERIDOS.items():
+            if arquivo not in (q["ficha"].get("arquivos") or {}):
+                continue
             for x in depois:
                 i, j = x["item"]["id"], q["item"]["id"]
                 if i != j and i not in antes[j] and any(
-                        r.get("tipo") == "quicktime" for r in x["ficha"].get("regras", [])):
+                        r.get("tipo") == tipo for r in x["ficha"].get("regras", [])):
                     deps[i].add(j)
 
     # Opcional que precisa vir antes de algum pacote da rota principal: logo depois do Combo.
