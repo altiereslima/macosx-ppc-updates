@@ -54,21 +54,22 @@
 - id: 10.2-sys-combo-10.2.8
   os_version: 10.2 Jaguar
   categoria: Sistema
-  nome_oficial: Mac OS X 10.2.8 Combo Client PPC (6R73) / G5 (6S90)
+  nome_oficial: Mac OS X 10.2.8 Combo Client PPC (G3/G4, 6R73)
   arquivo_esperado: MacOSXUpdateCombo10.2.8.dmg
   arquivo_local: null
   sha256: null
   tamanho_bytes: 101800834
-  build_ou_versao: 6R73 / 6S90
+  build_ou_versao: 6R73
   pre_requisitos:
-  - Mac OS X 10.2 Client
+  - Mac OS X 10.2 Client em PowerPC G3/G4 compatível
   substituido_por: null
   decisao: INSTALAR
   ordem_rota_limpa: 2
   fonte_url: https://download.info.apple.com/Mac_OS_X/061-0807.20031003.AbT8b/2Z/MacOSXUpdateCombo10.2.8.dmg
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: Build final Client PPC 6R73 (G3/G4) ou 6S90 (Power Mac G5). 6R65 pertence ao 10.2.7. Link oficial Apple HTTP 200 direto (download.info.apple.com, 101.800.834 bytes).
+  notas: Combo Client 6R73 para G3/G4. Para o Power Mac G5 com 10.2.7, use o instalador
+    distinto 10.2-sys-delta-10.2.8-g5.
 - id: 10.2-sec-2003-11-19
   os_version: 10.2 Jaguar
   categoria: Security Update
@@ -314,7 +315,7 @@
   tamanho_bytes: null
   build_ou_versao: 1.0 (85)
   pre_requisitos:
-  - Mac OS X 10.2.8
+  - Mac OS X 10.2 (otimizado para 10.2.3 ou posterior)
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 15
@@ -322,7 +323,7 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 'O arquivo que existe (sdfox7, "Safari 1.0 (latest for 10.2 Jaguar).dmg") é o Safari 1.0
-    build 85, de junho de 2003: o Info.plist de dentro do pacote diz 1.0 / 85. O Combo 10.2.8 já traz
+    build 85, de junho de 2003 (mínimo 10.2 segundo a Apple; 10.2.8 é a referência da rota): o Info.plist de dentro do pacote diz 1.0 / 85. O Combo 10.2.8 já traz
     um Safari, mas não todos os arquivos deste, por isso ele continua opcional; o Assistente não o
     instala por cima de um Safari mais novo. O Safari 1.0.3 (o último do Jaguar, ago/2004) segue sem
     link. O id ficou o mesmo para não mudar caminhos.'
@@ -330,10 +331,10 @@
   os_version: 10.2 Jaguar
   categoria: Runtime
   nome_oficial: Java 1.4.1 Update 1
-  arquivo_esperado: Java1.4.1Update1.dmg
+  arquivo_esperado: Java141Update1.dmg
   arquivo_local: null
-  sha256: null
-  tamanho_bytes: null
+  sha256: cfdfb2ad02ba3a71a6428e84fe0483a7c348141bfdffd4716c0d8ac15233f8f7
+  tamanho_bytes: 40145668
   build_ou_versao: 1.4.1 Update 1
   pre_requisitos:
   - Mac OS X 10.2.8
@@ -510,3 +511,667 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 'Atualiza o firmware (ROM) de placas de vídeo NVIDIA (mar/2004; URL Apple 061-1139). Firmware: sempre à mão, seguindo as instruções da Apple. Link achado em docs/links_faltantes_muse_2026-12-24.md.'
+- id: 10.2-sys-delta-10.2.1
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.1 Delta
+  arquivo_esperado: MacOSXUpdate10.2.1.dmg.bin
+  arquivo_local: null
+  sha256: ac1a712a00b86e2eb26f7413e267d4fa85f69420178bb3799e7017d39660642a
+  tamanho_bytes: 17064832
+  build_ou_versao: 10.2.1
+  pre_requisitos:
+  - Mac OS X 10.2
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0139.20020918.gTbn8/2z/MacOSXUpdate10.2.1.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico independente, com download integral e formato conferidos. Requisitos: https://savagetaylor.com/til/TA20904.html'
+- id: 10.2-sys-delta-10.2.2
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.2 Delta
+  arquivo_esperado: MacOSXUpdate10.2.2.dmg.bin
+  arquivo_local: null
+  sha256: cf494b05b34b67b0f9e4f5c497cc0cf7a9d4cb4ceb678ff0310b5513c640190b
+  tamanho_bytes: 24478464
+  build_ou_versao: 10.2.2
+  pre_requisitos:
+  - Mac OS X 10.2.1
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0196.20021111.BnSP9/2Z/MacOSXUpdate10.2.2.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico independente, com download integral e formato conferidos. Requisitos: https://savagetaylor.com/til/TA20974.html'
+- id: 10.2-sys-combo-10.2.2
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.2 Combo
+  arquivo_esperado: MacOSXUpdateCombo10.2.2.dmg.bin
+  arquivo_local: null
+  sha256: c753201f3829426055d9ec416d75de47d17901789ab71f7bef38612a162487ab
+  tamanho_bytes: 29910912
+  build_ou_versao: 10.2.2
+  pre_requisitos:
+  - Mac OS X 10.2
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0198.20021111.5TgkU/2z/MacOSXUpdateCombo10.2.2.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico independente, com download integral e formato conferidos. Requisitos: https://savagetaylor.com/til/TA20975.html'
+- id: 10.2-sys-delta-10.2.3
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.3 Delta
+  arquivo_esperado: MacOSXUpdate10.2.3.dmg.bin
+  arquivo_local: null
+  sha256: ff6c0cb2238c45a233908921d72c7f6ad4afd795afd4447d0069a88975245330
+  tamanho_bytes: 52121216
+  build_ou_versao: 10.2.3
+  pre_requisitos:
+  - Mac OS X 10.2.2
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0242.20021219.mMD36/2Z/MacOSXUpdate10.2.3.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico independente, com download integral e formato conferidos. Requisitos: https://savagetaylor.com/til/TA21063.html'
+- id: 10.2-sys-combo-10.2.3
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.3 Combo
+  arquivo_esperado: MacOSXUpdateCombo10.2.3.dmg.bin
+  arquivo_local: null
+  sha256: ba0da76fd865214b44ed312866e83e0c0d2b99dfce79ebc6f082ace186d3ef84
+  tamanho_bytes: 61817216
+  build_ou_versao: 10.2.3
+  pre_requisitos:
+  - Mac OS X 10.2 ou 10.2.1
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0244.20021219.Bjpl4/2z/MacOSXUpdateCombo10.2.3.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico independente, com download integral e formato conferidos. Requisitos: https://savagetaylor.com/til/TA21064.html'
+- id: 10.2-sys-delta-10.2.4
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.4 Delta
+  arquivo_esperado: MacOSX10.2.4Update.dmg.bin
+  arquivo_local: null
+  sha256: 738b7e12ba51743b88baa25fabf55de0b390c420e07618a4e0819970cf4907b9
+  tamanho_bytes: 41707648
+  build_ou_versao: 10.2.4
+  pre_requisitos:
+  - Mac OS X 10.2.3
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0353.20030213.jus85/2Z/MacOSX10.2.4Update.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico independente, com download integral e formato conferidos. Requisitos: https://savagetaylor.com/til/TA21141.html'
+- id: 10.2-sys-combo-10.2.4
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.4 Combo
+  arquivo_esperado: MacOSX10.2.4CombinedUpd.dmg.bin
+  arquivo_local: null
+  sha256: 1c88753de8dbef92e00091b523e50e6b6211490a68d828bfe6b4d8b498cb2bdf
+  tamanho_bytes: 79604992
+  build_ou_versao: 10.2.4
+  pre_requisitos:
+  - Mac OS X 10.2 a 10.2.3
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0355.20030213.swp57/2Z/MacOSX10.2.4CombinedUpd.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico independente, com download integral e formato conferidos. Requisitos: https://savagetaylor.com/til/TA21142.html'
+- id: 10.2-sys-delta-10.2.5
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.5 Delta
+  arquivo_esperado: MacOSXUpdate10.2.5.dmg.bin
+  arquivo_local: null
+  sha256: 545e133d92134ea781e8226040cff12a4b81cc860de9dc1c5b29bed7be98e658
+  tamanho_bytes: 40094592
+  build_ou_versao: 10.2.5
+  pre_requisitos:
+  - Mac OS X 10.2.4
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0446.20030410.25DxD/2Z/MacOSXUpdate10.2.5.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico independente, com download integral e formato conferidos. Requisitos: https://savagetaylor.com/til/TA22265.html'
+- id: 10.2-sys-combo-10.2.5
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.5 Combo
+  arquivo_esperado: MacOSXUpdateCombo10.2.5.dmg.bin
+  arquivo_local: null
+  sha256: b08d72bbe8efd4122ec8e3db5f001a9d5c05667383808c0306b1cd74f533c4f0
+  tamanho_bytes: 85889024
+  build_ou_versao: 10.2.5
+  pre_requisitos:
+  - Mac OS X 10.2 a 10.2.4
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0448.20030410.TnE25c/2Z/MacOSXUpdateCombo10.2.5.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico independente, com download integral e formato conferidos. Requisitos: https://savagetaylor.com/til/TA22266.html'
+- id: 10.2-sys-delta-10.2.6
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.6 Delta
+  arquivo_esperado: MacOSXUpdate10.2.6.dmg.bin
+  arquivo_local: null
+  sha256: 171aca9ce93b38efee68ccfb8066d8e36e67b4d199c30712a13d60720ca2c074
+  tamanho_bytes: 6022272
+  build_ou_versao: 10.2.6
+  pre_requisitos:
+  - Mac OS X 10.2.5
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0564.20030506.jhgw6/2Z/MacOSXUpdate10.2.6.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico independente, com download integral e formato conferidos. Requisitos: https://savagetaylor.com/til/TA22292.html'
+- id: 10.2-sys-combo-10.2.6
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.6 Combo
+  arquivo_esperado: MacOSXUpdateCombo10.2.6.dmg.bin
+  arquivo_local: null
+  sha256: f845c2b8f44a66a754877f70f97314f97a6d43600170bf75588aa469d00fe9ee
+  tamanho_bytes: 85614336
+  build_ou_versao: 10.2.6
+  pre_requisitos:
+  - Mac OS X 10.2 a 10.2.5
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0566.20030506.3w72q/2Z/MacOSXUpdateCombo10.2.6.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico independente, com download integral e formato conferidos. Requisitos: https://savagetaylor.com/til/TA22293.html'
+- id: 10.2-sys-delta-10.2.8
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.8 Delta (revisado, 6R73)
+  arquivo_esperado: MacOSXUpdate10.2.8.dmg
+  arquivo_local: null
+  sha256: 8b3da247ffa3407e9e44004cc955455ea1bef6a6105098b3d78e12649417afc8
+  tamanho_bytes: 40830866
+  build_ou_versao: 6R73
+  pre_requisitos:
+  - Mac OS X 10.2.6 ou 10.2.7, exceto Power Mac G5
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0805.20031003.wAfm6/2Z/MacOSXUpdate10.2.8.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico independente, com download integral e formato conferidos. Requisitos: https://tidbits.com/2003/10/06/mac-os-x-10-2-8-returns/'
+- id: 10.2-sys-delta-10.2.8-g5
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.8 (Power Mac G5, 6S90)
+  arquivo_esperado: MacOSXUpdate10.2.8_G5.dmg
+  arquivo_local: null
+  sha256: 52c0c8e29340be12cf0035113e8429b567683f0d07526c401e5a778bdac4ffbf
+  tamanho_bytes: 13765896
+  build_ou_versao: 6S90
+  pre_requisitos:
+  - Mac OS X 10.2.7 para Power Mac G5
+  - Somente Power Mac G5
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0772.20030930.bAza5/2Z/MacOSXUpdate10.2.8_G5.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador exclusivo do Power Mac G5 com Jaguar 10.2.7. DMG Apple integral
+    verificado. Fonte: https://savagetaylor.com/TIL/TA22368.html.'
+- id: 10.2-app-itunes-6.0.1
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iTunes 6.0.1 (Mac)
+  arquivo_esperado: iTunes 6.0.1.dmg
+  arquivo_local: null
+  sha256: 3aca6d94ab591afbf4009e9cccdf4b0af4696000788f64e9eaa6cb53607ea7b2
+  tamanho_bytes: 14690950
+  build_ou_versao: 6.0.1
+  pre_requisitos:
+  - Mac OS X 10.2.8+ para música
+  - Mac OS X 10.3.9+ para vídeos comprados
+  - Mac OS X 10.4.2+ recomendado
+  substituido_por: 10.2-mirror-app-itunes-6.0.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG do espelho conferido sem execução; tamanho e SHA-1 coincidem com o manifesto
+    do espelho e a tabela independente; requisitos lidos no Leia-Me da Apple dentro
+    do DMG: https://theapplewiki.com/wiki/ITunes#iTunes_6.x.'
+- id: 10.2-app-itunes-6.0.3
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iTunes 6.0.3 (Mac)
+  arquivo_esperado: iTunes 6.0.3.dmg
+  arquivo_local: null
+  sha256: 88ac78c0a0fee8580f7130d539c2e31e3b776860f63724477a355dfbf72b9b5c
+  tamanho_bytes: 20485513
+  build_ou_versao: 6.0.3
+  pre_requisitos:
+  - Mac OS X 10.2.8+ para música
+  - Mac OS X 10.3.9+ para vídeos comprados
+  - Mac OS X 10.4.2+ recomendado
+  - QuickTime 7.0.3+ para vídeos comprados
+  - Mac OS X 10.3.6+ para telefones com iTunes
+  substituido_por: 10.2-mirror-app-itunes-6.0.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG do espelho conferido sem execução; tamanho e SHA-1 coincidem com o manifesto
+    do espelho e a tabela independente; requisitos lidos no Leia-Me da Apple dentro
+    do DMG: https://theapplewiki.com/wiki/ITunes#iTunes_6.x.'
+- id: 10.2-app-itunes-6.0.4
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iTunes 6.0.4 (Mac)
+  arquivo_esperado: iTunes 6.0.4.dmg
+  arquivo_local: null
+  sha256: f61b9bcfdc1e3f695d0b35f3f1266344dd668fe30b3a39ae73b4badab2bfc0b1
+  tamanho_bytes: 20496034
+  build_ou_versao: 6.0.4
+  pre_requisitos:
+  - Mac OS X 10.2.8+ para música
+  - Mac OS X 10.3.9+ para vídeos comprados
+  - Mac OS X 10.4.2+ recomendado
+  - QuickTime 7.0.3+ para vídeos comprados
+  - Mac OS X 10.3.6+ para telefones com iTunes
+  substituido_por: 10.2-mirror-app-itunes-6.0.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG do espelho conferido sem execução; tamanho e SHA-1 coincidem com o manifesto
+    do espelho e a tabela independente; requisitos lidos no Leia-Me da Apple dentro
+    do DMG: https://theapplewiki.com/wiki/ITunes#iTunes_6.x.'
+- id: 10.2-app-itunes-5.0
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iTunes 5.0 (Mac)
+  arquivo_esperado: iTunes 5.0.dmg
+  arquivo_local: null
+  sha256: 853a252611ef61e3e733bf39bc25a519730f3ee496641af1b81f57ca335e8b24
+  tamanho_bytes: 14505763
+  build_ou_versao: '5.0'
+  pre_requisitos:
+  - Mac OS X 10.2.8+
+  - 10.4.2+ recomendado
+  substituido_por: 10.2-mirror-app-itunes-6.0.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Espelho verificado; DMG integral conferido sem executar. SHA-1 8ae913cd56b27a8f5173fdc8620bdb0edfa978c5.
+    Referência: https://archive.org/metadata/Complete_iTunes_Archive/files'
+- id: 10.2-app-itunes-5.0.1
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iTunes 5.0.1 (Mac)
+  arquivo_esperado: iTunes 5.0.1.dmg
+  arquivo_local: null
+  sha256: c36a5035b2c3eb1de9896a6640499729c313bd6644bd74a2414b126a0e400d6c
+  tamanho_bytes: 14507195
+  build_ou_versao: 5.0.1
+  pre_requisitos:
+  - Mac OS X 10.2.8+
+  - 10.4.2+ recomendado
+  substituido_por: 10.2-mirror-app-itunes-6.0.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Espelho verificado; DMG integral conferido sem executar. SHA-1 55e9981ea4297258337d5705a9963faf3ef1abc8.
+    Referência: https://archive.org/metadata/Complete_iTunes_Archive/files'
+- id: 10.2-app-itunes-6.0
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iTunes 6.0 (Mac)
+  arquivo_esperado: iTunes 6.0.dmg
+  arquivo_local: null
+  sha256: cf1cbe17f0bff76079f26d7fe2933e79c2287c23b77671937f68ba3ab1c530ca
+  tamanho_bytes: 14687288
+  build_ou_versao: '6.0'
+  pre_requisitos:
+  - Mac OS X 10.2.8+ para música
+  - 10.3.9+ para vídeos comprados
+  - 10.4.2+ recomendado
+  substituido_por: 10.2-mirror-app-itunes-6.0.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Espelho verificado; DMG integral conferido sem executar. SHA-1 31ae4aada4a8a09c0ac0a65f1f10b46fc89b8496.
+    Referência: https://archive.org/metadata/Complete_iTunes_Archive/files'
+- id: 10.2-app-itunes-6.0.2
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iTunes 6.0.2 (Mac)
+  arquivo_esperado: iTunes 6.0.2.dmg
+  arquivo_local: null
+  sha256: ff3784c919173e8cefd487735b1fdb5b99864e388d330dfdb2d6d1e21fc16d45
+  tamanho_bytes: 20701751
+  build_ou_versao: 6.0.2
+  pre_requisitos:
+  - Mac OS X 10.2.8+ para música
+  - 10.3.9+ para vídeos comprados (QuickTime 7.0.3+)
+  - 10.4.2+ recomendado
+  substituido_por: 10.2-mirror-app-itunes-6.0.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Espelho verificado; DMG integral conferido sem executar. SHA-1 d6fd2d00d7f68a0d18203c3c46f83a39fe275b1f.
+    Referência: https://archive.org/metadata/Complete_iTunes_Archive/files'
+- id: 10.2-app-itunes-4.8
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iTunes 4.8
+  arquivo_esperado: iTunes 4.8.dmg
+  arquivo_local: null
+  sha256: 7302bc50941bf6ed008cebebc77aaba283ad76eed21b317e997d01f64ff59288
+  tamanho_bytes: 11502990
+  build_ou_versao: '4.8'
+  pre_requisitos:
+  - Mac OS X 10.2.8 ou posterior
+  substituido_por: 10.2-mirror-app-itunes-6.0.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 5a86f278f9f83192a7789ad123d5d62f67a6a316.
+- id: 10.2-app-itunes-4.9
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iTunes 4.9
+  arquivo_esperado: iTunes 4.9.dmg
+  arquivo_local: null
+  sha256: f5c13caed3954d5e294a8b34b89d1ceed979d6edf060063efbf853ef36ab7949
+  tamanho_bytes: 11615690
+  build_ou_versao: '4.9'
+  pre_requisitos:
+  - Mac OS X 10.2.8 ou posterior
+  substituido_por: 10.2-mirror-app-itunes-6.0.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 a925bdb42c96b56c35378a652d36a9f266494139.
+- id: 10.2-drv-airport-2.1.1
+  os_version: 10.2 Jaguar
+  categoria: Driver
+  nome_oficial: AirPort 2.1.1 Software
+  arquivo_esperado: AirPortSW2.1.1.dmg.bin
+  arquivo_local: null
+  sha256: bae73be29df81bac1c76970c93fc77ea6b609e5d256a110d2ee3b2536fc28228
+  tamanho_bytes: 3854976
+  build_ou_versao: 2.1.1
+  pre_requisitos:
+  - Mac OS X 10.2
+  - placa ou base AirPort
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0192.20021002.tFn2c/2Z/AirPortSW2.1.1.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 cde10e05fe6af24a81600c222c84c2537d9241c4.
+- id: 10.2-fw-airport-base-4.0.6
+  os_version: 10.2 Jaguar
+  categoria: Firmware
+  nome_oficial: AirPort Base Station Firmware 4.0.6
+  arquivo_esperado: AirPort4.0.6Firmware.img.bin
+  arquivo_local: null
+  sha256: f48c3d66dc8ccf50134ef50a40f9749aa7ef2f395cc69b44c5379e32c67b327b
+  tamanho_bytes: 877440
+  build_ou_versao: 4.0.6
+  pre_requisitos:
+  - Base AirPort antiga (Graphite ou Snow)
+  substituido_por: 10.2-fw-airport-base-4.0.9
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/English-North_American/Macintosh/Networking-Communications/AirPort/AirPort4.0.6Firmware.img.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 3f9af9bf398e0a3e2c66b02b3266afb2988c8c25.
+- id: 10.2-fw-airport-base-4.0.8
+  os_version: 10.2 Jaguar
+  categoria: Firmware
+  nome_oficial: AirPort Base Station Firmware 4.0.8
+  arquivo_esperado: AirPort408Firmware.img.bin
+  arquivo_local: null
+  sha256: 0cc8b591cfa38c14ecd50298d7686eb5d9fb6f96548cf5410829b8572800dda5
+  tamanho_bytes: 737664
+  build_ou_versao: 4.0.8
+  pre_requisitos:
+  - Base AirPort antiga (Graphite ou Snow)
+  substituido_por: 10.2-fw-airport-base-4.0.9
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-0700.20030305.ApT69/AirPort408Firmware.img.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 0ceaf37b07bff04d6909aaadb144b4410d37c259.
+- id: 10.2-fw-airport-base-4.0.9
+  os_version: 10.2 Jaguar
+  categoria: Firmware
+  nome_oficial: AirPort Base Station Firmware 4.0.9
+  arquivo_esperado: AirPortFW4.0.9.img.bin
+  arquivo_local: null
+  sha256: a07d6aaaec1ad684b42b10a2a19d5d2f96f835b90ebcb4a636cf085353e122e1
+  tamanho_bytes: 1234048
+  build_ou_versao: 4.0.9
+  pre_requisitos:
+  - Base AirPort antiga (Graphite ou Snow)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1343.20040720.APFW9/AirPortFW4.0.9.img.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 7de909076e60b08558249ab8c8e2f1b4e4101361.
+- id: 10.2-fw-pmg4-mdd-4.4.8
+  os_version: 10.2 Jaguar
+  categoria: Firmware
+  nome_oficial: Power Mac G4 (Mirrored Drive Doors) Firmware Update 4.4.8
+  arquivo_esperado: PMG4FWUpdate.dmg.bin
+  arquivo_local: null
+  sha256: e35f5dc3ce78fa79c206b2ff92c8caacaa73dc58de25ce0e0bca7d576f0c3f3f
+  tamanho_bytes: 1299328
+  build_ou_versao: 4.4.8
+  pre_requisitos:
+  - Power Mac G4 Mirrored Drive Doors
+  - Mac OS X 10.2
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://download.info.apple.com/Mac_OS_X/061-0366.20030127.fr9Y4/2Z/PMG4FWUpdate.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 11ee9fa3eec2ba1909bd621773ba52f34fbbf1ca.
+- id: 10.2-fw-nvidia-1.0
+  os_version: 10.2 Jaguar
+  categoria: Firmware
+  nome_oficial: NVIDIA Firmware Update 1.0
+  arquivo_esperado: NVIDIAFWUpdate.dmg.bin
+  arquivo_local: null
+  sha256: 9e60427709bbc117255c0d29f303123f864c3246c4af3c2ed6b4f6e8c65e18ab
+  tamanho_bytes: 460416
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Power Mac G4 com placa GeForce
+  - Mac OS X 10.2
+  substituido_por: 10.2-fw-nvidia-fcode-1.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0237.20021118.FvnM9/0Z/NVIDIAFWUpdate.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 3fea4f7e6b0992da622e96c84a34c935f80b1900.
+- id: 10.2-fw-imac-superdrive-1.0
+  os_version: 10.2 Jaguar
+  categoria: Firmware
+  nome_oficial: iMac SuperDrive Firmware Update 1.0
+  arquivo_esperado: iMacSuperDriveUpdate.dmg.bin
+  arquivo_local: null
+  sha256: d3a39e732e5702130b97e52f9ad4650f04a0d3dbc70147080f17499f089893b5
+  tamanho_bytes: 1344256
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - iMac G4 com SuperDrive
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0134.20021018.QwCk7/2Z/iMacSuperDriveUpdate.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 f4e84c1689941306f0b8a0a0856255ce2731275d.
+- id: 10.2-fw-pmg4-superdrive
+  os_version: 10.2 Jaguar
+  categoria: Firmware
+  nome_oficial: Power Mac G4 SuperDrive Update
+  arquivo_esperado: PowerMacSuperDriveUpdt.dmg.bin
+  arquivo_local: null
+  sha256: 8b725344bec7ef8b6a75ec86c1cd7a29089163360012350b98461d088dbcbb68
+  tamanho_bytes: 2453504
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Power Mac G4 com SuperDrive interno
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0229.20021107.K5thP/2Z/PowerMacSuperDriveUpdt.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 b35614f7dff47af6168a202f642d4b6a6a61a7b5.
+- id: 10.2-drv-modem-1.0
+  os_version: 10.2 Jaguar
+  categoria: Driver
+  nome_oficial: Mac OS X Modem Update 1.0
+  arquivo_esperado: MacOSXModemUpdate.dmg.bin
+  arquivo_local: null
+  sha256: 92bb2c760d277ac4a9900f210fd846dd12f1b8546d2fe4d97a859e8892ff5fbe
+  tamanho_bytes: 586624
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.2 ou 10.2.1
+  substituido_por: 10.2-sys-combo-10.2.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0238.20021007.R5h9K/2Z/MacOSXModemUpdate.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 da6500e9d205970f8653891fd8f7d53a838bfa05.
+- id: 10.2-app-keynote-1.1
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: Keynote 1.1
+  arquivo_esperado: KeynoteUpdate1.1.dmg
+  arquivo_local: null
+  sha256: 6669370d85499c08cecb44a3823934aa9d599a9c188b3f2ea01fc4313c3eb3ac
+  tamanho_bytes: 31576641
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Keynote 1.0
+  - Mac OS X 10.2
+  substituido_por: 10.2-swcdn-061-1683-keynoteupdate111
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iWork/Keynote/061-0483.20030603.MPkt8/KeynoteUpdate1.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 a30cfebb25a93c8d6c4f4212f7d720eac4e072e8.
+- id: 10.2-app-idvd-3.0.1
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iDVD 3.0.1 Update
+  arquivo_esperado: iDVD301Updater.dmg
+  arquivo_local: null
+  sha256: 50b21e8dc5bf3f2bb9ae5da22c969974c624dfc562e6673b3624b3205e0313f9
+  tamanho_bytes: 4396279
+  build_ou_versao: 3.0.1
+  pre_requisitos:
+  - iDVD 3
+  - Mac OS X 10.1.5 ou posterior
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0510.20030710.654rt/iDVD301Updater.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 cef2be5d922fcfae2f90b650d4f6572302daa1fd.
+- id: 10.2-app-ard-admin-2.1
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: Apple Remote Desktop 2.1 Admin
+  arquivo_esperado: RemoteDesktopAdmin210.dmg
+  arquivo_local: null
+  sha256: 75b989358cfd2758e34f24ab1bec429333911e7039b0eea476dae64ba9ca0dde
+  tamanho_bytes: 17241034
+  build_ou_versao: '2.1'
+  pre_requisitos:
+  - Apple Remote Desktop 2 já instalado
+  - Mac OS X 10.2.8 ou posterior
+  substituido_por: 10.3-app-ard-admin-2.2
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1371.20041011.RdAm4/RemoteDesktopAdmin210.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 6f20a2e8d37eb10fb1f5e1da2fc5c8ab7ba323dd.
+- id: 10.2-app-ard-client-2.1
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: Apple Remote Desktop 2.1 Client
+  arquivo_esperado: RemoteDesktopClient210.dmg
+  arquivo_local: null
+  sha256: 866267516f0c62c2a28640fd154cbcf212983e87874b9e5d9050b839c536216d
+  tamanho_bytes: 7496171
+  build_ou_versao: '2.1'
+  pre_requisitos:
+  - Mac OS X 10.2.8 ou posterior
+  substituido_por: 10.3-app-ard-client-2.2
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1369.20041011.CtAdm/RemoteDesktopClient210.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 64d60dd2f593e1c0beb2932d7361031318d79ace.

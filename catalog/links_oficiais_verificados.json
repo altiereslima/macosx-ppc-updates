@@ -1,7 +1,7 @@
 {
   "esquema": "1.0",
   "gerado_por": "scripts/verify_apple_links.py",
-  "verificado_em": "2026-12-24",
+  "verificado_em": "2026-12-25",
   "criterios": [
     "Só URLs em host oficial Apple, copiadas da página de referência indicada.",
     "Só para itens sem link Apple OK_200 nos YAMLs (os 49 originais nunca mudam).",
@@ -22,7 +22,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.1-sec-7-18-02",
@@ -37,7 +37,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.1-sec-2002-08-02",
@@ -52,7 +52,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.1-sec-2002-08-20",
@@ -67,7 +67,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2003-11-19",
@@ -82,7 +82,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2004-05-03",
@@ -97,7 +97,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-kb-sec-2004-05-24jag",
@@ -112,7 +112,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2004-06-07",
@@ -127,7 +127,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2004-08-09",
@@ -142,7 +142,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2004-12-02",
@@ -157,7 +157,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.1-sec-2004-01-26",
@@ -172,7 +172,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2003-12-05",
@@ -187,7 +187,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2004-02-23",
@@ -202,7 +202,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2004-09-07",
@@ -217,7 +217,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2004-09-16",
@@ -232,7 +232,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2004-09-30",
@@ -247,7 +247,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2005-001",
@@ -262,7 +262,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2004-09-16",
@@ -277,7 +277,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2005-002-java",
@@ -292,7 +292,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2005-005",
@@ -307,7 +307,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2005-008",
@@ -322,7 +322,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2005-009",
@@ -337,7 +337,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2006-002",
@@ -352,7 +352,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2006-004",
@@ -367,7 +367,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2006-005",
@@ -382,7 +382,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2006-006",
@@ -397,7 +397,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2006-007",
@@ -412,7 +412,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2007-001",
@@ -427,7 +427,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2007-002",
@@ -442,7 +442,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2007-003",
@@ -457,7 +457,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2007-005",
@@ -472,7 +472,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2007-006",
@@ -487,7 +487,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-sec-2007-007",
@@ -502,7 +502,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://theapplewiki.com/wiki/Mac_Security_Updates",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-kb-app-ard-client-1.2.4",
@@ -517,7 +517,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "https://tweakers.net/downloads/5250/apple-remote-desktop-124.html",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-fw-pmg5-5.1.4",
@@ -532,7 +532,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "docs/etapa2_links_prioridade_media.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-fw-pmg5-late2004-1.0",
@@ -547,7 +547,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "docs/etapa2_links_prioridade_media.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.4-fw-pmg5-late2004-1.0",
@@ -562,7 +562,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "docs/etapa2_links_prioridade_media.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.0-fw-g4-agp-4.2.8",
@@ -577,7 +577,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "docs/etapa2_links_prioridade_media.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.0-fw-g4-cube-4.1.9",
@@ -592,7 +592,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "docs/etapa2_links_prioridade_media.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.0-fw-imac-slot-4.1.9",
@@ -607,7 +607,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "docs/etapa2_links_prioridade_media.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.0-fw-imac-tray-1.2",
@@ -622,7 +622,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "docs/etapa2_links_prioridade_media.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.0-fw-ibook-4.1.7",
@@ -637,7 +637,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "docs/etapa2_links_prioridade_media.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.0-fw-powerbook-4.2.9",
@@ -652,7 +652,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "docs/etapa2_links_prioridade_media.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-app-safari-1.3.1",
@@ -667,7 +667,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "docs/acervo_rodada_2026-12-24.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.1-app-dvdplayer-3.1.1",
@@ -682,7 +682,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "docs/acervo_rodada_2026-12-24.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2003-03-03",
@@ -697,7 +697,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "docs/acervo_rodada_2026-12-24.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2003-03-24",
@@ -712,7 +712,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "docs/acervo_rodada_2026-12-24.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2003-06-09",
@@ -727,7 +727,7 @@
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
       "referencia": "docs/acervo_rodada_2026-12-24.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-sec-2003-07-14",
@@ -742,7 +742,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "docs/acervo_rodada_2026-12-24.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.4-drv-airport-5.3.2",
@@ -757,7 +757,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "docs/acervo_rodada_2026-12-24.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.5-drv-airport-5.3.2",
@@ -772,7 +772,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "docs/acervo_rodada_2026-12-24.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.3-app-ical-1.5.5",
@@ -787,7 +787,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "docs/links_faltantes_muse_2026-12-24.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-drv-bluetooth-1.3.3",
@@ -802,7 +802,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "docs/links_faltantes_muse_2026-12-24.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-drv-bluetooth-1.3.4",
@@ -817,7 +817,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "docs/links_faltantes_muse_2026-12-24.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-drv-graphics-1.0",
@@ -832,7 +832,7 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "docs/links_faltantes_muse_2026-12-24.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
     },
     {
       "alvo_id": "10.2-fw-nvidia-fcode-1.1",
@@ -847,7 +847,247 @@
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
       "referencia": "docs/links_faltantes_muse_2026-12-24.md",
-      "verificado_em": "2026-12-24"
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.0-sec-websharing",
+      "url": "https://download.info.apple.com/Mac_OS_X/062-8454.20010720/2z/WebSharingUpdate.dmg.bin",
+      "host": "download.info.apple.com",
+      "arquivo": "WebSharingUpdate.dmg.bin",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 2795776,
+      "aceita_range": true,
+      "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.0-rt-mrj-2.2.5",
+      "url": "https://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/English-North_American/Macintosh/System/Java/MRJ_2.2.5.smi.bin",
+      "host": "download.info.apple.com",
+      "arquivo": "MRJ_2.2.5.smi.bin",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 5416960,
+      "aceita_range": true,
+      "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.1-sys-netupd-1.0",
+      "url": "https://download.info.apple.com/Mac_OS_X/082-0365.20020620/2z/NetworkingUpdate.dmg.bin",
+      "host": "download.info.apple.com",
+      "arquivo": "NetworkingUpdate.dmg.bin",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 289920,
+      "aceita_range": true,
+      "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.1-rt-java-1.3.1-u1",
+      "url": "https://download.info.apple.com/Mac_OS_X/062-9520.20020221/2z/Java1.3.1Update1.dmg.bin",
+      "host": "download.info.apple.com",
+      "arquivo": "Java1.3.1Update1.dmg.bin",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 21661440,
+      "aceita_range": true,
+      "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.1-kb-fw-open-firmware-password-1.0.2",
+      "url": "https://download.info.apple.com/Mac_OS_X/062-9138.20011220/us/Open_Firmware_Password.dmg.bin",
+      "host": "download.info.apple.com",
+      "arquivo": "Open_Firmware_Password.dmg.bin",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 447872,
+      "aceita_range": true,
+      "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.2-rt-java-1.4.1-u1",
+      "url": "https://download.info.apple.com/Mac_OS_X/061-0940.20031119.3498K/0Z/Java141Update1.dmg",
+      "host": "download.info.apple.com",
+      "arquivo": "Java141Update1.dmg",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 40145668,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.3-app-x11-base",
+      "url": "https://download.info.apple.com/Mac_OS_X/061-0859.20031027.WPr65/X11User.dmg",
+      "host": "download.info.apple.com",
+      "arquivo": "X11User.dmg",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 45105985,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.3-rt-java-1.4.2-u1",
+      "url": "https://download.info.apple.com/Mac_OS_X/061-1106.20040810.jv141/Java142Update1.dmg",
+      "host": "download.info.apple.com",
+      "arquivo": "Java142Update1.dmg",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 27272034,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.3-rt-java-1.4.2-u2",
+      "url": "https://download.info.apple.com/Mac_OS_X/061-1424.20040923.JvVA2/Java142Update2.dmg",
+      "host": "download.info.apple.com",
+      "arquivo": "Java142Update2.dmg",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 27270427,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.3-rt-java3d-jai",
+      "url": "https://download.info.apple.com/Mac_OS_X/061-0992.20031217.vAAjD/Java3D_and_JAI.dmg",
+      "host": "download.info.apple.com",
+      "arquivo": "Java3D_and_JAI.dmg",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 7393987,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.3-drv-ethernet",
+      "url": "https://download.info.apple.com/Mac_OS_X/061-1546.20041123.FwEpA/EthernetUpdatePan.dmg",
+      "host": "download.info.apple.com",
+      "arquivo": "EthernetUpdatePan.dmg",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 241471,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.3-drv-airport-2005-001",
+      "url": "https://download.info.apple.com/Mac_OS_X/061-2127.20051107.AptPth/AirPortPan2005-001.dmg",
+      "host": "download.info.apple.com",
+      "arquivo": "AirPortPan2005-001.dmg",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 579657,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.4-drv-airport-5.4.2",
+      "url": "https://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/Mac_OS_X/downloads/061-6239.20090603.qs23E/AirPortUtility.dmg",
+      "host": "download.info.apple.com",
+      "arquivo": "AirPortUtility.dmg",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 17682778,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.3-sys-dst-2007",
+      "url": "https://download.info.apple.com/Mac_OS_X/061-3040.20070215.qwU93/DSTUpdatePan-001.dmg",
+      "host": "download.info.apple.com",
+      "arquivo": "DSTUpdatePan-001.dmg",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 4416623,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.3-app-ichat-av-2.1",
+      "url": "https://download.info.apple.com/Mac_OS_X/061-1221.20040426.EBled/iChatAV21.dmg",
+      "host": "download.info.apple.com",
+      "arquivo": "iChatAV21.dmg",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 4292575,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.1-app-qt-6.3.1",
+      "url": "https://download.info.apple.com/Mac_OS_X/061-1157.20040427.glve3/QuickTime631.dmg",
+      "host": "download.info.apple.com",
+      "arquivo": "QuickTime631.dmg",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 18306060,
+      "aceita_range": true,
+      "assinatura": "UDIF (koly)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
     }
   ],
   "recusados": []

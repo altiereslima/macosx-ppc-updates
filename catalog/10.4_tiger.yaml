@@ -250,31 +250,32 @@
 - id: 10.4-app-itunes-9.2.1
   os_version: 10.4 Tiger
   categoria: Aplicativo
-  nome_oficial: iTunes 9.2.1 (G4/G5) / iTunes 9.1.1 (G3)
+  nome_oficial: iTunes 9.2.1 (G4/G5)
   arquivo_esperado: iTunes9.2.1.dmg
   arquivo_local: null
   sha256: null
   tamanho_bytes: 106754220
-  build_ou_versao: 9.2.1 / 9.1.1
+  build_ou_versao: 9.2.1
   pre_requisitos:
   - Mac OS X 10.4.11
   - QuickTime 7.6+
+  - G4 ou G5 na rota PowerPC deste catálogo
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 12
   fonte_url: http://appldnld.apple.com/iTunes9/061-8725.20100722.Bhnyt/iTunes9.2.1.dmg
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Último iTunes oficial no Tiger: 9.2.1 em G4/G5, 9.1.1 em G3. Link oficial
-    Apple HTTP 200 direto (appldnld.apple.com, iTunes9.2.1.dmg, 106.754.220 bytes).'
+  notas: Esta ficha baixa exclusivamente a versão 9.2.1. O iTunes 9.1.1 para G3 tem
+    ficha e DMG próprios.
 - id: 10.4-drv-airport-5.4.2
   os_version: 10.4 Tiger
   categoria: Driver
   nome_oficial: AirPort Utility 5.4.2 (Tiger)
-  arquivo_esperado: AirPortUtility5.4.2.dmg
+  arquivo_esperado: AirPortUtility.dmg
   arquivo_local: null
-  sha256: null
-  tamanho_bytes: null
+  sha256: f1ef7f27c625aedd9a02bc4bdfa8cc164d311452520671c2a91f6a9b7928496f
+  tamanho_bytes: 17682778
   build_ou_versao: 5.4.2
   pre_requisitos:
   - Mac OS X 10.4.11
@@ -519,3 +520,1820 @@
     support.apple.com/106877). Universal (PowerPC e Intel). A 5.4.2 (10.4-drv-airport-5.4.2)
     é mais nova, mas ainda está sem link: até achá-la, esta é a mais nova que dá para baixar
     para o Tiger. Achado em docs/acervo_rodada_2026-12-24.md.'
+- id: 10.4-app-qt-7.6
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.6 (Tiger)
+  arquivo_esperado: QuickTime76_Tiger.dmg
+  arquivo_local: null
+  sha256: 2a451c0ff038d08c846cdddd16df23d822c50ab953c9e4bb2ebe2df8622c1778
+  tamanho_bytes: 66160027
+  build_ou_versao: '7.6'
+  pre_requisitos:
+  - Mac OS X 10.4.10+
+  substituido_por: 10.4-app-qt-7.6.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-5368.20090121.C13C9E/QuickTime76_Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Download oficial conferido. Ficha Apple https://support.apple.com/en-us/106665. Fora da rota essencial.
+- id: 10.4-app-qt-broadcaster-1.5.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: QuickTime Broadcaster 1.5.3
+  arquivo_esperado: QuickTimeBroadcaster.dmg
+  arquivo_local: null
+  sha256: 4d51a602e4ffd092386fb9001d8cc1133127052419f08bea8ec456a9bd3a92c7
+  tamanho_bytes: 1076648
+  build_ou_versao: 1.5.3
+  pre_requisitos:
+  - Mac OS X 10.4.10+
+  - PowerPC G3 de 400 MHz ou superior
+  - 256 MB de RAM
+  - FireWire
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-5774.20090127.BBoZG/QuickTimeBroadcaster.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Download oficial conferido. Ficha Apple https://support.apple.com/en-us/106577. Fora da rota essencial.
+- id: 10.4-app-qt-7.5.5
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.5.5 (Tiger)
+  arquivo_esperado: QuickTime755_Tiger.dmg
+  arquivo_local: null
+  sha256: 375fbb626455acc8e1ecf470efabd3d7b8d461b41adc4581d85c1d084fe629ed
+  tamanho_bytes: 63108484
+  build_ou_versao: 7.5.5
+  pre_requisitos:
+  - Mac OS X 10.4.9
+  substituido_por: 10.4-app-qt-7.6.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4702.20080909.9dlc2/QuickTime755_Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG oficial baixado integralmente. Versão histórica, fora da rota limpa. Ficha Apple: https://support.apple.com/kb/DL28?locale=es_LAMR&viewlocale=es_LAMR'
+- id: 10.4-app-safari-4.0-40b27
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 4.0 (Tiger, 40B27)
+  arquivo_esperado: Safari4.0Tiger_40B27.dmg
+  arquivo_local: null
+  sha256: 04452dce78e0485dfd3e426b051479fb07d89415dacac1594c0dd954ad3b52fe
+  tamanho_bytes: 30522073
+  build_ou_versao: 40B27
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  - Security Update 2009-002
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari4/061-6682.20090610.Lop0O/Safari4.0Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG oficial baixado integralmente. Versão histórica, fora da rota limpa. Ficha Apple: https://support.apple.com/pt-br/104189'
+- id: 10.4-app-safari-4.0-40b26
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 4.0 (Tiger, 40B26)
+  arquivo_esperado: Safari4.0Tiger_40B26.dmg
+  arquivo_local: null
+  sha256: 5f41d3f0d22ab47c1d0fbd6588f0f9fc8349b5592d7122e9b7c6c626468ffccf
+  tamanho_bytes: 30520372
+  build_ou_versao: 40B26
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  - Security Update 2009-002
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari4/061-6145.20090608.Li7h/Safari4.0Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG oficial baixado integralmente. Versão histórica, fora da rota limpa. Ficha Apple: https://support.apple.com/pt-br/104189'
+- id: 10.4-app-safari-4.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 4.1 (Tiger)
+  arquivo_esperado: Safari4.1Tiger.dmg
+  arquivo_local: null
+  sha256: e0e6d055102f45532a74f90fab9c78ddbb38708ab632ac346ad6d9e00f970014
+  tamanho_bytes: 30894907
+  build_ou_versao: '4.1'
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari5/061-7134.20100607.AzswE/Safari4.1Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG oficial baixado integralmente. Versão histórica, fora da rota limpa. Ficha Apple: https://support.apple.com/pt-br/104188'
+- id: 10.4-app-safari-4.0.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 4.0.2 (Tiger)
+  arquivo_esperado: Safari4.0.2Tiger.dmg
+  arquivo_local: null
+  sha256: c6af8c59770b355f9d2ce4a01ed80e291a49eaf363e10b1098756c94b3990746
+  tamanho_bytes: 27223165
+  build_ou_versao: 4.0.2
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari4/061-6764.20090708.Sedw2/Safari4.0.2Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG oficial baixado integralmente. Versão histórica, fora da rota limpa. Ficha Apple: https://support.apple.com/pt-br/104189'
+- id: 10.4-app-safari-4.0.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 4.0.3 (Tiger)
+  arquivo_esperado: Safari4.0.3Tiger.dmg
+  arquivo_local: null
+  sha256: 07f0a07be2d11a35dcb5b75014a205c2a79fd106fe25ba4fce24a726f63412db
+  tamanho_bytes: 27463158
+  build_ou_versao: 4.0.3
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari4/061-6725.20090811.CfPol/Safari4.0.3Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG oficial baixado integralmente. Versão histórica, fora da rota limpa. Ficha Apple: https://support.apple.com/pt-br/104189'
+- id: 10.4-app-safari-4.0.4
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 4.0.4 (Tiger)
+  arquivo_esperado: Safari4.0.4Tiger.dmg
+  arquivo_local: null
+  sha256: fb42f2051ed76db2dccaca8f080acb454b60254667c03c81a5403ed9e0a4cffe
+  tamanho_bytes: 28045569
+  build_ou_versao: 4.0.4
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari4/061-7330.20091111.TRGFr/Safari4.0.4Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG oficial baixado integralmente. Versão histórica, fora da rota limpa. Ficha Apple: https://support.apple.com/pt-br/104189'
+- id: 10.4-app-safari-4.0.5
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 4.0.5 (Tiger)
+  arquivo_esperado: Safari4.0.5Tiger.dmg
+  arquivo_local: null
+  sha256: c734b8e4c8bc62391a01fe8018a3900110d2dfd2264370aa9580b23fa743b218
+  tamanho_bytes: 28085488
+  build_ou_versao: 4.0.5
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari4/061-7785.20100311.TgrS4/Safari4.0.5Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG oficial baixado integralmente. Versão histórica, fora da rota limpa. Ficha Apple: https://support.apple.com/pt-br/104188'
+- id: 10.4-sys-delta-10.4.1
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.1 Delta (Client PPC)
+  arquivo_esperado: MacOSXUpdate10.4.1.dmg
+  arquivo_local: null
+  sha256: ee8b27f7e93bc5ea67b173777f7876f81de6c7ec276dad871ee9ee1feead0d2d
+  tamanho_bytes: 37941965
+  build_ou_versao: 10.4.1
+  pre_requisitos:
+  - Mac OS X 10.4 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1752.20050516.UdTg41/MacOSXUpdate10.4.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito: https://support.apple.com/pt-br/104190.'
+- id: 10.4-sys-delta-10.4.2
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.2 Delta (Client PPC)
+  arquivo_esperado: MacOSXUpdate10.4.2.dmg
+  arquivo_local: null
+  sha256: f66b8a3683e3d149372ef89522f1005cefa78ee4c83382467abe14669050d147
+  tamanho_bytes: 45259757
+  build_ou_versao: 10.4.2
+  pre_requisitos:
+  - Mac OS X 10.4.1 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1847.20050712.mDCmb2/MacOSXUpdate10.4.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA23298.html.'
+- id: 10.4-sys-combo-10.4.2
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.2 Combo (Client PPC)
+  arquivo_esperado: MacOSXUpdateCombo10.4.2.dmg
+  arquivo_local: null
+  sha256: 81aaab0d3276c71995a26ab4d899a5a4d7abb6a7e08e4887b055515982449dab
+  tamanho_bytes: 58335193
+  build_ou_versao: 10.4.2
+  pre_requisitos:
+  - Mac OS X 10.4 a 10.4.1 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1851.20050712.Cmb2C/MacOSXUpdateCombo10.4.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA23298.html.'
+- id: 10.4-sys-delta-10.4.3
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.3 Delta (Client PPC)
+  arquivo_esperado: MacOSXUpdate10.4.3.dmg
+  arquivo_local: null
+  sha256: 7ef7630467e5b48a7a472563899ebbc81993d6065837a70581342f7949b0ca4f
+  tamanho_bytes: 98383679
+  build_ou_versao: 10.4.3
+  pre_requisitos:
+  - Mac OS X 10.4.2 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1935.20051031.Cln43D/MacOSXUpdate10.4.3.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA23396.html.'
+- id: 10.4-sys-combo-10.4.3
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.3 Combo (Client PPC)
+  arquivo_esperado: MacOSXUpdateCombo10.4.3.dmg
+  arquivo_local: null
+  sha256: 9b61c8aed3341fa363d3210f5d26502835933092f5c92aae76e60e53fcdaf852
+  tamanho_bytes: 110584228
+  build_ou_versao: 10.4.3
+  pre_requisitos:
+  - Mac OS X 10.4 a 10.4.2 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1936.20051031.cb43CL/MacOSXUpdateCombo10.4.3.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA23396.html.'
+- id: 10.4-sys-delta-10.4.4
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.4 Delta (Client PPC)
+  arquivo_esperado: MacOSXUpdate10.4.4.dmg
+  arquivo_local: null
+  sha256: ea8bcd77b424bd10b5c8a1a432c65e535deeeebeea16ad52d9b68c677ba2794a
+  tamanho_bytes: 55160643
+  build_ou_versao: 10.4.4
+  pre_requisitos:
+  - Mac OS X 10.4.3 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2279.20060110.Mx44DLt/MacOSXUpdate10.4.4.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA23725.html.'
+- id: 10.4-sys-combo-10.4.4
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.4 Combo (Client PPC)
+  arquivo_esperado: MacOSXUpdateCombo10.4.4.dmg
+  arquivo_local: null
+  sha256: f509013dfcf36ef5ad8829443da64c8f3ef8da562fe816054e59a04be63f8d32
+  tamanho_bytes: 121757173
+  build_ou_versao: 10.4.4
+  pre_requisitos:
+  - Mac OS X 10.4 a 10.4.3 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2278.20060110.Cb1044X/MacOSXUpdateCombo10.4.4.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA23725.html.'
+- id: 10.4-sys-delta-10.4.5
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.5 Delta (Client PPC)
+  arquivo_esperado: MacOSXUpd10.4.5PPC.dmg
+  arquivo_local: null
+  sha256: 453783090e171230a48c3f81d5385c20dd64ff7a19e8ed002a61e51fb0a4df45
+  tamanho_bytes: 15236229
+  build_ou_versao: 10.4.5
+  pre_requisitos:
+  - Mac OS X 10.4.4 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2312.20060214.dt45X/MacOSXUpd10.4.5PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA23880.html.'
+- id: 10.4-sys-combo-10.4.5
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.5 Combo (Client PPC)
+  arquivo_esperado: MacOSXUpdCombo10.4.5PPC.dmg
+  arquivo_local: null
+  sha256: e09ea0e7dff5da0469743fbce400fcbfd6313df9d4641db28d42041d196ee6cd
+  tamanho_bytes: 125917380
+  build_ou_versao: 10.4.5
+  pre_requisitos:
+  - Mac OS X 10.4 a 10.4.4 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2313.20060214.CM45X/MacOSXUpdCombo10.4.5PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA23880.html.'
+- id: 10.4-sys-delta-10.4.6
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.6 Delta (Client PPC)
+  arquivo_esperado: MacOSXUpd10.4.6PPC.dmg
+  arquivo_local: null
+  sha256: 3355ace7793a2f84ea4098f9e75e1bd79c5e15b072477ce76943b767b8dd9672
+  tamanho_bytes: 66682425
+  build_ou_versao: 10.4.6
+  pre_requisitos:
+  - Mac OS X 10.4.5 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2347.20060403.Gvfr46/MacOSXUpd10.4.6PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA23981.html.'
+- id: 10.4-sys-combo-10.4.6
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.6 Combo (Client PPC)
+  arquivo_esperado: MacOSXUpdCombo10.4.6PPC.dmg
+  arquivo_local: null
+  sha256: 2012df08f9d259ae5b456b3e84cc7b6ee15a2c0dd729e528564344d216079a05
+  tamanho_bytes: 142037930
+  build_ou_versao: 10.4.6
+  pre_requisitos:
+  - Mac OS X 10.4 a 10.4.5 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2348.20060403.Rvdr46/MacOSXUpdCombo10.4.6PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA23981.html.'
+- id: 10.4-sys-delta-10.4.7
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.7 Delta (Client PPC)
+  arquivo_esperado: MacOSXUpd10.4.7PPC.dmg
+  arquivo_local: null
+  sha256: e58517aa9d094266ffc996e2a7059bd28ebcd9c43ae67df32c123fa3cb8261ea
+  tamanho_bytes: 67465115
+  build_ou_versao: 10.4.7
+  pre_requisitos:
+  - Mac OS X 10.4.6 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2606.20060627.1047ppc/MacOSXUpd10.4.7PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA24142.html.'
+- id: 10.4-sys-combo-10.4.7
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.7 Combo (Client PPC)
+  arquivo_esperado: MacOSXUpdCombo10.4.7PPC.dmg
+  arquivo_local: null
+  sha256: 7e51c52429c449e0e780d1f4f18ab8354f756a29a8480eac931c9dfa9125a604
+  tamanho_bytes: 151883531
+  build_ou_versao: 10.4.7
+  pre_requisitos:
+  - Mac OS X 10.4 a 10.4.6 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2607.20060627.47cmbppc/MacOSXUpdCombo10.4.7PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA24142.html.'
+- id: 10.4-sys-delta-10.4.8
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.8 Delta (Client PPC)
+  arquivo_esperado: MacOSXUpd10.4.8PPC.dmg
+  arquivo_local: null
+  sha256: 24413d9641b7e1f76e191c41b74a1ac2abda05bff8b2af56210dde0b00014896
+  tamanho_bytes: 32006203
+  build_ou_versao: 10.4.8
+  pre_requisitos:
+  - Mac OS X 10.4.7 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2648.20060929.sUmpD/MacOSXUpd10.4.8PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA24306.html.'
+- id: 10.4-sys-combo-10.4.8
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.8 Combo (Client PPC)
+  arquivo_esperado: MacOSXUpdCombo10.4.8PPC.dmg
+  arquivo_local: null
+  sha256: 45175e558d1acabbc32cc830588df8b1a675e2073c4d6d66dcda5313f88289a7
+  tamanho_bytes: 155607622
+  build_ou_versao: 10.4.8
+  pre_requisitos:
+  - Mac OS X 10.4 a 10.4.7 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2649.20060929.UpMpC/MacOSXUpdCombo10.4.8PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Requisito conferido: https://savagetaylor.com/TIL/TA24306.html.'
+- id: 10.4-sys-delta-10.4.9
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.9 Delta (Client PPC)
+  arquivo_esperado: MacOSXUpd10.4.9PPC.dmg
+  arquivo_local: null
+  sha256: 389e51add9157d728954829886418f321b1e52a6e0e16d61e2cd8d0c3ca5f737
+  tamanho_bytes: 75441834
+  build_ou_versao: 10.4.9
+  pre_requisitos:
+  - Mac OS X 10.4.8 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3167.20070313.eW3vC/MacOSXUpd10.4.9PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Condições internas do instalador Apple conferidas estaticamente;
+    a faixa não é recomendação de reinstalação.
+- id: 10.4-sys-combo-10.4.9
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.9 Combo (Client PPC)
+  arquivo_esperado: MacOSXUpdCombo10.4.9PPC.dmg
+  arquivo_local: null
+  sha256: 2a8c6cf160db605f96c7f4de0f7104f1338df93549a1c9afe39fd2b303fa5060
+  tamanho_bytes: 170642435
+  build_ou_versao: 10.4.9
+  pre_requisitos:
+  - Mac OS X 10.4 a 10.4.8 PPC (build 8A428 ou posterior)
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3169.20070313.iKwq2/MacOSXUpdCombo10.4.9PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Condições internas do instalador Apple conferidas estaticamente;
+    a faixa não é recomendação de reinstalação.
+- id: 10.4-sys-delta-10.4.10
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.10 Delta (Client PPC)
+  arquivo_esperado: MacOSXUpd10.4.10PPC.dmg
+  arquivo_local: null
+  sha256: 5d3a70e86258845d5c128801d8de4b74d167ac2d5a13c2bf5191ea2e51072f1b
+  tamanho_bytes: 25399375
+  build_ou_versao: 10.4.10
+  pre_requisitos:
+  - Mac OS X 10.4.9 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3344.20070602.b1vC4/MacOSXUpd10.4.10PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Condições internas do instalador Apple conferidas estaticamente;
+    a faixa não é recomendação de reinstalação.
+- id: 10.4-sys-combo-10.4.10
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.10 Combo (Client PPC)
+  arquivo_esperado: MacOSXUpdCombo10.4.10PPC.dmg
+  arquivo_local: null
+  sha256: 78821d1b376bfd9315fc76d2adb135bbf1927e9bd584fd094e8a3011a36f6d9f
+  tamanho_bytes: 172644337
+  build_ou_versao: 10.4.10
+  pre_requisitos:
+  - Mac OS X 10.4 a 10.4.9 PPC (build 8A428 ou posterior)
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3346.20070620.4uYn7/MacOSXUpdCombo10.4.10PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Instalador histórico do Tiger Client PowerPC; fora da rota limpa. DMG oficial
+    integral verificado. Condições internas do instalador Apple conferidas estaticamente;
+    a faixa não é recomendação de reinstalação.
+- id: 10.4-sys-delta-10.4.11-dmg
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.4.11 Delta (Client PPC) — DMG
+  arquivo_esperado: MacOSXUpd10.4.11PPC.dmg
+  arquivo_local: null
+  sha256: e47b25a1a1c886b6f8c76be619df81fbd2edcbfbf8c525f1c461d33519aefe09
+  tamanho_bytes: 71219833
+  build_ou_versao: 10.4.11
+  pre_requisitos:
+  - Mac OS X 10.4.10 PPC
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3459.20071114.9Gj5t/MacOSXUpd10.4.11PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Variante DMG do Delta; o catálogo já lista a distribuição TAR. DMG oficial
+    integral verificado. Requisito: https://savagetaylor.com/TIL/TA24901.html.'
+- id: 10.4-app-qt-7.5
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.5 (Tiger)
+  arquivo_esperado: QuickTime75_Tiger.dmg
+  arquivo_local: null
+  sha256: 9aacbbdb3285a8c676a7bdff6a7df2506ce183f44c8666b022f4737312a24b75
+  tamanho_bytes: 55364326
+  build_ou_versao: '7.5'
+  pre_requisitos:
+  - Mac OS X 10.4.9 ou posterior da série 10.4
+  substituido_por: 10.4-app-qt-7.6.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-4451.20080609.nJu0o/QuickTime75_Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico; fora da rota limpa. DMG Apple integral verificado.
+    Fonte: https://support.apple.com/pt-br/104189.'
+- id: 10.4-app-itunes-9.1.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 9.1.1 para Mac
+  arquivo_esperado: iTunes9.1.1.dmg
+  arquivo_local: null
+  sha256: 3eb8887015a6d01237a09bb17740e7ea2f8a6d84aa3413822fa60f3dbba3d0d6
+  tamanho_bytes: 98180859
+  build_ou_versao: 9.1.1
+  pre_requisitos:
+  - Mac OS X 10.4.11 ou posterior
+  substituido_por: 10.4-app-itunes-9.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/iTunes9/061-8202.20100427.5vfkH/iTunes9.1.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: "DMG oficial integral. O Leia-Me da Apple pede PowerPC G4 ou G5: não serve para Mac G3 (o último para G3 é o 8.2.1). Ficha: https://support.apple.com/kb/DL1036"
+- id: 10.4-app-itunes-9.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 9.1 (Mac)
+  arquivo_esperado: iTunes9.1.dmg
+  arquivo_local: null
+  sha256: 1ada934117bfa02372caf3108df8a00ce4d41787c5adaa5fdd31d28c01b8c4bf
+  tamanho_bytes: 98151588
+  build_ou_versao: '9.1'
+  pre_requisitos:
+  - Mac OS X 10.4.11 ou posterior; CPU mínima exata não conferida nesta ficha
+  substituido_por: 10.4-app-itunes-9.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/iTunes9/061-7203.20100330.XswP8/iTunes9.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG oficial Apple integral verificado. Fonte: https://support.apple.com/en-ie/104188.'
+- id: 10.4-app-itunes-9.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 9.2 (Mac)
+  arquivo_esperado: iTunes9.2.dmg
+  arquivo_local: null
+  sha256: 6b9d05342c266b36546fdd7da245b785ad18419f13d0dced8b2b654c17541e77
+  tamanho_bytes: 106944273
+  build_ou_versao: '9.2'
+  pre_requisitos:
+  - Mac OS X 10.4.11 ou posterior
+  - PowerPC G4 ou G5 na rota PPC; 512 MB de RAM
+  - QuickTime 7.6 ou posterior; Safari 4.0.3 ou posterior
+  substituido_por: 10.4-app-itunes-9.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/iTunes9/061-8440.20100616.Tnzs2/iTunes9.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG oficial Apple integral verificado. Fonte: https://support.apple.com/pt-br/112621.'
+- id: 10.4-app-safari-3.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 3.1 (Tiger)
+  arquivo_esperado: Safari31UpdTiger.dmg
+  arquivo_local: null
+  sha256: 692593cdde709c3e7c9634d9e9c5d19c198d743c19f5958ad8ebaf5571d3b880
+  tamanho_bytes: 51038614
+  build_ou_versao: '3.1'
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari3/061-4222.20080318.Vrie3/Safari31UpdTiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/pt-br/104189'
+- id: 10.4-app-safari-3.1.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 3.1.1 (Tiger)
+  arquivo_esperado: Safari311UpdTiger.dmg
+  arquivo_local: null
+  sha256: f9adf285578e87d09b7e8cb8c5d0e7e742193438827bd417b279df1c310656ad
+  tamanho_bytes: 51039951
+  build_ou_versao: 3.1.1
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari3/061-4591.20080416.1Swp7Y/Safari311UpdTiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/pt-br/101672'
+- id: 10.4-app-safari-3.2.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 3.2.3 (Tiger)
+  arquivo_esperado: Safari3.2.3Ti.dmg
+  arquivo_local: null
+  sha256: b4beb317b0d7ececbaeb34a5a489a5327c99b2d74ba42a4ed7461a9886229837
+  tamanho_bytes: 27567105
+  build_ou_versao: 3.2.3
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  - Security Update 2009-002
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-6195.20090429.Ti323/Safari3.2.3Ti.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/en-us/104131'
+- id: 10.4-app-safari-3.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 3.2 (Tiger)
+  arquivo_esperado: Safari3.2Ti.dmg
+  arquivo_local: null
+  sha256: 42dc5fd270e84f33369154a60a116f4cd5e26012bf6ebbcf03658156af42b830
+  tamanho_bytes: 26397471
+  build_ou_versao: '3.2'
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari3/061-5382.20081113.bghy8/Safari3.2Ti.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/pt-br/104189'
+- id: 10.4-app-safari-3.2.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 3.2.1 (Tiger)
+  arquivo_esperado: Safari321Tiger.dmg
+  arquivo_local: null
+  sha256: 919844a52ddd3c6154d7e7ec9e041a45b997ee28fc99caef6e3ebc3ad8a0356a
+  tamanho_bytes: 26392728
+  build_ou_versao: 3.2.1
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  - Última atualização de segurança da época
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari3/061-5802.20081124.dCYdh/Safari321Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/kb/DL722?locale=ja_JP&viewlocale=pt_BR'
+- id: 10.4-app-safari-3.1.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 3.1.2 (Tiger)
+  arquivo_esperado: Safari312UpdTiger.dmg
+  arquivo_local: null
+  sha256: cdfdcfa7818cf951d3a54e8fbe27ef3bc1dfcb8367c11cd921f23d12c2209d69
+  tamanho_bytes: 51596114
+  build_ou_versao: 3.1.2
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari3/061-4836.20080625.bghyu/Safari312UpdTiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/pt-br/102583'
+- id: 10.4-app-safari-4.1.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 4.1.1 (Tiger)
+  arquivo_esperado: Safari4.1.1Tiger.dmg
+  arquivo_local: null
+  sha256: 40e973c46730fb1c6432840a651189645cfcdb090cf4cc3ed01da12b3e72ad67
+  tamanho_bytes: 30961916
+  build_ou_versao: 4.1.1
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari5/061-8518.20100728.Vfrde/Safari4.1.1Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/en-au/104188'
+- id: 10.4-app-safari-4.1.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 4.1.2 (Tiger)
+  arquivo_esperado: Safari4.1.2Tiger.dmg
+  arquivo_local: null
+  sha256: 32d104414ec71f28a3fe7ce7e31f52fe6142bdf66061b58aaf3dcb901c8fd950
+  tamanho_bytes: 30958396
+  build_ou_versao: 4.1.2
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari5/061-8817.20100907.sfr52/Safari4.1.2Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/en-au/104188'
+- id: 10.4-app-safari-2.0.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Safari 2.0.1 (Tiger)
+  arquivo_esperado: SafariUpdate-2.0.1.dmg
+  arquivo_local: null
+  sha256: f4adb4155d85556426efd3cc0a5085252866dca91bda07d2474fca404eb513fe
+  tamanho_bytes: 3924661
+  build_ou_versao: 2.0.1
+  pre_requisitos:
+  - Exatamente Tiger 10.4.2 no volume de destino
+  substituido_por: 10.4-app-safari-4.1.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2044.20050829.Sfrtgr/SafariUpdate-2.0.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Servidor da Apple; DMG integral conferido sem executar. SHA-1 369d477e92d21604fe7f0c60dfd09b183ef36ac5.
+    Referência: https://webkit.org/blog/26/webkit-fixes-in-safari-201/'
+- id: 10.4-app-qt-7.4.5
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.4.5 (Tiger)
+  arquivo_esperado: QuickTime745Tiger.dmg
+  arquivo_local: null
+  sha256: 95a2fe51c4c32da988cc0081941d8c3c121df56abb27c7cbfa841a0ff853ecb3
+  tamanho_bytes: 55634372
+  build_ou_versao: 7.4.5
+  pre_requisitos:
+  - Tiger 10.4.9–10.4.11
+  substituido_por: 10.4-app-qt-7.6.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-4331.20080402.gt4RX/QuickTime745Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Servidor da Apple; DMG integral conferido sem executar. SHA-1 60c9b3e205e4995324dc53b2a4500318fc994e6b.
+    Referência: https://support.apple.com/pt-br/104189'
+- id: 10.4-app-qt-7.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.3 (Tiger)
+  arquivo_esperado: QuickTime730_Tiger.dmg
+  arquivo_local: null
+  sha256: adba0a54c73804355a996ef216bcc42d6d949866c82e31626058f0603c5e918b
+  tamanho_bytes: 51727263
+  build_ou_versao: '7.3'
+  pre_requisitos:
+  - Mac OS X 10.4.9–10.4.11
+  substituido_por: 10.4-app-qt-7.3.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-3392.20071101.6Gb2S/QuickTime730_Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple integral; SHA-1 5191e9789a9207921424185db1dc37792c7ec78e. Ficha
+    Apple arquivada: https://web.archive.org/web/20071106154502/http://www.apple.com/support/downloads/quicktime73fortiger.html'
+- id: 10.4-app-qt-7.3.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.3.1 (Tiger)
+  arquivo_esperado: QuickTime731_Tiger.dmg
+  arquivo_local: null
+  sha256: a5b8316c9c7d1f51b73d5e6db7b6a76a3f798675a73fb91f2772b21af418d135
+  tamanho_bytes: 51071395
+  build_ou_versao: 7.3.1
+  pre_requisitos:
+  - Mac OS X 10.4.9–10.4.11
+  substituido_por: 10.4-app-qt-7.4.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-4127.20071213.3Ujvo/QuickTime731_Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple integral; SHA-1 27be64dafbc4b0efb7671ca5acd14941b1ed8f98. Ficha
+    Apple arquivada: https://web.archive.org/web/20080117105543/http://www.apple.com/support/downloads/quicktime731fortiger.html'
+- id: 10.4-app-keyboard-1.1
+  os_version: 10.4 Tiger
+  categoria: Driver
+  nome_oficial: Keyboard Software Update 1.1 (Tiger)
+  arquivo_esperado: AppleKeyboardSoftware.dmg
+  arquivo_local: null
+  sha256: 5588a4e5230ce677e72f3b0c8e6344802165bcd54a0cee8af1a4593b46d412c9
+  tamanho_bytes: 33692270
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X Tiger 10.4.10–10.4.11
+  - teclado Apple de alumínio
+  - PowerPC ou Intel
+  substituido_por: 10.4-app-keyboard-1.2
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3456.20070809.b6Bt4/AppleKeyboardSoftware.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG Apple integral; SHA-1 8418b76d8dc805016def984b650eca2c4fb50687. Leia-Me
+    e Distribution Apple no DMG; é driver, não firmware.
+- id: 10.4-app-keyboard-1.2
+  os_version: 10.4 Tiger
+  categoria: Driver
+  nome_oficial: Keyboard Software Update 1.2 (Tiger)
+  arquivo_esperado: KeyboardSoftwareUpdate1.2.dmg
+  arquivo_local: null
+  sha256: 4d9913c039569217f371748f475598c21ef9442b4f55d346b15d597abcf15b0e
+  tamanho_bytes: 37030222
+  build_ou_versao: '1.2'
+  pre_requisitos:
+  - Mac OS X Tiger 10.4.10–10.4.11
+  - teclado Apple de alumínio
+  - PowerPC ou Intel
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3798.20070911.6Mo9I/KeyboardSoftwareUpdate1.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG Apple integral; SHA-1 aa2bc2e6cf22774f2bcd8b066478e5a78e9b037b. Leia-Me
+    e Distribution Apple no DMG; é driver, não firmware.
+- id: 10.4-app-qt-7.4
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.4 (Tiger)
+  arquivo_esperado: QuickTime740_Tiger.dmg
+  arquivo_local: null
+  sha256: 2c0f71fd5d9198cbd0d5c073b64930b3eb4bb2fb3ba0483cb82feaa6ee64613d
+  tamanho_bytes: 53370395
+  build_ou_versao: '7.4'
+  pre_requisitos:
+  - Tiger 10.4.9–10.4.11
+  substituido_por: 10.4-app-qt-7.4.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-4021.20080115.p9m3F/QuickTime740_Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple integral; SHA-1 a07f2780211cef4d255ef63c43f22355bfffa98d. Ficha
+    Apple: https://support.apple.com/pt-br/104189'
+- id: 10.4-app-qt-7.4.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.4.1 (Tiger)
+  arquivo_esperado: QuickTime741_Tiger.dmg
+  arquivo_local: null
+  sha256: abbb0b2348215c39ad995d45b15c42757f61a408a428a56392e2f5c2b607d346
+  tamanho_bytes: 54164708
+  build_ou_versao: 7.4.1
+  pre_requisitos:
+  - Tiger 10.4.9–10.4.11
+  substituido_por: 10.4-app-qt-7.4.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-4282.20080207.Tgr7r/QuickTime741_Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple integral; SHA-1 006ec419ad88a1d6c4a4695bad3eb9250abdc21d. Ficha
+    Apple: https://support.apple.com/pt-br/104189'
+- id: 10.4-app-idvd-7.0.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iDVD 7.0.3 Update
+  arquivo_esperado: iDVD_703.dmg
+  arquivo_local: null
+  sha256: 2ae4a6d5ff656e68add5f12e53d3501ce86b00649f195b1b942abaefa17111e9
+  tamanho_bytes: 28750083
+  build_ou_versao: 7.0.3
+  pre_requisitos:
+  - Tiger 10.4.11 ou Leopard 10.5.6+
+  - exige iDVD 7 já instalado
+  - PowerPC ou Intel
+  substituido_por: 10.4-swcdn-061-6152-idvd-704
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5756.20090126.pPoi9/iDVD_703.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG Apple integral; SHA-1 16309deea6ba8b91d0e9644a9ab3b9fb5d6aa487. Requisitos
+    verificados no pacote Apple; não executar em hardware incompatível.
+- id: 10.4-fw-bluetooth-1.2.1-ppc
+  os_version: 10.4 Tiger
+  categoria: Firmware
+  nome_oficial: Bluetooth Firmware Update 1.2.1 (PPC)
+  arquivo_esperado: BluetoothFW121PPC.dmg
+  arquivo_local: null
+  sha256: d68dc859aa34ea9bc87e1fa061b898ab7238b44634300089b7d925ac41596163
+  tamanho_bytes: 1507202
+  build_ou_versao: 1.2.1
+  pre_requisitos:
+  - Mac OS X 10.4.6+
+  - Mac PowerPC com módulo Bluetooth compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2352.20060614.Bt121pC/BluetoothFW121PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG Apple integral; SHA-1 1044ba3914378295d34f255b0cc69f0f633b2d82. Requisitos
+    verificados no pacote Apple; não executar em hardware incompatível.
+- id: 10.4-sys-dst-2007
+  os_version: 10.4 Tiger
+  categoria: Sistema
+  nome_oficial: Daylight Saving Time Update (Tiger)
+  arquivo_esperado: DSTUpdateTi-001.dmg
+  arquivo_local: null
+  sha256: 5fd45e412701e15b995813368c4f1d2433321b313053465a92d5117f0842d521
+  tamanho_bytes: 8793382
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.4.8
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3042.20070215.8uY7y/DSTUpdateTi-001.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 bc7934f5f4a063c5b97ec2b919bf865e7f23d011.
+- id: 10.4-rt-j2se50-r3
+  os_version: 10.4 Tiger
+  categoria: Runtime
+  nome_oficial: J2SE 5.0 Release 3 (Tiger)
+  arquivo_esperado: J2SE50Release3.dmg
+  arquivo_local: null
+  sha256: 948b1eeed78761487607f7b591f55a08b49f7aae8b731b4e67bd0cc8161d1eef
+  tamanho_bytes: 44322099
+  build_ou_versao: 5.0 R3
+  pre_requisitos:
+  - Mac OS X 10.4.2 ou posterior
+  substituido_por: 10.4-swcdn-061-2242-j2se50release4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2107.20051115.JVRLs3/J2SE50Release3.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 c5fe977bd9a2d145e9d122ed80768488c89dcc98.
+- id: 10.4-app-ard-admin-3.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Apple Remote Desktop 3.1 Admin
+  arquivo_esperado: RemoteDesktopAdmin310.dmg
+  arquivo_local: null
+  sha256: bb0a55a0ebac7814a1fc3c6979186b217db57fb9fb321f8eca5220122524c346
+  tamanho_bytes: 28934636
+  build_ou_versao: '3.1'
+  pre_requisitos:
+  - Apple Remote Desktop 3 já instalado
+  - Mac OS X 10.3.9 ou posterior
+  substituido_por: 10.4-app-ard-admin-3.3.2
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2581.20061116.aRiD1/RemoteDesktopAdmin310.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 b86f7fb03253c70e3cf33f6ce6c8c1491daae0a7.
+- id: 10.4-app-ard-admin-3.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Apple Remote Desktop 3.2 Admin
+  arquivo_esperado: RemoteDesktopAdmin320.dmg
+  arquivo_local: null
+  sha256: 3421123bb6add7db02e43457f1e6346dbdac50beff54c53889b513676fa00d82
+  tamanho_bytes: 36265505
+  build_ou_versao: '3.2'
+  pre_requisitos:
+  - Apple Remote Desktop 3 já instalado
+  - Mac OS X 10.3.9 ou posterior
+  substituido_por: 10.4-app-ard-admin-3.3.2
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2960.20071018.gbPq1/RemoteDesktopAdmin320.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 9c0341bc220ea026a6724cb4a58912b34395805f.
+- id: 10.4-app-ard-admin-3.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Apple Remote Desktop 3.3 Admin
+  arquivo_esperado: RemoteDesktopAdmin33.dmg
+  arquivo_local: null
+  sha256: e1a8c69e98d9d4ed0f4967a0cf43ceb4a366dfcd9a8be0f5ecb16d8c32be4109
+  tamanho_bytes: 53762537
+  build_ou_versao: '3.3'
+  pre_requisitos:
+  - Apple Remote Desktop 3 já instalado
+  - Mac OS X 10.4.11 ou 10.5.7
+  substituido_por: 10.4-app-ard-admin-3.3.2
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-7157.20090916.ft48P/RemoteDesktopAdmin33.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 d11944b39ad5bdc35c9db024391c72ab5d29617b.
+- id: 10.4-app-ard-admin-3.3.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Apple Remote Desktop 3.3.2 Admin
+  arquivo_esperado: RemoteDesktopAdmin332.dmg
+  arquivo_local: null
+  sha256: 3d60fa68a8d0bf0fe14d643c51e05c65d5326e4f70c75fd1aa17af0a25349767
+  tamanho_bytes: 53911147
+  build_ou_versao: 3.3.2
+  pre_requisitos:
+  - Apple Remote Desktop 3 já instalado
+  - Mac OS X 10.4.11 ou 10.5.7
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-8149.20100429.u3Wvj/RemoteDesktopAdmin332.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 56caac5c437ba0dcfac76c489eb5ad14c390d05d.
+- id: 10.4-app-ard-client-3.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Apple Remote Desktop 3.2 Client
+  arquivo_esperado: RemoteDesktopClient320.dmg
+  arquivo_local: null
+  sha256: d016a078fd3e06308b7dd65b28ee9afb5587b145985a79e2316da5a8105f467d
+  tamanho_bytes: 4318803
+  build_ou_versao: '3.2'
+  pre_requisitos:
+  - Mac OS X 10.3.9 ou posterior
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2959.20071018.8Y4bg/RemoteDesktopClient320.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 77a46a9bc1a637adcac3d53c1062437ad54d5b1a.
+- id: 10.4-app-backup-3.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Backup 3.2 (MobileMe)
+  arquivo_esperado: MobileMeBackupv3.2.dmg
+  arquivo_local: null
+  sha256: fa8f095a036e008b86f7ee3f311a6bdbd43b5b5d711219fc7e07cbb61b99ea42
+  tamanho_bytes: 7052816
+  build_ou_versao: '3.2'
+  pre_requisitos:
+  - Backup 3 já instalado
+  - Mac OS X 10.4.11 ou 10.5.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-6828.20100413.L32da/MobileMeBackupv3.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 95c95375b6afeeff8d967b62a879107ec678405e.
+- id: 10.4-app-aperture-1.0.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Aperture 1.0.1 Update
+  arquivo_esperado: Aperture1.0.1Update.dmg
+  arquivo_local: null
+  sha256: 8b5cea1961c3c6954b2f8c40396a0c10d1460f88094d785ee9abaab3b19c3df3
+  tamanho_bytes: 11938461
+  build_ou_versao: 1.0.1
+  pre_requisitos:
+  - Aperture 1.0
+  - Mac OS X 10.4.3 ou posterior
+  substituido_por: 10.4-swcdn-022-3732-aperture1.5.6update
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2271.20051223.apV11/Aperture1.0.1Update.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 b88bcdb0ce01beada3445d579cb84f8d171c4406.
+- id: 10.4-app-aperture-1.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Aperture 1.1 Update
+  arquivo_esperado: Aperture1.1Update.dmg
+  arquivo_local: null
+  sha256: 9c7b30614a494d13cea50950d935731b7ad9a5dd7ec3e898e3223cc60bf0d7fa
+  tamanho_bytes: 34298156
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Aperture 1.0.1
+  substituido_por: 10.4-swcdn-022-3732-aperture1.5.6update
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/ProApps/061-2462.20060412.aPt11/Aperture1.1Update.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 82f1eaeb928bf94a54f6385f14e5fee17c44f843.
+- id: 10.4-app-aperture-1.1.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Aperture 1.1.1 Update
+  arquivo_esperado: Aperture1.1.1Update.dmg
+  arquivo_local: null
+  sha256: d24eae8704f6ce438f2ac722f117eeba552c66250abf1d6d7637af57c05011f9
+  tamanho_bytes: 14275280
+  build_ou_versao: 1.1.1
+  pre_requisitos:
+  - Aperture 1.1
+  substituido_por: 10.4-swcdn-022-3732-aperture1.5.6update
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/Aperture/061-2498.20060504.aptrE/Aperture1.1.1Update.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 5e6d4034ebd610a8a97bb135cfa68546d850c82b.
+- id: 10.4-app-aperture-1.1.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Aperture 1.1.2 Update
+  arquivo_esperado: Aperture1.1.2Update.dmg
+  arquivo_local: null
+  sha256: a01f36a1033930c987ab002ac84f560282cc9f84e962af5dcb8a9aca6679c872
+  tamanho_bytes: 14281783
+  build_ou_versao: 1.1.2
+  pre_requisitos:
+  - Aperture 1.1
+  substituido_por: 10.4-swcdn-022-3732-aperture1.5.6update
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/ProApps/061-2539.20060621.aP112/Aperture1.1.2Update.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 123a34e8bb38f5586d19c5c6c07dd2e57131d1fb.
+- id: 10.4-app-aperture-1.5.4
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Aperture 1.5.4 Update
+  arquivo_esperado: Aperture1.5.4Update.dmg
+  arquivo_local: null
+  sha256: 75a43ec5ba8e41acf46ac426ced6add7633e01813c06364228caa91b9f2b18ec
+  tamanho_bytes: 135951667
+  build_ou_versao: 1.5.4
+  pre_requisitos:
+  - Aperture 1.5
+  substituido_por: 10.4-swcdn-022-3732-aperture1.5.6update
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/Aperture/061-3401.20070807.pA2Ty/Aperture1.5.4Update.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 9826a9348e25bb2e1cf9f684f46ca1426bf63e7a.
+- id: 10.4-drv-raw-2006-01
+  os_version: 10.4 Tiger
+  categoria: Driver
+  nome_oficial: Digital Camera RAW Support Update 2006-01 (PowerPC)
+  arquivo_esperado: DigitalCameraRAWPPC200601.dmg
+  arquivo_local: null
+  sha256: b51c44c675366d64178bfcd7e6118cab8e0cc313b3ab55ca085535c64fe77361
+  tamanho_bytes: 1446083
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.4.8
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/Aperture/061-2903.20061113.r4Nyq/DigitalCameraRAWPPC200601.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 bd87804ee42021ce978b6a507f33b8e9f462ca45.
+- id: 10.4-app-keynote-4.0.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Keynote 4.0.2
+  arquivo_esperado: Keynote_402.dmg
+  arquivo_local: null
+  sha256: 7409f632da8ea86970fbbd71293e911cbce10daf73b5649d1019df8c21243ce6
+  tamanho_bytes: 32621839
+  build_ou_versao: 4.0.2
+  pre_requisitos:
+  - Keynote '08 (4.0)
+  - Mac OS X 10.4.10 ou posterior
+  substituido_por: 10.4-swcdn-061-5110-keynote-404
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iWork/Keynote/061-4245.20080129.8Yhr3/Keynote_402.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 4cc8893f058c2590cc5b83dd501dd90cdc53eef8.
+- id: 10.4-app-keynote-4.0.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Keynote 4.0.3
+  arquivo_esperado: Keynote_403.dmg
+  arquivo_local: null
+  sha256: 9ec8dc4f4823dd90e3f2806ff6b646feb8559d3f73c3947c0dc4b95a27438877
+  tamanho_bytes: 21584822
+  build_ou_versao: 4.0.3
+  pre_requisitos:
+  - Keynote '08 (4.0)
+  - Mac OS X 10.4.10 ou posterior
+  substituido_por: 10.4-swcdn-061-5110-keynote-404
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iWork/Keynote/061-4538.20080403.Bt09l/Keynote_403.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 a55baf95e5a103196c9ed56edb841c558c712f17.
+- id: 10.4-app-pages-3.0.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Pages 3.0.2
+  arquivo_esperado: Pages_302.dmg
+  arquivo_local: null
+  sha256: 8750dba7ed07a423a406e1d0fb20bb9e13ecea3c1698c27ccaaeefd77f52a435
+  tamanho_bytes: 29145797
+  build_ou_versao: 3.0.2
+  pre_requisitos:
+  - Pages '08 (3.0)
+  - Mac OS X 10.4.10 ou posterior
+  substituido_por: 10.4-swcdn-061-5112-pages-303
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/iWork/Pages/061-4261.20080129.6Tght/Pages_302.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 65c2b93cefb72b170caa9040dd99b2e4ac428684.
+- id: 10.4-app-numbers-1.0.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Numbers 1.0.2
+  arquivo_esperado: Numbers_102.dmg
+  arquivo_local: null
+  sha256: 8c72f3453ff66655440d849f6b911df8df3ebe3d2620dc5d4e30799e8aad8f5e
+  tamanho_bytes: 27440170
+  build_ou_versao: 1.0.2
+  pre_requisitos:
+  - Numbers '08 (1.0)
+  - Mac OS X 10.4.10 ou posterior
+  substituido_por: 10.5-swcdn-061-5114-numbers-103
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/iWork/Numbers/061-4263.20080129.Gb4fE/Numbers_102.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 0163f6fae26666a11cc74851db94f410f2aad70a.
+- id: 10.4-app-qt-7.6.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.6.2 (Tiger)
+  arquivo_esperado: QuickTime762Tiger.dmg
+  arquivo_local: null
+  sha256: 5835a0805ad7566373188efc30814f6a917327e1671693de45235b281825ca8f
+  tamanho_bytes: 50645460
+  build_ou_versao: 7.6.2
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-qt-7.6.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/QuickTime/061-612.20090601.mDeSi/QuickTime762Tiger.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 74b1c170907dc402c6855b37cfe1a3432a10a92f.
+- id: 10.4-app-itunes-8.0
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 8.0 (Mac)
+  arquivo_esperado: iTunes8.dmg
+  arquivo_local: null
+  sha256: fc22c7a3d3c4063de2b21525e0543db0f1331550696fac4d321f989aadffb9e3
+  tamanho_bytes: 58621179
+  build_ou_versao: '8.0'
+  pre_requisitos:
+  - Mac OS X 10.4.9 ou posterior
+  substituido_por: 10.4-app-itunes-9.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes8/061-4744.20080909.5Ty6li/iTunes8.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 af54727e4b2e0e6bb0c367b34ae5075f36096aef.
+- id: 10.4-app-itunes-8.0.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 8.0.1 (Mac)
+  arquivo_esperado: iTunes801.dmg
+  arquivo_local: null
+  sha256: 457873caf8c180c9fe5c2bd2e794c3d638e4e999c8f754385796ab4ad5ae1954
+  tamanho_bytes: 58696603
+  build_ou_versao: 8.0.1
+  pre_requisitos:
+  - Mac OS X 10.4.9 ou posterior
+  substituido_por: 10.4-app-itunes-9.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes8/061-5649.20081008.hji9O/iTunes801.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 35c736471228e0b47a0fb54a52447ec8ff11681f.
+- id: 10.4-app-itunes-8.0.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 8.0.2 (Mac)
+  arquivo_esperado: iTunes802.dmg
+  arquivo_local: null
+  sha256: ffab42abadf168dc45d8b2a5ca082f573a41130974dfd3f470d28fc134f55556
+  tamanho_bytes: 60559358
+  build_ou_versao: 8.0.2
+  pre_requisitos:
+  - Mac OS X 10.4.9 ou posterior
+  substituido_por: 10.4-app-itunes-9.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes8/061-5810.20081120.wm3n4/iTunes802.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 ad1d027ec850af8c70a3af39eb3c47e1192067df.
+- id: 10.4-app-itunes-8.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 8.1 (Mac)
+  arquivo_esperado: iTunes81.dmg
+  arquivo_local: null
+  sha256: b79bcb1671cc016fde2c96cb3b5385fe14b7c54449864c3e7c78939e2247822c
+  tamanho_bytes: 66440133
+  build_ou_versao: '8.1'
+  pre_requisitos:
+  - Mac OS X 10.4.10 ou posterior
+  substituido_por: 10.4-app-itunes-9.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes8/061-5641.20090311.Cfe4r/iTunes81.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 6c9ee64741158c9f45417b965b38b01ea3b51af1.
+- id: 10.4-app-itunes-8.1.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 8.1.1 (Mac)
+  arquivo_esperado: iTunes811.dmg
+  arquivo_local: null
+  sha256: 3ed2a46cdc072c60370b64d96e3b50ca3392d8f32113582fa25ed1c0439e41fb
+  tamanho_bytes: 69231745
+  build_ou_versao: 8.1.1
+  pre_requisitos:
+  - Mac OS X 10.4.10 ou posterior
+  substituido_por: 10.4-app-itunes-9.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes8/061-6171.20090406.i98u7/iTunes811.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 447933eee85feca7b8a2335e441202794c19b966.
+- id: 10.4-app-itunes-8.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 8.2 (Mac)
+  arquivo_esperado: iTunes8.2.dmg
+  arquivo_local: null
+  sha256: 121807498e5f9967e119b6eae4f3e02451a4646b4445e1d004c48f2ee31f61cc
+  tamanho_bytes: 81038040
+  build_ou_versao: '8.2'
+  pre_requisitos:
+  - Mac OS X 10.4.10 ou posterior
+  substituido_por: 10.4-app-itunes-9.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes8/061-6183.20090601.Pldj3/iTunes8.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 a07c4fb0dfd94ba238024cf8d448165da24e5be5.
+- id: 10.4-app-itunes-8.2.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 8.2.1 (Mac)
+  arquivo_esperado: iTunes8.2.1.dmg
+  arquivo_local: null
+  sha256: 3767d6b5cd5105f03f822b0948dedf51e128a59149505dbc34acec2383bfaa30
+  tamanho_bytes: 81050406
+  build_ou_versao: 8.2.1
+  pre_requisitos:
+  - Mac OS X 10.4.10 ou posterior
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes8/061-6715.20090715.cfR54/iTunes8.2.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 f6d1e5453b7c2ae9a85fe61a7d0eaf972e4d7266.
+- id: 10.4-app-itunes-9.0
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 9.0 (Mac)
+  arquivo_esperado: iTunes9.dmg
+  arquivo_local: null
+  sha256: 97078a68d98ae4bf10b845a4ab924597e83eb3e88054c323a8de4d3262664af2
+  tamanho_bytes: 86820031
+  build_ou_versao: '9.0'
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-itunes-9.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes9/061-6350.20090909.tnzs2/iTunes9.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 eb436fbe738bfa9682805d7ea76bd03c72736e89.
+- id: 10.4-app-itunes-9.0.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 9.0.1 (Mac)
+  arquivo_esperado: iTunes9.0.1.dmg
+  arquivo_local: null
+  sha256: 898d0b669119da94ed750854ea5af5f8d5297f4371c41e35f35649ccb0706695
+  tamanho_bytes: 86981129
+  build_ou_versao: 9.0.1
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-itunes-9.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes9/061-7191.20090922.P6uhj/iTunes9.0.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 eea9dbc34e395a44bfa821501827ea3c5b4c24a9.
+- id: 10.4-app-itunes-9.0.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 9.0.2 (Mac)
+  arquivo_esperado: iTunes9.0.2.dmg
+  arquivo_local: null
+  sha256: 8861136d973355393e5e17deca3e68dd9f2514e151da6fb5f5562761b5fb739d
+  tamanho_bytes: 89992611
+  build_ou_versao: 9.0.2
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-itunes-9.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes9/061-7197.20091029.tnz9f/iTunes9.0.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 9ea11cc2ffb54a3779f3d6042756a48f945d2594.
+- id: 10.4-app-itunes-9.0.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iTunes 9.0.3 (Mac)
+  arquivo_esperado: iTunes9.0.3.dmg
+  arquivo_local: null
+  sha256: 4e775771ef470e485792bbf74d7c687d300d6f5a8b7e28e98f7c814c9e326284
+  tamanho_bytes: 95235128
+  build_ou_versao: 9.0.3
+  pre_requisitos:
+  - Mac OS X 10.4.11
+  substituido_por: 10.4-app-itunes-9.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes9/061-7752.20100201.Tz39N/iTunes9.0.3.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 980568d7429b1093eff092e8fe68115151c2bb22.
+- id: 10.4-app-logicpro-7.2.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Logic Pro 7.2.2
+  arquivo_esperado: LogicPro7.2.2.dmg
+  arquivo_local: null
+  sha256: 59b734923b45be63fd0c02da6d6e03c01a6767ef2bafc0c1bf7acc9bb23c1810
+  tamanho_bytes: 24996089
+  build_ou_versao: 7.2.2
+  pre_requisitos:
+  - Logic Pro 7.2.1
+  - Mac OS X 10.4.3 ou posterior
+  substituido_por: 10.4-swcdn-061-2732-logicpro7.2.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2633.20060816.lpU22/LogicPro7.2.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 bcdf1b17b1e7d4834b80ee4d8e30aad801e77fb5.
+- id: 10.4-app-ilife-support-8.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iLife Support 8.2
+  arquivo_esperado: iLifeSupport_8.2.dmg
+  arquivo_local: null
+  sha256: c948bed0ac29bd2c23f03ff42153b8d3a7c53a8293bef2a172ecaa9714c76b6a
+  tamanho_bytes: 10124506
+  build_ou_versao: '8.2'
+  pre_requisitos:
+  - iLife '08
+  substituido_por: 10.4-app-ilife-support-8.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4216.20080212.iLF82/iLifeSupport_8.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 2c17e62a5b63f47057348b63f23891d86f32cccb.
+- id: 10.4-app-ilife-support-8.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iLife Support 8.3
+  arquivo_esperado: iLifeSupport.dmg
+  arquivo_local: null
+  sha256: cd68ab9e48d1bdcac839eda2128e767d38e3996309eaa933147de9862fbe4b37
+  tamanho_bytes: 10952317
+  build_ou_versao: '8.3'
+  pre_requisitos:
+  - iLife '08
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4725.20080722.vf12Q/iLifeSupport.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 f1fd3a28135a0b0a576c5d4e32161e2a537895d4.
+- id: 10.4-app-iphoto-7.1.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iPhoto 7.1.2
+  arquivo_esperado: iPhoto_712.dmg
+  arquivo_local: null
+  sha256: 73d35c9a89f4c7b9a515f49e71465af6d243ee4868b709ac18e7940aaef4601a
+  tamanho_bytes: 14936193
+  build_ou_versao: 7.1.2
+  pre_requisitos:
+  - iPhoto '08
+  substituido_por: 10.4-swcdn-061-5569-iphoto-715
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4296.20080205.Hph72/iPhoto_712.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 d7ea54d2ecc4362b97aec563ffa2cb2d3e700bda.
+- id: 10.4-app-iphoto-7.1.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iPhoto 7.1.3
+  arquivo_esperado: iPhoto_713.dmg
+  arquivo_local: null
+  sha256: 5862fd1461efeb3587d68be64ec41671e03612e122359b806bc6d34cd32f95dc
+  tamanho_bytes: 16028562
+  build_ou_versao: 7.1.3
+  pre_requisitos:
+  - iPhoto '08
+  substituido_por: 10.4-swcdn-061-5569-iphoto-715
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4379.20080228.Vjh4K/iPhoto_713.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 cc19cc8119daf7273c3813d218babca1d3e32e5e.
+- id: 10.4-app-imovie-7.1.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iMovie 7.1.1
+  arquivo_esperado: iMovie_711.dmg
+  arquivo_local: null
+  sha256: 25e1f5de9488b006853d512e90b48b5caa965beaa613e806ba768ba7a799437e
+  tamanho_bytes: 16239403
+  build_ou_versao: 7.1.1
+  pre_requisitos:
+  - iMovie '08
+  substituido_por: 10.4-swcdn-061-4953-imovie-714
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4096.20080115.8Ugt5/iMovie_711.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 e7eb32d0504295c60a145295498fc118b4bd9a2b.
+- id: 10.4-app-imovie-7.1.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iMovie 7.1.2
+  arquivo_esperado: iMovie_712.dmg
+  arquivo_local: null
+  sha256: bf1742d212107f5a9f86ffa52da9470e532d9b33b40deadfed3142d515b0f160
+  tamanho_bytes: 18842680
+  build_ou_versao: 7.1.2
+  pre_requisitos:
+  - iMovie '08
+  substituido_por: 10.4-swcdn-061-4953-imovie-714
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4815.20080610.der4g/iMovie_712.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 12ec91a65278ce93c35a25762aee63e9ad7a01ff.
+- id: 10.4-app-idvd-6.0.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iDVD 6.0.3 Update
+  arquivo_esperado: iDVD_603.dmg
+  arquivo_local: null
+  sha256: ff760697ce7d135ea994157395031cf11936d846cc62c4003fb753fbc3bafc2e
+  tamanho_bytes: 6047949
+  build_ou_versao: 6.0.3
+  pre_requisitos:
+  - iDVD 6
+  substituido_por: 10.4-swcdn-061-3759-idvd-604
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2750.20060928.IDs0t/iDVD_603.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 f67f1f4e020ec8eceb248e906dee02a2f76d0eb1.
+- id: 10.4-app-idvd-7.0.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iDVD 7.0.1 Update
+  arquivo_esperado: iDVD_701.dmg
+  arquivo_local: null
+  sha256: 50d9dff9d20ef94c9329843f7f1ef0e3ab471933a8e1123f8ec9617bdbf43ac6
+  tamanho_bytes: 19487524
+  build_ou_versao: 7.0.1
+  pre_requisitos:
+  - iDVD '08 (7.0)
+  substituido_por: 10.4-swcdn-061-6152-idvd-704
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3831.20070926.oMq4V/iDVD_701.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 3040604d38cfc203a9b364d142168fa0fefb5b79.
+- id: 10.4-app-ichat-1.0
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iChat Update 1.0 (PowerPC)
+  arquivo_esperado: iChatUpdatePPC.dmg
+  arquivo_local: null
+  sha256: 359f5397710bca90962bfff6292546cf81b0f2bbc6b08dc81b0da1ba8f73ec40
+  tamanho_bytes: 2377292
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.4.8
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2969.20070104.q7Hta/iChatUpdatePPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 8fd1cad17502d6a8b01883ccb6ea14b7c24a436b.
+- id: 10.4-app-frontrow-1.0.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Front Row Update 1.0.1
+  arquivo_esperado: FrontRowUpdate1.0.1.dmg
+  arquivo_local: null
+  sha256: 1667e82713e39dcf47a3c0e2a9b835e1d7be3c4ec40e88d0f20752240b3edc01
+  tamanho_bytes: 4254055
+  build_ou_versao: 1.0.1
+  pre_requisitos:
+  - iMac G5 com iSight
+  substituido_por: 10.4-swcdn-061-3508-frontrowupdate1.3.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2219.20051117.FrXdr/FrontRowUpdate1.0.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 23c0a826da9a9fa5cf78559f5cc3a5b686347968.
+- id: 10.4-app-frontrow-1.2.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Front Row Update 1.2.2
+  arquivo_esperado: FrontRowUpdate1.2.2.dmg
+  arquivo_local: null
+  sha256: e5312ff97dd7205e70e9f0c27e19760bad9d369b9f43f71a21d3c197ab0dfe3c
+  tamanho_bytes: 3859876
+  build_ou_versao: 1.2.2
+  pre_requisitos:
+  - Mac com controle remoto Apple
+  substituido_por: 10.4-swcdn-061-3508-frontrowupdate1.3.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2397.20060511.frW2t2/FrontRowUpdate1.2.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 bd5be9761c0dacf19454c2146a77c08d73ab04f4.
+- id: 10.4-app-frontrow-1.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Front Row Update 1.3
+  arquivo_esperado: FrontRowUpdate1.3.dmg
+  arquivo_local: null
+  sha256: efed1b9427cef6cbc0c55d1bb9261f3e0f7429631401d8e5c24991545bb81b2e
+  tamanho_bytes: 4663458
+  build_ou_versao: '1.3'
+  pre_requisitos:
+  - Mac com controle remoto Apple
+  substituido_por: 10.4-swcdn-061-3508-frontrowupdate1.3.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2709.20060912.froU3/FrontRowUpdate1.3.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 d603238ca903a0f36b144ea8a873b9763a02952f.
+- id: 10.4-app-isync-2.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: iSync 2.1
+  arquivo_esperado: iSync21.dmg
+  arquivo_local: null
+  sha256: 677645918c3a89c74eddc6d610a4b198389c88443f2cce702ff0c59582d87b23
+  tamanho_bytes: 3097464
+  build_ou_versao: '2.1'
+  pre_requisitos:
+  - Mac OS X 10.4
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1913.20050711.Syn2c/iSync21.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 02f6df94e0d2d913ed392520d1dbd958cd8b3e88.
+- id: 10.4-drv-airport-2005-001
+  os_version: 10.4 Tiger
+  categoria: Driver
+  nome_oficial: AirPort Update 2005-001 (Tiger)
+  arquivo_esperado: AirPortUpdate2005-001.dmg
+  arquivo_local: null
+  sha256: 7089fe0d8d53d9c41c95dfcfc39fe2585b7279cd698239babf03511f974b7831
+  tamanho_bytes: 797566
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.4.3
+  - placa AirPort Extreme
+  substituido_por: 10.4-sys-combo-10.4.11
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2213.20051107.trfgb/AirPortUpdate2005-001.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 16b26b5a1611c779923c8eb8fc4a32e18ee547f6.

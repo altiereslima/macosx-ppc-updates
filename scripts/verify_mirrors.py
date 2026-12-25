@@ -47,10 +47,6 @@ ARCHIVE = {
         "os": "10.3",
         "arquivos": [
             ("AirPortSW42.dmg", "10.3-drv-airport-4.2", None),
-            ("DSTUpdatePan-001.dmg", "10.3-sys-dst-2007",
-             "Descrito na coleção como 'Daylight Saving Time Update (Panther) v001'."),
-            ("iChatAV21.dmg", "10.3-app-ichat-av-2.1", None),
-            ("iTunes7.7.1.dmg", "10.3-app-itunes-7.7.1", None),
             ("SecUpd2005-005Pan.dmg", "10.3-sec-2005-005", None),
             ("SecUpd2005-008Pan.dmg", "10.3-sec-2005-008", None),
             ("SecUpd2005-009Pan.dmg", "10.3-sec-2005-009", None),
@@ -132,7 +128,17 @@ ARCHIVE = {
     "Macintosh_Garden_Apps_Q_2020": {
         "os": "10.1",
         "arquivos": [
-            ("QuickTime631.dmg", "10.1-app-qt-6.3.1", None),
+            ("QuickTime755_Leopard.dmg", "10.5-app-qt-7.5.5", None),
+            ("QuickTime720.dmg", "10.3-app-qt-7.2", None),
+            ("QuickTime_Installer_712.dmg", "10.3-app-qt-7.1.2", None),
+        ],
+        "pular": {},
+    },
+    "i-pod-updater-2004-11-15": {
+        "os": "10.3",
+        "arquivos": [
+            ("iPod_1.1.smi.hqx", "10.1-app-ipod-1.1", None),
+            ("iPod Updater 2004-11-15.dmg", "10.3-app-ipod-2004-11-15", None),
         ],
         "pular": {},
     },
@@ -141,6 +147,30 @@ ARCHIVE = {
         "arquivos": [
             ("iTunes for Mac/iTunes 2/iTunes 2.0.4 OS X.dmg", "10.1-app-itunes-2.0.4", None),
             ("iTunes for Mac/iTunes 3/iTunes 3.0.dmg", "10.1-app-itunes-3.0", None),
+            # Rodada de 25/12/2026 (docs/acervo_rodada_2026-12-25.md).
+            ("iTunes for Mac/iTunes 1/iTunea 1.1 OS X.bin", "10.0-app-itunes-1.1", None),
+            ("iTunes for Mac/iTunes 1/iTunes 1.1.2 OS X.dmg", "10.0-app-itunes-1.1.2", None),
+            ("iTunes for Mac/iTunes 2/iTunes 2.0.1 Mac OS X.smi", "10.1-app-itunes-2.0.1", None),
+            ("iTunes for Mac/iTunes 2/iTunes 2.0.2 Mac OS X.smi", "10.1-app-itunes-2.0.2", None),
+            ("iTunes for Mac/iTunes 2/iTunes 2.0.3 OS X.dmg", "10.1-app-itunes-2.0.3", None),
+            ("iTunes for Mac/iTunes 3/iTunes 3.0.1.dmg", "10.1-app-itunes-3.0.1", None),
+            ("iTunes for Mac/iTunes 4/iTunes 4.0.1.dmg", "10.1-app-itunes-4.0.1", None),
+            ("iTunes for Mac/iTunes 4/iTunes 4.0.dmg", "10.1-app-itunes-4.0", None),
+            ("iTunes for Mac/iTunes 4/iTunes 4.1.dmg", "10.1-app-itunes-4.1", None),
+            ("iTunes for Mac/iTunes 4/iTunes 4.2.dmg", "10.1-app-itunes-4.2", None),
+            ("iTunes for Mac/iTunes 4/iTunes 4.5.dmg", "10.1-app-itunes-4.5", None),
+            ("iTunes for Mac/iTunes 4/iTunes 4.6.dmg", "10.1-app-itunes-4.6", None),
+            ("iTunes for Mac/iTunes 4/iTunes 4.7.1.dmg", "10.1-app-itunes-4.7.1", None),
+            ("iTunes for Mac/iTunes 4/iTunes 4.7.dmg", "10.1-app-itunes-4.7", None),
+            ("iTunes for Mac/iTunes 4/iTunes 4.8.dmg", "10.2-app-itunes-4.8", None),
+            ("iTunes for Mac/iTunes 4/iTunes 4.9.dmg", "10.2-app-itunes-4.9", None),
+            ("iTunes for Mac/iTunes 5/iTunes 5.0.1.dmg", "10.2-app-itunes-5.0.1", None),
+            ("iTunes for Mac/iTunes 5/iTunes 5.0.dmg", "10.2-app-itunes-5.0", None),
+            ("iTunes for Mac/iTunes 6/iTunes 6.0.1.dmg", "10.2-app-itunes-6.0.1", None),
+            ("iTunes for Mac/iTunes 6/iTunes 6.0.2.dmg", "10.2-app-itunes-6.0.2", None),
+            ("iTunes for Mac/iTunes 6/iTunes 6.0.3.dmg", "10.2-app-itunes-6.0.3", None),
+            ("iTunes for Mac/iTunes 6/iTunes 6.0.4.dmg", "10.2-app-itunes-6.0.4", None),
+            ("iTunes for Mac/iTunes 6/iTunes 6.0.dmg", "10.2-app-itunes-6.0", None),
         ],
         "pular": {},
     },
@@ -192,6 +222,7 @@ SDFOX7 = [
      None, None),
     ("10.3", "QuickTime75_Panther.dmg", "10.3-app-qt-7.5", 53_882_647, None),
     ("10.3", "SafariUpdate1.3.2.dmg", "10.3-app-safari-1.3.2", 3_868_424, None),
+    ("os9", "Mac OS 9.2.2 Update.smi.bin", "10.1-sys-os922-classic", 22_223_726, None),
 ]
 
 # SHA-1 de referência informados fora do catálogo (os do YAML são lidos das notas).

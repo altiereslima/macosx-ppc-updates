@@ -1214,7 +1214,8 @@ class TestInstaladoresDaPasta(unittest.TestCase):
         itens = app.carregar_catalogo(app.localizar_catalogo())[1]
         sel = app.filtrar(itens, ["10.3"], app.TODAS_CATEGORIAS, {"INSTALAR", "CONDICIONAL"})
         ids = {i["id"] for i in sel}
-        self.assertFalse({"10.3-sys-base", "10.3-app-x11-base"} & ids)
+        self.assertNotIn("10.3-sys-base", ids)
+        self.assertIn("10.3-app-x11-base", ids)  # vinha só no CD 3; a Apple também o tem para baixar
         self.assertIn("10.3-sys-combo-10.3.9", ids)
 
 

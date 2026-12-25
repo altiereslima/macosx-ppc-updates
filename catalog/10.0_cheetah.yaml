@@ -37,18 +37,18 @@
   os_version: 10.0 Cheetah
   categoria: Sistema
   nome_oficial: Mac OS X 10.0.4 Update (Delta)
-  arquivo_esperado: MacOSXUpdate10.0.4.dmg
+  arquivo_esperado: Mac_OS_X_Update_10.0.4.dmg.bin
   arquivo_local: null
-  sha256: null
-  tamanho_bytes: null
+  sha256: ed6bc0d8052774932e7ce0caaf4edbd80f3256272f35197483c3e8a1d09e02de
+  tamanho_bytes: 12669696
   build_ou_versao: 4Q12
   pre_requisitos:
   - Mac OS X 10.0.3
   substituido_por: 10.0-sys-combo-10.0.4
   decisao: PULAR — COMBO
   ordem_rota_limpa: null
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-8262.20010621/1z/Mac_OS_X_Update_10.0.4.dmg.bin
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Exige 10.0.3; usar o Combined Update na rota limpa.
 - id: 10.0-sys-combo-10.0.4
@@ -108,10 +108,10 @@
   os_version: 10.0 Cheetah
   categoria: Security Update
   nome_oficial: Mac OS X Web Sharing Update 1.0
-  arquivo_esperado: WebSharingUpdate1.0.dmg
+  arquivo_esperado: WebSharingUpdate.dmg.bin
   arquivo_local: null
-  sha256: null
-  tamanho_bytes: null
+  sha256: 8101fa4b0657d9f94583f22deec9fdb17d09d2a411485284fa06419599ecb421
+  tamanho_bytes: 2795776
   build_ou_versao: '1.0'
   pre_requisitos:
   - Mac OS X 10.0.4
@@ -161,10 +161,10 @@
   os_version: 10.0 Cheetah
   categoria: Runtime
   nome_oficial: Mac OS Runtime for Java 2.2.5 (MRJ)
-  arquivo_esperado: MRJ2.2.5.smi
+  arquivo_esperado: MRJ_2.2.5.smi.bin
   arquivo_local: null
-  sha256: null
-  tamanho_bytes: null
+  sha256: 17697d1aa42b7f33969202306d70ee4ad0e28e01cf5738d8fb6ee35b521c41f2
+  tamanho_bytes: 5416960
   build_ou_versao: 2.2.5
   pre_requisitos:
   - Classic (Mac OS 9.1)
@@ -203,8 +203,8 @@
   build_ou_versao: 1.1.1
   pre_requisitos:
   - Mac OS X 10.0.2+
-  substituido_por: null
-  decisao: CONDICIONAL
+  substituido_por: 10.0-app-itunes-1.1.2
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 5
   fonte_url: null
   status_link: PENDENTE_BUSCA
@@ -238,14 +238,14 @@
   tamanho_bytes: 15687168
   build_ou_versao: 4P13
   pre_requisitos:
-  - Mac OS X 10.0
+  - Mac OS X 10.0.1 ou 10.0.2
   substituido_por: 10.0-sys-combo-10.0.4
   decisao: PULAR — COMBO
   ordem_rota_limpa: null
   fonte_url: http://download.info.apple.com/Mac_OS_X/062-8077.20010509/1z/Mac_OS_X_Update_10.0.3.dmg.bin
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: Update oficial Apple (KB075134, 09/05/2001, MacBinary .dmg.bin, 15.687.168 bytes). Consolidado pelo 10.0.4 Combined Update na rota limpa; preservado por link oficial HTTP 200 ainda ativo.
+  notas: Update oficial Apple (KB075134, 09/05/2001, MacBinary .dmg.bin, 15.687.168 bytes). Consolidado pelo 10.0.4 Combined Update na rota limpa; preservado por link oficial HTTP 200 ainda ativo. A ficha Apple arquivada (https://savagetaylor.com/TIL/TA20457.html) distingue o pacote avulso de 15 MB da versão de 1,6 MB, exclusiva do Software Update.
 - id: 10.0-fw-scsi-card-updater
   os_version: 10.0 Cheetah
   categoria: Firmware
@@ -398,3 +398,39 @@
     instalar o Mac OS X 10.2 ou mais novo; o atualizador confere o modelo. Ref.: Apple HT1395
     (via Apple Community DOC-2125). Arquivo MacBinary ''PBook_FWUpdate_4.2.9.smi'' (tipo APPL).
     Modelo exato: conferir no ReadMe do atualizador.'
+- id: 10.0-app-itunes-1.1
+  os_version: 10.0 Cheetah
+  categoria: Aplicativo
+  nome_oficial: iTunes 1.1 para Mac OS X
+  arquivo_esperado: iTunea 1.1 OS X.bin
+  arquivo_local: null
+  sha256: 8536b8677e669354e42287c3190b8748930858dc53810720f201ad40ad33f05e
+  tamanho_bytes: 3271808
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.0
+  substituido_por: 10.0-app-itunes-1.1.2
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 96015b0f1573461cec18ff1aa557c4765bdd00ed.
+- id: 10.0-app-itunes-1.1.2
+  os_version: 10.0 Cheetah
+  categoria: Aplicativo
+  nome_oficial: iTunes 1.1.2 para Mac OS X
+  arquivo_esperado: iTunes 1.1.2 OS X.dmg
+  arquivo_local: null
+  sha256: b133c12b0a3205e1e44882f8a63a1f70174e4ea4c812d724faa50611ccb4d855
+  tamanho_bytes: 2929847
+  build_ou_versao: 1.1.2
+  pre_requisitos:
+  - Mac OS X 10.0
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 b54e2e4a35f5d1a6713186471cbef6b87217ba6a.

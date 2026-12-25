@@ -132,6 +132,23 @@ class TestCatalogo(unittest.TestCase):
         self.assertEqual(codigo, 0, saida.getvalue())
         self.assertIn("DRY-RUN OK", saida.getvalue())
 
+    def test_ilife_e_iwork_so_quando_a_pessoa_marca(self):
+        itens = itens_do_catalogo()
+        versoes = [v for v, _, _ in app.VERSOES]
+        for chave, entra in (("rota", False), ("principal", False), ("tudo", True)):
+            p = app.PERFIS[chave]
+            for escopo in ("opcionais", p["escopo"]):
+                sel = app.filtrar(itens, versoes, p["categorias"], app.ESCOPOS[escopo][1])
+                tem = any(it["categoria"] in app.CATEGORIAS_A_PARTE for it in sel)
+                self.assertEqual(tem, entra, (chave, escopo))
+
+    def test_toda_descricao_diz_o_que_e(self):
+        # O texto aparece ao passar o mouse: "instalador histórico" não explica nada.
+        for it in itens_do_catalogo():
+            if it["decisao"] != "EXCLUIR — SERVER":
+                self.assertTrue(it["descricao"], it["id"])
+                self.assertNotIn("fora da rota limpa", it["descricao"], it["id"])
+
     def test_destino_nunca_sai_da_pasta(self):
         with self.assertRaises(ValueError):
             app.destino_do_item(Path("pasta"), {"caminho_relativo": "../fora.dmg"})
@@ -414,6 +431,15 @@ class TestJanela(PastaComArquivos):
         while time.monotonic() < fim:
             self.root.update()
             time.sleep(0.02)
+
+    def test_ilife_comeca_desmarcado(self):
+        def marcados():
+            return {c for c, v in self.app.var_categorias.items() if v.get()}
+        self.assertEqual(marcados(), set(app.CATEGORIAS_PADRAO))
+        self.app.aplicar_perfil("tudo")
+        self.assertEqual(marcados(), set(app.TODAS_CATEGORIAS))
+        self.app.aplicar_perfil("rota")
+        self.assertEqual(marcados(), set(app.CATEGORIAS_PADRAO))
 
     def test_compartilhar_pela_janela(self):
         self.atualizar()

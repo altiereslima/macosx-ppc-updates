@@ -102,7 +102,7 @@ ORIGEM_KB = "kb_willen_10_0_10_3"
 ORIGEM_MIRROR = "mirror_verificado"
 ORIGEM_RANK = {ORIGEM_YAML: 0, ORIGEM_KB: 1, ORIGEM_MIRROR: 2, ORIGEM_SWCDN: 3}
 
-HOSTS_OFICIAIS = ("download.info.apple.com", "swcdn.apple.com", "appldnld.apple.com")
+HOSTS_OFICIAIS = ("download.info.apple.com", "swcdn.apple.com", "appldnld.apple.com", "secure-appldnld.apple.com")
 HOSTS_MIRROR = ("archive.org", "sdfox7.com")
 TIPO_APPLE = "apple_oficial"
 TIPO_MIRROR = "mirror_verificado"
@@ -139,6 +139,49 @@ YAML_CATEGORIA_POR_ID = {
     "10.5-app-iwork-9.0.5": "iLife / iWork / Pro Apps",
     "10.5-app-iwork-9.0.4": "iLife / iWork / Pro Apps",
     "10.5-app-iwork-9.0.3": "iLife / iWork / Pro Apps",
+    "10.5-app-iwork-9.0.1": "iLife / iWork / Pro Apps",
+    "10.1-app-iphoto-1.1.1": "iLife / iWork / Pro Apps",
+    "10.1-app-idvd-2-updater": "iLife / iWork / Pro Apps",
+    "10.1-app-idvd-2.1": "iLife / iWork / Pro Apps",
+    "10.1-app-imovie-plugins-2.1.1": "iLife / iWork / Pro Apps",
+    "10.1-app-finalcutpro-3.0.1": "iLife / iWork / Pro Apps",
+    "10.2-app-keynote-1.1": "iLife / iWork / Pro Apps",
+    "10.2-app-idvd-3.0.1": "iLife / iWork / Pro Apps",
+    "10.3-app-jampack4-1.0.1": "iLife / iWork / Pro Apps",
+    "10.3-app-iphoto-5.0.1": "iLife / iWork / Pro Apps",
+    "10.4-app-aperture-1.0.1": "iLife / iWork / Pro Apps",
+    "10.4-app-aperture-1.1": "iLife / iWork / Pro Apps",
+    "10.4-app-aperture-1.1.1": "iLife / iWork / Pro Apps",
+    "10.4-app-aperture-1.1.2": "iLife / iWork / Pro Apps",
+    "10.4-app-aperture-1.5.4": "iLife / iWork / Pro Apps",
+    "10.4-app-keynote-4.0.2": "iLife / iWork / Pro Apps",
+    "10.4-app-keynote-4.0.3": "iLife / iWork / Pro Apps",
+    "10.4-app-pages-3.0.2": "iLife / iWork / Pro Apps",
+    "10.4-app-numbers-1.0.2": "iLife / iWork / Pro Apps",
+    "10.4-app-logicpro-7.2.2": "iLife / iWork / Pro Apps",
+    "10.4-app-ilife-support-8.2": "iLife / iWork / Pro Apps",
+    "10.4-app-ilife-support-8.3": "iLife / iWork / Pro Apps",
+    "10.4-app-iphoto-7.1.2": "iLife / iWork / Pro Apps",
+    "10.4-app-iphoto-7.1.3": "iLife / iWork / Pro Apps",
+    "10.4-app-imovie-7.1.1": "iLife / iWork / Pro Apps",
+    "10.4-app-imovie-7.1.2": "iLife / iWork / Pro Apps",
+    "10.4-app-idvd-6.0.3": "iLife / iWork / Pro Apps",
+    "10.4-app-idvd-7.0.1": "iLife / iWork / Pro Apps",
+    "10.5-app-ilife-support-9.0.3": "iLife / iWork / Pro Apps",
+    "10.5-app-ilife-support-9.0.4": "iLife / iWork / Pro Apps",
+    "10.5-app-garageband-5.0.1": "iLife / iWork / Pro Apps",
+    "10.5-app-garageband-5.0.2": "iLife / iWork / Pro Apps",
+    "10.5-app-iweb-3.0.1": "iLife / iWork / Pro Apps",
+    "10.5-app-iweb-3.0.2": "iLife / iWork / Pro Apps",
+    "10.4-app-idvd-7.0.3": "iLife / iWork / Pro Apps",
+    "10.5-prn-brother-1.1": "Impressoras",
+    "10.5-prn-canon-1.1": "Impressoras",
+    "10.5-prn-epson-1.1": "Impressoras",
+    "10.5-prn-fujixerox-1.1": "Impressoras",
+    "10.5-prn-lexmark-1.1": "Impressoras",
+    "10.5-prn-samsung-1.1": "Impressoras",
+    "10.5-prn-xerox-1.1": "Impressoras",
+    "10.5-prn-hp-1.1": "Impressoras",
 }
 
 SWCDN_CATEGORIA = {
