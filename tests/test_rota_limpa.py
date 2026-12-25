@@ -1082,6 +1082,25 @@ class TestPartesDoPacote(unittest.TestCase):
         self.assertEqual([e["decisao"] for e in ents], [rl.PULAR_COBERTO, rl.INSTALAR])
         self.assertEqual(ents[0]["coberto_por"], "qt75")
 
+    def test_recusa_que_so_vem_de_um_if_de_dentro(self):
+        # Caso real: QuickTime 6.5.3 para o Jaguar, que aparecia como "não instala nesta versão".
+        perl = ('if(CheckVersion("$SYSTEM_VERS", "10.3", "ProductVersion", "<")) {\n'
+                '  @r = X();\n  if ($r[0] > $p[0]) { $EXIT_VALUE = ((1 << 6)); }\n}\n'
+                'if(CheckVersion("$SYSTEM_VERS", "10.2.8", "ProductVersion", "!=")) {\n'
+                '  $EXIT_VALUE = ((1 << 6) | 16 );\n}\n')
+        regras = [r for r in rl._regras_do_script(perl, "InstallationCheck") if r["tipo"] == "sistema"]
+        self.assertEqual([(r["op"], r["valor"]) for r in regras], [("!=", "10.2.8")])
+
+    def test_recibo_guardado_numa_variavel(self):
+        # Caso real: Compressor 2.0.1 e Qmaster 2.0.1 (10.3) pedem o ProApps Update 2005-01 antes.
+        perl = ('my $PROAPP = "$ARGV[0]"."/Library/Receipts/ProAppsUpdate2005-01.pkg";\n'
+                'my $JAM = "/Library/Receipts/Jam.pkg";\nmy $OUTRO = "/Library/Receipts/Outro.pkg";\n'
+                '# if(!-e "$OUTRO") { $EXIT_VALUE = 1; }\n'
+                'if(!-e "$PROAPP") {\n  $EXIT_VALUE = (( 1 << 6 ) | 21 );\n  last;\n}\n'
+                'unless(-e $JAM) {\n  $EXIT_VALUE = 18;\n  last;\n}\n')
+        self.assertEqual([(r["alvo"], r["existe"]) for r in rl._regras_do_script(perl, "VolumeCheck")],
+                         [("ProAppsUpdate2005-01.pkg", True), ("Jam.pkg", True)])
+
     def test_quicktime_vem_antes_de_quem_confere_a_versao_dele(self):
         # Caso real: o iDVD 7.0.4 pede o QuickTime 7.5; o iPhoto 7.1.5 também.
         confere = [{"tipo": "quicktime", "texto": "confere o QuickTime"}]
@@ -1094,6 +1113,17 @@ class TestPartesDoPacote(unittest.TestCase):
         t = ['system.files.bundleAtPath("/System/Library/Frameworks/QuickTime.framework")']
         self.assertEqual([r["tipo"] for r in rl._regra_quicktime(t, {})], ["quicktime"])
         self.assertEqual(rl._regra_quicktime(t, {rl.QUICKTIME: (1, 1)}), [])
+
+    def test_ical_vem_antes_do_isync(self):
+        # Caso real (10.3): o iSync 1.5 recusa sem o CALCore 1.5, que vem no iCal 1.5.5.
+        calcore = rl.CONFERIDOS["calcore"][0]
+        regra = rl._regra_quicktime(['my $CALCORE = "/System/Library/PrivateFrameworks/CALCore.framework/'
+                                     'Versions/A/Resources/version.plist";'], {})
+        self.assertEqual([r["tipo"] for r in regra], ["calcore"])
+        ents = [{"item": item("isync", categoria="Aplicativos"), "ficha": ficha({"s": (100, 1)}, regra)},
+                {"item": item("ical", categoria="Aplicativos"), "ficha": ficha({calcore: (300, 1)})}]
+        rl.calcular_rota(ents, "10.3")
+        self.assertEqual([e["ordem"] for e in ents], [2, 1])
 
     def test_versao_velha_e_nova_nao_se_dispensam(self):
         # Caso real: os dois firmwares do Power Mac G5 (10.4). O velho traz todos os arquivos do novo.

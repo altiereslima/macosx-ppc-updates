@@ -76,16 +76,23 @@ Quem preferir uma janela em vez do Terminal pode usar o **Assistente de Updates*
    Se o Assistente não mostrar a lista, clique em **Escolher Pasta…** e escolha a pasta `Mac_OS_X_PPC_Updates`. Também serve a pasta de cima (por exemplo, a Mesa), uma subpasta dela ou o próprio `INSTALAR_….command`: ele procura o instalador da versão do Mac.
 3. Cada update tem uma **caixa de seleção**: deixe marcado só o que você quer. Os essenciais já vêm marcados; os opcionais, não (a caixa de baixo marca todos de uma vez). O Assistente lembra as suas escolhas, inclusive depois de reiniciar. O Combo não dá para desmarcar, porque quase todos os outros dependem dele. Depois clique em **Instalar os Marcados**. Se houver Combo, ele instala o Combo e pede para reiniciar; depois, abra o Assistente de novo para terminar.
 
-**No 10.4 Tiger, não precisa do Mac novo.** A lista do Tiger já vai dentro do Assistente:
+**Do 10.2 ao 10.5, não precisa do Mac novo.** As listas do Jaguar, do Panther, do Tiger e do Leopard já vão dentro do Assistente:
 
-- Copie a pasta `mac_antigo` do ZIP do GitHub para o Mac antigo, dê dois cliques em `Compilar o Assistente.command` e, em **Escolher Pasta…**, mostre a pasta onde estão os seus updates, com qualquer organização. Ele os reconhece pelo nome e pelo tamanho, mesmo já abertos pelo Mac.
-- Se faltar o Combo 10.4.11 ou o Security Update 2009-005, ele baixa da Apple nesse mesmo Mac, continua de onde parou se a internet cair e só instala se o SHA-1 for o do original.
-- O update de um programa (iPhoto, iDVD, Keynote, X11, Logic…) só aparece se o programa estiver neste Mac, na versão certa. Instale antes o iLife, o iWork ou o X11 pelo DVD e abra o Assistente de novo.
+- Copie a pasta `mac_antigo` do ZIP do GitHub para o Mac antigo, dê dois cliques em `Compilar o Assistente.command` e, em **Escolher Pasta…**, mostre a pasta onde estão os seus updates, com qualquer organização (pode ser até uma pasta vazia). Ele os reconhece pelo nome e pelo tamanho, mesmo já abertos pelo Mac.
+- **Se faltar um essencial, ele baixa nesse mesmo Mac:** da Apple, do Archive.org ou do sdfox7. Continua de onde parou se a internet cair e só instala se o SHA-1 for o do original. A lista mostra "Vai baixar (N MB)"; se faltar espaço no disco, ele avisa antes de começar e não instala nada.
+- **Os opcionais que dá para baixar aparecem desmarcados**, como "Dá para baixar (N MB)": marque só os que quiser. O update de um programa (iPhoto, iDVD, Keynote, X11, Logic…) só aparece se o programa estiver neste Mac, na versão certa. Instale antes o iLife, o iWork ou o X11 pelo disco e abra o Assistente de novo.
 - **O que já está instalado aparece como "Já instalado"**, mesmo que tenha entrado pela Atualização de Software ou à mão: o Assistente confere a versão do programa e o registro que o Instalador da Apple deixa no Mac. O que o pacote recusou aparece como "Não instalou da última vez" e desmarcado (os opcionais).
-- **iTunes por último:** o DVD do iLife põe um iTunes antigo por cima do novo. Instale o iLife e o iWork antes. Se o iTunes 9.2.1 já tiver sido trocado, ele volta para a lista.
-- Os outros updates só aparecem se já estiverem na pasta; ele não baixa opcionais. Firmware continua sempre à mão.
+- **iTunes por último:** o disco do iLife põe um iTunes antigo por cima do novo. Instale o iLife e o iWork antes; se o iTunes mais novo já tiver sido trocado, ele volta para a lista.
+- Firmware continua sempre à mão.
 
-A lista (`mac_antigo/AssistenteUpdates/LISTA_10.4.sh`) é gerada por `scripts/gerar_lista_pronta.py` a partir dos pacotes de verdade. Nas outras versões, o Assistente ainda precisa do `INSTALAR_….command` feito no Mac novo.
+| Versão | Pacotes na lista | Essenciais que ele baixa se faltarem | Opcionais que dá para baixar |
+| :--- | ---: | ---: | ---: |
+| 10.2 Jaguar | 32 | 11 (151 MB) | 17 (249 MB) |
+| 10.3 Panther | 69 | 14 (396 MB) | 32 (525 MB) |
+| 10.4 Tiger | 130 | 16 (772 MB) | 88 (3,9 GB) |
+| 10.5 Leopard | 51 | 8 (1,4 GB) | 37 (2,5 GB) |
+
+As listas (`mac_antigo/AssistenteUpdates/LISTA_10.x.sh`) são geradas por `scripts/gerar_lista_pronta.py` a partir dos pacotes de verdade. No 10.0 e no 10.1 não há instalação automática (o comando `installer` só chegou no 10.2): use o `INSTALAR_….command` no Terminal, que abre cada pacote na ordem.
 
 Se a compilação falhar, as mensagens ficam no arquivo **`Erro ao compilar o Assistente.txt`**, na mesma pasta. Basta mandar esse arquivo para quem cuida do projeto, por exemplo pelo WhatsApp ou num *issue* do GitHub aberto no Mac novo (o Safari do Mac antigo não abre o GitHub).
 

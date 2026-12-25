@@ -180,8 +180,8 @@ SDFOX7 = [
      None, None),
     ("10.2", "QuickTime_Installer_6.5.3_1.dmg", "10.2-app-qt-6.5.3", None, None),
     ("10.2", "Safari 1.0 (latest for 10.2 Jaguar).dmg", "10.2-app-safari-1.0.3", None,
-     "O nome do arquivo não diz se o pacote é o Safari 1.0 ou o 1.0.3; conferir a versão "
-     "dentro do pacote."),
+     "É o Safari 1.0 build 85 (jun/2003): o Info.plist de dentro do pacote diz 1.0 / 85; não é o "
+     "1.0.3 (conferido em 24/12/2026)."),
     ("10.2", "iTunes6.0.5.dmg", {
         "id": "10.2-mirror-app-itunes-6.0.5", "os_codigo": "10.2",
         "categoria": "Aplicativos", "decisao": "CONDICIONAL",
@@ -196,6 +196,11 @@ SDFOX7 = [
 
 # SHA-1 de referência informados fora do catálogo (os do YAML são lidos das notas).
 SHA1_REFERENCIA_EXTRA = {
+    "QuickTime75_Panther.dmg": ("92dd692563e685ae535b9272c1ef4f3c5bdd0eef", "calculado do arquivo baixado em 24/12/2026"),
+    "QuickTime_Installer_6.5.3_1.dmg": ("9f775c7af0313e0ea0fe699c1b38b54eb017fdcf", "calculado do arquivo baixado em 24/12/2026"),
+    "Safari 1.0 (latest for 10.2 Jaguar).dmg": ("0b1a59349a5e282606ff0153e1196e44e22a07c8", "calculado do arquivo baixado em 24/12/2026"),
+    "SafariUpdate1.3.2.dmg": ("d7b57d639e2e72d2a7b0224244a0cfaf290c1300", "calculado do arquivo baixado em 24/12/2026"),
+    "iTunes6.0.5.dmg": ("668d53a8ca8126a852a470e4b9f7b13c0ecd3db3", "calculado do arquivo baixado em 24/12/2026"),
     "AirPortSW42.dmg": ("bf2876b1873392e64b2e1061b835d35bfb67c3a6", "informado pelo usuário"),
     "QuickTime631.dmg": ("f64842c7f291605c9b289bdfba358cade1a91a64", "Macintosh Repository"),
     "xcode_tools_1.5_cd.dmg.bin": ("79c838683bf8473383c0f6224d2f85922e09a11c",
@@ -311,7 +316,7 @@ def main() -> int:
         if sha1_arq:
             sha1, sha1_origem = sha1_arq.lower(), "archive.org_metadados"
         elif ref:
-            sha1, sha1_origem = ref.lower(), "notas_yaml"
+            sha1, sha1_origem = ref.lower(), "notas_yaml" if ref_fonte == "notas do YAML" else "referencia_extra"
         else:
             sha1, sha1_origem = None, None
         entrada = {
