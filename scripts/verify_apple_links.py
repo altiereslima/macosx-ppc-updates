@@ -271,6 +271,58 @@ LINKS = [
     ("10.0-app-swupdate-1.3.1",
      "https://download.info.apple.com/Mac_OS_X/062-7962.20010416/1z/SoftwareUpdate131.dmg.bin",
      ACERVO_2512),
+    # 2ª rodada de 25/12/2026: originais da Apple no lugar de cópias, e itens novos.
+    ("10.3-app-qt-7.2",
+     "http://appldnld.apple.com/QuickTime/061-2912.20070710.Fby76/QuickTime720.dmg",
+     ACERVO_2512),
+    ("10.5-app-qt-7.5.5",
+     "http://appldnld.apple.com/QuickTime/061-4709.20080909.AqspI/QuickTime755_Leopard.dmg",
+     ACERVO_2512),
+    ("10.2-mirror-drv-ethernet-10.2.8",
+     "https://download.info.apple.com/Mac_OS_X/061-1548.20041123ewjag/EthernetUpdateJag.dmg",
+     ACERVO_2512),
+    ("10.2-sec-2003-12-19-a-2004-04-05",
+     "https://download.info.apple.com/Mac_OS_X/061-0985.20031219.cplk8/2Z/SecurityUpd2003-12-19Jag.dmg",
+     ACERVO_2512),
+    ("10.3-drv-airport-4.2",
+     "https://download.info.apple.com/Mac_OS_X/061-1599.20050713.Aprt42/AirPortSW42.dmg",
+     ACERVO_2512),
+    ("10.3-rt-java-10.3.9-fix",
+     "https://download.info.apple.com/Mac_OS_X/061-1775.20050421.JvOS39/JavaUpdateMacOSXv10.3.9.dmg",
+     ACERVO_2512),
+    ("10.3-app-safari-1.3.2",
+     "https://download.info.apple.com/Mac_OS_X/061-2246.20060111.SfrPnt/SafariUpdate1.3.2.dmg",
+     ACERVO_2512),
+    ("10.2-mirror-app-itunes-6.0.5",
+     "http://appldnld.apple.com/iTunes6/Mac/061-2470.20060628.NaesT/iTunes6.0.5.dmg",
+     ACERVO_2512),
+    ("10.3-app-qt-7.5",
+     "http://appldnld.apple.com/QuickTime/061-4450.20080609.Vftr4/QuickTime75_Panther.dmg",
+     ACERVO_2512),
+    ("10.1-mirror-drv-airport-3.0.4",
+     "https://download.info.apple.com/Mac_OS_X/061-0555.20030423.d4w33/2Z/AirPort30410.1.5.dmg.bin",
+     ACERVO_2512),
+    ("10.3-drv-airport-4.0.1",
+     "https://download.info.apple.com/Mac_OS_X/061-1359.20040825.Ptrfg/AirPortExpress4.0.1.dmg",
+     ACERVO_2512),
+    ("10.3-fw-superdrive-2.0",
+     "https://download.info.apple.com/Mac_OS_X/061-2556.20060531.SDVFW/SuperDriveFWUv2.0.dmg",
+     ACERVO_2512),
+    ("10.0-fw-powerbook-4.1.8",
+     "https://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/English-North_American/Macintosh/PowerBook/PBook_FWUpdate_4.1.8.smi.bin",
+     ACERVO_2512),
+    ("10.3-app-qt-7.4.5",
+     "http://appldnld.apple.com/QuickTime/061-4330.20080402.bgt5W/QuickTime745Panther.dmg",
+     ACERVO_2512),
+    ("10.3-app-pro-support-2.1",
+     "http://appldnld.apple.com/ProApps/061-1270.20040723.PrKT2/ProRuntime.dmg",
+     ACERVO_2512),
+    ("10.5-fw-keyboard-aluminum-1.1",
+     "https://updates.cdn-apple.com/2019/cert/041-87757-20191017-0dd03310-a171-4ee2-8d82-b0df1fb3fc16/AlKybdFirmwareUpdate.dmg",
+     ACERVO_2512),
+    ("10.5-fw-keyboard-wireless-2009-1.0",
+     "https://updates.cdn-apple.com/2019/cert/041-87809-20191017-6ee067c4-5369-4075-bc88-f1cfb623f02b/WirelessKybdFirmwareUpdate.dmg",
+     ACERVO_2512),
 ]
 
 
@@ -314,7 +366,7 @@ def main() -> int:
             if "text/html" in info["content_type"] or info.get("inicio_html"):
                 recusar(alvo, url, "o servidor devolve HTML, não o arquivo")
                 continue
-            if vm.dominio_base(info["host_final"] or "") != "apple.com":
+            if vm.dominio_base(info["host_final"] or "") not in ("apple.com", "cdn-apple.com"):
                 recusar(alvo, url, f"redireciona para fora da Apple ({info['host_final']})")
                 continue
             tam = info["tamanho_http"]

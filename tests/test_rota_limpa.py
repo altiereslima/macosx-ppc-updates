@@ -593,7 +593,7 @@ class TestBotaoDaJanela(unittest.TestCase):
         if self.app and self.app.analise:
             self.app.analise.join(30)
         for tarefa in self.root.tk.splitlist(self.root.tk.call("after", "info")):
-            self.root.after_cancel(tarefa)
+            self.root.tk.call("after", "cancel", tarefa)  # o destroy() apaga o comando
         self.root.destroy()
         self.root = self.app = None
         gc.collect()
@@ -1209,6 +1209,16 @@ class TestInstaladoresDaPasta(unittest.TestCase):
             pacote_tar(Path(d) / "SecUpd2007-004Pan.tar", "S.pkg", {"s": (1, 1, 1)}, PANTHER_CHECK)
             achados = rl.listar_pacotes(Path(d), v, ["10.3"])
         self.assertEqual([i.get("avulso") for i, _ in achados], [True])
+
+    def test_soma_da_apple_decide_entre_nomes_iguais(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "SecUpd2007-004Pan.tar"
+            pacote_tar(p, "S.pkg", {"s": (1, 1, 1)}, PANTHER_CHECK)
+            soma = hashlib.sha1(p.read_bytes()).hexdigest()
+            v = [{**item(f"10.3-004-{x}"), "arquivo_esperado": p.name, "caminho_relativo": None,
+                  "sha1": s} for x, s in (("v1.0", None), ("v1.1", soma))]
+            achados = rl.listar_pacotes(Path(d), v, ["10.3"])
+        self.assertEqual([i["id"] for i, _ in achados], ["10.3-004-v1.1"])
 
     def test_cd_do_sistema_nao_aparece_na_lista(self):
         itens = app.carregar_catalogo(app.localizar_catalogo())[1]

@@ -20,17 +20,19 @@ O aplicativo `app/baixador_macosx_ppc.py` baixa os instaladores listados em `out
 
       | Perfil | O que baixa | Arquivos (Apple + mirrors) | Tamanho |
       | :--- | :--- | ---: | ---: |
-      | Só o Essencial | Combos finais e Security Updates obrigatórios | 30 (29 + 1) | 1,84 GB |
-      | Sistema + Segurança + Apps Principais | Sistema, segurança, Java e aplicativos: essenciais e opcionais | 129 (110 + 19) | 7,76 GB |
-      | Tudo Disponível | Todo o acervo com download direto, inclusive o que não precisa ser instalado | 661 (608 + 53) | 35,01 GB |
+      | Só o Essencial | Combos finais e Security Updates obrigatórios | 30 (30 + 0) | 1,71 GB |
+      | Sistema + Segurança + Apps Principais | Sistema, segurança, Java e aplicativos: essenciais e opcionais | 118 (102 + 16) | 6,03 GB |
+      | Tudo Disponível | Todo o acervo com download direto, inclusive o que não precisa ser instalado | 649 (607 + 42) | 30,66 GB |
 
-      A caixa **Incluir cópias conferidas (Archive.org / sdfox7) do que a Apple tirou do ar** vem marcada. Desmarcada, o app usa só os links oficiais da Apple (608 arquivos, 31,61 GB). A coluna **Fonte** da lista mostra de onde cada arquivo vem. **Pare o mouse em cima de um item** para ver o que ele é e se você precisa dele (textos em `catalog/descricoes.yaml`).
+      A caixa **Incluir cópias conferidas (Archive.org / sdfox7) do que a Apple tirou do ar** vem marcada. Desmarcada, o app usa só os links oficiais da Apple (607 arquivos, 27,74 GB). A coluna **Fonte** da lista mostra de onde cada arquivo vem. **Pare o mouse em cima de um item** para ver o que ele é e se você precisa dele (textos em `catalog/descricoes.yaml`).
+
+      A lista não mostra o que não tem arquivo e não faz falta (por exemplo, o Java que já vem no sistema) nem o que é repetido. Esses registros continuam na planilha e no catálogo.
 
       **iLife, iWork e programas profissionais** (Final Cut, Logic, Aperture) começam desmarcados: as atualizações deles só servem para quem já tem o programa. Se você tem, marque a caixa **iLife / iWork / Pro Apps**. O perfil *Tudo Disponível* inclui todos.
 
    3. Confira o **resumo** (arquivos disponíveis, tamanho total e quantos itens ainda estão sem link de download) e clique em **Iniciar Download**.
    4. **Pausar** e **Cancelar** guardam o arquivo pela metade (`.part`); ao clicar de novo em **Iniciar Download** ele continua de onde parou. Arquivos que já estão na pasta com o tamanho certo são pulados.
-5. **Ao terminar**, a pasta de destino terá `RELATORIO_DOWNLOADS.csv` (situação, fonte e hashes de cada arquivo) e `CHECKSUMS.sha256`. Quando o catálogo conhece a soma do arquivo (SHA-1 ou SHA-256, em 362 dos 661 downloads), o app o confere depois de baixar; se não bater, o arquivo é separado com a extensão `.hash_divergente` e marcado como falha. Para conferir a integridade depois: `cd ~/Downloads/Mac_OS_X_PPC_Updates && shasum -a 256 -c CHECKSUMS.sha256`.
+5. **Ao terminar**, a pasta de destino terá `RELATORIO_DOWNLOADS.csv` (situação, fonte e hashes de cada arquivo) e `CHECKSUMS.sha256`. Quando o catálogo conhece a soma do arquivo (SHA-1 ou SHA-256, em 367 dos 649 downloads), o app o confere depois de baixar; se não bater, o arquivo é separado com a extensão `.hash_divergente` e marcado como falha. Para conferir a integridade depois: `cd ~/Downloads/Mac_OS_X_PPC_Updates && shasum -a 256 -c CHECKSUMS.sha256`.
 
 ### Ver o que instalar (e o que pular)
 
@@ -152,26 +154,27 @@ python3 -m unittest discover -s tests -v                        # testes do app;
 
 ### Catálogo unificado (`output/catalogo_unificado.json` / `.csv`)
 
-Gerado por `scripts/build_unified_catalog.py` a partir das fontes, sem alterá-las: os 6 `catalog/*.yaml` (prioridade máxima), os extras verificados de `output/catalogo_swcdn_ppc_10.1_a_10.5_verificado.csv`, os itens documentais que faltavam em `docs/referencias_willen/.../BASE-DE-DADOS.json`, os links oficiais da Apple achados fora dos YAMLs (`catalog/links_oficiais_verificados.json`) e os mirrors de `catalog/mirrors_verificados.json`. O script recusa gravar se algum link `OK_200` se perder, se houver URL de download duplicada, se um mirror cair num item que já tem link oficial da Apple ou se entrar pacote Server, Intel-only ou pós-10.5.
+Gerado por `scripts/build_unified_catalog.py` a partir das fontes, sem alterá-las: os 6 `catalog/*.yaml` (prioridade máxima), os extras verificados de `output/catalogo_swcdn_ppc_10.1_a_10.5_verificado.csv`, os itens documentais que faltavam em `docs/referencias_base/.../BASE-DE-DADOS.json`, os links oficiais da Apple achados fora dos YAMLs (`catalog/links_oficiais_verificados.json`) e os mirrors de `catalog/mirrors_verificados.json`. O script recusa gravar se algum link `OK_200` se perder, se houver URL de download duplicada, se um mirror cair num item que já tem link oficial da Apple ou se entrar pacote Server, Intel-only ou pós-10.5.
 
 Cada registro informa `tipo_fonte`: `apple_oficial` ou `mirror_verificado`. O link usado para baixar fica em `url_download`. O campo `fonte_url` vem exatamente como estava na fonte, com uma exceção. Quando o YAML não tinha link oficial e um link da Apple foi encontrado e verificado, `fonte_url` passa a ser esse link, e o valor antigo do YAML fica guardado em `fonte_url_original` e `status_link_original`.
 
-`catalog/links_oficiais_verificados.json` é gerado por `scripts/verify_apple_links.py`. Ele contém 73 URLs originais de `download.info.apple.com` (principalmente Security Updates de 10.1 a 10.3 da [The Apple Wiki](https://theapplewiki.com/wiki/Mac_Security_Updates), `ARDClient124Update.dmg` do 10.2 e 9 firmwares de Macs PowerPC: 3 do Power Mac G5 e 6 que rodam no Mac OS 9 antes de instalar o Mac OS X) para itens que os YAMLs davam como sem link. Cada URL foi conferida ao vivo: HTTP 200, conteúdo binário, servidor final da Apple e tamanho. Os 343 links OK_200 dos YAMLs nunca são alterados.
+`catalog/links_oficiais_verificados.json` é gerado por `scripts/verify_apple_links.py`. Ele contém 90 URLs originais da Apple (principalmente Security Updates de 10.1 a 10.3 da [The Apple Wiki](https://theapplewiki.com/wiki/Mac_Security_Updates), `ARDClient124Update.dmg` do 10.2 e 10 firmwares de Macs PowerPC: 3 do Power Mac G5 e 7 que rodam no Mac OS 9 antes de instalar o Mac OS X) para itens que os YAMLs davam como sem link. Cada URL foi conferida ao vivo: HTTP 200, conteúdo binário, servidor final da Apple e tamanho. Os 343 links OK_200 dos YAMLs nunca são alterados.
 
 `catalog/mirrors_verificados.json` é gerado por `scripts/verify_mirrors.py`, que só aceita o mirror se:
 - responder HTTP 200 sem devolver HTML;
 - tiver o mesmo tamanho dos metadados do Archive.org, do tamanho informado e do catálogo;
 - tiver o mesmo SHA-1 documentado nos YAMLs ou em referência verificada, quando houver.
 
-Nenhum arquivo é baixado por inteiro nessa verificação. Na rodada de 25/12/2026 foram 53 mirrors aprovados e 20 recusados. Os 20 são mirrors antigos (19 Security Updates de 10.2/10.3 no Archive.org + `SecurityUpdate7-18-02` no sdfox7), recusados automaticamente porque os itens passaram a ter link oficial da Apple (`OK_200`).
+Nenhum arquivo é baixado por inteiro nessa verificação. Na rodada de 25/12/2026 foram 52 mirrors aprovados e 21 recusados; dos aprovados, o catálogo usa 42. Os outros foram dispensados porque os itens passaram a ter link oficial da Apple (`OK_200`).
 
 | Origem | Registros | Download Apple oficial | Download por mirror |
 | :--- | ---: | ---: | ---: |
-| `yaml_core` (catálogos YAML) | 498 | 413 (343 dos YAMLs + 70 links oficiais extras) | 49 |
-| `swcdn_verificado` (extras SWCDN, sem repetir os 35 já nos YAMLs e sem o iDVD 7.1.2, que exige o 10.6.7) | 192 | 192 | 0 |
-| `kb_willen_10_0_10_3` (itens documentais faltantes) | 7 | 3 (links oficiais extras) | 1 |
-| `mirror_verificado` (itens que só existem no mirror) | 3 | 0 | 3 |
-| **Total** | **700** | **608 (31,61 GB)** | **53 (3,41 GB)** |
+| `yaml_core` (catálogos YAML) | 506 | 430 (343 dos YAMLs + 87 links oficiais extras) | 41 |
+| `swcdn_verificado` (extras SWCDN, sem repetir os 35 já nos YAMLs, sem o iDVD 7.1.2, que exige o 10.6.7, e sem os 3 pacotes do 10.5.8 Server) | 189 | 189 | 0 |
+| `kb_10_0_10_3` (itens documentais faltantes) | 7 | 3 (links oficiais extras) | 1 |
+| **Total** | **702** | **622 (28,52 GB)** | **42 (2,92 GB)** |
+
+O app oferece 649 desses 664 downloads: os outros 15 são repetidos (os mesmos arquivos em outra embalagem, campo `repetido_de`).
 
 ---
 

@@ -6,7 +6,7 @@ Este arquivo é para quem continuar o projeto em outra sessão ou outra conta. L
 
 ## 1. Estado do repositório
 
-Tudo desta rodada está na branch **`ver-o-que-instalar`**, no pull request nº 2 (<https://github.com/altiereslima/macosx-ppc-updates/pull/2>), ainda **não mesclado** no `main`. Para continuar, use essa branch (`git fetch origin && git switch ver-o-que-instalar`). Sobre `main` (`2326c1f`), ela traz:
+Tudo desta rodada está na branch **`ver-o-que-instalar`**, no pull request nº 2 deste repositório, ainda **não mesclado** no `main`. Para continuar, use essa branch (`git fetch origin && git switch ver-o-que-instalar`). Sobre `main` (`2326c1f`), ela traz:
 
 | Arquivo | O que é |
 | :--- | :--- |

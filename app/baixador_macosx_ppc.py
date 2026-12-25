@@ -48,12 +48,13 @@ from urllib.parse import quote, unquote, urlsplit
 
 APP_DIR = Path(__file__).resolve().parent
 REPO_DIR = APP_DIR.parent
-VERSAO_APP = "2.0.1"
+VERSAO_APP = "2.0.2"
 TEXTO_LER = "Ler Meus Arquivos…"
 TITULO = "Baixador de Updates Oficiais — Mac OS X 10.0 a 10.5 (PowerPC)"
 USER_AGENT = f"Mozilla/5.0 (compatible; BaixadorMacOSXPPC/{VERSAO_APP})"
 
-HOSTS_OFICIAIS = ("download.info.apple.com", "swcdn.apple.com", "appldnld.apple.com", "secure-appldnld.apple.com")
+HOSTS_OFICIAIS = ("download.info.apple.com", "swcdn.apple.com", "appldnld.apple.com", "secure-appldnld.apple.com",
+                  "updates.cdn-apple.com")
 HOSTS_MIRROR = ("archive.org", "sdfox7.com")  # mirrors diretos verificados
 TIPO_APPLE = "apple_oficial"
 TIPO_MIRROR = "mirror_verificado"
@@ -281,7 +282,16 @@ def filtrar(itens: list[dict], versoes, categorias, decisoes) -> list[dict]:
     versoes, categorias, decisoes = set(versoes), set(categorias), set(decisoes)
     return [it for it in itens
             if it["os_codigo"] in versoes and it["categoria"] in categorias
-            and it["decisao"] in decisoes and not eh_midia_original(it)]
+            and it["decisao"] in decisoes
+            and not eh_midia_original(it) and not nada_a_fazer(it)]
+
+
+def nada_a_fazer(item: dict) -> bool:
+    """Repetido (os mesmos arquivos de outro item, em outra embalagem) ou sem arquivo para baixar
+    e sem precisar dele (já vem no sistema, no Combo ou em outro update): mostrar na lista só
+    confunde. O registro continua no catálogo e na planilha."""
+    sem_uso = not item_baixavel(item) and item["decisao"] not in ("INSTALAR", "CONDICIONAL")
+    return bool(item.get("repetido_de")) or sem_uso
 
 
 def eh_midia_original(item: dict) -> bool:

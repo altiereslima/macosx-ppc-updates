@@ -2,7 +2,7 @@
 
 ## 24/12/2026 — rodada inicial
 
-Inventário comparado com o [catálogo da main](https://github.com/altiereslima/macosx-ppc-updates/blob/main/output/catalogo_unificado.json), blob `88725efe8f788b72cfd7cd0f0c4a3073b90f4aa3` (379 registros; 312 com download direto). Os oito arquivos abaixo foram baixados integralmente do CDN da Apple. Os checksums SHA-256 são dos bytes publicados no URL. O SHA-1 do DMG interno nas duas atualizações de março foi conferido separadamente. Não executei nenhum instalador. Os quatro updates antigos do Jaguar são para preservação, não uma recomendação para aplicar depois do Combo final.
+Inventário comparado com o [catálogo da main](../output/catalogo_unificado.json), blob `88725efe8f788b72cfd7cd0f0c4a3073b90f4aa3` (379 registros; 312 com download direto). Os oito arquivos abaixo foram baixados integralmente do CDN da Apple. Os checksums SHA-256 são dos bytes publicados no URL. O SHA-1 do DMG interno nas duas atualizações de março foi conferido separadamente. Não executei nenhum instalador. Os quatro updates antigos do Jaguar são para preservação, não uma recomendação para aplicar depois do Combo final.
 
 ### Safari 1.3.1 para Panther
 

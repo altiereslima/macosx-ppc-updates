@@ -585,8 +585,9 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: PENDENTE
   notas: 01/05/2007 (36.7 MB, TA24704, ID 13799). Mesmo nome .dmg da v1.0 (checar
-    Get Info/SHA-256). O 2007-005 declara incorporar o 2007-004 — confirmar .bom antes
-    de pular v1.1.
+    Get Info/SHA-256). SHA-1 39b9be13a82ea546f18ff4958cfd69b0d37947e8 no aviso da Apple
+    APPLE-SA-2007-05-01 (https://isc.sans.edu/diary/2726). O 2007-005 declara incorporar
+    o 2007-004 — confirmar .bom antes de pular v1.1.
 - id: 10.3-sec-2007-005
   os_version: 10.3 Panther
   categoria: Security Update
@@ -1039,7 +1040,7 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: Ferramentas de desenvolvimento do CD do Panther. O mesmo SHA-1 consta em docs/etapa2_links_prioridade_historica.md
-    (Macintosh Repository). SHA-1 819faddc921e8e396fce003100c67d8b4e675ab0 (cópia do acervo do Willen,
+    (Macintosh Repository). SHA-1 819faddc921e8e396fce003100c67d8b4e675ab0 (cópia do acervo particular,
     inventário de 24/12/2026).
 - id: 10.3-dev-xcode-1.5
   os_version: 10.3 Panther
@@ -1060,7 +1061,7 @@
   status_auditoria: CONFIRMADO_DOC
   notas: Último Xcode do Panther (opcional; só para quem programa; é o que compila o Assistente
     de Updates no Panther). O download é o .dmg.bin (MacBinary) do Archive.org, de 390.483.712 bytes,
-    com o XcodeTools1.5__CD.dmg dentro. O .dmg de dentro (cópia do acervo do Willen, inventário de
+    com o XcodeTools1.5__CD.dmg dentro. O .dmg de dentro (cópia do acervo particular, inventário de
     24/12/2026) tem 390.483.551 bytes e sha1 8791a663a35609f6e991f68f48f47f7ea1409fc7.
 - id: 10.3-drv-ethernet
   os_version: 10.3 Panther
@@ -1080,7 +1081,7 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: Os 4 arquivos dele estão no 10.3.9 Combo, em versão igual ou mais nova (conferido no BOM).
-    SHA-1 aa9e2ac276692e1006cd95971c33be4b73079b05 (cópia do acervo do Willen, inventário de 24/12/2026).
+    SHA-1 aa9e2ac276692e1006cd95971c33be4b73079b05 (cópia do acervo particular, inventário de 24/12/2026).
 - id: 10.3-rt-java-1.4.2-u1
   os_version: 10.3 Panther
   categoria: Runtime
@@ -1099,7 +1100,7 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 10/08/2004. O Update 2 (23/09/2004) é mais novo; falta comparar os dois pelo BOM. SHA-1
-    cc18142f0eefa61193d20a2f5a30c39e6e811c5e (cópia do acervo do Willen, inventário de 24/12/2026).
+    cc18142f0eefa61193d20a2f5a30c39e6e811c5e (cópia do acervo particular, inventário de 24/12/2026).
 - id: 10.3-rt-java3d-jai
   os_version: 10.3 Panther
   categoria: Runtime
@@ -1118,7 +1119,7 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 17/12/2003. Exige 10.3.1 e Java 1.4.1 ou mais novos. SHA-1 d388055cad6215812214ac04f1609fe75f310258
-    (cópia do acervo do Willen, inventário de 24/12/2026).
+    (cópia do acervo particular, inventário de 24/12/2026).
 - id: 10.3-app-qt-7.4.5
   os_version: 10.3 Panther
   categoria: Aplicativo
@@ -1137,7 +1138,7 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: O QuickTime 7.5 é mais novo. SHA-1 2b3230fbb4dcd1436bf8856b87281915a654f821 (cópia do acervo
-    do Willen, inventário de 24/12/2026).
+    particular, inventário de 24/12/2026).
 - id: 10.3-sec-2003-10-28
   os_version: 10.3 Panther
   categoria: Security Update
@@ -1156,7 +1157,7 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: QuickTime para Java. Só instala no 10.3 puro, antes do Combo (IFRequirementDicts do pacote).
-    SHA-1 057243959189a3f0fcffca6fa384698f9213cd31 (cópia do acervo do Willen, inventário de 24/12/2026).
+    SHA-1 057243959189a3f0fcffca6fa384698f9213cd31 (cópia do acervo particular, inventário de 24/12/2026).
 - id: 10.3-sec-2003-11-04
   os_version: 10.3 Panther
   categoria: Security Update
@@ -1175,7 +1176,7 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Terminal. Já vem no 10.3.9 Combo (conferido no BOM). SHA-1 a0839c67a00c6d2f59b87e30b96ee9ac4dbf147a
-    (cópia do acervo do Willen, inventário de 24/12/2026).
+    (cópia do acervo particular, inventário de 24/12/2026).
 - id: 10.3-sec-2003-11-19
   os_version: 10.3 Panther
   categoria: Security Update
@@ -1194,7 +1195,7 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: OpenSSL e biblioteca de impressão. Anterior ao 10.3.9 Combo; falta conferir no BOM. SHA-1
-    0cfb4c9048859a2e8a60424400e081da5ff84b80 (cópia do acervo do Willen, inventário de 24/12/2026).
+    0cfb4c9048859a2e8a60424400e081da5ff84b80 (cópia do acervo particular, inventário de 24/12/2026).
 - id: 10.3-sec-2003-12-05
   os_version: 10.3 Panther
   categoria: Security Update
@@ -1213,7 +1214,7 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Cookies do Safari. Anterior ao 10.3.9 Combo; falta conferir no BOM. SHA-1 6d42a8ccb7341f8cf86c751762fdc195b6752734
-    (cópia do acervo do Willen, inventário de 24/12/2026).
+    (cópia do acervo particular, inventário de 24/12/2026).
 - id: 10.3-sec-2003-12-19
   os_version: 10.3 Panther
   categoria: Security Update
@@ -1232,7 +1233,7 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Anterior ao 10.3.9 Combo; falta conferir no BOM. SHA-1 112674677572232f640d03122b25527d84fbbbf8
-    (cópia do acervo do Willen, inventário de 24/12/2026).
+    (cópia do acervo particular, inventário de 24/12/2026).
 - id: 10.3-sec-2005-001
   os_version: 10.3 Panther
   categoria: Security Update
@@ -1251,7 +1252,7 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: 25/01/2005, para o 10.3.7. Segundo a Apple, o 10.3.8 já inclui todas as correções dele.
-    SHA-1 89aedac4c3824bf7a35c3100894b22fc0db47dd0 (cópia do acervo do Willen, inventário de 24/12/2026).
+    SHA-1 89aedac4c3824bf7a35c3100894b22fc0db47dd0 (cópia do acervo particular, inventário de 24/12/2026).
 - id: 10.3-sec-2005-003
   os_version: 10.3 Panther
   categoria: Security Update
@@ -1270,7 +1271,7 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: 21/03/2005, para o 10.3.8. Anterior ao 10.3.9 Combo; falta conferir no BOM. SHA-1 2f16fc9fc5b378454491ca7b5dfec54f79a283a0
-    (cópia do acervo do Willen, inventário de 24/12/2026).
+    (cópia do acervo particular, inventário de 24/12/2026).
 - id: 10.3-rt-java-security-update-4.0
   os_version: 10.3 Panther
   categoria: Runtime
@@ -1288,7 +1289,7 @@
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Correção de segurança do Java no 10.3.9, de setembro de 2005: o comunicado APPLE-SA-2005-09-13 diz que leva o Java 1.4.2 ao 1.4.2_09, e a nota técnica TN2110 da Apple diz 1.3.1_16 e 1.4.2_09. A base do Willen tinha duas entradas para este mesmo update (Java Security Update 2005-09-13 e Java Security Update (4.0)); as duas agora apontam para este item. Cópia no Archive.org (osx-panther-updates). Repetição apontada em docs/links_faltantes_muse_2026-12-24.md.'
+  notas: 'Correção de segurança do Java no 10.3.9, de setembro de 2005: o comunicado APPLE-SA-2005-09-13 diz que leva o Java 1.4.2 ao 1.4.2_09, e a nota técnica TN2110 da Apple diz 1.3.1_16 e 1.4.2_09. A base documental tinha duas entradas para este mesmo update (Java Security Update 2005-09-13 e Java Security Update (4.0)); as duas agora apontam para este item. Cópia no Archive.org (osx-panther-updates). Repetição apontada em docs/links_faltantes_muse_2026-12-24.md.'
 - id: 10.3-rt-java-1.4.1-u1
   os_version: 10.3 Panther
   categoria: Runtime
@@ -2499,3 +2500,60 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 e36cf6c342dbfc783b51fa761487762a4aef25ee.
+- id: 10.3-drv-airport-4.0.1
+  os_version: 10.3 Panther
+  categoria: Driver
+  nome_oficial: 'AirPort Express Update 4.0.1'
+  arquivo_esperado: AirPortExpress4.0.1.dmg
+  arquivo_local: null
+  sha256: 784910d9a0b2a750740dbeba71374ab21fe65cbb65e47bb8fc6afd50f303b8c3
+  tamanho_bytes: 737615
+  build_ou_versao: '4.0.1'
+  pre_requisitos:
+  - Mac OS X 10.3
+  - Base AirPort Express
+  substituido_por: 10.3-drv-airport-4.2
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Baixado por inteiro do servidor da Apple e aberto em 25/12/2026. Ajustes do AirPort Admin Utility para a base AirPort Express (ago/2004). O AirPort 4.2 é mais novo.'
+- id: 10.3-fw-superdrive-2.0
+  os_version: 10.3 Panther
+  categoria: Firmware
+  nome_oficial: 'SuperDrive Firmware Update 2.0'
+  arquivo_esperado: SuperDriveFWUv2.0.dmg
+  arquivo_local: null
+  sha256: aaa315932b26650a5afda8d885de59928f3e2a1d1063c4dd50c2ecb46ddc53f6
+  tamanho_bytes: 7696514
+  build_ou_versao: '2.0'
+  pre_requisitos:
+  - Mac OS X 10.3.9
+  - PowerBook G4 (12, 15 ou 17 polegadas), iMac G5 ou Mac mini G4
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Baixado por inteiro do servidor da Apple e aberto em 25/12/2026. O Leia-me pede o 10.3.9 ou o 10.4.6 e lista os modelos. O programa é idêntico ao do pacote do Tiger (10.4-fw-superdrive-2.1). Não desligue o Mac durante a gravação.'
+- id: 10.3-app-pro-support-2.1
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: 'Pro Application Support 2.1'
+  arquivo_esperado: ProRuntime.dmg
+  arquivo_local: null
+  sha256: 4e17d50aa8830b2cc999b9d7e9939015b1fdb363f7c8d337d41abe37360bba4f
+  tamanho_bytes: 2053126
+  build_ou_versao: '2.1'
+  pre_requisitos:
+  - Mac OS X 10.3
+  - Um programa profissional da Apple (Final Cut, Soundtrack, DVD Studio Pro…)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Baixado por inteiro do servidor da Apple e aberto em 25/12/2026. Atualiza só o ProKit.framework, a base das janelas dos programas profissionais (jul/2004). Nenhum Pro Applications Update de 2005 o traz.'

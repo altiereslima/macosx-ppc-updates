@@ -271,7 +271,7 @@
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Março de 2002. Requisitos na base do Willen (TIL 106713). Cópia do Archive.org (Complete_iTunes_Archive); o pacote ainda não foi aberto pelo projeto.'
+  notas: 'Março de 2002. Requisitos na base documental (TIL 106713). Cópia do Archive.org (Complete_iTunes_Archive); o pacote ainda não foi aberto pelo projeto.'
 - id: 10.1-app-itunes-3.0
   os_version: 10.1 Puma
   categoria: Aplicativo
@@ -290,7 +290,7 @@
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Julho de 2002. Requisitos na base do Willen (TIL 106713). Cópia do Archive.org (Complete_iTunes_Archive); o pacote ainda não foi aberto pelo projeto.'
+  notas: 'Julho de 2002. Requisitos na base documental (TIL 106713). Cópia do Archive.org (Complete_iTunes_Archive); o pacote ainda não foi aberto pelo projeto.'
 - id: 10.1-app-iphoto-dvd
   os_version: 10.1 Puma
   categoria: Aplicativo
@@ -973,3 +973,22 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 2ae8c815f18756c24dfbc1ac7d837b75b828b92a.
+- id: 10.1-mirror-drv-airport-3.0.4
+  os_version: 10.1 Puma
+  categoria: Driver
+  nome_oficial: 'AirPort 3.0.4 (Mac OS X 10.1.5)'
+  arquivo_esperado: AirPort30410.1.5.dmg.bin
+  arquivo_local: null
+  sha256: e61d0d94b4dda03a4f20d23098af6f5e1e9aecdcb777f338011238383ed8a595
+  tamanho_bytes: 5236608
+  build_ou_versao: '3.0.4'
+  pre_requisitos:
+  - Mac OS X 10.1.5
+  - Placa AirPort
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Baixado por inteiro do servidor da Apple e aberto em 25/12/2026. O Leia-me do pacote pede o Mac OS X 10.1.5 ou posterior. É o mesmo arquivo da cópia que o catálogo usava, dentro da embalagem MacBinary (.bin).'

@@ -126,7 +126,7 @@
       "novo_item": null,
       "http_status": 200,
       "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721800.ca.archive.org",
+      "host_final": "ia601903.us.archive.org",
       "tamanho_bytes": 42987320,
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
@@ -150,7 +150,7 @@
       "novo_item": null,
       "http_status": 200,
       "content_type": "application/x-apple-diskimage",
-      "host_final": "ia601903.us.archive.org",
+      "host_final": "dn721800.ca.archive.org",
       "tamanho_bytes": 54364081,
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
@@ -219,16 +219,7 @@
       "colecao": "osx-jaguar-updates",
       "tipo_fonte": "mirror_verificado",
       "alvo_id": "10.2-mirror-drv-ethernet-10.2.8",
-      "novo_item": {
-        "id": "10.2-mirror-drv-ethernet-10.2.8",
-        "os_codigo": "10.2",
-        "categoria": "Drivers e Firmwares",
-        "decisao": "CONDICIONAL",
-        "nome_oficial": "Ethernet Driver for Mac OS X 10.2.8",
-        "versao": "10.2.8",
-        "relacionado_a": "10.2-sys-combo-10.2.8",
-        "notas": "Item que não consta nos YAMLs nem na base do Willen; descrito na coleção do Archive.org como 'Ethernet Driver for Mac OS X 10.2.8 — not a security update'. Decisão CONDICIONAL por padrão (driver de hardware): revisar na auditoria."
-      },
+      "novo_item": null,
       "http_status": 200,
       "content_type": "application/x-apple-diskimage",
       "host_final": "dn721605.ca.archive.org",
@@ -238,9 +229,9 @@
       "sha1": "34e6f1f97a13e747fb141d4ec2d41eb2ebb4b3bc",
       "sha1_origem": "archive.org_metadados",
       "md5": "640c9cc9136ff6e7721bdf75ea5be40c",
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
+      "sha1_referencia": "34e6f1f97a13e747fb141d4ec2d41eb2ebb4b3bc",
+      "sha1_referencia_fonte": "notas do YAML",
+      "sha1_confere_referencia": true,
       "verificado_em": "2026-12-25",
       "notas": null
     },
@@ -303,7 +294,7 @@
       "novo_item": null,
       "http_status": 200,
       "content_type": "application/octet-stream",
-      "host_final": "dn710000.ca.archive.org",
+      "host_final": "ia800407.us.archive.org",
       "tamanho_bytes": 390483712,
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
@@ -314,7 +305,7 @@
       "sha1_referencia_fonte": "docs/etapa2_links_prioridade_alta.md",
       "sha1_confere_referencia": true,
       "verificado_em": "2026-12-25",
-      "notas": "MacBinary com o XcodeTools1.5__CD.dmg dentro (o mesmo nome do arquivo do Willen)."
+      "notas": "MacBinary com o XcodeTools1.5__CD.dmg dentro (o mesmo nome de uma cópia conhecida)."
     },
     {
       "arquivo": "QuickTime755_Leopard.dmg",
@@ -375,7 +366,7 @@
       "novo_item": null,
       "http_status": 200,
       "content_type": "application/x-apple-diskimage",
-      "host_final": "ia801800.us.archive.org",
+      "host_final": "dn710201.ca.archive.org",
       "tamanho_bytes": 51780167,
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
@@ -423,7 +414,7 @@
       "novo_item": null,
       "http_status": 200,
       "content_type": "application/x-apple-diskimage",
-      "host_final": "dn710002.ca.archive.org",
+      "host_final": "ia903201.us.archive.org",
       "tamanho_bytes": 59129858,
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
@@ -567,7 +558,7 @@
       "novo_item": null,
       "http_status": 200,
       "content_type": "application/smil",
-      "host_final": "ia903207.us.archive.org",
+      "host_final": "dn721805.ca.archive.org",
       "tamanho_bytes": 4754199,
       "aceita_range": true,
       "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
@@ -759,7 +750,7 @@
       "novo_item": null,
       "http_status": 200,
       "content_type": "application/x-apple-diskimage",
-      "host_final": "ia903207.us.archive.org",
+      "host_final": "dn721805.ca.archive.org",
       "tamanho_bytes": 10720166,
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
@@ -903,7 +894,7 @@
       "novo_item": null,
       "http_status": 200,
       "content_type": "application/x-apple-diskimage",
-      "host_final": "ia903207.us.archive.org",
+      "host_final": "dn721805.ca.archive.org",
       "tamanho_bytes": 14505763,
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
@@ -975,7 +966,7 @@
       "novo_item": null,
       "http_status": 200,
       "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721805.ca.archive.org",
+      "host_final": "ia903207.us.archive.org",
       "tamanho_bytes": 20485513,
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
@@ -1023,7 +1014,7 @@
       "novo_item": null,
       "http_status": 200,
       "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721805.ca.archive.org",
+      "host_final": "ia803207.us.archive.org",
       "tamanho_bytes": 14687288,
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
@@ -1071,7 +1062,7 @@
       "novo_item": null,
       "http_status": 200,
       "content_type": "application/x-apple-diskimage",
-      "host_final": "ia601003.us.archive.org",
+      "host_final": "dn721802.ca.archive.org",
       "tamanho_bytes": 66517712,
       "aceita_range": true,
       "assinatura": "UDIF (koly)",
@@ -1181,39 +1172,6 @@
       "notas": null
     },
     {
-      "arquivo": "AirPort30410.1.5.dmg.bin.dmg",
-      "url": "http://sdfox7.com/macppc/10.1.5/AirPort30410.1.5.dmg.bin.dmg",
-      "host": "sdfox7.com",
-      "fonte": "sdfox7.com",
-      "colecao": "macppc/10.1.5",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.1-mirror-drv-airport-3.0.4",
-      "novo_item": {
-        "id": "10.1-mirror-drv-airport-3.0.4",
-        "os_codigo": "10.1",
-        "categoria": "Drivers e Firmwares",
-        "decisao": "CONDICIONAL",
-        "nome_oficial": "AirPort 3.0.4 (Mac OS X 10.1.5)",
-        "versao": "3.0.4",
-        "relacionado_a": "10.1-drv-airport-2.0.4",
-        "notas": "Item que não consta nos YAMLs: o nome do arquivo no mirror indica AirPort 3.0.4 para 10.1.5, enquanto o projeto documenta o AirPort 2.0.4 (10.1-drv-airport-2.0.4). Versão e requisitos a confirmar no pacote."
-      },
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "sdfox7.com",
-      "tamanho_bytes": 5236444,
-      "aceita_range": true,
-      "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
-      "sha1": null,
-      "sha1_origem": null,
-      "md5": null,
-      "sha1_referencia": null,
-      "sha1_referencia_fonte": null,
-      "sha1_confere_referencia": null,
-      "verificado_em": "2026-12-25",
-      "notas": null
-    },
-    {
       "arquivo": "QuickTime_Installer_6.5.3_1.dmg",
       "url": "http://sdfox7.com/macppc/10.2/QuickTime_Installer_6.5.3_1.dmg",
       "host": "sdfox7.com",
@@ -1269,15 +1227,7 @@
       "colecao": "macppc/10.2",
       "tipo_fonte": "mirror_verificado",
       "alvo_id": "10.2-mirror-app-itunes-6.0.5",
-      "novo_item": {
-        "id": "10.2-mirror-app-itunes-6.0.5",
-        "os_codigo": "10.2",
-        "categoria": "Aplicativos",
-        "decisao": "CONDICIONAL",
-        "nome_oficial": "iTunes 6.0.5",
-        "versao": "6.0.5",
-        "notas": "Item que não consta nos YAMLs: o mirror o lista na pasta 10.2/, mas o projeto não documenta iTunes para o Jaguar. Confirmar os requisitos de sistema no pacote antes de instalar."
-      },
+      "novo_item": null,
       "http_status": 200,
       "content_type": "application/x-apple-diskimage",
       "host_final": "sdfox7.com",
@@ -1486,13 +1436,19 @@
       "alvo_id": "10.1-sec-7-18-02",
       "url": "http://sdfox7.com/macppc/10.1.5/SecurityUpdate7-18-02.dmg.bin.dmg",
       "motivo": "o item já tem link oficial Apple OK_200"
+    },
+    {
+      "arquivo": "AirPort30410.1.5.dmg.bin.dmg",
+      "alvo_id": "10.1-mirror-drv-airport-3.0.4",
+      "url": "http://sdfox7.com/macppc/10.1.5/AirPort30410.1.5.dmg.bin.dmg",
+      "motivo": "tamanho HTTP 5236444 difere do catálogo (5236608)"
     }
   ],
   "ignorados": [
     {
       "arquivo": "DSTUpdatePan-001.dmg",
       "colecao": "osx-panther-updates",
-      "motivo": "não solicitado nesta rodada"
+      "motivo": "cópia de item com link oficial Apple (10.3-sys-dst-2007)"
     },
     {
       "arquivo": "JavaForMacOSX10.3Update5.dmg",
@@ -1532,7 +1488,7 @@
     {
       "arquivo": "iChatAV21.dmg",
       "colecao": "osx-panther-updates",
-      "motivo": "não solicitado nesta rodada"
+      "motivo": "cópia de item com link oficial Apple (10.3-app-ichat-av-2.1)"
     },
     {
       "arquivo": "iTunes7.7.1.dmg",
@@ -2977,7 +2933,7 @@
     {
       "arquivo": "QuickTime631.dmg",
       "colecao": "Macintosh_Garden_Apps_Q_2020",
-      "motivo": "não solicitado nesta rodada"
+      "motivo": "cópia de item com link oficial Apple (10.1-app-qt-6.3.1)"
     },
     {
       "arquivo": "QuickTime741_Panther.dmg",

@@ -422,3 +422,71 @@ Continuam sem link: Mac OS X 10.0.1 e 10.0.2, drivers Epson 1.0 e 1.1, AirPort 2
 | Samsung Printer Drivers 1.1 (Leopard) (`10.5-prn-samsung-1.1`) | [SamsungPrinterDrivers.dmg](https://download.info.apple.com/Mac_OS_X/061-4629.20080603.SmGD1/SamsungPrinterDrivers.dmg) | 26,9 MB | `77b90ce0ff2ddf605b65cf63505bd1edba2cfb4f8b7f4b941d06a3a6fd0bcb74` |
 | Xerox Printer Drivers 1.1 (Leopard) (`10.5-prn-xerox-1.1`) | [XeroxPrinterDrivers.dmg](https://download.info.apple.com/Mac_OS_X/061-4630.20080603.XrXPd/XeroxPrinterDrivers.dmg) | 184,2 MB | `7eec7011861268814f72f416ac66820a9c58c9cc5e8b206e65400e51ac51a614` |
 | HP Printer Drivers 1.1 (Leopard) (`10.5-prn-hp-1.1`) | [HewlettPackardPrinterDrivers.dmg](https://download.info.apple.com/Mac_OS_X/061-5260.20080911.vgt76/HewlettPackardPrinterDrivers.dmg) | 424,8 MB | `6bd0d03a6b35ed663c682f8314f13d23fff43c86fe3d9d15b5b060a1900233ec` |
+
+## Segunda rodada de 25/12 (versão 2.0.2)
+
+Mais duas listas de outras IAs, conferidas do mesmo jeito. Nenhum instalador foi executado.
+
+### Cópias trocadas pelo original da Apple
+
+| Item | Arquivo | Tamanho | SHA-256 |
+| :--- | :--- | ---: | :--- |
+| AirPort 3.0.4 (Mac OS X 10.1.5) (`10.1-mirror-drv-airport-3.0.4`) | [AirPort30410.1.5.dmg.bin](https://download.info.apple.com/Mac_OS_X/061-0555.20030423.d4w33/2Z/AirPort30410.1.5.dmg.bin) | 5,2 MB | `e61d0d94b4dda03a4f20d23098af6f5e1e9aecdcb777f338011238383ed8a595` |
+| iTunes 6.0.5 (`10.2-mirror-app-itunes-6.0.5`) | [iTunes6.0.5.dmg](http://appldnld.apple.com/iTunes6/Mac/061-2470.20060628.NaesT/iTunes6.0.5.dmg) | 20,8 MB | `db1029c3aefa98b0bc791ce51cdf62b4db45352ef93a0e4b9fd0ae61ff6c8dc8` |
+| Ethernet Driver for Mac OS X 10.2.8 (`10.2-mirror-drv-ethernet-10.2.8`) | [EthernetUpdateJag.dmg](https://download.info.apple.com/Mac_OS_X/061-1548.20041123ewjag/EthernetUpdateJag.dmg) | 0,1 MB | `c65ca75eb0c44e5f70462267ac3f6f06c91188c19bf06e29c126e874c3cb1f4b` |
+| Security Updates 2003-12-19, 2004-01-26, 2004-04-05 (`10.2-sec-2003-12-19-a-2004-04-05`) | [SecurityUpd2003-12-19Jag.dmg](https://download.info.apple.com/Mac_OS_X/061-0985.20031219.cplk8/2Z/SecurityUpd2003-12-19Jag.dmg) | 1,2 MB | `484469fe5cb3dc249edf5a8f8f86bbeebd2547cbb85c2098940ddfa2763a1579` |
+| QuickTime 7.2 (Panther/Tiger) (`10.3-app-qt-7.2`) | [QuickTime720.dmg](http://appldnld.apple.com/QuickTime/061-2912.20070710.Fby76/QuickTime720.dmg) | 53,9 MB | `34c021550ed72b33f8d48ddfe812938d2851fa8d9c6db5109dcc97d8ce8ed290` |
+| QuickTime 7.4.5 (Panther) (`10.3-app-qt-7.4.5`) | [QuickTime745Panther.dmg](http://appldnld.apple.com/QuickTime/061-4330.20080402.bgt5W/QuickTime745Panther.dmg) | 54,4 MB | `7ecc3cd860e1836ff1c70fb1a85c1da666cad637d52883be17492cecddaa4c2b` |
+| QuickTime 7.5 (Panther) (`10.3-app-qt-7.5`) | [QuickTime75_Panther.dmg](http://appldnld.apple.com/QuickTime/061-4450.20080609.Vftr4/QuickTime75_Panther.dmg) | 53,9 MB | `16c5fd1e9004917ac5e94c41ec870398965a1e15b3df21c94f20f1dae79950bc` |
+| Safari 1.3.2 Update (`10.3-app-safari-1.3.2`) | [SafariUpdate1.3.2.dmg](https://download.info.apple.com/Mac_OS_X/061-2246.20060111.SfrPnt/SafariUpdate1.3.2.dmg) | 3,9 MB | `b0096c3f14c66252424921cf1e4aa93e82f91353bd9c8e94c7ad744aa13629bb` |
+| AirPort 4.2 Update (`10.3-drv-airport-4.2`) | [AirPortSW42.dmg](https://download.info.apple.com/Mac_OS_X/061-1599.20050713.Aprt42/AirPortSW42.dmg) | 13,8 MB | `f35a345bbc4efba6ef53c8ca2c71bf385be5890f9f16afc11098903236684a79` |
+| Java Update for Mac OS X 10.3.9 (`10.3-rt-java-10.3.9-fix`) | [JavaUpdateMacOSXv10.3.9.dmg](https://download.info.apple.com/Mac_OS_X/061-1775.20050421.JvOS39/JavaUpdateMacOSXv10.3.9.dmg) | 0,2 MB | `20ecc80b2e8f403322617b8e08f5f7ae3179610df2b9b66acc30e11184f72bd0` |
+| QuickTime 7.5.5 (Leopard) (`10.5-app-qt-7.5.5`) | [QuickTime755_Leopard.dmg](http://appldnld.apple.com/QuickTime/061-4709.20080909.AqspI/QuickTime755_Leopard.dmg) | 67,8 MB | `774ef12e1a9e6a4ee3ae3b1e90626f95ddd4528e7c5496960b546bf49ca20ef7` |
+
+O AirPort 3.0.4 é o mesmo arquivo da cópia, dentro da embalagem MacBinary (`.bin`). O **Java 1.4.1 do Panther não foi trocado**: o arquivo que a Apple ainda serve é o de novembro de 2003, e a cópia do catálogo é a revisão de dezembro de 2003, mais nova.
+
+### Itens novos
+
+| Item | Arquivo | Tamanho | SHA-256 |
+| :--- | :--- | ---: | :--- |
+| PowerBook Firmware Update 4.1.8 (PowerBook G3 FireWire) (`10.0-fw-powerbook-4.1.8`) | [PBook_FWUpdate_4.1.8.smi.bin](https://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/English-North_American/Macintosh/PowerBook/PBook_FWUpdate_4.1.8.smi.bin) | 1,1 MB | `bbdb26d0cbb15fba3dcbc7678e339166f8501236af06c9875c83beb23eef6ea1` |
+| AirPort Express Update 4.0.1 (`10.3-drv-airport-4.0.1`) | [AirPortExpress4.0.1.dmg](https://download.info.apple.com/Mac_OS_X/061-1359.20040825.Ptrfg/AirPortExpress4.0.1.dmg) | 0,7 MB | `784910d9a0b2a750740dbeba71374ab21fe65cbb65e47bb8fc6afd50f303b8c3` |
+| SuperDrive Firmware Update 2.0 (`10.3-fw-superdrive-2.0`) | [SuperDriveFWUv2.0.dmg](https://download.info.apple.com/Mac_OS_X/061-2556.20060531.SDVFW/SuperDriveFWUv2.0.dmg) | 7,7 MB | `aaa315932b26650a5afda8d885de59928f3e2a1d1063c4dd50c2ecb46ddc53f6` |
+| Pro Application Support 2.1 (`10.3-app-pro-support-2.1`) | [ProRuntime.dmg](http://appldnld.apple.com/ProApps/061-1270.20040723.PrKT2/ProRuntime.dmg) | 2,1 MB | `4e17d50aa8830b2cc999b9d7e9939015b1fdb363f7c8d337d41abe37360bba4f` |
+| Aluminum Keyboard Firmware Update 1.1 (`10.5-fw-keyboard-aluminum-1.1`) | [AlKybdFirmwareUpdate.dmg](https://updates.cdn-apple.com/2019/cert/041-87757-20191017-0dd03310-a171-4ee2-8d82-b0df1fb3fc16/AlKybdFirmwareUpdate.dmg) | 1,8 MB | `e169a0ba427d08e2199690f112231bc8c00762ba4de069be3a421abf7d711593` |
+| 2009 Aluminum Wireless Keyboard Firmware Update 1.0 (`10.5-fw-keyboard-wireless-2009-1.0`) | [WirelessKybdFirmwareUpdate.dmg](https://updates.cdn-apple.com/2019/cert/041-87809-20191017-6ee067c4-5369-4075-bc88-f1cfb623f02b/WirelessKybdFirmwareUpdate.dmg) | 0,9 MB | `449d819b8807a8f00e5db72257acfa9974b2086b3b15ac6bff935f6f5281905d` |
+
+### Repetidos
+
+Os pacotes do 10.4 e do 10.5 foram abertos e comparados com os outros da mesma versão, arquivo por arquivo (7 não mostram a lista de arquivos e ficaram de fora). Estes 15 trazem os mesmos arquivos de outro item, em outra embalagem. Eles saíram da lista do app, mas continuam no catálogo (campo `repetido_de`), e o app os reconhece na pasta do usuário.
+
+| Repetido | Fica na lista |
+| :--- | :--- |
+| Mac OS X Update (PowerPC) 10.4.11 — MacOSXUpd10.4.11PPC (`10.4-swcdn-zzz061-3463-macosxupd10.4.11ppc`) | Mac OS X 10.4.11 Delta (Client PPC) — DMG (`10.4-sys-delta-10.4.11-dmg`) |
+| Mac OS X Update (PowerPC) 10.4.11 — MacOSXUpd10.4.11PPCPatch (`10.4-swcdn-zzz061-3463-macosxupd10.4.11ppcpatch`) | Mac OS X 10.4.11 Delta (Client PPC) — DMG (`10.4-sys-delta-10.4.11-dmg`) |
+| Mac OS X Update Combined (PowerPC) 10.4.11 (`10.4-swcdn-zzz061-3465-macosxupdcombo10.4.11ppc`) | Mac OS X 10.4.11 Combo Update (Client PPC) (`10.4-sys-combo-10.4.11`) |
+| Logic Express 8.0.2 — UnitorMIDIDriver (`10.4-swcdn-022-3856-unitormididriver`) | Logic Pro 8.0.2 — UnitorMIDIDriver (`10.4-swcdn-022-3851-unitormididriver`) |
+| Pro Applications Update 2006-02 — AppleHDVCodec (`10.4-swcdn-061-2644-applehdvcodec`) | Final Cut Pro Update 5.1.4 — AppleHDVCodec (`10.4-swcdn-022-3271-applehdvcodec`) |
+| Pro Applications Update 2006-02 — DVCPROHDCodec (`10.4-swcdn-061-2644-dvcprohdcodec`) | Final Cut Pro Update 5.1.4 — DVCPROHDCodec (`10.4-swcdn-022-3271-dvcprohdcodec`) |
+| Pro Applications Update 2006-02 — FxPlugWrapper (`10.4-swcdn-061-2644-fxplugwrapper`) | Aperture Update 1.5.6 — PluginManager (`10.4-swcdn-022-3732-pluginmanager`) |
+| Pro Applications Update 2006-02 — PluginManager (`10.4-swcdn-061-2644-pluginmanager`) | Aperture Update 1.5.6 — PluginManager (`10.4-swcdn-022-3732-pluginmanager`) |
+| Pro Applications Update 2006-02 — ProFX (`10.4-swcdn-061-2644-profx`) | Aperture Update 1.5.6 — PluginManager (`10.4-swcdn-022-3732-pluginmanager`) |
+| Pro Applications Update 2006-02 — Uncompressed422 (`10.4-swcdn-061-2644-uncompressed422`) | Final Cut Pro Update 5.1.4 — Uncompressed422 (`10.4-swcdn-022-3271-uncompressed422`) |
+| Pro Applications Update 2008-05 — PluginManager (`10.4-swcdn-061-5825-pluginmanager`) | PluginManager Update 1.7.3 (`10.4-swcdn-061-4424-pluginmanager`) |
+| iLife Support 9.0.4 (`10.5-app-ilife-support-9.0.4`) | iLife Support 9.0.4 — iLifeSlideshow_11 (`10.5-swcdn-041-88099-ilifeslideshow-11`) |
+| Mac OS X Update 10.5.8 — MacOSXUpd10.5.8Patch (`10.5-swcdn-zzz061-10035-macosxupd10.5.8patch`) | Mac OS X Update 10.5.8 — MacOSXUpd10.5.8 (`10.5-swcdn-zzz061-10035-macosxupd10.5.8`) |
+| Security Update 2011-004 (`10.5-swcdn-zzz041-87998-secupd2011-004`) | Security Update 2011-004 (10.5.8 Client) (`10.5-sec-2011-004`) |
+| AirPort Utility 5.6.1 (`10.5-swcdn-041-84870-airmacutility`) | AirPort Utility 5.6.1 (`10.5-drv-airport-5.6.1`) |
+
+O iLife Support 9.0.4 em `.dmg` é a soma de dois itens da lista: iLifeSlideshow_11 e iLifeMediaBrowser_215.
+
+Pacotes de mesmo nome que **não** são repetidos: as versões do Helium, do IMXCodec, do AppleHDVCodec e de outras peças dos programas profissionais mudam de um Pro Applications Update para o outro. As peças do iTunes 10.6.3 também não: a Apple dividiu essa versão em seis pacotes.
+
+### Correções
+
+- As peças do iLife Support 8.3.1 (ImageIO, ImageKit_Tiger, RAWCamera e outras) estavam em "Sistema e Combos" e passaram para "iLife / iWork / Pro Apps".
+- Os updates que vinham do SWCDN com o nome do arquivo agora têm o título que a Apple mostrava na Atualização de Software (`catalog/titulos_apple.json`).
+- Dois pacotes do 10.5.8 eram do **Mac OS X Server** (041-87999, "Mac OS X Server Update 10.5.8 v1.1") e saíram.
+- O **Combo 10.5.8 essencial** usava o pacote 041-98113, também da distribuição do Mac OS X Server: os 41.156 arquivos são os mesmos do Combo comum, mas o `SystemVersion.plist` grava a versão 9L34 do Server em vez da 9L31a do Client. Agora é o 041-88057 (805.319.878 bytes, SHA-1 `34f38e089eab7bb8291f7420f3708cb1887baf63`), que antes aparecia uma segunda vez como extra. Quem já baixou o Combo antigo vai baixá-lo de novo, porque o tamanho mudou.
+- O "SuperDrive Firmware Update 2.1" do Tiger é, pelo próprio pacote, a versão 2.0.
+- O pacote não oficial "10.5.9" saiu: o catálogo só tem updates da Apple.

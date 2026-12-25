@@ -453,7 +453,7 @@
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Software Bluetooth 1.3.3 para o Jaguar (nov/2003; URL Apple 061-0889). Instale antes do Update 1.3.4. A base do Willen trazia os dois juntos (Bluetooth Software 1.3.3 + Update 1.3.4); agora cada um tem o seu arquivo. Link achado em docs/links_faltantes_muse_2026-12-24.md.'
+  notas: 'Software Bluetooth 1.3.3 para o Jaguar (nov/2003; URL Apple 061-0889). Instale antes do Update 1.3.4. A base documental trazia os dois juntos (Bluetooth Software 1.3.3 + Update 1.3.4); agora cada um tem o seu arquivo. Link achado em docs/links_faltantes_muse_2026-12-24.md.'
 - id: 10.2-drv-bluetooth-1.3.4
   os_version: 10.2 Jaguar
   categoria: Driver
@@ -491,7 +491,7 @@
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Driver de vídeo para o Jaguar (fev/2004; URL Apple 061-1058). Só para os modelos de placa que a Apple indicou. A base do Willen o trazia junto com o NVIDIA FCode Flasher 1.1, que agora é um item à parte (10.2-fw-nvidia-fcode-1.1). Link achado em docs/links_faltantes_muse_2026-12-24.md.'
+  notas: 'Driver de vídeo para o Jaguar (fev/2004; URL Apple 061-1058). Só para os modelos de placa que a Apple indicou. A base documental o trazia junto com o NVIDIA FCode Flasher 1.1, que agora é um item à parte (10.2-fw-nvidia-fcode-1.1). Link achado em docs/links_faltantes_muse_2026-12-24.md.'
 - id: 10.2-fw-nvidia-fcode-1.1
   os_version: 10.2 Jaguar
   categoria: Firmware
@@ -1175,3 +1175,39 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 64d60dd2f593e1c0beb2932d7361031318d79ace.
+- id: 10.2-mirror-drv-ethernet-10.2.8
+  os_version: 10.2 Jaguar
+  categoria: Driver
+  nome_oficial: 'Ethernet Driver for Mac OS X 10.2.8'
+  arquivo_esperado: EthernetUpdateJag.dmg
+  arquivo_local: null
+  sha256: c65ca75eb0c44e5f70462267ac3f6f06c91188c19bf06e29c126e874c3cb1f4b
+  tamanho_bytes: 124059
+  build_ou_versao: '10.2.8'
+  pre_requisitos:
+  - Mac OS X 10.2.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Baixado por inteiro do servidor da Apple e aberto em 25/12/2026. SHA-1 34e6f1f97a13e747fb141d4ec2d41eb2ebb4b3bc, igual ao da cópia do Archive.org que o catálogo usava.'
+- id: 10.2-mirror-app-itunes-6.0.5
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: 'iTunes 6.0.5'
+  arquivo_esperado: iTunes6.0.5.dmg
+  arquivo_local: null
+  sha256: db1029c3aefa98b0bc791ce51cdf62b4db45352ef93a0e4b9fd0ae61ff6c8dc8
+  tamanho_bytes: 20801955
+  build_ou_versao: '6.0.5'
+  pre_requisitos:
+  - Mac OS X 10.2.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Baixado por inteiro do servidor da Apple e aberto em 25/12/2026. SHA-1 668d53a8ca8126a852a470e4b9f7b13c0ecd3db3, igual ao da cópia do sdfox7 que o catálogo usava.'

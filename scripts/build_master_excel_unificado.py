@@ -105,7 +105,7 @@ def sort_items(items: list[dict]) -> list[dict]:
         ord_r = it.get("ordem_rota_limpa")
         has_ord = 0 if ord_r is not None else 1
         ord_val = ord_r if ord_r is not None else 9999
-        orig_rank = {"yaml_core": 0, "kb_willen_10_0_10_3": 1, "mirror_verificado": 2, "swcdn_verificado": 3}.get(
+        orig_rank = {"yaml_core": 0, "kb_10_0_10_3": 1, "mirror_verificado": 2, "swcdn_verificado": 3}.get(
             it.get("origem") or "", 4
         )
         return (has_ord, ord_val, orig_rank, it.get("categoria") or "", it.get("id") or "")

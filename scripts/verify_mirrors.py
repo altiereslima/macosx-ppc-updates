@@ -88,15 +88,7 @@ ARCHIVE = {
              "Este arquivo cobre só o 2003-12-19 do item agregado (2003-12-19, 2004-01-26, "
              "2004-04-05), que é PULAR — SUBSTITUÍDO pelo 2004-05-03."),
             ("SecurityUpd2003-12-05Jag.dmg", "10.2-sec-2003-12-05", None),
-            ("EthernetUpdateJag.dmg", {
-                "id": "10.2-mirror-drv-ethernet-10.2.8", "os_codigo": "10.2",
-                "categoria": "Drivers e Firmwares", "decisao": "CONDICIONAL",
-                "nome_oficial": "Ethernet Driver for Mac OS X 10.2.8", "versao": "10.2.8",
-                "relacionado_a": "10.2-sys-combo-10.2.8",
-                "notas": "Item que não consta nos YAMLs nem na base do Willen; descrito na coleção "
-                         "do Archive.org como 'Ethernet Driver for Mac OS X 10.2.8 — not a "
-                         "security update'. Decisão CONDICIONAL por padrão (driver de hardware): "
-                         "revisar na auditoria."},
+            ("EthernetUpdateJag.dmg", "10.2-mirror-drv-ethernet-10.2.8",
              None),
         ],
         "pular": {},
@@ -121,7 +113,7 @@ ARCHIVE = {
         "os": "10.3",
         "arquivos": [
             ("xcode_tools_1.5_cd.dmg.bin", "10.3-dev-xcode-1.5",
-             "MacBinary com o XcodeTools1.5__CD.dmg dentro (o mesmo nome do arquivo do Willen)."),
+             "MacBinary com o XcodeTools1.5__CD.dmg dentro (o mesmo nome de uma cópia conhecida)."),
         ],
         "pular": {},
     },
@@ -199,26 +191,13 @@ SDFOX7 = [
      "Variante inferida pela pasta 10.1.5/ do mirror (a genérica, pós-Combo, e não a 'for "
      "v10.1'); conferir o nome e o receipt dentro do pacote."),
     ("10.1.5", "IE5_2_3.dmg", "10.1-app-ie-5.2.3", None, None),
-    ("10.1.5", "AirPort30410.1.5.dmg.bin.dmg", {
-        "id": "10.1-mirror-drv-airport-3.0.4", "os_codigo": "10.1",
-        "categoria": "Drivers e Firmwares", "decisao": "CONDICIONAL",
-        "nome_oficial": "AirPort 3.0.4 (Mac OS X 10.1.5)", "versao": "3.0.4",
-        "relacionado_a": "10.1-drv-airport-2.0.4",
-        "notas": "Item que não consta nos YAMLs: o nome do arquivo no mirror indica AirPort 3.0.4 "
-                 "para 10.1.5, enquanto o projeto documenta o AirPort 2.0.4 "
-                 "(10.1-drv-airport-2.0.4). Versão e requisitos a confirmar no pacote."},
+    ("10.1.5", "AirPort30410.1.5.dmg.bin.dmg", "10.1-mirror-drv-airport-3.0.4",
      None, None),
     ("10.2", "QuickTime_Installer_6.5.3_1.dmg", "10.2-app-qt-6.5.3", None, None),
     ("10.2", "Safari 1.0 (latest for 10.2 Jaguar).dmg", "10.2-app-safari-1.0.3", None,
      "É o Safari 1.0 build 85 (jun/2003): o Info.plist de dentro do pacote diz 1.0 / 85; não é o "
      "1.0.3 (conferido em 24/12/2026)."),
-    ("10.2", "iTunes6.0.5.dmg", {
-        "id": "10.2-mirror-app-itunes-6.0.5", "os_codigo": "10.2",
-        "categoria": "Aplicativos", "decisao": "CONDICIONAL",
-        "nome_oficial": "iTunes 6.0.5", "versao": "6.0.5",
-        "notas": "Item que não consta nos YAMLs: o mirror o lista na pasta 10.2/, mas o projeto "
-                 "não documenta iTunes para o Jaguar. Confirmar os requisitos de sistema no "
-                 "pacote antes de instalar."},
+    ("10.2", "iTunes6.0.5.dmg", "10.2-mirror-app-itunes-6.0.5",
      None, None),
     ("10.3", "QuickTime75_Panther.dmg", "10.3-app-qt-7.5", 53_882_647, None),
     ("10.3", "SafariUpdate1.3.2.dmg", "10.3-app-safari-1.3.2", 3_868_424, None),

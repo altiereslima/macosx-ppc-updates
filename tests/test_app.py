@@ -13,6 +13,7 @@ import io
 import os
 import queue
 import random
+import re
 import socket
 import ssl
 import subprocess
@@ -141,6 +142,56 @@ class TestCatalogo(unittest.TestCase):
                 sel = app.filtrar(itens, versoes, p["categorias"], app.ESCOPOS[escopo][1])
                 tem = any(it["categoria"] in app.CATEGORIAS_A_PARTE for it in sel)
                 self.assertEqual(tem, entra, (chave, escopo))
+
+    def test_programas_do_ilife_ficam_na_categoria_do_ilife(self):
+        # Com a caixa do iLife desmarcada, a lista ainda mostrava o iPhoto no 10.1.
+        nomes = re.compile(r"(?i)iphoto|imovie|idvd|garage ?band|iweb|iwork|ilife|keynote|"
+                           r"\bpages\b|\bnumbers\b|final ?cut|\blogic|aperture|jam ?pack")
+        for it in itens_do_catalogo():
+            if nomes.search(f"{it['nome_oficial']} {it['arquivo_esperado'] or ''}"):
+                self.assertIn(it["categoria"], app.CATEGORIAS_A_PARTE, it["id"])
+
+    def test_lista_so_mostra_o_que_serve(self):
+        # Sem link e sem precisar (ex.: Java que já vem no sistema): não aparece nem em Tudo.
+        itens = itens_do_catalogo()
+        sel = app.filtrar(itens, [v for v, _, _ in app.VERSOES], app.TODAS_CATEGORIAS,
+                          app.ESCOPOS["acervo"][1])
+        ids = {it["id"] for it in sel}
+        for fora in ("10.0-kb-rt-j2se-1.3.0-nativo", "10.1-app-iphoto-dvd", "10.1-sys-10.1.1-10.1.4"):
+            self.assertNotIn(fora, ids)
+        self.assertIn("10.1-drv-airport-2.0.4", ids)  # alguém pode precisar: continua, sem link
+        self.assertEqual({it["id"] for it in itens if app.item_baixavel(it) and not it["repetido_de"]}
+                         - ids, set())
+
+    def test_repetido_nao_aparece_mas_o_que_fica_sim(self):
+        # Mesmos arquivos em outra embalagem: um só na lista; na pasta o app conhece os dois.
+        itens = {it["id"]: it for it in itens_do_catalogo()}
+        sel = {it["id"] for it in app.filtrar(itens.values(), [v for v, _, _ in app.VERSOES],
+                                              app.TODAS_CATEGORIAS, app.ESCOPOS["acervo"][1])}
+        repetidos = [it for it in itens.values() if it["repetido_de"]]
+        self.assertTrue(repetidos)
+        for it in repetidos:
+            self.assertNotIn(it["id"], sel)
+            self.assertIn(it["repetido_de"], sel)
+
+    def test_nome_do_update_e_o_da_apple(self):
+        # "ImageIO" sozinho não dizia nada e parecia repetido: é peça do iLife Support 8.3.1.
+        itens = {it["id"]: it for it in itens_do_catalogo()}
+        peca = itens["10.4-swcdn-061-5597-imageio"]
+        self.assertEqual(peca["nome_oficial"], "iLife Support 8.3.1 — ImageIO")
+        self.assertEqual(peca["categoria"], "iLife / iWork / Pro Apps")
+        vistos = {}
+        for it in app.filtrar(itens.values(), [v for v, _, _ in app.VERSOES],
+                              app.TODAS_CATEGORIAS, app.ESCOPOS["acervo"][1]):
+            chave = (it["os_codigo"], it["nome_oficial"])
+            self.assertNotIn(chave, vistos, f"{it['id']} e {vistos.get(chave)} com o mesmo nome")
+            vistos[chave] = it["id"]
+
+    def test_so_updates_da_apple_para_mac_comum(self):
+        for it in itens_do_catalogo():
+            self.assertNotIn("Comunidade", it["nome_oficial"], it["id"])   # pacote de fã não entra
+            if it["decisao"] != "EXCLUIR — SERVER":
+                self.assertNotIn("Mac OS X Server", it["nome_oficial"], it["id"])
 
     def test_toda_descricao_diz_o_que_e(self):
         # O texto aparece ao passar o mouse: "instalador histórico" não explica nada.

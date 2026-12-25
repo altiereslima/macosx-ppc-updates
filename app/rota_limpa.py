@@ -1859,7 +1859,11 @@ def listar_pacotes(base: Path, itens: list[dict], versoes=None) -> list[tuple[di
             if todos and not cands and (nome in pacotes or nome.lower().endswith((".pkg.tar", ".mpkg.tar"))
                                         or any(it.get("tamanho_bytes") == tamanho for it in todos)):
                 continue  # o mesmo update de novo, em outra embalagem
-            if len(cands) == 1:  # com dois candidatos (2007-004 v1.0 e v1.1) não dá para saber
+            if len(cands) > 1 and nome not in pacotes and any(it.get("sha1") for it in cands):
+                # Mesmo nome, versões diferentes (2007-004 v1.0 e v1.1): a soma da Apple decide.
+                soma = _hashes(p, lambda: False)[0]
+                cands = [it for it in cands if (it.get("sha1") or "").lower() == soma] or cands
+            if len(cands) == 1:  # sem a soma, com dois candidatos não dá para saber
                 com_arquivo.add(cands[0]["id"])
                 if cands[0].get("os_codigo") in versoes:
                     achados.append(({**cands[0], "arquivo_destino": nome, "caminho_relativo": rel}, p))
