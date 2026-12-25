@@ -268,6 +268,9 @@ LINKS = [
     ("10.1-app-qt-6.3.1",
      "https://download.info.apple.com/Mac_OS_X/061-1157.20040427.glve3/QuickTime631.dmg",
      ACERVO_2512),
+    ("10.0-app-swupdate-1.3.1",
+     "https://download.info.apple.com/Mac_OS_X/062-7962.20010416/1z/SoftwareUpdate131.dmg.bin",
+     ACERVO_2512),
 ]
 
 

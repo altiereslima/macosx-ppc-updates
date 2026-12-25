@@ -74,7 +74,11 @@ A maioria dos itens novos é histórico: versões que o Combo final ou uma vers�
 | `PBook_FWUpdate_2.7` | só Mac OS 9 e já há mais novo |
 | `PBook_FWUpdate_4.1.8` | só Mac OS 9 e já há mais novo |
 
-Continuam sem link: Mac OS X 10.0.1 e 10.0.2, Software Update 1.3.1, drivers Epson 1.0 e 1.1, AirPort 2.0.4, Security Update 2007-004 v1.1 do Panther e Apple Remote Desktop 3.2.2. O arquivo da web (web.archive.org) não respondeu nesta rodada, então falta procurar lá.
+**Achado depois da publicação da 2.0 (versão 2.0.1):** Software Update 1.3.1 (`10.0-app-swupdate-1.3.1`), em <https://download.info.apple.com/Mac_OS_X/062-7962.20010416/1z/SoftwareUpdate131.dmg.bin>, 662.912 bytes, SHA-256 `bef5447f23dd2ea6ba36d79ff1222d3b196088e1b0528598911307da49e736e7`. O endereço da ficha da Apple de 2001 (artigo 75126, servidor Akamai) está morto. O nome do arquivo e o pacote 062-7962 vieram dessa ficha; o resto do endereço segue o padrão do 10.0.3. O arquivo foi baixado e aberto: traz o pacote `SoftwareUpdate131.pkg`, versão 1.3.1.
+
+O endereço do Mac OS X 10.0.1 na ficha da Apple (artigo 75125, `062-8050.20010430`) não existe mais.
+
+Continuam sem link: Mac OS X 10.0.1 e 10.0.2, drivers Epson 1.0 e 1.1, AirPort 2.0.4, Security Update 2007-004 v1.1 do Panther e Apple Remote Desktop 3.2.2. O arquivo da web (web.archive.org) não respondeu nesta rodada, então falta procurar lá.
 
 ## Itens novos por versão
 

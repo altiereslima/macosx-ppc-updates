@@ -1088,6 +1088,21 @@
       "assinatura": "UDIF (koly)",
       "referencia": "docs/acervo_rodada_2026-12-25.md",
       "verificado_em": "2026-12-25"
+    },
+    {
+      "alvo_id": "10.0-app-swupdate-1.3.1",
+      "url": "https://download.info.apple.com/Mac_OS_X/062-7962.20010416/1z/SoftwareUpdate131.dmg.bin",
+      "host": "download.info.apple.com",
+      "arquivo": "SoftwareUpdate131.dmg.bin",
+      "tipo_fonte": "apple_oficial",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "host_final": "download.info.apple.com",
+      "tamanho_bytes": 662912,
+      "aceita_range": true,
+      "assinatura": "outra (ex.: imagem NDIF/MacBinary antiga)",
+      "referencia": "docs/acervo_rodada_2026-12-25.md",
+      "verificado_em": "2026-12-25"
     }
   ],
   "recusados": []
