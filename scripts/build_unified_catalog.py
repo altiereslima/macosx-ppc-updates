@@ -6,9 +6,9 @@ Fontes (somente leitura; este script nunca as altera):
      Fonte de verdade principal: metadados, decisões e os links OK_200 da rota limpa.
   2. output/catalogo_swcdn_ppc_10.1_a_10.5_verificado.csv ...... origem "swcdn_verificado"
      Extras oficiais swcdn.apple.com verificados ao vivo (OK_200, PPC/Universal Client).
-  3. docs/referencias_willen/MacOSX_PPC_Knowledge_Base_10.0-10.3/BASE-DE-DADOS.json
-                                                                  origem "kb_willen_10_0_10_3"
-     Base documental do Willen (sem links): só entram os itens que faltam nos YAMLs.
+  3. docs/referencias_base/MacOSX_PPC_Knowledge_Base_10.0-10.3/BASE-DE-DADOS.json
+                                                                  origem "kb_10_0_10_3"
+     Base documental (sem links): só entram os itens que faltam nos YAMLs.
   4. catalog/links_oficiais_verificados.json (opcional)
      Links OFICIAIS Apple achados fora dos YAMLs e verificados (scripts/verify_apple_links.py),
      aplicados só em itens que nos YAMLs não tinham link Apple OK_200.
@@ -25,7 +25,7 @@ Regras aplicadas (ver BRIEFING_CLAUDE_CODE.md):
     (o YAML prevalece e o registro ganha "swcdn_verificado" em fontes_cruzadas).
   - Escopo estrito Mac OS X 10.0–10.5 Client PowerPC/Universal: nada de Server,
     Intel-only ou pacotes cuja versão mínima seja posterior ao 10.5.
-  - "decisao" usa só os 6 rótulos fechados. Itens da base do Willen são mapeados por
+  - "decisao" usa só os 6 rótulos fechados. Itens da base documental são mapeados por
     uma tabela explícita (KB_MAPA), e o "Security Update July 2002" (10.1) é forçado
     para "PULAR — SUBSTITUÍDO" (incorporado pelo 2002-08-02, ver HISTORICO-DECISOES.md).
   - A pasta de cada versão segue a versão mínima do pacote (mesma convenção dos YAMLs).
@@ -52,7 +52,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_DIR = ROOT / "catalog"
 SWCDN_CSV = ROOT / "output" / "catalogo_swcdn_ppc_10.1_a_10.5_verificado.csv"
-KB_JSON = (ROOT / "docs" / "referencias_willen" / "MacOSX_PPC_Knowledge_Base_10.0-10.3"
+KB_JSON = (ROOT / "docs" / "referencias_base" / "MacOSX_PPC_Knowledge_Base_10.0-10.3"
            / "BASE-DE-DADOS.json")
 MIRRORS_JSON = ROOT / "catalog" / "mirrors_verificados.json"
 DESCRICOES_YAML = CATALOG_DIR / "descricoes.yaml"
@@ -98,11 +98,12 @@ DECISOES = [
 
 ORIGEM_YAML = "yaml_core"
 ORIGEM_SWCDN = "swcdn_verificado"
-ORIGEM_KB = "kb_willen_10_0_10_3"
+ORIGEM_KB = "kb_10_0_10_3"
 ORIGEM_MIRROR = "mirror_verificado"
 ORIGEM_RANK = {ORIGEM_YAML: 0, ORIGEM_KB: 1, ORIGEM_MIRROR: 2, ORIGEM_SWCDN: 3}
 
-HOSTS_OFICIAIS = ("download.info.apple.com", "swcdn.apple.com", "appldnld.apple.com", "secure-appldnld.apple.com")
+HOSTS_OFICIAIS = ("download.info.apple.com", "swcdn.apple.com", "appldnld.apple.com", "secure-appldnld.apple.com",
+                  "updates.cdn-apple.com")
 HOSTS_MIRROR = ("archive.org", "sdfox7.com")
 TIPO_APPLE = "apple_oficial"
 TIPO_MIRROR = "mirror_verificado"
@@ -134,6 +135,7 @@ YAML_CATEGORIA = {
 # Exceções explícitas dos YAMLs (auditáveis): iLife e driver de impressora.
 YAML_CATEGORIA_POR_ID = {
     "10.3-app-ilife-06": "iLife / iWork / Pro Apps",
+    "10.3-app-pro-support-2.1": "iLife / iWork / Pro Apps",
     "10.3-app-iphoto-6.0.6": "iLife / iWork / Pro Apps",
     "10.0-drv-epson": "Impressoras",
     "10.5-app-iwork-9.0.5": "iLife / iWork / Pro Apps",
@@ -141,6 +143,8 @@ YAML_CATEGORIA_POR_ID = {
     "10.5-app-iwork-9.0.3": "iLife / iWork / Pro Apps",
     "10.5-app-iwork-9.0.1": "iLife / iWork / Pro Apps",
     "10.1-app-iphoto-1.1.1": "iLife / iWork / Pro Apps",
+    "10.1-app-iphoto-dvd": "iLife / iWork / Pro Apps",
+    "10.4-sys-voices-1.0.1": "iLife / iWork / Pro Apps",
     "10.1-app-idvd-2-updater": "iLife / iWork / Pro Apps",
     "10.1-app-idvd-2.1": "iLife / iWork / Pro Apps",
     "10.1-app-imovie-plugins-2.1.1": "iLife / iWork / Pro Apps",
@@ -195,6 +199,43 @@ SWCDN_CATEGORIA = {
     "Updates_de_Sistema": "Sistema e Combos",  # Tipo "Runtime" vai para Java e Runtimes
 }
 
+# Títulos que a Apple mostra na Atualização de Software (SU_TITLE/SU_VERS da Distribution de cada
+# update). Quando o update tem vários pacotes, o nome do pacote vai depois do título.
+TITULOS_JSON = CATALOG_DIR / "titulos_apple.json"
+
+# Peças do iLife que a Apple classifica como atualização do sistema (iLife Support 8.3.1).
+SWCDN_ILIFE = {"061-5597"}
+
+# Mesmo conteúdo em outra embalagem: id repetido -> id que fica na lista. Cada par foi provado
+# abrindo os dois pacotes em 25/12/2026: todos os arquivos do repetido estão no outro, com a mesma
+# soma. O registro continua no catálogo, e o app reconhece o arquivo na pasta do usuário.
+REPETIDOS = {
+    "10.4-swcdn-061-2644-applehdvcodec":
+        "10.4-swcdn-022-3271-applehdvcodec",
+    "10.4-swcdn-061-2644-dvcprohdcodec":
+        "10.4-swcdn-022-3271-dvcprohdcodec",
+    "10.4-swcdn-061-2644-uncompressed422":
+        "10.4-swcdn-022-3271-uncompressed422",
+    "10.4-swcdn-061-2644-pluginmanager":
+        "10.4-swcdn-022-3732-pluginmanager",
+    "10.4-swcdn-061-2644-fxplugwrapper":
+        "10.4-swcdn-022-3732-pluginmanager",
+    "10.4-swcdn-061-2644-profx":
+        "10.4-swcdn-022-3732-pluginmanager",
+    "10.4-swcdn-061-5825-pluginmanager":
+        "10.4-swcdn-061-4424-pluginmanager",
+    "10.4-swcdn-022-3856-unitormididriver":
+        "10.4-swcdn-022-3851-unitormididriver",
+    "10.4-swcdn-zzz061-3463-macosxupd10.4.11ppc": "10.4-sys-delta-10.4.11-dmg",
+    "10.4-swcdn-zzz061-3463-macosxupd10.4.11ppcpatch": "10.4-sys-delta-10.4.11-dmg",
+    "10.5-swcdn-041-84870-airmacutility": "10.5-drv-airport-5.6.1",
+    # O iLife Support 9.0.4 é a soma do iLifeSlideshow_11 com o iLifeMediaBrowser_215.
+    "10.5-app-ilife-support-9.0.4": "10.5-swcdn-041-88099-ilifeslideshow-11",
+    "10.4-swcdn-zzz061-3465-macosxupdcombo10.4.11ppc": "10.4-sys-combo-10.4.11",
+    "10.5-swcdn-zzz041-87998-secupd2011-004": "10.5-sec-2011-004",
+    "10.5-swcdn-zzz061-10035-macosxupd10.5.8patch": "10.5-swcdn-zzz061-10035-macosxupd10.5.8",
+}
+
 # Extras SWCDN que são deltas de sistema já cobertos pelo Combo final do YAML.
 # (nome do arquivo no CSV, os) -> id do Combo no YAML
 # Linhas do CSV SWCDN que a própria Apple recusa em todo o Mac OS X 10.0–10.5. O CSV fica
@@ -204,6 +245,19 @@ SWCDN_FORA_ESCOPO = {
     "e0io7rbjd1t5w8he6e45o8b0i2kx7zf651/iDVD7.1.2Update.pkg":
         "iDVD 7.1.2: a Distribution da Apple (041-85092) recusa abaixo do Mac OS X 10.6.7, e a "
         "ficha da Apple (support.apple.com/106536) pede 10.6.7.",
+    "http://swcdn.apple.com/content/downloads/56/51/041-87999-A_2YUQ4F62K1/"
+    "145k5r6qznazqvizu76ntwhk02y2nvhbfv/MacOSXUpd10.5.8.pkg":
+        "Mac OS X Server Update 10.5.8 v1.1: o título e a Distribution da Apple "
+        "(MacOSXServerUpd10.5.8.dst) são do Mac OS X Server, fora do escopo.",
+    "http://swcdn.apple.com/content/downloads/56/51/041-87999-A_2YUQ4F62K1/"
+    "145k5r6qznazqvizu76ntwhk02y2nvhbfv/MacOSXUpd10.5.8Patch.pkg":
+        "Mac OS X Server Update 10.5.8 v1.1: o título e a Distribution da Apple "
+        "(MacOSXServerUpd10.5.8.dst) são do Mac OS X Server, fora do escopo.",
+    "http://swcdn.apple.com/content/downloads/33/32/041-98113-A_TI33BOXTMO/"
+    "dqoewhlu9sd8s38j8who477umcenckft3q/MacOSXUpdCombo10.5.8.pkg":
+        "Combo 10.5.8 da distribuição do Mac OS X Server: os 41.156 arquivos são os do Combo "
+        "comum (041-88057), mas o SystemVersion.plist grava a versão 9L34 do Server em vez "
+        "da 9L31a do Client.",
 }
 
 SWCDN_DELTAS = {
@@ -220,7 +274,7 @@ SWCDN_VARIANTES = {
 }
 
 # --------------------------------------------------------------------------------------
-# Tabela explícita da base do Willen (BASE-DE-DADOS.json -> catálogo unificado)
+# Tabela explícita da base documental (BASE-DE-DADOS.json -> catálogo unificado)
 #   ("yaml", id)          o item já existe no YAML (mesmo pacote): não entra de novo
 #   ("agregado", id)      detalhe granular de um item agregado do YAML: não duplica,
 #                         fica registrado em referencias_kb do item agregado
@@ -295,7 +349,7 @@ KB_MAPA = {
     ("10.2", "Security Update 2004-02-23"): ("yaml", "10.2-sec-2004-02-23"),
     ("10.2", "Security Update 2004-04-05"): ("agregado", "10.2-sec-2003-12-19-a-2004-04-05"),
     ("10.2", "Security Update 2004-05-03"): ("yaml", "10.2-sec-2004-05-03"),
-    # Falta no YAML. A base do Willen manda instalar entre 2004-05-03 (ordem 6) e
+    # Falta no YAML. A base documental manda instalar entre 2004-05-03 (ordem 6) e
     # 2004-06-07 (ordem 7): ordem 6.5 preserva a numeração do YAML.
     ("10.2", "Security Update 2004-05-24Jag"): _novo(
         "10.2-kb-sec-2004-05-24jag", "Segurança", "INSTALAR", ordem=6.5,
@@ -404,7 +458,7 @@ ID_JULY_2002 = "10.1-sec-july-2002"
 
 
 def normalizar_decisao_kb(texto: str) -> str | None:
-    """Converte o rótulo livre da base do Willen para um dos 6 rótulos fechados."""
+    """Converte o rótulo livre da base documental para um dos 6 rótulos fechados."""
     t = (texto or "").strip().upper()
     if t.startswith("EXCLUIR"):
         return None  # "EXCLUIR — NÃO É PANTHER": fora da geração, não é Server
@@ -422,7 +476,7 @@ def normalizar_decisao_kb(texto: str) -> str | None:
         return "CONDICIONAL"
     if t.startswith("BUILD OEM") or t.startswith("JÁ INCLUÍDO"):
         return "HISTÓRICO"
-    raise ValueError(f"decisão da base do Willen sem mapeamento: {texto!r}")
+    raise ValueError(f"decisão da base documental sem mapeamento: {texto!r}")
 
 
 # --------------------------------------------------------------------------------------
@@ -481,7 +535,7 @@ def registro_base() -> dict:
         "arquivo_destino": None, "caminho_relativo": None,
         "versao": None, "arquitetura": None, "compat_min": None, "compat_max": None,
         "decisao": None, "ordem_rota_limpa": None,
-        "pre_requisitos": [], "substituido_por": None, "relacionado_a": None,
+        "pre_requisitos": [], "substituido_por": None, "relacionado_a": None, "repetido_de": None,
         "fonte_url": None, "host": None, "status_link": None,
         "tipo_fonte": None, "url_download": None, "host_download": None, "download_direto": False,
         "tamanho_bytes": None, "sha256": None, "sha1": None, "sha1_origem": None,
@@ -603,6 +657,7 @@ def montar_yaml(itens_yaml: list[dict], swcdn_por_url: dict) -> list[dict]:
 
 
 def montar_swcdn(linhas: list[dict], urls_yaml: set, ids_yaml: dict) -> tuple[list, list]:
+    titulos = json.loads(TITULOS_JSON.read_text(encoding="utf-8"))
     registros, ignorados = [], []
     vistos_url, vistos_chave = set(), set()
     for s in linhas:
@@ -624,15 +679,17 @@ def montar_swcdn(linhas: list[dict], urls_yaml: set, ids_yaml: dict) -> tuple[li
         tipo = s["Tipo"]
         if s["Categoria"] == "Updates_de_Sistema" and tipo == "Runtime":
             categoria = "Java e Runtimes"
+        elif s["ID"] in SWCDN_ILIFE:
+            categoria = "iLife / iWork / Pro Apps"
         else:
             categoria = SWCDN_CATEGORIA[s["Categoria"]]
         nome = s["Nome"]
+        id_ = f"{os_}-swcdn-{slug(s['ID'])}-{slug(stem_arquivo(nome))}"
         decisao, substituido_por, relacionado_a = "CONDICIONAL", None, None
         notas = [
             "Extra oficial do SWCDN verificado ao vivo (HTTP 200).",
             f"Compatibilidade declarada: {s['macOS_min']}–{s['macOS_max']} ({s['Arquitetura']}).",
             f"Categoria SWCDN: {s['Categoria']} / {tipo}.",
-            "Nome oficial derivado do nome do arquivo (o CSV não traz o título do pacote).",
         ]
         if (nome, os_) in SWCDN_DELTAS:
             decisao = "PULAR — COMBO"
@@ -647,11 +704,11 @@ def montar_swcdn(linhas: list[dict], urls_yaml: set, ids_yaml: dict) -> tuple[li
                 "registro do YAML. Mantida como redundância de preservação.")
         r = registro_base()
         r.update({
-            "id": f"{os_}-swcdn-{slug(s['ID'])}-{slug(stem_arquivo(nome))}",
+            "id": id_,
             "os_codigo": os_,
             "categoria": categoria,
             "categoria_original": f"{s['Categoria']} / {tipo}",
-            "nome_oficial": stem_arquivo(nome),
+            "nome_oficial": titulos[id_],
             "arquivo_esperado": nome,
             "versao": s["Versao"],
             "arquitetura": s["Arquitetura"],
@@ -684,7 +741,7 @@ def montar_kb(pacotes: list[dict], ids_yaml: dict) -> tuple[list, dict]:
     chaves = Counter((p["_os"], p["package"]) for p in pacotes)
     repetidas = [k for k, n in chaves.items() if n > 1]
     if repetidas:
-        raise SystemExit(f"ERRO: chaves repetidas na base do Willen: {repetidas}")
+        raise SystemExit(f"ERRO: chaves repetidas na base documental: {repetidas}")
     sem_mapa = [k for k in chaves if k not in KB_MAPA]
     sobrando = [k for k in KB_MAPA if k not in chaves]
     if sem_mapa or sobrando:
@@ -725,9 +782,9 @@ def montar_kb(pacotes: list[dict], ids_yaml: dict) -> tuple[list, dict]:
         spec = alvo
         if spec["decisao"] != decisao_kb:
             raise SystemExit(f"ERRO: decisão do item novo {spec['id']} ({spec['decisao']}) "
-                             f"difere da base do Willen normalizada ({decisao_kb})")
+                             f"difere da base documental normalizada ({decisao_kb})")
         notas = [p["notes"].strip()] if p.get("notes") else []
-        notas.append(f"Item documental da base do Willen (sem link de download); "
+        notas.append(f"Item da base documental (sem link de download); "
                      f"decisão original: '{p['decision']}'.")
         if spec["ordem"] is not None and spec["ordem"] != int(spec["ordem"]):
             notas.append(f"ordem_rota_limpa {spec['ordem']} = inserido entre os passos "
@@ -1078,7 +1135,7 @@ def validar(registros, itens_yaml, linhas_swcdn, relatorio_kb) -> tuple[list, li
             erros.append(f"{r['id']}: decisão fora do enum: {r['decisao']!r}")
         if r["categoria"] not in CATEGORIAS:
             erros.append(f"{r['id']}: categoria inválida: {r['categoria']!r}")
-        for campo in ("substituido_por", "relacionado_a"):
+        for campo in ("substituido_por", "relacionado_a", "repetido_de"):
             alvo = r[campo]
             if alvo and alvo not in por_id:
                 erros.append(f"{r['id']}: {campo} aponta para id inexistente: {alvo}")
@@ -1088,7 +1145,7 @@ def validar(registros, itens_yaml, linhas_swcdn, relatorio_kb) -> tuple[list, li
         url0 = r["fonte_url_original"] if acrescido else r["fonte_url"]
         st0 = r["status_link_original"] if acrescido else r["status_link"]
         if r["origem"] == ORIGEM_KB and (url0 or st0 != "PENDENTE_BUSCA"):
-            erros.append(f"{r['id']}: item da base do Willen deve ter url null e PENDENTE_BUSCA")
+            erros.append(f"{r['id']}: item da base documental deve ter url null e PENDENTE_BUSCA")
 
     # 5) Correção obrigatória do Security Update July 2002 (10.1).
     july = por_id.get(ID_JULY_2002)
@@ -1228,6 +1285,11 @@ def main() -> int:
     dados_mirrors = carregar_mirrors()
     reg_mirror, rel_mirror = montar_mirrors(registros, dados_mirrors)
     registros = registros + reg_mirror
+    por_id = {r["id"]: r for r in registros}
+    for repetido, fica in REPETIDOS.items():
+        por_id[repetido]["repetido_de"] = fica
+        por_id[repetido]["notas"] = (f"{por_id[repetido]['notas'] or ''} Mesmos arquivos de {fica}, "
+                                     "em outra embalagem (conferido abrindo os dois).").strip()
     completar_campos(registros)
     erros_descricao = aplicar_descricoes(registros)
     registros.sort(key=chave_ordenacao)
@@ -1242,7 +1304,7 @@ def main() -> int:
     fontes = {
         "catalog_yaml": {p.name: sha256_arquivo(p) for p in sorted(CATALOG_DIR.glob("10.*_*.yaml"))},
         "swcdn_csv": {SWCDN_CSV.name: sha256_arquivo(SWCDN_CSV)},
-        "kb_willen_json": {KB_JSON.name: sha256_arquivo(KB_JSON)},
+        "kb_json": {KB_JSON.name: sha256_arquivo(KB_JSON)},
     }
     if dados_oficiais is not None:
         fontes["links_oficiais_json"] = {OFICIAIS_JSON.name: sha256_arquivo(OFICIAIS_JSON)}
@@ -1260,7 +1322,7 @@ def main() -> int:
             "pasta_sistema = versão mínima do pacote (convenção dos YAMLs).",
             "arquivo_destino = nome servido pela Apple (fim da URL); se repetido na mesma "
             "pasta, recebe o ID Apple como prefixo.",
-            "arquitetura 'PPC' em itens só do YAML/base do Willen = escopo Client PowerPC "
+            "arquitetura 'PPC' em itens só do YAML/base documental = escopo Client PowerPC "
             "do catálogo; 'Universal' vem do CSV SWCDN.",
             "tipo_fonte 'apple_oficial' = OK_200 em host oficial Apple (prioridade absoluta); "
             "'mirror_verificado' = Archive.org/sdfox7 verificado (HTTP 200 + tamanho), usado "
@@ -1281,7 +1343,7 @@ def main() -> int:
         "hosts_mirror_verificado": list(HOSTS_MIRROR),
         "contagens": contagens(registros),
         "validacao": {"erros": erros, "avisos": avisos, "checagens": checagens},
-        "kb_willen": {
+        "kb": {
             "pacotes_lidos": len(pacotes_kb),
             "ja_no_yaml": len(rel_kb["yaml"]),
             "agregados_no_yaml": len(rel_kb["agregado"]),
@@ -1324,7 +1386,7 @@ def main() -> int:
     print("== Catálogo unificado — Mac OS X 10.0 a 10.5 (PPC) ==")
     print(f"YAML: {len(itens_yaml)} registros | SWCDN: {len(linhas_swcdn)} linhas "
           f"({meta['swcdn']['ja_no_yaml']} já no YAML, {len(reg_swcdn)} extras) | "
-          f"Base do Willen: {len(pacotes_kb)} pacotes ({len(rel_kb['yaml'])} já no YAML, "
+          f"Base documental: {len(pacotes_kb)} pacotes ({len(rel_kb['yaml'])} já no YAML, "
           f"{len(rel_kb['agregado'])} agregados, {len(rel_kb['novo'])} novos, "
           f"{len(rel_kb['fora_escopo'])} fora de escopo)")
     print(f"Total: {c['registros']} registros | download direto: {c['download_direto']} arquivos "

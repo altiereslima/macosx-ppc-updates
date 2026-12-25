@@ -434,3 +434,22 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 b54e2e4a35f5d1a6713186471cbef6b87217ba6a.
+- id: 10.0-fw-powerbook-4.1.8
+  os_version: 10.0 Cheetah
+  categoria: Firmware
+  nome_oficial: 'PowerBook Firmware Update 4.1.8 (PowerBook G3 FireWire)'
+  arquivo_esperado: PBook_FWUpdate_4.1.8.smi.bin
+  arquivo_local: null
+  sha256: bbdb26d0cbb15fba3dcbc7678e339166f8501236af06c9875c83beb23eef6ea1
+  tamanho_bytes: 1096832
+  build_ou_versao: '4.1.8'
+  pre_requisitos:
+  - Mac OS 9.1 ou mais novo
+  - PowerBook G3 FireWire (Pismo)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Rodar no Mac OS 9, iniciado do disco interno, ANTES de instalar o Mac OS X. Imagem da época do Mac OS 9 (.smi), que não abre no Windows: baixada por inteiro em 25/12/2026, com a conferência só do arquivo. Modelo e requisito: docs/etapa2_links_prioridade_media.md.'

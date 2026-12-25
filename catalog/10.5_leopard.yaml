@@ -40,20 +40,22 @@
   nome_oficial: Mac OS X 10.5.8 Combo Update (Client Universal)
   arquivo_esperado: MacOSXUpdCombo10.5.8.dmg
   arquivo_local: null
-  sha256: null
-  tamanho_bytes: 805319908
+  sha256: 92a88646d30787e3c34b59f7923177a15e4520a90eb3562ec58f53626847ad65
+  tamanho_bytes: 805319878
   build_ou_versao: 9L31a
   pre_requisitos:
   - Mac OS X 10.5 Client
   substituido_por: null
   decisao: INSTALAR
   ordem_rota_limpa: 2
-  fonte_url: http://swcdn.apple.com/content/downloads/33/32/041-98113-A_TI33BOXTMO/dqoewhlu9sd8s38j8who477umcenckft3q/MacOSXUpdCombo10.5.8.pkg
+  fonte_url: http://swcdn.apple.com/content/downloads/57/15/041-88057-A_QUE2KJIVGK/avgg6l2va668ewzkpr6ldv5gq3m6cv21xm/MacOSXUpdCombo10.5.8.pkg
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Revisão 9L31a (13/08/2009; build inicial 9L30 de 05/08/2009); Darwin 9.8;
     inclui Safari 4.0.2. Link oficial Apple HTTP 200 direto (swcdn.apple.com, .pkg,
-    805.319.908 bytes).
+    805.319.878 bytes, pacote 041-88057). O 041-98113 é o mesmo Combo da distribuição do
+    Mac OS X Server; os 41.156 arquivos são iguais, mas o SystemVersion.plist grava 9L34
+    (Server) em vez de 9L31a.
 - id: 10.5-sec-2009-005-a-2011-003
   os_version: 10.5 Leopard
   categoria: Security Update
@@ -208,23 +210,6 @@
   status_auditoria: CONFIRMADO_DOC
   notas: Último AirPort Utility compatível com Leopard. Link oficial Apple HTTP 200
     direto (swcdn.apple.com, AirPort Utility 5.6.1 .pkg, 10.151.209 bytes).
-- id: 10.5-sys-10.5.9-unofficial
-  os_version: 10.5 Leopard
-  categoria: Sistema
-  nome_oficial: Mac OS X 10.5.9 (Comunidade PPC)
-  arquivo_esperado: N/A
-  arquivo_local: null
-  sha256: null
-  tamanho_bytes: null
-  build_ou_versao: 10.5.9 (Não oficial)
-  pre_requisitos: []
-  substituido_por: null
-  decisao: HISTÓRICO
-  ordem_rota_limpa: null
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
-  status_auditoria: CONFIRMADO_DOC
-  notas: Projeto comunitário não oficial; fora da rota oficial Apple.
 - id: 10.5-srv-combo
   os_version: 10.5 Leopard
   categoria: Sistema
@@ -1989,3 +1974,41 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 c8c02ff48506ea8a0f6519c02341a0bdb57edcee.
+- id: 10.5-fw-keyboard-aluminum-1.1
+  os_version: 10.5 Leopard
+  categoria: Firmware
+  nome_oficial: 'Aluminum Keyboard Firmware Update 1.1'
+  arquivo_esperado: AlKybdFirmwareUpdate.dmg
+  arquivo_local: null
+  sha256: e169a0ba427d08e2199690f112231bc8c00762ba4de069be3a421abf7d711593
+  tamanho_bytes: 1779984
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  - Teclado Apple de alumínio de 2007 (com ou sem fio)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Baixado por inteiro do servidor da Apple e aberto em 25/12/2026. O programa é Universal (tem código PowerPC). Ficha da Apple: https://support.apple.com/en-us/106678.'
+- id: 10.5-fw-keyboard-wireless-2009-1.0
+  os_version: 10.5 Leopard
+  categoria: Firmware
+  nome_oficial: '2009 Aluminum Wireless Keyboard Firmware Update 1.0'
+  arquivo_esperado: WirelessKybdFirmwareUpdate.dmg
+  arquivo_local: null
+  sha256: 449d819b8807a8f00e5db72257acfa9974b2086b3b15ac6bff935f6f5281905d
+  tamanho_bytes: 886799
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  - Teclado Apple sem fio de alumínio de 2009
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Baixado por inteiro do servidor da Apple e aberto em 25/12/2026. O programa é Universal (tem código PowerPC). Ficha da Apple: https://support.apple.com/en-us/106755.'

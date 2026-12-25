@@ -401,12 +401,12 @@
 - id: 10.4-fw-superdrive-2.1
   os_version: 10.4 Tiger
   categoria: Firmware
-  nome_oficial: SuperDrive Firmware Update 2.1
+  nome_oficial: SuperDrive Firmware Update 2.0
   arquivo_esperado: SuperDriveFWUpdate.tar
   arquivo_local: null
   sha256: null
   tamanho_bytes: 7956480
-  build_ou_versao: '2.1'
+  build_ou_versao: '2.0'
   pre_requisitos:
   - Mac OS X 10.4.x PPC
   substituido_por: null
@@ -417,6 +417,7 @@
   status_auditoria: CONFIRMADO_DOC
   notas: Firmware oficial para unidades ópticas SuperDrive em Macs PPC. Link oficial
     Apple HTTP 200 direto (swcdn.apple.com. 7.956.480 bytes).
+    O catálogo o chamava de 2.1; o pacote se diz 2.0 (conferido em 25/12/2026; o id foi mantido).
 - id: 10.4-fw-imac-sleeplight-1.0
   os_version: 10.4 Tiger
   categoria: Firmware

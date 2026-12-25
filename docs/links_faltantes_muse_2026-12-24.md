@@ -1,8 +1,8 @@
 # Links faltantes — Mac OS X PowerPC (MUSE)
 
-Arquivo do Muse, atualizado a cada rodada de busca (a cada 20 minutos). Fonte da verdade do que já existe: catálogo do GitHub `altiereslima/macosx-ppc-updates` (379 registros, 312 com download) e pasta **Mac** do Drive (rodada de outra IA, não duplicada aqui).
+Arquivo do Muse, atualizado a cada rodada de busca (a cada 20 minutos). Fonte da verdade do que já existe: catálogo deste repositório no GitHub (379 registros, 312 com download) e pasta **Mac** do Drive (rodada de outra IA, não duplicada aqui).
 
-A cada rodada, antes de buscar, confiro o catálogo atual no GitHub: se o Altieres já integrou algum link daqui, marco como integrado e tiro da lista de faltantes; se ele adicionou itens novos sem link, eles entram na lista.
+A cada rodada, antes de buscar, confiro o catálogo atual no GitHub: se já foi integrado algum link daqui, marco como integrado e tiro da lista de faltantes; se ele adicionou itens novos sem link, eles entram na lista.
 
 Regras: link oficial da Apple tem prioridade; mirror só Archive.org/sdfox7/Macintosh Garden/Repository; nenhum link entra aqui sem verificação ao vivo (status, tamanho, host final).
 

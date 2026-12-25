@@ -597,7 +597,7 @@ class TestListaPronta(unittest.TestCase):
         self.assertNotEqual(self.itens()["seg"][8], "")  # incompleto: baixa de novo
 
     def test_update_so_aparece_se_o_programa_existir(self):
-        # Relato do Willen (24/12/2026): o update do iPhoto só entra com o iLife instalado.
+        # Relato de usuário (24/12/2026): o update do iPhoto só entra com o iLife instalado.
         iphoto = "/Applications/iWork '08/iPhoto.app"
         self.passos += [self.passo("ip6", "iPhoto604", programa=(iphoto, "6", "6.0.4", "1")),
                         self.passo("ip7", "iPhoto715", programa=(iphoto, "7", "7.1.5", "1"))]
@@ -618,7 +618,7 @@ class TestListaPronta(unittest.TestCase):
         self.assertEqual(self.itens()["ip7"][7], "1")
 
     def test_itunes_trocado_por_um_antigo_volta_para_a_lista(self):
-        # Relato do Willen: o DVD do iLife põe um iTunes antigo por cima do 9.2.1.
+        # Relato de usuário: o DVD do iLife põe um iTunes antigo por cima do 9.2.1.
         self.passos.append(self.passo("itunes", "iTunes9.2.1",
                                       programa=("/Applications/iTunes.app", "", "9.2.1", "0")))
         shutil.copy(self.site / "iTunes9.2.1.tar", self.base)
@@ -632,7 +632,7 @@ class TestListaPronta(unittest.TestCase):
         self.assertEqual(self.itens()["itunes"][7], "1")  # mais novo: não volta atrás
 
     def test_instala_so_os_escolhidos(self):
-        # Pedido do Willen (24/12/2026): uma caixa de seleção em cada update.
+        # Pedido de usuário (24/12/2026): uma caixa de seleção em cada update.
         self.passos.append(self.passo("outro", "Outro"))
         for nome in ("Novo", "Outro"):
             shutil.copy(self.site / f"{nome}.tar", self.base)
@@ -655,7 +655,7 @@ class TestListaPronta(unittest.TestCase):
         self.assertEqual([p for p, _ in self.pedidos], ["/Combo.tar"])  # sem o Seg, desmarcado
 
     def test_reconhece_o_que_foi_instalado_por_outro_meio(self):
-        # Relato do Willen (24/12/2026): estava tudo instalado e ele só viu o Combo e o Security.
+        # Relato de usuário (24/12/2026): estava tudo instalado e ele só viu o Combo e o Security.
         dia = datetime.datetime
         for id_, versao, data in (("h20", "2.0.5", "20060515213938"), ("h21", "2.1.2", "20081213042155")):
             self.passos.append(self.passo(id_, "Pacote_" + id_, registro=("Helium.pkg", versao, data)))
@@ -674,7 +674,7 @@ class TestListaPronta(unittest.TestCase):
         self.assertEqual(self.instalados(), ["Seg.pkg"])  # nada por cima do que já estava
 
     def test_opcional_que_da_para_baixar(self):
-        # Pedido do Willen (24/12/2026): "ele não consegue ver ou baixar on-line".
+        # Pedido de usuário (24/12/2026): "ele não consegue ver ou baixar on-line".
         self.passos += [{**self.passo("qt", "QT", baixa=True), "essencial": False},
                         {**self.passo("ip7", "iPhoto715", baixa=True, programa=(
                             "/Applications/iPhoto.app", "7", "7.1.5", "1")), "essencial": False}]
@@ -826,7 +826,7 @@ class TestListaPronta(unittest.TestCase):
         self.antes(passos, "app-qt-6.5.3", "soundtrackupdate1.2")
 
     def test_lista_do_panther(self):
-        # Relato do Willen (24/12/2026): no 10.3 ele ainda esperava o arquivo do Mac novo.
+        # Relato de usuário (24/12/2026): no 10.3 ele ainda esperava o arquivo do Mac novo.
         passos = self.lista("10.3")
         essenciais = [p[2] for p in passos if p[1] == "2"]
         for i in ("sys-combo-10.3.9", "rt-java-10.3.9-fix", "sec-2006-006", "sec-2007-002",
@@ -857,7 +857,7 @@ class TestListaPronta(unittest.TestCase):
         essenciais = [p[2] for p in passos if p[1] == "2"]
         self.assertEqual(essenciais[0], "10.4-sys-combo-10.4.11")
         self.assertIn("10.4-sec-2009-005", essenciais)
-        # A ordem que o Willen usou no Tiger dele em 24/12/2026 (registro do Instalador): o que
+        # A ordem que um usuário usou no Tiger em 24/12/2026 (registro do Instalador): o que
         # depende de outro vem depois dele; o iTunes, depois dos updates do iLife.
         def antes(*nomes):
             self.antes(passos, *nomes)
@@ -919,7 +919,7 @@ class TestRelatorioECompartilhamento(unittest.TestCase):
     def test_codigo_compila_com_os_headers_do_panther(self):
         # O Xcode atual não pega isto: no 10.2/10.3 kAuthorizationRightExecute só existe em
         # AuthorizationTags.h, e o gcc antigo reclama de tipos que o clang aceita (erro real
-        # do Willen no Panther, 24/12/2026).
+        # de um usuário no Panther, 24/12/2026).
         codigo = (RAIZ / "mac_antigo" / "AssistenteUpdates" / "main.m").read_text(encoding="utf-8")
         self.assertIn('#define kAuthorizationRightExecute "system.privilege.admin"', codigo)
         self.assertIn("(NSApplicationTerminateReply)applicationShouldTerminate:", codigo)
