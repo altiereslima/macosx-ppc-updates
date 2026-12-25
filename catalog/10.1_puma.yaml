@@ -146,10 +146,10 @@
   os_version: 10.1 Puma
   categoria: Sistema
   nome_oficial: Networking Update 1.0 (10.1.5)
-  arquivo_esperado: NetworkingUpdate1.0.dmg
+  arquivo_esperado: NetworkingUpdate.dmg.bin
   arquivo_local: null
-  sha256: null
-  tamanho_bytes: null
+  sha256: 95d40dc7711a3a3baa8f1ce44be4af17a49ec8d4014ebc187c2c7374f17d983b
+  tamanho_bytes: 289920
   build_ou_versao: 5S66
   pre_requisitos:
   - Mac OS X 10.1.5
@@ -202,10 +202,10 @@
   os_version: 10.1 Puma
   categoria: Runtime
   nome_oficial: Java 1.3.1 Update 1
-  arquivo_esperado: Java1.3.1Update1.dmg
+  arquivo_esperado: Java1.3.1Update1.dmg.bin
   arquivo_local: null
-  sha256: null
-  tamanho_bytes: null
+  sha256: cc268826e6c5ec73e57b6e2e356037de39dfdc11c270fc6e74f2c78e88b370f4
+  tamanho_bytes: 21661440
   build_ou_versao: 1.3.1 Update 1
   pre_requisitos:
   - Mac OS X 10.1.3+
@@ -221,10 +221,10 @@
   os_version: 10.1 Puma
   categoria: Aplicativo
   nome_oficial: QuickTime 6.3.1
-  arquivo_esperado: QuickTime6.3.1.dmg
+  arquivo_esperado: QuickTime631.dmg
   arquivo_local: null
-  sha256: null
-  tamanho_bytes: null
+  sha256: 53073acfdbb92988fcc55d15505f10f26a874669dbbbacc6f3738a6700be86da
+  tamanho_bytes: 18306060
   build_ou_versao: 6.3.1
   pre_requisitos:
   - Mac OS X 10.1.5 (G3 400MHz+, 128MB RAM)
@@ -303,21 +303,21 @@
   pre_requisitos:
   - Mac OS X 10.1.5
   - Security Update 7-18-02
-  substituido_por: null
-  decisao: CONDICIONAL
+  substituido_por: 10.1-app-iphoto-1.1.1
+  decisao: PULAR — SUBSTITUÍDO
   ordem_rota_limpa: 13
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: Aplicativos Apple compatíveis com 10.1.5.
+  notas: "Registro antigo que juntava dois programas. Cada um agora tem o seu item: 10.1-app-iphoto-1.1.1 e 10.1-app-dvdplayer-3.0.1."
 - id: 10.1-sys-os922-classic
   os_version: 10.1 Puma
   categoria: Sistema
   nome_oficial: Mac OS 9.2.2 Update (Classic)
-  arquivo_esperado: MacOS9.2.2Update.smi
+  arquivo_esperado: Mac OS 9.2.2 Update.smi.bin
   arquivo_local: null
-  sha256: null
-  tamanho_bytes: null
+  sha256: 34e829c511b7a8f1bf643a6493c871eb05889804db00ff5d0c4fa3dfd4b4e676
+  tamanho_bytes: 22223726
   build_ou_versao: 9.2.2
   pre_requisitos:
   - Mac OS 9.2.1
@@ -350,3 +350,626 @@
     da ficha da Apple (support.apple.com/106920). Arquivo MacBinary com o DVDPlayerUpdate.dmg
     dentro. Achado em docs/acervo_rodada_2026-12-24.md; o hash SHA-256 do arquivo publicado
     citado lá não foi conferido pelo projeto.'
+- id: 10.1-sec-2001-10-19
+  os_version: 10.1 Puma
+  categoria: Security Update
+  nome_oficial: Mac OS X 10.1 Security Update 10-19-01 (19/10/2001)
+  arquivo_esperado: SecurityUpdate10-19-01.dmg.bin
+  arquivo_local: null
+  sha256: cdf755627c131da0f5e278d51192ae33668aa8ed82f00cace62fc645c4df55ae
+  tamanho_bytes: 1515776
+  build_ou_versao: 5L14
+  pre_requisitos:
+  - Mac OS X 10.1
+  substituido_por: null
+  decisao: HISTÓRICO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-8933.20011019/1z/SecurityUpdate10-19-01.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico; não faz parte da rota limpa. Download integral do CDN da Apple; SHA-256 refere-se
+    ao invólucro MacBinary recebido. Build identificada no índice histórico; não instalada. Referência
+    Apple: https://support.apple.com/pt-br/104191.'
+- id: 10.1-sec-2001-10-19-revisao
+  os_version: 10.1 Puma
+  categoria: Security Update
+  nome_oficial: Mac OS X 10.1 Security Update 10-19-01 (13/11/2001)
+  arquivo_esperado: SecurityUpdate10-19-01.dmg.bin
+  arquivo_local: null
+  sha256: c3dad3cef5f33a7f5e09d8f8ad5835d505a1022026b4ccf0ddb5cb12e5a2f9a7
+  tamanho_bytes: 1499648
+  build_ou_versao: 5L17b
+  pre_requisitos:
+  - Mac OS X 10.1
+  substituido_por: null
+  decisao: HISTÓRICO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-9022.20011113/1z/SecurityUpdate10-19-01.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote histórico; não faz parte da rota limpa. Download integral do CDN da Apple; SHA-256 refere-se
+    ao invólucro MacBinary recebido. Build identificada no índice histórico; não instalada. Referência
+    Apple: https://support.apple.com/pt-br/104191.'
+- id: 10.1-sys-delta-10.1.1
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.1.1 Delta
+  arquivo_esperado: MacOSXUpdate10.1.1.dmg.bin
+  arquivo_local: null
+  sha256: c2065c60039176e92be14305a9272bb6526764e6100a4d30bc7ce67ca749e332
+  tamanho_bytes: 14486656
+  build_ou_versao: 10.1.1
+  pre_requisitos:
+  - Mac OS X 10.1
+  - Installer framework 1.1.2 (versão exata)
+  substituido_por: 10.1-sys-combo-10.1.5
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-9034.20011113/2z/MacOSXUpdate10.1.1.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Download oficial completo; fora da rota limpa. Requisitos confirmados por
+    leitura estática das condições internas do instalador Apple, sem executá-lo.
+- id: 10.1-sys-delta-10.1.2
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.1.2 Delta
+  arquivo_esperado: MacOSXUpdate10.1.2.dmg.bin
+  arquivo_local: null
+  sha256: e6731fe19e9ccafc92a5f3440f182800f728d40e90474ad9b220fba29810f4cb
+  tamanho_bytes: 30674560
+  build_ou_versao: 10.1.2
+  pre_requisitos:
+  - Mac OS X 10.1.1
+  - Security Update 10-19-01
+  - Installer Update para Mac OS X 10.1
+  substituido_por: 10.1-sys-combo-10.1.5
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-9231.20011220/2z/MacOSXUpdate10.1.2.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Download oficial completo; fora da rota limpa. Ficha Apple: https://support.apple.com/en-us/106908.'
+- id: 10.1-sys-combo-10.1.2
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.1.2 Combo
+  arquivo_esperado: MacOSXUpdateCombo10.1.2.dmg.bin
+  arquivo_local: null
+  sha256: 4fa09549e32ad011c6e68a70ab8e31e0b86383bb2ae432aeaec3359bc2da1894
+  tamanho_bytes: 35740800
+  build_ou_versao: 10.1.2
+  pre_requisitos:
+  - Mac OS X 10.1
+  - Security Update 10-19-01
+  - Installer Update para Mac OS X 10.1
+  substituido_por: 10.1-sys-combo-10.1.5
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-9232.20011220/2z/MacOSXUpdateCombo10.1.2.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Download oficial completo; fora da rota limpa. Ficha Apple: https://support.apple.com/en-us/106908.'
+- id: 10.1-sys-delta-10.1.3
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.1.3 Delta
+  arquivo_esperado: MacOSXUpdate10.1.3.dmg.bin
+  arquivo_local: null
+  sha256: 56c1c847268cc1dd15e454575fa3a280ad04e0639787f16e8162ad8487ab8056
+  tamanho_bytes: 16805120
+  build_ou_versao: 10.1.3
+  pre_requisitos:
+  - Mac OS X 10.1.2
+  - Security Update 10-19-01
+  - Installer Update para Mac OS X 10.1
+  substituido_por: 10.1-sys-combo-10.1.5
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-9450.20020218/MacOSXUpdate10.1.3.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Download oficial completo; fora da rota limpa. Ficha Apple: https://support.apple.com/en-us/106911.'
+- id: 10.1-sys-combo-10.1.3
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.1.3 Combo
+  arquivo_esperado: MacOSXUpdateCombo10.1.3.dmg.bin
+  arquivo_local: null
+  sha256: 68bf44232fa1cae3e5543791a0f5ee98bab083f106964628f46b541dab4d0668
+  tamanho_bytes: 40284416
+  build_ou_versao: 10.1.3
+  pre_requisitos:
+  - Mac OS X 10.1 ou 10.1.1
+  - Security Update 10-19-01
+  - Installer Update para Mac OS X 10.1
+  substituido_por: 10.1-sys-combo-10.1.5
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-9448.20020218/MacOSXUpdateCombo10.1.3.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Download oficial completo; fora da rota limpa. Ficha Apple: https://support.apple.com/en-us/106911.'
+- id: 10.1-sys-delta-10.1.4
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.1.4 Delta
+  arquivo_esperado: MacOSXUpdate10.1.4.dmg.bin
+  arquivo_local: null
+  sha256: 5333963bccb832db8496a720de8bc9cd98ecaa8a1b1afdce1757f90593f022c9
+  tamanho_bytes: 1849216
+  build_ou_versao: 10.1.4
+  pre_requisitos:
+  - Mac OS X 10.1.3
+  - Installer framework posterior a 1.1.1
+  - System.kext 5.3 ou 5.4
+  substituido_por: 10.1-sys-combo-10.1.5
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-0055.20020412/2z/MacOSXUpdate10.1.4.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Download oficial completo; fora da rota limpa. Requisitos confirmados por
+    leitura estática das condições internas do instalador Apple, sem executá-lo.
+- id: 10.1-sys-delta-10.1.5
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.1.5 Delta
+  arquivo_esperado: MacOSXUpdate10.1.5.dmg.bin
+  arquivo_local: null
+  sha256: a8445130d58d462eefb4b6f42ec3bfc3254aebc07da685241f558ace84520e2e
+  tamanho_bytes: 22485120
+  build_ou_versao: 10.1.5
+  pre_requisitos:
+  - Mac OS X 10.1.3 ou 10.1.4
+  - Security Update 7-18-02
+  substituido_por: 10.1-sys-combo-10.1.5
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0075.20020715/2z/MacOSXUpdate10.1.5.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Download oficial completo; fora da rota limpa. Ficha Apple: https://support.apple.com/en-us/106905.'
+- id: 10.1-app-address-book-importer
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: Address Book Importer
+  arquivo_esperado: Address_Book_Importer.smi.bin
+  arquivo_local: null
+  sha256: bae9a5dc366f86a2095f45adcb6d6177ff9bdce68596f78f4a7411098ffcffec
+  tamanho_bytes: 359296
+  build_ou_versao: '2001-11-07'
+  pre_requisitos:
+  - Mac OS X 10.1
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-8993.20011107/us/Address_Book_Importer.smi.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Download oficial completo; fora da rota limpa. Ficha Apple: https://savagetaylor.com/til/TA20693.html.'
+- id: 10.1-app-ipod-1.2
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iPod Software 1.2 (Mac OS X)
+  arquivo_esperado: iPod1.2.dmg.bin
+  arquivo_local: null
+  sha256: 50b2b86d65b3bd782b8965de0162f610e56b34f7a28d766e8d27a75d43224759
+  tamanho_bytes: 7104768
+  build_ou_versao: '1.2'
+  pre_requisitos:
+  - Mac OS X 10.1; subversão mínima ainda não conferida
+  - iPod compatível
+  substituido_por: 10.1-app-ipod-1.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0103.20020806.8vU3h/2z/iPod1.2.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG Mac OS X embalado em MacBinary; arquivo oficial integral verificado.
+    Não é a edição Mac OS 9.
+- id: 10.1-app-ipod-1.2.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iPod Software 1.2.1 (Mac OS X)
+  arquivo_esperado: iPod1.2.1Updater.dmg.bin
+  arquivo_local: null
+  sha256: 8f1bf97cbefba0c2c9e60e24afbed6b830518113350142e439097cc7ab3a0238
+  tamanho_bytes: 5412864
+  build_ou_versao: 1.2.1
+  pre_requisitos:
+  - Mac OS X 10.1; subversão mínima ainda não conferida
+  - iPod compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0165.20021001.ewK9P/2z/iPod1.2.1Updater.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG Mac OS X embalado em MacBinary; arquivo oficial integral verificado.
+    Não é a edição Mac OS 9.
+- id: 10.1-sys-imac-update-1.0
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: iMac Update 1.0 (10.1.5)
+  arquivo_esperado: iMacUpdate.dmg.bin
+  arquivo_local: null
+  sha256: 78207dbe12a3fe35ed21cfaf0584bf47b31e451ab9f78d41fefd5e1f19a184a1
+  tamanho_bytes: 2665088
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.1.5
+  - iMac de 2002
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-0370.20020625/2z/iMacUpdate.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 c2c3183e5eb0fb1e1600e0bff84d4fee0b5a4354.
+- id: 10.1-app-qt5-reinstaller
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: QuickTime 5 Reinstaller (10.1)
+  arquivo_esperado: QuickTime5Reinstaller.dmg.bin
+  arquivo_local: null
+  sha256: d5e46cd56400ac708910374b3ddb97394ce6005ced24dfc2586e25ec32964b6c
+  tamanho_bytes: 13984768
+  build_ou_versao: '5'
+  pre_requisitos:
+  - Mac OS X 10.1.3 a 10.1.5
+  substituido_por: 10.1-app-qt-6.3.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0044.20020719.nj8fd/0z/QuickTime5Reinstaller.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 30f404ac6cde547e00f80508268dc814e581ba33.
+- id: 10.1-app-iphoto-1.1.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iPhoto 1.1.1
+  arquivo_esperado: iPhoto1.1.1.dmg.bin
+  arquivo_local: null
+  sha256: 65cc566ba0270548babba81975d8130482e7acff4aa90cfe3c9f5332db66fef1
+  tamanho_bytes: 26428160
+  build_ou_versao: 1.1.1
+  pre_requisitos:
+  - Mac OS X 10.1.2 ou posterior
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-0135.20020507/iPhoto1.1.1.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 62d7a7acfca299d9fee7efa76bab02fc8948771f.
+- id: 10.1-app-dvdplayer-3.0.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: DVD Player 3.0.1
+  arquivo_esperado: DVDPlayerUpdate.dmg.bin
+  arquivo_local: null
+  sha256: 9e9056f873b817a828e647aa18c95a2e8d210c152ef53ec5ad637b9f3f031aa9
+  tamanho_bytes: 15583104
+  build_ou_versao: 3.0.1
+  pre_requisitos:
+  - Mac OS X 10.1
+  - Mac com leitor de DVD
+  substituido_por: 10.1-app-dvdplayer-3.1.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-9075.20011128/2z/DVDPlayerUpdate.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 710de031888ca52faf46ef30ad439ca9755933ef.
+- id: 10.1-app-idvd-2-updater
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iDVD 2 Updater
+  arquivo_esperado: iDVD2_Updater.dmg.bin
+  arquivo_local: null
+  sha256: 17ade1dbaf953082034a8bdab252783e86f54e5579d1f97ae338c8452c218f92
+  tamanho_bytes: 793984
+  build_ou_versao: '2.0'
+  pre_requisitos:
+  - iDVD 2.0
+  - Mac OS X 10.1
+  - Mac com SuperDrive
+  substituido_por: 10.1-app-idvd-2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-9135.20011204/1z/iDVD2_Updater.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 40613d6474fbad24e0089a842febda18e3f258ee.
+- id: 10.1-app-idvd-2.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iDVD 2.1 Updater
+  arquivo_esperado: iDVD2.1_Updater.dmg.bin
+  arquivo_local: null
+  sha256: fd54b7d691d27a62fb73d1375c9e23b5fa5e1431ff9602bcb54d563e00377e9a
+  tamanho_bytes: 19463808
+  build_ou_versao: '2.1'
+  pre_requisitos:
+  - iDVD 2
+  - Mac OS X 10.1.3 ou posterior
+  - Mac com SuperDrive
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0011.20030123.2vDv2/2Z/iDVD2.1_Updater.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 69ed329f0ac244e67229cadef05d7786038ffad9.
+- id: 10.1-app-imovie-plugins-2.1.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iMovie Plug-in Pack 2.1.1
+  arquivo_esperado: iMoviePlugin_Pack_2.1.1.smi.bin
+  arquivo_local: null
+  sha256: c5e168bab4b06e32af131ac9b1075734d92caf744c58773683e7a5450710dc0a
+  tamanho_bytes: 485120
+  build_ou_versao: 2.1.1
+  pre_requisitos:
+  - iMovie 2 para Mac OS X
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-8692.20010926/us/iMoviePlugin_Pack_2.1.1.smi.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 c3831239e03e1ce7c399d3ce43b5d73e797d5af8.
+- id: 10.1-app-finalcutpro-3.0.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: Final Cut Pro 3.0.1 Update
+  arquivo_esperado: FinalCutPro3.0.1_RTL.smi.bin
+  arquivo_local: null
+  sha256: 4935bbb0c04f349bdcc5e565d529262c2965f6fa08a6bf0e94ab16f1f106d805
+  tamanho_bytes: 7111552
+  build_ou_versao: 3.0.1
+  pre_requisitos:
+  - Final Cut Pro 3.0
+  - Mac OS X 10.1.1 ou posterior
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-9486.20020225/us/FinalCutPro3.0.1_RTL.smi.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 f6090c0db6fa9f801112ac15142b570b364bd53e.
+- id: 10.1-app-ipod-1.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iPod Software 1.1
+  arquivo_esperado: iPod_1.1.smi.hqx
+  arquivo_local: null
+  sha256: 89bb4a8440fb0f4e6590a6bb2004c4e7971297bc8608100d1e2f31f1cb92bab9
+  tamanho_bytes: 5196559
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - iPod original
+  substituido_por: 10.1-app-ipod-1.2.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 8dc16997df2fdb74502db6fa20ee12f568bd3a00.
+- id: 10.1-app-itunes-2.0.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iTunes 2.0.1 (Mac OS X)
+  arquivo_esperado: iTunes 2.0.1 Mac OS X.smi
+  arquivo_local: null
+  sha256: a5e560c286822e9f3c5d576b1d12deb5a676b6f0a324b1fbbc31763ee91b1c4d
+  tamanho_bytes: 4031905
+  build_ou_versao: 2.0.1
+  pre_requisitos:
+  - Mac OS X 10.1
+  substituido_por: 10.1-app-itunes-2.0.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 0a09d6a49ef83576056b16dff8dccfd731616b39.
+- id: 10.1-app-itunes-2.0.2
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iTunes 2.0.2 (Mac OS X)
+  arquivo_esperado: iTunes 2.0.2 Mac OS X.smi
+  arquivo_local: null
+  sha256: 4933810c0b6228b86619e62b46332e2469958dffb382620de584c47403b4c785
+  tamanho_bytes: 4754199
+  build_ou_versao: 2.0.2
+  pre_requisitos:
+  - Mac OS X 10.1
+  substituido_por: 10.1-app-itunes-2.0.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 4d62869fd6a5c13ef9144a2b468b94f6f31e8eb6.
+- id: 10.1-app-itunes-2.0.3
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iTunes 2.0.3 (Mac OS X)
+  arquivo_esperado: iTunes 2.0.3 OS X.dmg
+  arquivo_local: null
+  sha256: c0595ed3d296baebfcfd60609e036fc52188a92254ccc40a0086ef20b9e65fdd
+  tamanho_bytes: 8925190
+  build_ou_versao: 2.0.3
+  pre_requisitos:
+  - Mac OS X 10.1
+  substituido_por: 10.1-app-itunes-2.0.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 b996b1676b2a40a0523e72d78082d4550a6839df.
+- id: 10.1-app-itunes-3.0.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iTunes 3.0.1
+  arquivo_esperado: iTunes 3.0.1.dmg
+  arquivo_local: null
+  sha256: 7c7650ad10beea6a97852f694e8d68ae8852ec6c9ae941332f315692ba5a2a22
+  tamanho_bytes: 6488748
+  build_ou_versao: 3.0.1
+  pre_requisitos:
+  - Mac OS X 10.1.4 ou posterior
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 6b6756d09c2c493ab644917c3566838c3f090fa1.
+- id: 10.1-app-itunes-4.0
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iTunes 4.0
+  arquivo_esperado: iTunes 4.0.dmg
+  arquivo_local: null
+  sha256: 1d60c402a0f59cb736260aa6412266eeeb20a4a868823b1c50149190044c597d
+  tamanho_bytes: 8652744
+  build_ou_versao: '4.0'
+  pre_requisitos:
+  - Mac OS X 10.1.5 ou posterior
+  substituido_por: 10.1-app-itunes-4.7.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 b3ea193b04160e8cec10963c8b2485623dd04e9f.
+- id: 10.1-app-itunes-4.0.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iTunes 4.0.1
+  arquivo_esperado: iTunes 4.0.1.dmg
+  arquivo_local: null
+  sha256: 149ea59228624ead017abe62357483f97123fc72696a43693980064b60a4792f
+  tamanho_bytes: 8645731
+  build_ou_versao: 4.0.1
+  pre_requisitos:
+  - Mac OS X 10.1.5 ou posterior
+  substituido_por: 10.1-app-itunes-4.7.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 5d8e6445bc7138a0a68e5a9b8d8fc69d7fbfe64c.
+- id: 10.1-app-itunes-4.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iTunes 4.1
+  arquivo_esperado: iTunes 4.1.dmg
+  arquivo_local: null
+  sha256: 2c6c1c74c93d2cfde74c5040619cfe40e727bc9249c0deee4cc3a3f4eae15357
+  tamanho_bytes: 10080555
+  build_ou_versao: '4.1'
+  pre_requisitos:
+  - Mac OS X 10.1.5 ou posterior
+  substituido_por: 10.1-app-itunes-4.7.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 1d34680aeecb106235886f63ae259f73107a5aa7.
+- id: 10.1-app-itunes-4.2
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iTunes 4.2
+  arquivo_esperado: iTunes 4.2.dmg
+  arquivo_local: null
+  sha256: 6c18ccb86e941d4e5fe52a3c7b9301bac61d1aa37b928d7b642ee2af1c014c03
+  tamanho_bytes: 10324621
+  build_ou_versao: '4.2'
+  pre_requisitos:
+  - Mac OS X 10.1.5 ou posterior
+  substituido_por: 10.1-app-itunes-4.7.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 a6ad29d6485b003aaabf3eea764650cc5abac2a6.
+- id: 10.1-app-itunes-4.5
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iTunes 4.5
+  arquivo_esperado: iTunes 4.5.dmg
+  arquivo_local: null
+  sha256: a11c9e79d1eadf9d2195801c9ac6d8ef2e7becc46f930399ce62bb45ffceab4b
+  tamanho_bytes: 10532715
+  build_ou_versao: '4.5'
+  pre_requisitos:
+  - Mac OS X 10.1.5 ou posterior
+  substituido_por: 10.1-app-itunes-4.7.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 83108a885690dcaaa0f46baa719c317ff5dcd1b0.
+- id: 10.1-app-itunes-4.6
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iTunes 4.6
+  arquivo_esperado: iTunes 4.6.dmg
+  arquivo_local: null
+  sha256: e32aba028d9a665369c78893345592aa3e2e2ef91b32600f2f2d22ed87d4ac95
+  tamanho_bytes: 10720166
+  build_ou_versao: '4.6'
+  pre_requisitos:
+  - Mac OS X 10.1.5 ou posterior
+  substituido_por: 10.1-app-itunes-4.7.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 d908ce7e1da41fc3f4808d7131feb70c8c17d1d1.
+- id: 10.1-app-itunes-4.7
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iTunes 4.7
+  arquivo_esperado: iTunes 4.7.dmg
+  arquivo_local: null
+  sha256: de5bd7c020e1506cca2e5a8d7add94f17884f5ed3c0d00d966d216f05a578d2c
+  tamanho_bytes: 11056106
+  build_ou_versao: '4.7'
+  pre_requisitos:
+  - Mac OS X 10.1.5 ou posterior
+  substituido_por: 10.1-app-itunes-4.7.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 8d639db770f2713583a6435fc09928c7c71290c6.
+- id: 10.1-app-itunes-4.7.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iTunes 4.7.1
+  arquivo_esperado: iTunes 4.7.1.dmg
+  arquivo_local: null
+  sha256: 9657c928cf4fb2fe9223a919b7ebe75637d1abab620fb9f4bd404a1c23ad19f9
+  tamanho_bytes: 11052214
+  build_ou_versao: 4.7.1
+  pre_requisitos:
+  - Mac OS X 10.1.5 ou posterior
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Cópia do Archive.org baixada por inteiro e conferida em 25/12/2026; SHA-1 2ae8c815f18756c24dfbc1ac7d837b75b828b92a.

@@ -48,12 +48,12 @@ from urllib.parse import quote, unquote, urlsplit
 
 APP_DIR = Path(__file__).resolve().parent
 REPO_DIR = APP_DIR.parent
-VERSAO_APP = "1.9"
+VERSAO_APP = "2.0"
 TEXTO_LER = "Ler Meus Arquivos…"
 TITULO = "Baixador de Updates Oficiais — Mac OS X 10.0 a 10.5 (PowerPC)"
 USER_AGENT = f"Mozilla/5.0 (compatible; BaixadorMacOSXPPC/{VERSAO_APP})"
 
-HOSTS_OFICIAIS = ("download.info.apple.com", "swcdn.apple.com", "appldnld.apple.com")
+HOSTS_OFICIAIS = ("download.info.apple.com", "swcdn.apple.com", "appldnld.apple.com", "secure-appldnld.apple.com")
 HOSTS_MIRROR = ("archive.org", "sdfox7.com")  # mirrors diretos verificados
 TIPO_APPLE = "apple_oficial"
 TIPO_MIRROR = "mirror_verificado"
@@ -79,6 +79,10 @@ CATEGORIAS = [
     ("Impressoras", "impressoras"),
 ]
 TODAS_CATEGORIAS = [c for c, _ in CATEGORIAS]
+# Atualizam programas vendidos à parte: sem o programa no Mac, não servem para nada. Por isso
+# ficam de fora da seleção inicial e só entram quando a pessoa marca a caixa (ou em "Tudo").
+CATEGORIAS_A_PARTE = {"iLife / iWork / Pro Apps"}
+CATEGORIAS_PADRAO = [c for c in TODAS_CATEGORIAS if c not in CATEGORIAS_A_PARTE]
 
 ESCOPOS = {
     "rota": ("Essencial", {"INSTALAR"}),
@@ -97,7 +101,7 @@ ROTULO_DECISAO = {
 PERFIS = {
     "rota": {
         "rotulo": "Só o Essencial",
-        "categorias": TODAS_CATEGORIAS,
+        "categorias": CATEGORIAS_PADRAO,
         "escopo": "rota",
     },
     "principal": {
@@ -1768,7 +1772,8 @@ class App:
         f_cat = ttk.LabelFrame(f_opc, text=" 4. Categorias ", padding=8)
         f_cat.grid(row=0, column=1, sticky="nswe", padx=(0, 8))
         for i, c in enumerate(TODAS_CATEGORIAS):
-            cb = ttk.Checkbutton(f_cat, text=c, variable=self.var_categorias[c],
+            texto = f"{c} (só se você já tiver)" if c in CATEGORIAS_A_PARTE else c
+            cb = ttk.Checkbutton(f_cat, text=texto, variable=self.var_categorias[c],
                                  command=self.agendar_resumo)
             cb.grid(row=i % 4, column=i // 4, sticky="w", padx=(0, 16), pady=1)
             self.controles_selecao.append(cb)

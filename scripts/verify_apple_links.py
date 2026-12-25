@@ -37,6 +37,7 @@ APPLE_WIKI = "https://theapplewiki.com/wiki/Mac_Security_Updates"
 ETAPA2_MEDIA = "docs/etapa2_links_prioridade_media.md"
 ACERVO_2412 = "docs/acervo_rodada_2026-12-24.md"
 MUSE_2412 = "docs/links_faltantes_muse_2026-12-24.md"
+ACERVO_2512 = "docs/acervo_rodada_2026-12-25.md"
 
 # (id do item, URL oficial Apple, página onde a URL foi encontrada)
 LINKS = [
@@ -218,6 +219,55 @@ LINKS = [
     ("10.2-fw-nvidia-fcode-1.1",
      "https://download.info.apple.com/Mac_OS_X/061-1139.20040308.pPmjy/2Z/NVidiaROMUpdate.dmg",
      MUSE_2412),
+    # docs/acervo_rodada_2026-12-25.md, baixados por inteiro e conferidos.
+    ("10.0-sec-websharing",
+     "https://download.info.apple.com/Mac_OS_X/062-8454.20010720/2z/WebSharingUpdate.dmg.bin",
+     ACERVO_2512),
+    ("10.0-rt-mrj-2.2.5",
+     "https://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/English-North_American/Macintosh/System/Java/MRJ_2.2.5.smi.bin",
+     ACERVO_2512),
+    ("10.1-sys-netupd-1.0",
+     "https://download.info.apple.com/Mac_OS_X/082-0365.20020620/2z/NetworkingUpdate.dmg.bin",
+     ACERVO_2512),
+    ("10.1-rt-java-1.3.1-u1",
+     "https://download.info.apple.com/Mac_OS_X/062-9520.20020221/2z/Java1.3.1Update1.dmg.bin",
+     ACERVO_2512),
+    ("10.1-kb-fw-open-firmware-password-1.0.2",
+     "https://download.info.apple.com/Mac_OS_X/062-9138.20011220/us/Open_Firmware_Password.dmg.bin",
+     ACERVO_2512),
+    ("10.2-rt-java-1.4.1-u1",
+     "https://download.info.apple.com/Mac_OS_X/061-0940.20031119.3498K/0Z/Java141Update1.dmg",
+     ACERVO_2512),
+    ("10.3-app-x11-base",
+     "https://download.info.apple.com/Mac_OS_X/061-0859.20031027.WPr65/X11User.dmg",
+     ACERVO_2512),
+    ("10.3-rt-java-1.4.2-u1",
+     "https://download.info.apple.com/Mac_OS_X/061-1106.20040810.jv141/Java142Update1.dmg",
+     ACERVO_2512),
+    ("10.3-rt-java-1.4.2-u2",
+     "https://download.info.apple.com/Mac_OS_X/061-1424.20040923.JvVA2/Java142Update2.dmg",
+     ACERVO_2512),
+    ("10.3-rt-java3d-jai",
+     "https://download.info.apple.com/Mac_OS_X/061-0992.20031217.vAAjD/Java3D_and_JAI.dmg",
+     ACERVO_2512),
+    ("10.3-drv-ethernet",
+     "https://download.info.apple.com/Mac_OS_X/061-1546.20041123.FwEpA/EthernetUpdatePan.dmg",
+     ACERVO_2512),
+    ("10.3-drv-airport-2005-001",
+     "https://download.info.apple.com/Mac_OS_X/061-2127.20051107.AptPth/AirPortPan2005-001.dmg",
+     ACERVO_2512),
+    ("10.4-drv-airport-5.4.2",
+     "https://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/Mac_OS_X/downloads/061-6239.20090603.qs23E/AirPortUtility.dmg",
+     ACERVO_2512),
+    ("10.3-sys-dst-2007",
+     "https://download.info.apple.com/Mac_OS_X/061-3040.20070215.qwU93/DSTUpdatePan-001.dmg",
+     ACERVO_2512),
+    ("10.3-app-ichat-av-2.1",
+     "https://download.info.apple.com/Mac_OS_X/061-1221.20040426.EBled/iChatAV21.dmg",
+     ACERVO_2512),
+    ("10.1-app-qt-6.3.1",
+     "https://download.info.apple.com/Mac_OS_X/061-1157.20040427.glve3/QuickTime631.dmg",
+     ACERVO_2512),
 ]
 
 

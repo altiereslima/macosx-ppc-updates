@@ -476,3 +476,1516 @@
   notas: 'Versão antiga do AirPort Utility para o Leopard (jun/2008; URL Apple 061-4614; ficha
     support.apple.com/106896). A 5.6.1 do catálogo a substitui; fica para preservação. Achado
     em docs/acervo_rodada_2026-12-24.md.'
+- id: 10.5-app-iwork-9.0.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iWork ’09 Update 1 (9.0.1)
+  arquivo_esperado: iwork09update1.dmg
+  arquivo_local: null
+  sha256: 8169a05bf94c3ac7b931997af1a2d2960e143f91eef933165bf6fe8115fe53d2
+  tamanho_bytes: 44825705
+  build_ou_versao: 9.0.1
+  pre_requisitos:
+  - Mac OS X 10.5.6
+  - iWork ’09
+  substituido_por: 10.5-app-iwork-9.0.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5892.20060326.TIOSE/iwork09update1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão histórica. DMG integral no CDN oficial; ficha Apple https://support.apple.com/en-us/106639.
+- id: 10.5-drv-airport-5.5.3
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: AirPort Utility 5.5.3
+  arquivo_esperado: AirPortUtility553.dmg
+  arquivo_local: null
+  sha256: a99e7da74c1145ddad3adff3d8de431ce2b2e653bd15a7a1b74e2433e7ceda11
+  tamanho_bytes: 10832749
+  build_ou_versao: 5.5.3
+  pre_requisitos:
+  - Mac OS X 10.5.7+
+  substituido_por: 10.5-drv-airport-5.6.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/041-0514.20110614.CLQpz/AirPortUtility553.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Pacote histórico para preservação; DMG oficial baixado integralmente e formato confirmado. Executável Universal
+    com PowerPC. Ficha Apple https://support.apple.com/en-bw/106762.
+- id: 10.5-app-qt-7.6.4
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.6.4 (Leopard)
+  arquivo_esperado: QuickTime764_Leopard.dmg
+  arquivo_local: null
+  sha256: e186a503f648f4a64c0f49c3fdb6075cb6ca99957f923fd6574d24d005f6ae26
+  tamanho_bytes: 59285761
+  build_ou_versao: 7.6.4
+  pre_requisitos:
+  - Mac OS X 10.5–10.5.8
+  substituido_por: 10.5-app-qt-7.7
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-6738.20090909.tq764/QuickTime764_Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Download oficial conferido. Ficha Apple https://support.apple.com/en-us/106568. Fora da rota essencial.
+- id: 10.5-app-safari-4.0.5
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 4.0.5 (Leopard)
+  arquivo_esperado: Safari4.0.5Leopard.dmg
+  arquivo_local: null
+  sha256: 1d8ea05f99798fa595201da5de2a94eb9579715e4946eea04c787062bba6bdf7
+  tamanho_bytes: 40468604
+  build_ou_versao: 4.0.5
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari4/061-7781.20100311.Sfr45/Safari4.0.5Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG oficial baixado integralmente. Versão histórica, fora da rota limpa. Ficha Apple: https://support.apple.com/pt-br/104188'
+- id: 10.5-app-safari-5.0.2
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 5.0.2 (Leopard)
+  arquivo_esperado: Safari5.0.2Leopard.dmg
+  arquivo_local: null
+  sha256: 19f4480a3d1372d4b7628c24fe7948df314f0d56f131ca755f8ec40bab3c702d
+  tamanho_bytes: 48982752
+  build_ou_versao: 5.0.2
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari5/061-8789.20100907.Pre3E/Safari5.0.2Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG oficial baixado integralmente. Versão histórica, fora da rota limpa. Ficha Apple: https://support.apple.com/pt-br/104188'
+- id: 10.5-sys-delta-10.5.1
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.1 Delta (Client Universal)
+  arquivo_esperado: MacOSXUpd10.5.1.dmg
+  arquivo_local: null
+  sha256: f96e803ed8bc9e0a00e82e475dd449d86b9cd811afc9a96706a5d5740dcef7a5
+  tamanho_bytes: 114459529
+  build_ou_versao: 10.5.1
+  pre_requisitos:
+  - Mac OS X 10.5
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4068.20071114.7Y5re/MacOSXUpd10.5.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico para Leopard Client Universal; fora da rota limpa.
+    DMG oficial integral verificado. Requisito: https://support.apple.com/en-ca/106462.'
+- id: 10.5-sys-combo-10.5.2
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.2 Combo (Client Universal)
+  arquivo_esperado: MacOSXUpdCombo10.5.2.dmg
+  arquivo_local: null
+  sha256: 38edc049df78c5f084c23ef083ab97a188299fc30f4d5777605fb8e39c47078d
+  tamanho_bytes: 360076996
+  build_ou_versao: 10.5.2
+  pre_requisitos:
+  - Mac OS X 10.5 ou 10.5.1
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4162.20080211.Ct52C/MacOSXUpdCombo10.5.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Instalador histórico para Leopard Client Universal; fora da rota limpa. DMG
+    oficial integral verificado.
+- id: 10.5-sys-delta-10.5.3
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.3 Delta (Client Universal)
+  arquivo_esperado: MacOSXUpd10.5.3.dmg
+  arquivo_local: null
+  sha256: d7b30447310d591d71ffaa5e1067cb6f36e7f48633f1c5ef1d88167dc1c9d5da
+  tamanho_bytes: 436573815
+  build_ou_versao: 10.5.3
+  pre_requisitos:
+  - Mac OS X 10.5.2
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4762.20080528.Nhyp7/MacOSXUpd10.5.3.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico para Leopard Client Universal; fora da rota limpa.
+    DMG oficial integral verificado. Requisito conferido: https://web.archive.org/web/20081229045131id_/http://support.apple.com/downloads/Mac_OS_X_10_5_3_Update.'
+- id: 10.5-sys-delta-10.5.4
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.4 Delta (Client Universal)
+  arquivo_esperado: MacOSXUpd10.5.4.dmg
+  arquivo_local: null
+  sha256: c13114e00161c38cf3fae8af592df48137a5a05c54551c3f0d6580a530e8bb6d
+  tamanho_bytes: 91728304
+  build_ou_versao: 10.5.4
+  pre_requisitos:
+  - Mac OS X 10.5.3
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4757.20080626.nhj87/MacOSXUpd10.5.4.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Instalador histórico para Leopard Client Universal; fora da rota limpa. DMG
+    oficial integral verificado.
+- id: 10.5-sys-combo-10.5.4
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.4 Combo (Client Universal)
+  arquivo_esperado: MacOSXUpdCombo10.5.4.dmg
+  arquivo_local: null
+  sha256: f5615c3c0fc28c082b0ccf33d6af9b2d9686fc481ae2fd0c9dcd0fef454de9d0
+  tamanho_bytes: 581262008
+  build_ou_versao: 10.5.4
+  pre_requisitos:
+  - Mac OS X 10.5 a 10.5.3
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4758.20080626.vfgp9/MacOSXUpdCombo10.5.4.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico para Leopard Client Universal; fora da rota limpa.
+    DMG oficial integral verificado. Requisito conferido: https://visibleprocrastinations.wordpress.com/2008/07/01/mac-os-x-v1054-security-update-2008-004/.'
+- id: 10.5-sys-delta-10.5.5
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.5 Delta (Client Universal)
+  arquivo_esperado: MacOSXUpd10.5.5.dmg
+  arquivo_local: null
+  sha256: c2b9f1ee25107aa4a7ef94f53caa851d44f4fd507a3023efce23b3cfa29471a6
+  tamanho_bytes: 332284765
+  build_ou_versao: 10.5.5
+  pre_requisitos:
+  - Mac OS X 10.5.4
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5482.20080915.Plo8I/MacOSXUpd10.5.5.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico para Leopard Client Universal; fora da rota limpa.
+    DMG oficial integral verificado. Requisito conferido: https://techcrunch.com/2008/09/15/apple-pushes-out-mac-os-x-1055-update/.'
+- id: 10.5-sys-combo-10.5.5
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.5 Combo (Client Universal)
+  arquivo_esperado: MacOSXUpdCombo10.5.5.dmg
+  arquivo_local: null
+  sha256: d30483baef4e1b0fecc9b2db1811c483aec42d1211028e21d11001fcb8417535
+  tamanho_bytes: 630282703
+  build_ou_versao: 10.5.5
+  pre_requisitos:
+  - Mac OS X 10.5 a 10.5.4
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5484.20080915.hnj87/MacOSXUpdCombo10.5.5.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico para Leopard Client Universal; fora da rota limpa.
+    DMG oficial integral verificado. Requisito conferido: https://techcrunch.com/2008/09/15/apple-pushes-out-mac-os-x-1055-update/.'
+- id: 10.5-sys-delta-10.5.6
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.6 Delta (Client Universal)
+  arquivo_esperado: MacOSXUpd10.5.6.dmg
+  arquivo_local: null
+  sha256: 4ebb42f13c00fde07565d947cb46ace7a8a0db9f0305fa472c614b1d43d1ecea
+  tamanho_bytes: 390855963
+  build_ou_versao: 10.5.6
+  pre_requisitos:
+  - Mac OS X 10.5.5
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5537.20081211.vf0Oy/MacOSXUpd10.5.6.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico para Leopard Client Universal; fora da rota limpa.
+    DMG oficial integral verificado. Requisito conferido: https://web.archive.org/web/20090110113815id_/http://support.apple.com/downloads/Mac_OS_X_10_5_6_Update.'
+- id: 10.5-sys-combo-10.5.6
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.6 Combo (Client Universal)
+  arquivo_esperado: MacOSXUpdCombo10.5.6.dmg
+  arquivo_local: null
+  sha256: 9f639ff7c5b1a3e99afde8a398061a4b1a51fb9bcb016cfd2070e844859387f4
+  tamanho_bytes: 701207906
+  build_ou_versao: 10.5.6
+  pre_requisitos:
+  - Mac OS X 10.5 a 10.5.5
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5539.20081211.Aswe3/MacOSXUpdCombo10.5.6.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico para Leopard Client Universal; fora da rota limpa.
+    DMG oficial integral verificado. Requisito conferido: https://www.hwupgrade.it/news/apple/apple-rilascia-l-aggiornamento-1056-per-mac-os-x_27500.html.'
+- id: 10.5-sys-delta-10.5.7
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.7 Delta (Client Universal)
+  arquivo_esperado: MacOSXUpd10.5.7.dmg
+  arquivo_local: null
+  sha256: 164750a4c6554541dd56b7b772bb355cbdce8d05015a272c8ae5053863439329
+  tamanho_bytes: 464273336
+  build_ou_versao: 10.5.7
+  pre_requisitos:
+  - Mac OS X 10.5.6
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-6418.20090512.Vg0LK/MacOSXUpd10.5.7.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico para Leopard Client Universal; fora da rota limpa.
+    DMG oficial integral verificado. Requisito conferido: https://9to5mac.com/2009/05/12/macos-10-5-7-out/.'
+- id: 10.5-sys-combo-10.5.7
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.7 Combo (Client Universal)
+  arquivo_esperado: MacOSXUpdCombo10.5.7.dmg
+  arquivo_local: null
+  sha256: f73782a00b2b3fbba6f4d991afcf4a2276bb1cbefce40d5a0f044f6222a24c6a
+  tamanho_bytes: 764665343
+  build_ou_versao: 10.5.7
+  pre_requisitos:
+  - Mac OS X 10.5 a 10.5.6
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-6421.20090512.CdwEX/MacOSXUpdCombo10.5.7.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico para Leopard Client Universal; fora da rota limpa.
+    DMG oficial integral verificado. Requisito conferido: https://9to5mac.com/2009/05/12/macos-10-5-7-out/.'
+- id: 10.5-sys-combo-10.5.3
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.5.3 Combo (Client Universal)
+  arquivo_esperado: MacOSXUpdCombo10.5.3.dmg
+  arquivo_local: null
+  sha256: d5bb800027301414aafbc8f316154564339d23593f50a432c550e29c962540f8
+  tamanho_bytes: 556552675
+  build_ou_versao: 10.5.3
+  pre_requisitos:
+  - Mac OS X 10.5 a 10.5.2
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4763.20080528.g2WsS/MacOSXUpdCombo10.5.3.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico; fora da rota limpa. DMG Apple integral verificado.
+    Fonte: https://web.archive.org/web/20081230024444id_/http://support.apple.com/downloads/Mac_OS_X_10_5_3_Combo_Update.'
+- id: 10.5-app-qt-7.5
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.5 (Leopard)
+  arquivo_esperado: QuickTime75_Leopard.dmg
+  arquivo_local: null
+  sha256: 9a0e2fafd1cc7f4dc12e7a5e18f16c82f43dd7ea2222386cbd74649462686404
+  tamanho_bytes: 59730421
+  build_ou_versao: '7.5'
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior da série 10.5
+  substituido_por: 10.5-app-qt-7.7
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-4458.20080609.Qqp4r/QuickTime75_Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Instalador histórico; fora da rota limpa. DMG Apple integral verificado.
+    Fonte: https://support.apple.com/pt-br/104189.'
+- id: 10.5-app-safari-4.0.4
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 4.0.4 (Leopard)
+  arquivo_esperado: Safari4.0.4Leopard.dmg
+  arquivo_local: null
+  sha256: 1e6db1b8e9ba00de3c9cb85dcd7d0cc538283da0b56e592c44a50937fdd2a510
+  tamanho_bytes: 37766831
+  build_ou_versao: 4.0.4
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari4/061-7333.20091111.tgLpr/Safari4.0.4Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG histórico Apple baixado integralmente, fora da rota limpa. Ficha Apple:
+    https://support.apple.com/pt-br/104189'
+- id: 10.5-app-safari-5.0.3
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 5.0.3 (Leopard)
+  arquivo_esperado: Safari5.0.3Leopard.dmg
+  arquivo_local: null
+  sha256: 56ce22eb5ad5d876513a9bda436d302fdad899adf01bedc73d4febc5e68383e7
+  tamanho_bytes: 49008764
+  build_ou_versao: 5.0.3
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari5/061-9479.20101118.Mbht5/Safari5.0.3Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG histórico Apple baixado integralmente, fora da rota limpa. Ficha Apple:
+    https://support.apple.com/pt-br/104188'
+- id: 10.5-app-safari-5.0.4
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 5.0.4 (Leopard)
+  arquivo_esperado: Safari5.0.4Leopard.dmg
+  arquivo_local: null
+  sha256: 36f952c8b62eeef35af0df2727a285181c4aef99853f75c26f85dd2659b1e7ac
+  tamanho_bytes: 49103794
+  build_ou_versao: 5.0.4
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari5/041-0040.20110308.Dcfr3/Safari5.0.4Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG histórico Apple baixado integralmente, fora da rota limpa. Ficha Apple:
+    https://support.apple.com/pt-br/101444'
+- id: 10.5-app-safari-5.0.5
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 5.0.5 (Leopard)
+  arquivo_esperado: Safari5.0.5Leopard.dmg
+  arquivo_local: null
+  sha256: 97d3f48bdd18aeda1f332f7d13bd09a9f3db402ad064b275f614fead97d6f9cc
+  tamanho_bytes: 49104901
+  build_ou_versao: 5.0.5
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari5/041-0562.20110413.uf9L2/Safari5.0.5Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG histórico Apple baixado integralmente, fora da rota limpa. Ficha Apple:
+    https://support.apple.com/pt-br/101444'
+- id: 10.5-app-qt-7.5.5
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.5.5 (Leopard)
+  arquivo_esperado: QuickTime755_Leopard.dmg
+  arquivo_local: null
+  sha256: 774ef12e1a9e6a4ee3ae3b1e90626f95ddd4528e7c5496960b546bf49ca20ef7
+  tamanho_bytes: 67797714
+  build_ou_versao: 7.5.5
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior da série 10.5
+  substituido_por: 10.5-app-qt-7.7
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Espelho verificado por download integral; SHA-1 coincide com o publicado
+    pela Apple. Fonte: https://support.apple.com/kb/DL27?locale=en_US&viewlocale=ja_JP.'
+  sha1: 934f784a553c2d4484d298071ad6d95ea34b8b2f
+- id: 10.5-app-safari-3.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 3.1 (Leopard)
+  arquivo_esperado: Safari31UpdLeo.dmg
+  arquivo_local: null
+  sha256: 14728673fb1bc957ef64eedbce2e1a194c58603146cf0f04784d700f4cbf3732
+  tamanho_bytes: 40862530
+  build_ou_versao: '3.1'
+  pre_requisitos:
+  - Mac OS X 10.5.2
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari3/061-4224.20080318.V3oi5/Safari31UpdLeo.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/pt-br/104189'
+- id: 10.5-app-safari-3.1.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 3.1.1 (Leopard)
+  arquivo_esperado: Safari311UpdLeo.dmg
+  arquivo_local: null
+  sha256: 3219caed6804e06b05da7cbaca94a5b29f40904a997c3a47cdee2cd160a16e8e
+  tamanho_bytes: 40857372
+  build_ou_versao: 3.1.1
+  pre_requisitos:
+  - Mac OS X 10.5.2
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari3/061-4593.20080416.bKijH/Safari311UpdLeo.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/pt-br/101672'
+- id: 10.5-app-safari-3.2.3
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 3.2.3 (Leopard)
+  arquivo_esperado: Safari3.2.3Leo.dmg
+  arquivo_local: null
+  sha256: ed6e5d55ed38be10b698516a1cc7fbc5614ff83069434420e72b47b8e5313e12
+  tamanho_bytes: 42046850
+  build_ou_versao: 3.2.3
+  pre_requisitos:
+  - Mac OS X 10.5.7 ou 10.5.8 (distribuição exclui 10.6+)
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-6231.20090429.323Le/Safari3.2.3Leo.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/en-us/104131'
+- id: 10.5-app-safari-3.2
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 3.2 (Leopard)
+  arquivo_esperado: Safari3.2Leo.dmg
+  arquivo_local: null
+  sha256: 75d2d18670168f512df6a88894d0700c9b28ea9f56ba4dc14202e35b606efd1a
+  tamanho_bytes: 41799319
+  build_ou_versao: '3.2'
+  pre_requisitos:
+  - Mac OS X 10.5.5 ou 10.5.6
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari3/061-5464.20081113.Xsdp0/Safari3.2Leo.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/pt-br/104189'
+- id: 10.5-app-safari-3.2.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 3.2.1 (Leopard)
+  arquivo_esperado: Safari321Leopard.dmg
+  arquivo_local: null
+  sha256: b320d23e377b897b185c00f003cd66459956fc9023d996338463a8c6556c2c29
+  tamanho_bytes: 41810565
+  build_ou_versao: 3.2.1
+  pre_requisitos:
+  - Mac OS X 10.5.5 ou 10.5.6
+  - Última atualização de segurança da época
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari3/061-5805.20881124.ShIPH/Safari321Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/kb/DL723?locale=it_IT&viewlocale=ko_KR'
+- id: 10.5-app-safari-4.0.2
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 4.0.2 (Leopard)
+  arquivo_esperado: Safari4.0.2Leo.dmg
+  arquivo_local: null
+  sha256: 72a206b28e4418824e795a8d9fbec76754691a0eaf203defecc96ca4c15e0d5a
+  tamanho_bytes: 41908858
+  build_ou_versao: 4.0.2
+  pre_requisitos:
+  - Mac OS X 10.5.7 ou 10.5.8 (Distribution do instalador)
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari4/061-6761.20090708.AsxpI/Safari4.0.2Leo.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/en-nz/104189'
+- id: 10.5-app-safari-4.0.3
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 4.0.3 (Leopard)
+  arquivo_esperado: Safari4.0.3Leo.dmg
+  arquivo_local: null
+  sha256: 1f2e4342b99384382443b6c4b4d722144a9cea1211ac921450496c279349968c
+  tamanho_bytes: 42189035
+  build_ou_versao: 4.0.3
+  pre_requisitos:
+  - Mac OS X 10.5.7 ou 10.5.8
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari4/061-6723.20090811.DerfT/Safari4.0.3Leo.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://support.apple.com/en-nz/104189'
+- id: 10.5-app-safari-5.0
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 5.0 (Leopard)
+  arquivo_esperado: Safari5.0Leopard.dmg
+  arquivo_local: null
+  sha256: ca2d76b082ee3378c642b1f27c59b1234a062a54b02776a4d9e0762e875f986c
+  tamanho_bytes: 48928807
+  build_ou_versao: '5.0'
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari5/061-7135.201000607.Bghty/Safari5.0Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://www.apple.com/br/newsroom/2010/06/07Apple-Releases-Safari-5/'
+- id: 10.5-app-safari-5.0.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 5.0.1 (Leopard)
+  arquivo_esperado: Safari5.0.1Leopard.dmg
+  arquivo_local: null
+  sha256: 729bda3ae7f2d29aae474fd34894930d222d1b56f5010eb2173efe31a075be27
+  tamanho_bytes: 48994614
+  build_ou_versao: 5.0.1
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari5/061-8507.20100728.Vgth6/Safari5.0.1Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: https://www.apple.com/newsroom/2010/07/28Apple-Updates-Safari-5/'
+- id: 10.5-app-safari-4.0
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 4.0 (Leopard, instalador 061-6146)
+  arquivo_esperado: Safari4.0Leo.dmg
+  arquivo_local: null
+  sha256: 4897e4c898b40b81022599c85ab92f3e3f34f2bb7829d45e4e32a136f53968c7
+  tamanho_bytes: 45659407
+  build_ou_versao: 4.0 / 5530.17
+  pre_requisitos:
+  - Mac OS X 10.5.7 (mínimo conferido no Distribution)
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari4/061-6146.20090608.Dje34/Safari4.0Leo.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: Info.plist e Distribution do instalador Apple; https://www.apple.com/br/newsroom/2009/06/08Apple-Releases-Safari-4-The-Worlds-Fastest-Most-Innovative-Browser/'
+- id: 10.5-app-safari-4.0-rev-061-6679
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Safari 4.0 (Leopard, instalador 061-6679)
+  arquivo_esperado: Safari4.0Leo.dmg
+  arquivo_local: null
+  sha256: d520d42342059f59107439424b8add4e3266e07d863540bc0a83da22b77aff38
+  tamanho_bytes: 45662355
+  build_ou_versao: 4.0 / 5530.17
+  pre_requisitos:
+  - Mac OS X 10.5.7 (mínimo conferido no Distribution)
+  substituido_por: 10.5-app-safari-5.0.6
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Safari4/061-6679.20090610.gtr45/Safari4.0Leo.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple baixado integralmente e conferido sem execução. Fora da rota limpa.
+    Fonte: Info.plist e Distribution do instalador Apple; https://www.apple.com/br/newsroom/2009/06/08Apple-Releases-Safari-4-The-Worlds-Fastest-Most-Innovative-Browser/
+    Não é Safari 4.0.1: o Info.plist do Safari.app tem 4.0 / 5530.17, mas a imagem
+    difere da 061-6146.'
+- id: 10.5-app-qt-7.4.5
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.4.5 (Leopard)
+  arquivo_esperado: QuickTime745Leopard.dmg
+  arquivo_local: null
+  sha256: 0fb0dcac7e3610fa463accf0b31b182de97c85bef6483ad39665e36722c83c43
+  tamanho_bytes: 59397478
+  build_ou_versao: 7.4.5
+  pre_requisitos:
+  - Leopard 10.5.0+
+  substituido_por: 10.5-app-qt-7.7
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-4321.20080402.TQlp3/QuickTime745Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Servidor da Apple; DMG integral conferido sem executar. SHA-1 764ec0031f18ef999a95c6b20f417f8d2c05a10f.
+    Referência: https://support.apple.com/pt-br/104189'
+- id: 10.5-app-qt-7.3
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.3 (Leopard)
+  arquivo_esperado: QuickTime730_Leopard.dmg
+  arquivo_local: null
+  sha256: 65b017dfdbe995b6753da22fc7ae478c773df800856f3fbc9d363cd427348a4e
+  tamanho_bytes: 55182562
+  build_ou_versao: '7.3'
+  pre_requisitos:
+  - Mac OS X 10.5.0+
+  substituido_por: 10.5-app-qt-7.3.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-3922.20071101.9Gb6t/QuickTime730_Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple integral; SHA-1 581a470ce7b98b3c7e515fd8d610502a94214933. Ficha
+    Apple arquivada: https://web.archive.org/web/20071106154452/http://www.apple.com/support/downloads/quicktime73forleopard.html'
+- id: 10.5-app-qt-7.3.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.3.1 (Leopard)
+  arquivo_esperado: QuickTime731_Leopard.dmg
+  arquivo_local: null
+  sha256: 37a7539344f875a357e9dfe6f66483bb5ce41eb7ea6dbaecac6b4031ed6fd949
+  tamanho_bytes: 55202238
+  build_ou_versao: 7.3.1
+  pre_requisitos:
+  - Mac OS X 10.5.0+
+  substituido_por: 10.5-app-qt-7.4.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-4130.20071213.Xy54EQ/QuickTime731_Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple integral; SHA-1 ede5a96f039d6acdf507ce96869f5ee481acd1ed. Ficha
+    Apple arquivada: https://web.archive.org/web/20080114010643/http://www.apple.com/support/downloads/quicktime731forleopard.html'
+- id: 10.5-app-qt-7.6.6
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.6.6 (Leopard)
+  arquivo_esperado: QuickTime766Leopard.dmg
+  arquivo_local: null
+  sha256: c703159acefff2080f605c5d5c32560e4508a8a9c03edbbc458480134543f1d3
+  tamanho_bytes: 71958614
+  build_ou_versao: 7.6.6
+  pre_requisitos:
+  - Leopard 10.5.0–10.5.8
+  substituido_por: 10.5-app-qt-7.7
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-7507.20100330.Qt657/QuickTime766Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple integral; SHA-1 dfa37357618789873d83f08ae45b510147477e17. Ficha
+    Apple: https://support.apple.com/pt-br/104189'
+- id: 10.5-app-qt-7.4
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.4 (Leopard)
+  arquivo_esperado: QuickTime740_Leopard.dmg
+  arquivo_local: null
+  sha256: 74df0f278d8e14963351882d2544fa3ae7023d2d25ae324e12941a6689ac4f9a
+  tamanho_bytes: 57528298
+  build_ou_versao: '7.4'
+  pre_requisitos:
+  - Leopard 10.5.0+
+  substituido_por: 10.5-app-qt-7.4.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-4015.20080115.uYrtH/QuickTime740_Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple integral; SHA-1 c81d8a1578ede770f313a402112d3c90377cea32. Ficha
+    Apple: https://support.apple.com/pt-br/104189'
+- id: 10.5-app-qt-7.4.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.4.1 (Leopard)
+  arquivo_esperado: QuickTime741_Leopard.dmg
+  arquivo_local: null
+  sha256: b07f940426bfe721b959a5605a8b3b3a7cdd3ce9c6bfeec794d70172aba304d7
+  tamanho_bytes: 58192989
+  build_ou_versao: 7.4.1
+  pre_requisitos:
+  - Leopard 10.5.0+
+  substituido_por: 10.5-app-qt-7.4.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-4248.20080207.LprtQ6/QuickTime741_Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG Apple integral; SHA-1 cf4af6969ff21ad03fdcb4289db62a61a00700a3. Ficha
+    Apple: https://support.apple.com/pt-br/104189'
+- id: 10.5-sys-login-keychain-1.0
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Login & Keychain Update 1.0
+  arquivo_esperado: LoginKeychainUpd.dmg
+  arquivo_local: null
+  sha256: 097505b9ac9da846366af476d80daef10ecc6d9e594833af07f725627b09a914
+  tamanho_bytes: 22229832
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.5
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4065.20071030.hS8wF/LoginKeychainUpd.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 8a588cf2317b5cfd1348a56b9d218183caf46865.
+- id: 10.5-app-mail-10.5.6
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Mail Update 1.0 (10.5.6)
+  arquivo_esperado: MailUpdate10.5.6.dmg
+  arquivo_local: null
+  sha256: 40886725a3e0ce2f2a34bddfeece1846a2fd99864f635e50700918d7b61b9e99
+  tamanho_bytes: 60883649
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.5.6
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5876.20081222.pltre/MailUpdate10.5.6.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 664e709eda26d26b721b647a447a003861e30c0d.
+- id: 10.5-app-qt-7.6
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.6 (Leopard)
+  arquivo_esperado: QuickTime76_Leopard.dmg
+  arquivo_local: null
+  sha256: 8f4906724b4932837085ba3c716e561d7e892da1d7b15d11b855c909ac58f908
+  tamanho_bytes: 75793396
+  build_ou_versao: '7.6'
+  pre_requisitos:
+  - Mac OS X 10.5
+  substituido_por: 10.5-app-qt-7.7
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/QuickTime/061-5375.20090121.CCE8B/QuickTime76_Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 2b09c606ad381642d3ba34a32aaa6b50c7fc7ce7.
+- id: 10.5-app-qt-7.6.2
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.6.2 (Leopard)
+  arquivo_esperado: QuickTime762Leopard.dmg
+  arquivo_local: null
+  sha256: f17596aaa1ce114df619d5c900cfc5b192d63bdd1d6e26102400d12092cd7c5f
+  tamanho_bytes: 60281568
+  build_ou_versao: 7.6.2
+  pre_requisitos:
+  - Mac OS X 10.5
+  substituido_por: 10.5-app-qt-7.7
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/QuickTime/061-6629.20090601.NgyW5/QuickTime762Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 9484ba3e41638935625b7eb338f0b31298f1f973.
+- id: 10.5-app-qt-7.6.9
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: QuickTime 7.6.9 (Leopard)
+  arquivo_esperado: QuickTime769Leopard.dmg
+  arquivo_local: null
+  sha256: 82089cb5017a1876a55acdb0997327863babfd88b152993d95b5574c1aec260c
+  tamanho_bytes: 71949512
+  build_ou_versao: 7.6.9
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  substituido_por: 10.5-app-qt-7.7
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/QuickTime/061-9558.20101207.Qtgrt/QuickTime769Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 b580bfb4a66484f3ca12bcaf6e4adfde57574e20.
+- id: 10.5-app-itunes-10.0
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.0 (Mac)
+  arquivo_esperado: iTunes10.dmg
+  arquivo_local: null
+  sha256: edc1d96cc2c0067391adabe994d28065246d38d9a09afb721e66ce9530c86e52
+  tamanho_bytes: 86958681
+  build_ou_versao: '10.0'
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/061-9183.20100902.X2ndX/iTunes10.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 a21838677e073c3888bad217dc375b6989f881cd.
+- id: 10.5-app-itunes-10.0.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.0.1 (Mac)
+  arquivo_esperado: iTunes10.0.1.dmg
+  arquivo_local: null
+  sha256: b97b9845af3265ece32180b20c1211d5a050d431e470471d54f9ddb56e4eafd0
+  tamanho_bytes: 88104237
+  build_ou_versao: 10.0.1
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/061-9207.20100924.Nzse2/iTunes10.0.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 4c12b51e2a2b08a93687fdee0a79390c192117eb.
+- id: 10.5-app-itunes-10.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.1 (Mac)
+  arquivo_esperado: iTunes10.1.dmg
+  arquivo_local: null
+  sha256: 13f76b6936d4d6e38024828a14bffd9a02992b9c7c969f2edb872d6d6ba3606e
+  tamanho_bytes: 95028260
+  build_ou_versao: '10.1'
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/061-9530.20101112.MSakc/iTunes10.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 e8fec05f2bf414585fdcebf52163c8c189779a6f.
+- id: 10.5-app-itunes-10.1.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.1.1 (Mac)
+  arquivo_esperado: iTunes10.1.1.dmg
+  arquivo_local: null
+  sha256: 8cda145795402a7bfc5475d526701a1ef0bf87a719edb45c86965a56146d02f9
+  tamanho_bytes: 94899621
+  build_ou_versao: 10.1.1
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/041-0027.20101215.AzsL3/iTunes10.1.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 69f1f89455c5550e4e6c78dc041ede2242bd7e06.
+- id: 10.5-app-itunes-10.1.2
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.1.2 (Mac)
+  arquivo_esperado: iTunes10.1.2.dmg
+  arquivo_local: null
+  sha256: c4ce6104d351d69acae53b0735af707be19f389c26d11eb256907b8054f9b382
+  tamanho_bytes: 94819392
+  build_ou_versao: 10.1.2
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/061-9991.20110127.ZxsE3/iTunes10.1.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 75304d4f16f8a790f5a819b04a59b98b563a062f.
+- id: 10.5-app-itunes-10.2
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.2 (Mac)
+  arquivo_esperado: iTunes10.2.dmg
+  arquivo_local: null
+  sha256: 5eaa9381898db601a8c2bede39f090951dbc90b4afe1c6394b326ba7896cb085
+  tamanho_bytes: 79279626
+  build_ou_versao: '10.2'
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/061-9637.20110302.Tnz2t/iTunes10.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 35da52c03a478d7ff325e67d589e48afd195c9ab.
+- id: 10.5-app-itunes-10.2.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.2.1 (Mac)
+  arquivo_esperado: iTunes10.2.1.dmg
+  arquivo_local: null
+  sha256: c24cf21fd66e16e719f74de85c3e8d96d0af218df88e37b6b99d980cc538c62d
+  tamanho_bytes: 79285383
+  build_ou_versao: 10.2.1
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/041-0475.20110308.mAcaz/iTunes10.2.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 27fa797873c68b44017a6769b9057e8428d54da8.
+- id: 10.5-app-itunes-10.2.2
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.2.2 (Mac)
+  arquivo_esperado: iTunes10.2.2.dmg
+  arquivo_local: null
+  sha256: bcac5eea1e8a2338f623037269019c422108ddf5e67bcbc5353998fd21e251f6
+  tamanho_bytes: 79264760
+  build_ou_versao: 10.2.2
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/041-0533.20110418.AqP4r/iTunes10.2.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 7b94065174927dbce71182c89a00b3966021ceb8.
+- id: 10.5-app-itunes-10.3
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.3 (Mac)
+  arquivo_esperado: iTunes10.3.dmg
+  arquivo_local: null
+  sha256: d773fb90fc66a1c7cb02ce819f73d159ab41f0edaa983a65c540d53be37d084d
+  tamanho_bytes: 77615391
+  build_ou_versao: '10.3'
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/041-0271.20110606.O0tc5/iTunes10.3.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 cdad2cc9c5aa11f3ea23650eab6fe0ae929aab9a.
+- id: 10.5-app-itunes-10.3.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.3.1 (Mac)
+  arquivo_esperado: iTunes10.3.1.dmg
+  arquivo_local: null
+  sha256: 7d9fa7459ef5f5983ddfe60e2c526708e2aaadd331cf08919dc6d5781bc818b5
+  tamanho_bytes: 77617023
+  build_ou_versao: 10.3.1
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/041-1632.20110607.SUch3/iTunes10.3.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 a4707d61a4d0b2d3a76b77b57a6a56f2eef9a5c1.
+- id: 10.5-app-itunes-10.4
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.4 (Mac)
+  arquivo_esperado: iTunes10.4.dmg
+  arquivo_local: null
+  sha256: 60b11824321555f559a922fca3a85df7c90e4dced0ca8baa6f2c9792530293d5
+  tamanho_bytes: 94614789
+  build_ou_versao: '10.4'
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/041-2057.20110726.1WEPD/iTunes10.4.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 58c28ed2f98fbd7f5e860fd8968cb3c87d0495a2.
+- id: 10.5-app-itunes-10.4.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.4.1 (Mac)
+  arquivo_esperado: iTunes10.4.1.dmg
+  arquivo_local: null
+  sha256: 4d5e39e19ed4724e1eff34de9c56fa1bb1aca7c0f65f127125bd1a69df02bed0
+  tamanho_bytes: 94641948
+  build_ou_versao: 10.4.1
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/041-2072.20110822.frk45/iTunes10.4.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 18c12446addcb7783cfa2954b514705c621fd674.
+- id: 10.5-app-itunes-10.5
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.5 (Mac)
+  arquivo_esperado: iTunes10.5.dmg
+  arquivo_local: null
+  sha256: 5b4aba014b7f2d74e7ce4353bf1feab19e7d1ae465e06348a44b91042fd35297
+  tamanho_bytes: 107485954
+  build_ou_versao: '10.5'
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/041-2597.20111011.PigVe/iTunes10.5.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 d6ecdd767b31b6c4661ef97a6a1a1234d2f695d1.
+- id: 10.5-app-itunes-10.5.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.5.1 (Mac)
+  arquivo_esperado: iTunes10.5.1.dmg
+  arquivo_local: null
+  sha256: 3c5cf4b8bab84c07590f771a5f8fadcb6c855b4e8ffb72e55970ad5e6faf9c80
+  tamanho_bytes: 106923220
+  build_ou_versao: 10.5.1
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/041-3230.20111114.bNft5/iTunes10.5.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 08f8ebe3f75d7b98a215750c08b7d6eff7c9ceb9.
+- id: 10.5-app-itunes-10.5.2
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.5.2 (Mac)
+  arquivo_esperado: iTunes10.5.2.dmg
+  arquivo_local: null
+  sha256: ffaf2915a2db8a2043489a9415b10151f6b72eb132a0ea6b94f82f949de98d19
+  tamanho_bytes: 106958066
+  build_ou_versao: 10.5.2
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/041-3446.20111212.Tgjr4/iTunes10.5.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 29fbe3c2220ac882276dfd194bc1b8ef6f912a6e.
+- id: 10.5-app-itunes-10.5.3
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.5.3 (Mac)
+  arquivo_esperado: iTunes10.5.3.dmg
+  arquivo_local: null
+  sha256: ceecd0c5aba8ec968014a51092fa009434d121af4da430ade186ec46404c8738
+  tamanho_bytes: 107115675
+  build_ou_versao: 10.5.3
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/041-3779.20120119.Bgty5/iTunes10.5.3.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 f27c4e65282f92726aae28d8759dbe4334c7f7ea.
+- id: 10.5-app-itunes-10.6
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.6 (Mac)
+  arquivo_esperado: iTunes10.6.dmg
+  arquivo_local: null
+  sha256: 9cfa344361dcf697bae9b6b183d7795ef8dd52ce1a83b0aae95160c421bbe7f5
+  tamanho_bytes: 132360177
+  build_ou_versao: '10.6'
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/041-3540.20120307.Defjr/iTunes10.6.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 989eae5442d64dfc6dd4ce3ced38eba3fa9609c3.
+- id: 10.5-app-itunes-10.6.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iTunes 10.6.1 (Mac)
+  arquivo_esperado: iTunes10.6.1.dmg
+  arquivo_local: null
+  sha256: 39594e26b44d407df9cb359e4f3071d0eb8a6028f946ba4f3b896c948937b703
+  tamanho_bytes: 132406894
+  build_ou_versao: 10.6.1
+  pre_requisitos:
+  - Mac OS X 10.5.8
+  - PowerPC G4 ou G5
+  substituido_por: 10.5-app-itunes-10.6.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: http://appldnld.apple.com/iTunes10/041-4792.20120328.fRhny/iTunes10.6.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 e9067bd7b8add8ef6bba0799df1e5a245c6c8187.
+- id: 10.5-rt-java-u4
+  os_version: 10.5 Leopard
+  categoria: Runtime
+  nome_oficial: Java for Mac OS X 10.5 Update 4
+  arquivo_esperado: JavaForMacOSX10.5Update4.dmg
+  arquivo_local: null
+  sha256: 80741778fec47aa7f135225640f1f454c23e4a630c09904a36d69807b8099377
+  tamanho_bytes: 165957942
+  build_ou_versao: Update 4
+  pre_requisitos:
+  - Mac OS X 10.5.7 ou posterior
+  substituido_por: 10.5-rt-java-u10
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-6199.20090615.vJA54/JavaForMacOSX10.5Update4.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 1e873214b23561e49dce37c163abf87d53f968f6.
+- id: 10.5-app-ilife-support-9.0.3
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iLife Support 9.0.3
+  arquivo_esperado: iLifeSupport903.dmg
+  arquivo_local: null
+  sha256: f4a0f5135d19b727f6806abf7639d73b5da3dda73e18b4510173ff5d7c54cefa
+  tamanho_bytes: 57796905
+  build_ou_versao: 9.0.3
+  pre_requisitos:
+  - iLife '09
+  - Mac OS X 10.5.6 ou posterior
+  substituido_por: 10.5-app-ilife-support-9.0.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5905.20090604.tvwi0/iLifeSupport903.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 9673607401a55ab9a3d272b5a57e22e0fab9a6a6.
+- id: 10.5-app-ilife-support-9.0.4
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iLife Support 9.0.4
+  arquivo_esperado: iLifeSupport904.dmg
+  arquivo_local: null
+  sha256: 08ab0c556453b844564875c7c685f92857f8fae58982233b7bc9e6bfec3cb8e2
+  tamanho_bytes: 70387347
+  build_ou_versao: 9.0.4
+  pre_requisitos:
+  - iLife '09 ou Aperture
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-7595.20100209.vgbyh/iLifeSupport904.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 7cda1492d1bab91383b5738a7cda2cde24f72d2c.
+- id: 10.5-prn-brother-1.1
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: Brother Printer Drivers 1.1 (Leopard)
+  arquivo_esperado: BrotherPrinterDrivers.dmg
+  arquivo_local: null
+  sha256: 32ce11fe74f8f118e38ee940be67b6fbe0635642772bc1d69b4af20d3a233619
+  tamanho_bytes: 57193288
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.5.3
+  - impressora Brother
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4622.20080605.BtPd1/BrotherPrinterDrivers.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 daa52cf0568297459a982fd781967f5565c50197.
+- id: 10.5-prn-canon-1.1
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: Canon Printer Drivers 1.1 (Leopard)
+  arquivo_esperado: CanonPrinterDrivers.dmg
+  arquivo_local: null
+  sha256: 89e480e6a7cb4bcbe6fc525584a708d90de4191a485a812a7e0ca46185bf64e7
+  tamanho_bytes: 280117969
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.5.3
+  - impressora Canon
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4783.20080603.Cnpd11/CanonPrinterDrivers.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 25484b2944723030d1ce04073252068115d13b30.
+- id: 10.5-prn-epson-1.1
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: EPSON Printer Drivers 1.1 (Leopard)
+  arquivo_esperado: EPSONPrinterDrivers.dmg
+  arquivo_local: null
+  sha256: 88ed5fbb386682850d08e05f1c540b9a41b9f5cd97d432bb910971618705077c
+  tamanho_bytes: 705032913
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.5.3
+  - impressora EPSON
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4624.20080603.EpPD1/EPSONPrinterDrivers.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 3bbbfeed9deed445fd38fd1365cdaa8744d855f7.
+- id: 10.5-prn-fujixerox-1.1
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: Fuji Xerox Printer Drivers 1.1 (Leopard)
+  arquivo_esperado: FujiXeroxPrinterDrivers.dmg
+  arquivo_local: null
+  sha256: 3e89dde4279a74f54001b17436c6c81f73e7f92138d78ca4ad85c09854e6be1f
+  tamanho_bytes: 26641224
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.5.3
+  - impressora Fuji Xerox
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4625.20080603.FjXPd/FujiXeroxPrinterDrivers.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 8a32fa3010ec95631cb676f3f15959020d53aa3b.
+- id: 10.5-prn-lexmark-1.1
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: Lexmark Printer Drivers 1.1 (Leopard)
+  arquivo_esperado: LexmarkPrinterDrivers.dmg
+  arquivo_local: null
+  sha256: 447c14d015af98eee11a0f9775baa67594f0d642661e28a1e4c2eb159118cfa1
+  tamanho_bytes: 74838856
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.5.3
+  - impressora Lexmark
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4627.20080729.vcQ2S/LexmarkPrinterDrivers.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 980ebeb503d19545c076f46f0a70660b35429dc4.
+- id: 10.5-prn-samsung-1.1
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: Samsung Printer Drivers 1.1 (Leopard)
+  arquivo_esperado: SamsungPrinterDrivers.dmg
+  arquivo_local: null
+  sha256: 77b90ce0ff2ddf605b65cf63505bd1edba2cfb4f8b7f4b941d06a3a6fd0bcb74
+  tamanho_bytes: 26870600
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.5.3
+  - impressora Samsung
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4629.20080603.SmGD1/SamsungPrinterDrivers.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 2bf0389593659f012134f822fde1d5a37326a7be.
+- id: 10.5-prn-xerox-1.1
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: Xerox Printer Drivers 1.1 (Leopard)
+  arquivo_esperado: XeroxPrinterDrivers.dmg
+  arquivo_local: null
+  sha256: 7eec7011861268814f72f416ac66820a9c58c9cc5e8b206e65400e51ac51a614
+  tamanho_bytes: 184189649
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.5.3
+  - impressora Xerox
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4630.20080603.XrXPd/XeroxPrinterDrivers.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 2fe5e26252db169f983eb4ccb82f57824dbb25a3.
+- id: 10.5-prn-hp-1.1
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: HP Printer Drivers 1.1 (Leopard)
+  arquivo_esperado: HewlettPackardPrinterDrivers.dmg
+  arquivo_local: null
+  sha256: 6bd0d03a6b35ed663c682f8314f13d23fff43c86fe3d9d15b5b060a1900233ec
+  tamanho_bytes: 424776401
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.5.3
+  - impressora HP
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5260.20080911.vgt76/HewlettPackardPrinterDrivers.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 f22422db0e7228fd83a4ed9368bc5ce99111537f.
+- id: 10.5-app-garageband-5.0.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: GarageBand 5.0.1
+  arquivo_esperado: GarageBand501.dmg
+  arquivo_local: null
+  sha256: 910302a70c7a8855128552da24ba00052312fb4883c7daf69ced8c7153d39e45
+  tamanho_bytes: 28039016
+  build_ou_versao: 5.0.1
+  pre_requisitos:
+  - GarageBand '09
+  - Mac OS X 10.5.6 ou posterior
+  substituido_por: 10.5-swcdn-041-85061-garageband51
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/Mac_OS_X/downloads/061-5936.20090204.vfgt6/GarageBand501.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 c2e920bea15f7540a3fcb9416f92c10fff80a2ab.
+- id: 10.5-app-garageband-5.0.2
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: GarageBand 5.0.2
+  arquivo_esperado: GarageBand502.dmg
+  arquivo_local: null
+  sha256: 38d0ce48a7d5bc35c5ac88c371f9d201fb208e5513b42b93dcac74c6cbba784a
+  tamanho_bytes: 113969959
+  build_ou_versao: 5.0.2
+  pre_requisitos:
+  - GarageBand '09
+  - Mac OS X 10.5.6 ou posterior
+  substituido_por: 10.5-swcdn-041-85061-garageband51
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/Mac_OS_X/downloads/061-6305.20090601.Tgy7P/GarageBand502.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 72257cd97037ee2ad56e1a19b38a2adab8a2b42e.
+- id: 10.5-app-iweb-3.0.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iWeb 3.0.1
+  arquivo_esperado: iWeb301.dmg
+  arquivo_local: null
+  sha256: 4791904f5f563b0f998126e5fd5964db783c0ade0ade506c566f969ccc90c52f
+  tamanho_bytes: 14921344
+  build_ou_versao: 3.0.1
+  pre_requisitos:
+  - iWeb '09
+  - Mac OS X 10.5.6 ou posterior
+  substituido_por: 10.5-app-iweb-3.0.2
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5977.20090626.B8952/iWeb301.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 90a1616428c56f086a41e29528a84971f35f3842.
+- id: 10.5-app-iweb-3.0.2
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iWeb 3.0.2
+  arquivo_esperado: iWeb302.dmg
+  arquivo_local: null
+  sha256: 308774b28a76765b516caf4564a3e79be73fde274269c1c034a57ee94c0733b7
+  tamanho_bytes: 185747378
+  build_ou_versao: 3.0.2
+  pre_requisitos:
+  - iWeb '09
+  - Mac OS X 10.5.6 ou posterior
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/041-5044.20100902.VpRgt/iWeb302.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 4b67494ae80482926af4f38ffbb3971fa2ccc001.
+- id: 10.5-drv-graphics-1.0
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: Leopard Graphics Update 1.0
+  arquivo_esperado: LeopardGraphicsUpdate1.0.dmg
+  arquivo_local: null
+  sha256: 2e3f2bfedbec85ab9b310f7c309261f147071dff4064b9b2552b61a6dd8bdfbf
+  tamanho_bytes: 51231268
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.5.2
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4231.2008020507.gpcs2/LeopardGraphicsUpdate1.0.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 06dfa0a7a5290d9de115425e072edecb3b6a6f35.
+- id: 10.5-app-braille-1.0
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Braille Display Update 1.0
+  arquivo_esperado: BrailleDisplayUpdater.dmg
+  arquivo_local: null
+  sha256: c1a38051c3f5d7f6ac9119218154081b21f59e7f860995c988720dcac62a8fc5
+  tamanho_bytes: 458158
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.5.2
+  - linha Braille
+  substituido_por: 10.5-sys-combo-10.5.8
+  decisao: PULAR — COMBO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4258.2008021.vhgt4/BrailleDisplayUpdater.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 c8c02ff48506ea8a0f6519c02341a0bdb57edcee.
