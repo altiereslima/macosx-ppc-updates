@@ -2457,8 +2457,8 @@ def main(argv=None) -> int:
                     help="perfil usado no --dry-run (padrão: tudo)")
     ap.add_argument("--versoes", help="ex.: 10.4,10.5 ou tiger,leopard (padrão: todas)")
     ap.add_argument("--categorias", help="ex.: sistema,seguranca (padrão: as do perfil)")
-    ap.add_argument("--destino", help="pasta de destino (padrão: ~/Downloads/Mac_OS_X_PPC_Updates "
-                                      "; raw_downloads/organizado se já tiver arquivos de versões antigas)")
+    ap.add_argument("--destino", help="pasta de destino (padrão: ~/Downloads/Mac_OS_X_PPC_Updates, "
+                                      "ou raw_downloads/organizado se já tiver arquivos de versões antigas)")
     ap.add_argument("--catalogo", help="caminho alternativo do catalogo_unificado.json")
     grupo = ap.add_mutually_exclusive_group()
     grupo.add_argument("--incluir-mirrors", dest="sem_mirrors", action="store_false",
