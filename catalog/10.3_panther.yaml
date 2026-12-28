@@ -754,16 +754,16 @@
   nome_oficial: iSync 1.5
   arquivo_esperado: iSync1.5.dmg
   arquivo_local: null
-  sha256: null
-  tamanho_bytes: null
+  sha256: 5137675949846450a52399dfd746af05e2ee37de804581703e00655bb682e663
+  tamanho_bytes: 5939490
   build_ou_versao: '1.5'
   pre_requisitos:
   - Mac OS X 10.3.9
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 34
-  fonte_url: https://www.macintoshrepository.org/17911-isync-1-5
-  status_link: ARQUIVO_PRESERVACAO
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1196.20040721.snc5y/iSync1.5.dmg
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: 5.94 MB, SHA-1 5c288b6e3c1fa49e4875d3071667a69a0594a4f2. Último iSync oficial
     compatível com Panther.
@@ -3075,3 +3075,61 @@
   status_link: ARQUIVO_PRESERVACAO
   status_auditoria: CONFIRMADO_DOC
   notas: Espelho Macintosh Garden/Internet Archive. PEFViewer PPC32, GCC 2.95.2/3.1 e SDK 10.1. 10.1 é alvo de compilação, não host.
+- id: 10.3-xskey-updater-10
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: XSKey Updater 1.0
+  arquivo_esperado: XSkeyUpdater.dmg
+  arquivo_local: null
+  sha256: 968ba63c4acb8dd7d7917b938cf1efd835cd7a3eaaede715f582617bd0c7316d
+  tamanho_bytes: 661131
+  build_ou_versao: 1.0 (2)
+  pre_requisitos:
+  - Mac OS X 10.3 ou posterior
+  - Dispositivo USB XSKey original
+  - Conexão à Internet
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2013.20050810.XkYUdr/XSkeyUpdater.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: PPC32, build 2; serviço legado não testado.
+- id: 10.3-sec-2004-10-27-avulso
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2004-10-27 (Panther Client)
+  arquivo_esperado: SecurityUpdate2004-10-27.dmg
+  arquivo_local: null
+  sha256: 347d2d546320c09364f270622cba9a365a33be7db03d449c2d0ee294e9fb0d13
+  tamanho_bytes: 438625
+  build_ou_versao: '2004-10-27'
+  pre_requisitos:
+  - Mac OS X 10.3.x Client
+  - Agente Apple Remote Desktop 1.2.4 ou 1.2.5 já instalado
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1499.20041027.ArDSU/SecurityUpdate2004-10-27.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Atualização específica do agente Apple Remote Desktop, não do sistema inteiro.
+- id: 10.3-sec-2004-12-02-avulso
+  os_version: 10.3 Panther
+  categoria: Security Update
+  nome_oficial: Security Update 2004-12-02 (Panther Client)
+  arquivo_esperado: SecUpd2004-12-02Pan.dmg
+  arquivo_local: null
+  sha256: 3889fbaf46b1ceb569ec37d80d023ce0fb0c7f551d5c1e6a5d0afa811fee3383
+  tamanho_bytes: 12748690
+  build_ou_versao: '2004-12-02'
+  pre_requisitos:
+  - Mac OS X 10.3.6 Client exatamente
+  - Volume sem marcador AppleTier3Language
+  substituido_por: null
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1550.20041202.PNSU4/SecUpd2004-12-02Pan.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Variante do Panther Client, distinta da versão Jaguar. O instalador rejeita Server.

@@ -1,0 +1,17 @@
+# Lote de preservação 28/12/2026, 03h48 BRT
+
+Base comparada: `d6380fc` e branches de acervo.
+
+### FireWire SDK para Cheetah e Puma (preservação opcional)
+
+Espelho histórico do FTP Apple (não é download direto da Apple). Dois downloads completos por arquivo, hashes SHA-256 medidos localmente; sem execução/instalação. Kits de desenvolvimento para PowerPC, não atualizações gerais. Requerem Developer Tools. As imagens e pacotes foram lidos estaticamente.
+
+- [FireWire_SDK7_Mac_OS_X.sit.bin](https://ftpmirror.your.org/pub/misc/apple/ftp.apple.com/developer/Development_Kits/FireWire_SDK7_Mac_OS_X.sit.bin): 1339456 bytes, SHA-256 `beca85a54bf3de84f332c068c52b6d8fa101f0f090f38525ff8aab86514a27a0`. Cheetah 10.0.0 build 4K78 somente; não é atualização de sistema. Conteúdo do MacBinary (.sit): 1338750 bytes, SHA-256 `d6b9dc777c306e4c79ff8db7cd87bd8c8bb3ef2c5986111a773b27f902a8b93d`.
+- [XFireWireSDK9.sit.bin](https://ftpmirror.your.org/pub/misc/apple/ftp.apple.com/developer/Development_Kits/XFireWireSDK9.sit.bin): 2409088 bytes, SHA-256 `86fff9a689518eaa6363a0fb958fee7eacebe8589a777d6ca2ebb0bdf2203050`. Cheetah 10.0.0–10.0.4 (4K78–4Q12); recomenda 10.0.4. Conteúdo do MacBinary (.sit): 2408946 bytes, SHA-256 `401f564f31b7fecdb8b8d33e7ae3a169b4927872a54d87212ce72b07880ccda2`.
+- [XFireWireSDK10.sit.bin](https://ftpmirror.your.org/pub/misc/apple/ftp.apple.com/developer/Development_Kits/XFireWireSDK10.sit.bin): 5467776 bytes, SHA-256 `5299a46108babfcd6ae51828d75a805ecba11add9050bd1292fad881f1a16a9e`. Amostras para 10.1.0; componentes Test/Restore só em 5G64. Conteúdo do MacBinary (.sit): 5467554 bytes, SHA-256 `e933e50e79ee072c07425568c7b0e2499ca16fed1ee7aa805c273492743b6c7f`.
+- [X_FireWireSDK_11.dmg](https://ftpmirror.your.org/pub/misc/apple/ftp.apple.com/developer/Development_Kits/X_FireWireSDK_11.dmg): 12964628 bytes, SHA-256 `3b5b88de789bda9002829d53c682a8b347234c9ac85762783688528512a5b3bc`. Amostras para 10.1; componentes de sistema só em 10.1.1/5M28. O SIT exterior alternativo contém este mesmo DMG.
+- [XFireWireSDK12.dmg.bin](https://ftpmirror.your.org/pub/misc/apple/ftp.apple.com/developer/Development_Kits/XFireWireSDK12.dmg.bin): 6468224 bytes, SHA-256 `3829811d4d1f4c9b0c7a6374c113e5c447990d24ee2843594c42a10b4e401ede`. Uso em 10.1.2+; componentes pré-release só em 10.1.2+; cuidado com headers de 10.1.2/10.1.3 via Software Update. Conteúdo do MacBinary (.dmg): 6468010 bytes, SHA-256 `86b1bdc6658663a477ddb536bd4810eaf91ded564990dddb06483da3c08a82fe`.
+- [XFireWireSDK12a.dmg.bin](https://ftpmirror.your.org/pub/misc/apple/ftp.apple.com/developer/Development_Kits/XFireWireSDK12a.dmg.bin): 6471424 bytes, SHA-256 `091a93ad6b2907e67143b5faefc9287ed24007878de8d77abdaafcbd4ca94dac`. Variante do 12: ReadMe e volume continuam SDK 12. O postflight nos dois pacotes de componentes pré-release mudou nos dados do volume. Conteúdo do MacBinary (.dmg): 6471209 bytes, SHA-256 `005ee742f51455dc0cdc629ca6c6a9ec85cfd393699cb46fda50f35df0429867`.
+- [XFireWireSDK13.dmg.bin](https://ftpmirror.your.org/pub/misc/apple/ftp.apple.com/developer/Development_Kits/XFireWireSDK13.dmg.bin): 6885888 bytes, SHA-256 `4ad241eaf8866408101960a8fb93bee090b06c1949a43bba57756a940f746fe4`. Uso em 10.1.5+. Conteúdo do MacBinary (.dmg): 6885760 bytes, SHA-256 `6f90e24f94b49eede93860deaab681f00243ddbf1f3e6a8aa87ec20856e1acaf`.
+
+O SDK 3 é exclusivo da Public Beta/World Wide Beta e fica fora do acervo. Os SDKs 7 e 9 não substituem os instaladores do sistema 10.0.x.
