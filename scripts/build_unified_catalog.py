@@ -134,6 +134,7 @@ YAML_CATEGORIA = {
 }
 # Exceções explícitas dos YAMLs (auditáveis): iLife e driver de impressora.
 YAML_CATEGORIA_POR_ID = {
+    "10.2-app-final-cut-pro-3.0.4": "iLife / iWork / Pro Apps",
     "10.3-app-ilife-06": "iLife / iWork / Pro Apps",
     "10.3-app-pro-support-2.1": "iLife / iWork / Pro Apps",
     "10.3-app-iphoto-6.0.6": "iLife / iWork / Pro Apps",

@@ -1830,3 +1830,174 @@
   status_link: ARQUIVO_PRESERVACAO
   status_auditoria: CONFIRMADO_DOC
   notas: Espelho Your.Org de ftp.apple.com/emagic, não Apple ao vivo. Preferência e carregador PowerPC. Variante anterior IFMinorVersion 23 mantém 2.2.
+- id: 10.2-uncompressed-422-12
+  os_version: 10.2 Jaguar
+  categoria: Runtime
+  nome_oficial: Uncompressed 422 1.2
+  arquivo_esperado: Uncompressed422.dmg
+  arquivo_local: null
+  sha256: 5b80938092edcb4ece3f2631f9ed868bdd822ff5cc7059dd066e2c0379f4c42b
+  tamanho_bytes: 253655
+  build_ou_versao: '1.2'
+  pre_requisitos:
+  - Mac OS X 10.2.5 ou posterior para o instalador
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1846.20050810.CDc422/Uncompressed422.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Codec PPC32 associado ao Shake 3.5. O mínimo do aplicativo pode diferir.
+- id: 10.2-sec-2003-08-14-avulso
+  os_version: 10.2 Jaguar
+  categoria: Security Update
+  nome_oficial: Security Update 2003-08-14 (Jaguar Client)
+  arquivo_esperado: SecurityUpd2003-08-14.dmg
+  arquivo_local: null
+  sha256: 51ab260e681d7e220af92124c15fc348d9cc753d8ded96567eb87e3f49fb4d8e
+  tamanho_bytes: 800992
+  build_ou_versao: '2003-08-14'
+  pre_requisitos:
+  - Mac OS X 10.2.6 Client exatamente
+  substituido_por: null
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0722.20030814.kvie3/2Z/SecurityUpd2003-08-14.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: O pacote não aceita Jaguar Server. Atualização histórica do Jaguar 10.2.6.
+- id: 10.2-sec-2004-04-05-avulso
+  os_version: 10.2 Jaguar
+  categoria: Security Update
+  nome_oficial: Security Update 2004-04-05 (Jaguar Client)
+  arquivo_esperado: SecUpd2004-04-05Jag.dmg
+  arquivo_local: null
+  sha256: f32258b0b55c508947081912595e8483fc128e1208d0e5e20325b386a0e01c44
+  tamanho_bytes: 4654190
+  build_ou_versao: '2004-04-05'
+  pre_requisitos:
+  - Mac OS X 10.2.8 Client exatamente
+  - Volume sem marcador AppleTier3Language
+  substituido_por: null
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1163.20040405.rjw81/SecUpd2004-04-05Jag.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Avulso da versão já agrupada no catálogo; distinto do Panther.
+- id: 10.2-sec-2002-08-23-avulso
+  os_version: 10.2 Jaguar
+  categoria: Security Update
+  nome_oficial: Security Update 2002-08-23 (Jaguar Client)
+  arquivo_esperado: SecurityUpd2002-08-23.dmg.bin
+  arquivo_local: null
+  sha256: 6de37d82262c2a40d9875639b473907d53c54e04ec312974aabd1990ef2336bf
+  tamanho_bytes: 5662336
+  build_ou_versao: '2002-08-23'
+  pre_requisitos:
+  - Mac OS X 10.2.0 Client exatamente
+  substituido_por: null
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0143.20020823.Wsx6M/2z/SecurityUpd2002-08-23.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Atualização histórica de segurança para o Jaguar original, com versão do sistema conferida no instalador.
+- id: 10.2-sec-2002-09-20-terminal
+  os_version: 10.2 Jaguar
+  categoria: Security Update
+  nome_oficial: Security Update 2002-09-20 (Terminal do Jaguar)
+  arquivo_esperado: SecurityUpd2002-09-20.dmg.bin
+  arquivo_local: null
+  sha256: 6ae34753d2a8e69046626cbc20878eb1feebe115f782c33a30dc22d33b6e39de
+  tamanho_bytes: 298752
+  build_ou_versao: '2002-09-20'
+  pre_requisitos:
+  - Mac OS X Jaguar Client
+  - Terminal 1.3 a 1.3.1 inclusive no volume de destino
+  substituido_por: null
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0223.20020920.Cg69J/2Z/SecurityUpd2002-09-20.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Atualização histórica do Terminal do Jaguar; o instalador verifica a versão do aplicativo.
+- id: 10.2-sec-2002-11-21-avulso
+  os_version: 10.2 Jaguar
+  categoria: Security Update
+  nome_oficial: Security Update 2002-11-21 (Jaguar Client)
+  arquivo_esperado: SecurityUpd2002-11-21.dmg.bin
+  arquivo_local: null
+  sha256: d5c9b833489f40b64511bbd8e27da80641723f10d6691b75c5c6277c88990560
+  tamanho_bytes: 4961664
+  build_ou_versao: '2002-11-21'
+  pre_requisitos:
+  - Mac OS X 10.2.2 Client exatamente
+  substituido_por: null
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0346.20021121.Bk9P4/2Z/SecurityUpd2002-11-21.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Atualização histórica de segurança específica para o Jaguar 10.2.2.
+- id: 10.2-sys-10.2.8-corretivo-6r73
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.2.8 Update (corretivo 6R73)
+  arquivo_esperado: MacOSXUpd10.2.8.dmg
+  arquivo_local: null
+  sha256: dd1ff8981d59879b1721d0bf6fd4a708164ec135409cb2b20c58cf5faba85793
+  tamanho_bytes: 251335
+  build_ou_versao: 6R73
+  pre_requisitos:
+  - Mac OS X 10.2.8 Client já instalado
+  - Build anterior a 6S0 conforme VolumeCheck; destinado à revisão inicial
+  substituido_por: null
+  decisao: HISTÓRICO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0813.20031003pnfp5/2Z/MacOSXUpd10.2.8.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Corretivo da Ethernet e da estimativa de bateria para um Jaguar que já está no 10.2.8; não substitui o Delta completo.
+- id: 10.2-app-final-cut-pro-3.0.4
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: Final Cut Pro 3.0.4 Update
+  arquivo_esperado: FinalCutPro3.0.4.dmg
+  arquivo_local: null
+  sha256: 7c32c4af810e65f8910c44a4bc6d81c884d4c9d8e4a6dd38be501096be5b5f3e
+  tamanho_bytes: 37548395
+  build_ou_versao: '3.0.4'
+  pre_requisitos:
+  - Mac OS X 10.2.1 ou posterior
+  - QuickTime 6.0.2 ou posterior
+  - Final Cut Pro 3.0, 3.0.1 ou 3.0.2 já instalado
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/Final_Cut_Pro//us/osx/061-0393.20030124.FccP4/FinalCutPro3.0.4.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: URL oficial validada com duas barras após Final_Cut_Pro. Instalador de atualização PowerPC, não o aplicativo completo.
+- id: 10.2-app-isync-palm-conduit-1.2
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iSync Palm Conduit 1.2
+  arquivo_esperado: iSync_Palm1.2.dmg
+  arquivo_local: null
+  sha256: b6880931157db541f2213bf25a27c5c3fc099c7714eb2ff9fb4c31fc22909755
+  tamanho_bytes: 913363
+  build_ou_versao: 1.2 (216)
+  pre_requisitos:
+  - Mac OS X 10.2.5 ou posterior
+  - iCal 1.5 e iSync 1.2
+  - Palm Desktop 4.0 ou posterior instalado
+  - Volume de inicialização
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0633.20030923.98h6F/iSync_Palm1.2.dmg
+  url_download: https://download.info.apple.com/Mac_OS_X/061-0633.20030923.98h6F/iSync_Palm1.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Complemento para sincronizar aparelhos Palm com o iSync 1.2. DMG direto da Apple, idêntico à cópia preservada; SHA-1 a8680798c3b9c34fa5c3572a8657f94571894d11. Não se aplica ao iSync 2.

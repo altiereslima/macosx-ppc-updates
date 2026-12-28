@@ -2384,3 +2384,21 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Apple; Distribution autoriza PPC/i386 e bloqueia .AppleTier3Language. Nome e versão pública conferidos no pacote.
+- id: 10.5-java-update-6-ppc
+  os_version: 10.5 Leopard
+  categoria: Runtime
+  nome_oficial: Java for Mac OS X 10.5 Update 6
+  arquivo_esperado: JavaForMacOSX10.5Update6.dmg
+  arquivo_local: null
+  sha256: f88f299a2bfee233dba9f8e8f3b63cdb915ce80cb1662061b138aad256609244
+  tamanho_bytes: 128807959
+  build_ou_versao: Update 6
+  pre_requisitos:
+  - Mac OS X 10.5.8 Client
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-7184.20091203.Aw23P/JavaForMacOSX10.5Update6.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'PPC: Java 5 1.5.0_22; Java SE 6 só Intel x64.'

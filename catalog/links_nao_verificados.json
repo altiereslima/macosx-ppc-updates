@@ -119,54 +119,6 @@
       "status": "NAO_VERIFICADO"
     },
     {
-      "url": "https://download.info.apple.com/Mac_OS_X/082-0018.20020403/2z/SecurityUpdateApril2002.dmg.bin",
-      "arquivo": "SecurityUpdateApril2002.dmg.bin",
-      "nome": "Security Update April 2002",
-      "versao_provavel": "10.1",
-      "tamanho_anunciado": 4454016,
-      "sha1_anunciado": null,
-      "sha256_anunciado": null,
-      "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 91",
-      "secao": "Rodada de 25/12 14:32 — nove Security Updates antigos oficiais (2002–2004)",
-      "status": "NAO_VERIFICADO"
-    },
-    {
-      "url": "https://download.info.apple.com/Mac_OS_X/061-0143.20020823.Wsx6M/2z/SecurityUpd2002-08-23.dmg.bin",
-      "arquivo": "SecurityUpd2002-08-23.dmg.bin",
-      "nome": "Security Update 2002-08-23",
-      "versao_provavel": "10.1",
-      "tamanho_anunciado": 5662336,
-      "sha1_anunciado": null,
-      "sha256_anunciado": null,
-      "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 92",
-      "secao": "Rodada de 25/12 14:32 — nove Security Updates antigos oficiais (2002–2004)",
-      "status": "NAO_VERIFICADO"
-    },
-    {
-      "url": "https://download.info.apple.com/Mac_OS_X/061-0223.20020920.Cg69J/2Z/SecurityUpd2002-09-20.dmg.bin",
-      "arquivo": "SecurityUpd2002-09-20.dmg.bin",
-      "nome": "Security Update 2002-09-20",
-      "versao_provavel": "10.2",
-      "tamanho_anunciado": 298752,
-      "sha1_anunciado": null,
-      "sha256_anunciado": null,
-      "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 93",
-      "secao": "Rodada de 25/12 14:32 — nove Security Updates antigos oficiais (2002–2004)",
-      "status": "NAO_VERIFICADO"
-    },
-    {
-      "url": "https://download.info.apple.com/Mac_OS_X/061-0346.20021121.Bk9P4/2Z/SecurityUpd2002-11-21.dmg.bin",
-      "arquivo": "SecurityUpd2002-11-21.dmg.bin",
-      "nome": "Security Update 2002-11-21",
-      "versao_provavel": "10.2",
-      "tamanho_anunciado": 4961664,
-      "sha1_anunciado": null,
-      "sha256_anunciado": null,
-      "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 94",
-      "secao": "Rodada de 25/12 14:32 — nove Security Updates antigos oficiais (2002–2004)",
-      "status": "NAO_VERIFICADO"
-    },
-    {
       "url": "https://download.info.apple.com/Mac_OS_X/061-0698.20030723.vPL59/2Z/SecurityUpd2003-07-23.dmg",
       "arquivo": "SecurityUpd2003-07-23.dmg",
       "nome": "Security Update 2003-07-23",
@@ -175,54 +127,6 @@
       "sha1_anunciado": null,
       "sha256_anunciado": null,
       "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 95",
-      "secao": "Rodada de 25/12 14:32 — nove Security Updates antigos oficiais (2002–2004)",
-      "status": "NAO_VERIFICADO"
-    },
-    {
-      "url": "https://download.info.apple.com/Mac_OS_X/061-0722.20030814.kvie3/2Z/SecurityUpd2003-08-14.dmg",
-      "arquivo": "SecurityUpd2003-08-14.dmg",
-      "nome": "Security Update 2003-08-14",
-      "versao_provavel": "10.2",
-      "tamanho_anunciado": 800992,
-      "sha1_anunciado": null,
-      "sha256_anunciado": null,
-      "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 96",
-      "secao": "Rodada de 25/12 14:32 — nove Security Updates antigos oficiais (2002–2004)",
-      "status": "NAO_VERIFICADO"
-    },
-    {
-      "url": "https://download.info.apple.com/Mac_OS_X/061-1163.20040405.rjw81/SecUpd2004-04-05Jag.dmg",
-      "arquivo": "SecUpd2004-04-05Jag.dmg",
-      "nome": "Security Update 2004-04-05 (Jaguar)",
-      "versao_provavel": "10.2",
-      "tamanho_anunciado": 4654190,
-      "sha1_anunciado": null,
-      "sha256_anunciado": null,
-      "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 97",
-      "secao": "Rodada de 25/12 14:32 — nove Security Updates antigos oficiais (2002–2004)",
-      "status": "NAO_VERIFICADO"
-    },
-    {
-      "url": "https://download.info.apple.com/Mac_OS_X/061-1499.20041027.ArDSU/SecurityUpdate2004-10-27.dmg",
-      "arquivo": "SecurityUpdate2004-10-27.dmg",
-      "nome": "Security Update 2004-10-27",
-      "versao_provavel": "10.3",
-      "tamanho_anunciado": 438625,
-      "sha1_anunciado": null,
-      "sha256_anunciado": null,
-      "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 98",
-      "secao": "Rodada de 25/12 14:32 — nove Security Updates antigos oficiais (2002–2004)",
-      "status": "NAO_VERIFICADO"
-    },
-    {
-      "url": "https://download.info.apple.com/Mac_OS_X/061-1550.20041202.PNSU4/SecUpd2004-12-02Pan.dmg",
-      "arquivo": "SecUpd2004-12-02Pan.dmg",
-      "nome": "Security Update 2004-12-02 (Panther)",
-      "versao_provavel": "10.3",
-      "tamanho_anunciado": 12748690,
-      "sha1_anunciado": null,
-      "sha256_anunciado": null,
-      "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 99",
       "secao": "Rodada de 25/12 14:32 — nove Security Updates antigos oficiais (2002–2004)",
       "status": "NAO_VERIFICADO"
     },
@@ -236,30 +140,6 @@
       "sha256_anunciado": null,
       "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 107",
       "secao": "Rodada de 25/12 14:52 — AppleWorks 6.2.9 Updater e AirPort Software 3.3.1 oficiais",
-      "status": "NAO_VERIFICADO"
-    },
-    {
-      "url": "https://download.info.apple.com/Mac_OS_X/061-0813.20031003pnfp5/2Z/MacOSXUpd10.2.8.dmg",
-      "arquivo": "MacOSXUpd10.2.8.dmg",
-      "nome": "Mac OS X Update 10.2.8 (Build 6R73), updater avulso de 248 KB",
-      "versao_provavel": "10.2",
-      "tamanho_anunciado": 251335,
-      "sha1_anunciado": null,
-      "sha256_anunciado": null,
-      "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 116",
-      "secao": "Rodada de 25/12 15:12 — Mac OS X Update 10.2.8 (Build 6R73) avulso de 248K oficial",
-      "status": "NAO_VERIFICADO"
-    },
-    {
-      "url": "https://download.info.apple.com/Mac_OS_X/061-1196.20040721.snc5y/iSync1.5.dmg",
-      "arquivo": "iSync1.5.dmg",
-      "nome": "iSync 1.5, link oficial da Apple (mesmo tamanho do mirror do catálogo)",
-      "versao_provavel": "10.3",
-      "tamanho_anunciado": 5939490,
-      "sha1_anunciado": null,
-      "sha256_anunciado": null,
-      "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 184",
-      "secao": "Rodada de 26/12 00:52 — substituição oficial: iSync 1.5",
       "status": "NAO_VERIFICADO"
     },
     {
@@ -404,18 +284,6 @@
       "sha256_anunciado": null,
       "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 204",
       "secao": "Rodada de 26/12 01:12 — QuickTime Broadcaster 1.5 oficial + iPod/iCal intermediários via Wayback/Akamai",
-      "status": "NAO_VERIFICADO"
-    },
-    {
-      "url": "https://web.archive.org/web/20110513044333id_/http://a1408.g.akamai.net/7/1408/1388/20031118/akamai.info.apple.com/Final_Cut_Pro//us/osx/061-0393.20030124.FccP4/FinalCutPro3.0.4.dmg",
-      "arquivo": "FinalCutPro3.0.4.dmg",
-      "nome": "Final Cut Pro 3.0.4 Update",
-      "versao_provavel": "10.2",
-      "tamanho_anunciado": 37548395,
-      "sha1_anunciado": null,
-      "sha256_anunciado": null,
-      "fonte": "Links_Faltantes_Mac_OS_X_PowerPC_MUSE.md, linha 212",
-      "secao": "Rodada de 26/12 01:32 — Final Cut Pro 3.0.4, Compressor 1.1 e Bluetooth 2002 via Wayback/Akamai",
       "status": "NAO_VERIFICADO"
     },
     {
@@ -931,18 +799,6 @@
       "sha1_anunciado": "299f08883e47d2dc62bc5a1eb6d8edb7f86c6618",
       "sha256_anunciado": "de6d7537579575494cf53f5a957e67d8ac2d330c07ee1d4f279e6a45a6ee5406",
       "fonte": "Acervo_Mac_PPC_Apos_1134.md, linha 18",
-      "secao": "Rodada de busca geral — catálogo `main` revisto em 26/12/2026",
-      "status": "NAO_VERIFICADO"
-    },
-    {
-      "url": "https://web.archive.org/web/20060628103154id_/http://a1408.g.akamai.net/7/1408/1388/20031007/akamai.info.apple.com/iSync/SBML/2Z/061-0633.20030923.98h6F/iSync_Palm1.2.dmg",
-      "arquivo": "iSync_Palm1.2.dmg",
-      "nome": "iSync Palm Conduit 1.2",
-      "versao_provavel": null,
-      "tamanho_anunciado": 913363,
-      "sha1_anunciado": "a8680798c3b9c34fa5c3572a8657f94571894d11",
-      "sha256_anunciado": "b6880931157db541f2213bf25a27c5c3fc099c7714eb2ff9fb4c31fc22909755",
-      "fonte": "Acervo_Mac_PPC_Apos_1134.md, linha 19",
       "secao": "Rodada de busca geral — catálogo `main` revisto em 26/12/2026",
       "status": "NAO_VERIFICADO"
     },
