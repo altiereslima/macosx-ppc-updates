@@ -509,3 +509,63 @@
   status_link: ARQUIVO_PRESERVACAO
   status_auditoria: CONFIRMADO_DOC
   notas: CDN Apple preservado em duas capturas com bytes iguais. DMG interno 2224595 B SHA-256 7a688221571296d4d4b3f15827608f094c4f6c3fa853ddc9ba432ef937f96678, idêntico a iiNet. A entrada 10.0-drv-epson agrupa 1.0 e 1.1; apenas 1.0 foi recuperado.
+- id: 10.0-app-appleworks-6.2
+  os_version: 10.0 Cheetah
+  categoria: Aplicativo
+  nome_oficial: AppleWorks 6.2 Update
+  arquivo_esperado: AppleWorks_6.2_Update.smi.bin
+  arquivo_local: null
+  sha256: f8129573dfe4a27bb991dc051074558309791ff092f72973a51c4fd2c8ac3b5e
+  tamanho_bytes: 15160576
+  build_ou_versao: '6.2'
+  pre_requisitos:
+  - AppleWorks 6 já instalado
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-8225.20010702/us/osx/AppleWorks_6.2_Update.smi.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Update oficial da Apple (pacote 062-8225, 02/07/2001, edição dos EUA). Imagem autoabrível antiga
+    (.smi, MacBinary), que o 7-Zip não abre; o nome dentro do arquivo é ''AppleWorks 6.2 Update.smi''
+    (tipo APPL). Conferido em 01/01/2027: HTTP 200. 15.160.576 bytes, SHA-1 ee4ce0603f2bb3f30868d36f65ae626f7661a688.'
+- id: 10.0-app-boris-calligraphy-1.1
+  os_version: 10.0 Cheetah
+  categoria: Aplicativo
+  nome_oficial: Boris Calligraphy 1.1 para iMovie
+  arquivo_esperado: BorisCalligraphy1.1_OSX.smi.bin
+  arquivo_local: null
+  sha256: 3a9890caecf91eb5e20b6d00299e97d384a6ad96f57b06b671b9b15664f171d3
+  tamanho_bytes: 9896448
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - iMovie para Mac OS X
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-017420010521.ZhsAd/us/osx/BorisCalligraphy1.1_OSX.smi.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Efeitos de título da Boris para o iMovie, distribuídos pela Apple (21/05/2001, edição dos EUA).
+    Imagem autoabrível antiga (.smi, MacBinary), que o 7-Zip não abre; o nome dentro do arquivo é ''BorisCalligraphy1.1
+    OSX.smi'' (tipo APPL). Conferido em 01/01/2027: HTTP 200. 9.896.448 bytes, SHA-1 e6729abdfe890d9e6fe1aedd74a27b2fc39506d7.'
+- id: 10.0-app-mail-import-1.1
+  os_version: 10.0 Cheetah
+  categoria: Aplicativo
+  nome_oficial: Mail Import 1.1
+  arquivo_esperado: Mail_Import_1.1.smi.bin
+  arquivo_local: null
+  sha256: d42b3dd71bb2126b80af9dfc876ba4d16a86ad990aa635750599bcc6ddd0c163
+  tamanho_bytes: 494848
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mail do Mac OS X
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Apple_Support_Area/Apple_Software_Updates/English-North_American/Macintosh/System/Mac_OS_X/Mail_Import_1.1.smi.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Ferramenta da Apple para trazer mensagens de outros programas de e-mail para o Mail. Imagem
+    autoabrível antiga (.smi, MacBinary), que o 7-Zip não abre; o nome dentro do arquivo é ''Mail Import
+    1.1.smi'' (tipo APPL). Conferido em 01/01/2027: HTTP 200. 494.848 bytes, SHA-1 5e6a0a89275145c9301a3eb30c66d099abd899d0.'

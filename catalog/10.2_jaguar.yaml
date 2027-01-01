@@ -2001,3 +2001,63 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Complemento para sincronizar aparelhos Palm com o iSync 1.2. DMG direto da Apple, idêntico à cópia preservada; SHA-1 a8680798c3b9c34fa5c3572a8657f94571894d11. Não se aplica ao iSync 2.
+- id: 10.2-rt-pro-app-runtime-1.5.1
+  os_version: 10.2 Jaguar
+  categoria: Runtime
+  nome_oficial: Pro App Runtime 1.5.1 (ProKit para Jaguar)
+  arquivo_esperado: ProAppRuntime.dmg
+  arquivo_local: null
+  sha256: d336596d1e943b4cdd0d81edcc8b403c65a725d2b1c3c50dd14d92fa9245eca7
+  tamanho_bytes: 1359018
+  build_ou_versao: 1.5.1
+  pre_requisitos:
+  - Mac OS X 10.2
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/ProApps/061-0863.20031211.bfrYe/ProAppRuntime.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote 061-0863 (11/12/2003), volume ''ProKit 1.5.1 for Jaguar''. Título do pacote: ''Pro App
+    Runtime - Mac OS X v10.2 (Jaguar) v1.5.1''. Só para quem usa os aplicativos profissionais da Apple
+    no Jaguar. Conferido em 01/01/2027: HTTP 200. 1.359.018 bytes, SHA-1 18294a7a878cb23cef1e19fce75c36d16c5195b8.'
+- id: 10.2-app-ipod-shuffle-reset-1.0
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iPod shuffle Reset Utility 1.0
+  arquivo_esperado: iPodshuffleResetUtility.dmg
+  arquivo_local: null
+  sha256: 9203903c4d47f7598a229e4ee87b3852457c0eaa64c4ab7a5bfff378faec2b59
+  tamanho_bytes: 2158556
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.2.8 ou mais novo
+  - iPod shuffle
+  substituido_por: 10.2-app-ipod-shuffle-reset-1.0.1
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/iPod/SBML/osx/061-2805.20061025.sRUMa/iPodshuffleResetUtility.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote 061-2805 (25/10/2006). O VolumeCheck exige o 10.2.8. Conferido em 01/01/2027: HTTP 200.
+    2.158.556 bytes, SHA-1 552291790b40668b81cb35434dd37c5ff01d90cf.'
+- id: 10.2-app-ipod-shuffle-reset-1.0.1
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iPod shuffle Reset Utility 1.0.1
+  arquivo_esperado: iPodshuffleResetUtility.dmg
+  arquivo_local: null
+  sha256: 6b8a91dcd48df8cea76c6e031dbf5aa404ec33c549f75acef3fd895adc2e7f9f
+  tamanho_bytes: 2161694
+  build_ou_versao: 1.0.1
+  pre_requisitos:
+  - Mac OS X 10.2.8 ou mais novo
+  - iPod shuffle
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/iPod/SBML/osx/061-2974.20061221.ko8gx/iPodshuffleResetUtility.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote 061-2974 (21/12/2006), volume ''iPod shuffle Reset Utility 1.0.1''. O VolumeCheck exige
+    o 10.2.8. Conferido em 01/01/2027: HTTP 200. 2.161.694 bytes, SHA-1 b524a51831af4bb127731654cf104fd31e5b3a44.'
