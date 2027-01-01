@@ -3133,3 +3133,23 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Variante do Panther Client, distinta da versão Jaguar. O instalador rejeita Server.
+- id: 10.3-app-ipod-reset-1.0
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: iPod Reset Utility 1.0
+  arquivo_esperado: iPodResetUtility.dmg
+  arquivo_local: null
+  sha256: 1ca159ea5338cc6e111b319813fcc11c3ba0743e6a4a4ee6f59496ebf2dd0645
+  tamanho_bytes: 3528853
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.3.9 ou mais novo
+  - iPod
+  substituido_por: 10.3-app-ipod-reset-1.0.3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2986.20070315.e8b6T/iPodResetUtility.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote 061-2986 (15/03/2007). O VolumeCheck exige o 10.3.9. Conferido em 01/01/2027: HTTP 200.
+    3.528.853 bytes, SHA-1 e6a8a842db116991c469977f0ecacfa037623e88.'

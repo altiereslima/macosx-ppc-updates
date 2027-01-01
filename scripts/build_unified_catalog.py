@@ -149,6 +149,7 @@ YAML_CATEGORIA_POR_ID = {
     "10.1-app-idvd-2-updater": "iLife / iWork / Pro Apps",
     "10.1-app-idvd-2.1": "iLife / iWork / Pro Apps",
     "10.1-app-imovie-plugins-2.1.1": "iLife / iWork / Pro Apps",
+    "10.0-app-boris-calligraphy-1.1": "iLife / iWork / Pro Apps",
     "10.1-app-finalcutpro-3.0.1": "iLife / iWork / Pro Apps",
     "10.2-app-keynote-1.1": "iLife / iWork / Pro Apps",
     "10.2-app-idvd-3.0.1": "iLife / iWork / Pro Apps",

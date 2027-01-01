@@ -3083,3 +3083,41 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Apple, FAT PPC/i386. Distribution exige 10.4.10, apesar de o ReadMe mencionar 10.4.9; bloqueia downgrade. SHA-1 confere CDX.
+- id: 10.4-app-ard-client-3.3.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Apple Remote Desktop Client 3.3.1
+  arquivo_esperado: RemoteDesktopClient.dmg
+  arquivo_local: null
+  sha256: f86c501198c33232ed17ce8cbc9d43734c9e65e221545f146aa75bb50181c690
+  tamanho_bytes: 4301047
+  build_ou_versao: 3.3.1
+  pre_requisitos:
+  - Apple Remote Desktop Client 3.0 ou mais novo
+  substituido_por: 10.4-app-ard-client-3.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5335.20090820.prg7h/RemoteDesktopClient.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote 061-5335 (20/08/2009). A Distribution aceita ppc e i386 e exige um cliente 3.0 ou mais
+    novo já instalado. Conferido em 01/01/2027: HTTP 200. 4.301.047 bytes, SHA-1 6de225c29aa133c56f06563e7b7579478e36487f.'
+- id: 10.4-app-ard-client-3.3.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Apple Remote Desktop Client 3.3.2
+  arquivo_esperado: RemoteDesktopClient.dmg
+  arquivo_local: null
+  sha256: a17c1ad6174b0344498d27c7c646e5b88314ba60f36b286b92958ead3d75f653
+  tamanho_bytes: 4410738
+  build_ou_versao: 3.3.2
+  pre_requisitos:
+  - Apple Remote Desktop Client 3.0 ou mais novo
+  substituido_por: 10.4-app-ard-client-3.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-7275.20100111.Dwed4/RemoteDesktopClient.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote 061-7275 (11/01/2010). A Distribution aceita ppc e i386 e exige um cliente 3.0 ou mais
+    novo já instalado. Conferido em 01/01/2027: HTTP 200. 4.410.738 bytes, SHA-1 707812be781a5e3635c552bef24382c1eced93cf.'
